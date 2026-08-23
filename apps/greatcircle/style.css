@@ -1,0 +1,32 @@
+/* Great Circle — daily airport game styles. Shared with Skyline's row layout. */
+
+.game-head { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-3); }
+.head-btns { display: flex; gap: 6px; }
+
+.guess-list { display: grid; gap: 8px; margin-top: var(--space-3); }
+.guess-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto auto;
+  align-items: center; gap: 10px;
+  background: var(--bg-elev); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 11px 14px;
+  animation: floatUp 300ms var(--ease) both;
+}
+.guess-row.win { border-color: var(--good); background: color-mix(in srgb, var(--good) 12%, var(--bg-elev)); }
+.guess-row .who { min-width: 0; }
+.guess-row .who .code { font-weight: 800; font-family: var(--font-mono); color: var(--accent-text); margin-right: 6px; }
+.guess-row .who .place { color: var(--text-dim); font-size: 0.82rem; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.guess-row .dist { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.guess-row .dir { font-size: 1.25rem; }
+.guess-row .pct { font-weight: 800; min-width: 46px; text-align: right; }
+.guess-row .same-country { grid-column: 1 / -1; font-size: 0.78rem; color: var(--good); }
+
+.endgame { margin-top: var(--space-4); }
+.end-emoji { font-size: 3rem; }
+
+.stats-grid { margin: var(--space-3) 0; }
+
+.gc-empty {
+  border: 1px dashed var(--border); border-radius: var(--radius-sm);
+  padding: 10px 14px; color: var(--text-faint); font-size: 0.85rem; text-align: center;
+}

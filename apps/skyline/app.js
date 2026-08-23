@@ -1,0 +1,183 @@
+/* Skyline — guess the city from its silhouette.
+   Answers come from cities with hand-authored landmark silhouettes; guesses
+   come from the full ~150-city dataset. Distance/bearing reuse Orbit.geo. */
+(function () {
+  "use strict";
+  var ui = Orbit.ui, el = Orbit.ui.el, geo = Orbit.geo, daily = Orbit.daily;
+  var t = function (k) { return (window.Orbit && Orbit.i18n) ? Orbit.i18n.t(k) : k; };
+
+  Orbit.ui.initChrome({ root: "../../", app: "Skyline", accent: "#fb923c" });
+
+  var APP_ID = "skyline";
+  var MAX_GUESSES = 6;
+
+  var cities = Orbit.data.cities.map(function (c) {
+    return { name: c[0], country: c[1], lat: c[2], lon: c[3] };
+  });
+  var byName = {};
+  cities.forEach(function (c) { byName[c.name] = c; });
+
+  var POOL = Object.keys(Orbit.data.landmarks)
+    .map(function (name) { return byName[name]; })
+    .filter(Boolean);
+
+  var target = daily.pickDaily(POOL, "skyline");
+  var todayKey = daily.todayKey();
+  var state = Orbit.storage.get("sk:state", null);
+  if (!state || state.date !== todayKey) {
+    state = { date: todayKey, guesses: [], done: false, won: false };
+  }
+
+
+  function drawSkyline() {
+    Orbit.silhouette.draw(
+      document.getElementById("skyline"),
+      Orbit.data.landmarks[target.name],
+      target.name,
+      { height: 300 }
+    );
+  }
+
+  // ---- Autocomplete -----------------------------------------------------------
+  var input = document.getElementById("guess-input");
+  Orbit.ui.autocomplete(input, function (q) {
+    var lq = q.toLowerCase();
+    return cities
+      .filter(function (c) {
+        if (state.guesses.indexOf(c.name) !== -1) return false;
+        return (c.name + " " + c.country).toLowerCase().indexOf(lq) !== -1;
+      })
+      .sort(function (a, b) {
+        var as = a.name.toLowerCase().indexOf(lq) === 0 ? 0 : 1;
+        var bs = b.name.toLowerCase().indexOf(lq) === 0 ? 0 : 1;
+        return as - bs;
+      })
+      .map(function (c) { return { label: c.name, sub: c.country, value: c }; });
+  }, function (item) {
+    input.value = "";
+    makeGuess(item.value);
+  });
+
+  // ---- Game -----------------------------------------------------------------------
+  function guessInfo(c) {
+    var km = geo.distanceKm(c.lat, c.lon, target.lat, target.lon);
+    return {
+      city: c,
+      km: Math.round(km),
+      bearing: geo.bearingDeg(c.lat, c.lon, target.lat, target.lon),
+      pct: geo.proximityPct(km),
+      hit: c.name === target.name
+    };
+  }
+
+  function makeGuess(c) {
+    if (state.done || state.guesses.indexOf(c.name) !== -1) return;
+    state.guesses.push(c.name);
+    var g = guessInfo(c);
+    if (g.hit) { state.done = true; state.won = true; }
+    else if (state.guesses.length >= MAX_GUESSES) { state.done = true; }
+    Orbit.storage.set("sk:state", state);
+    render();
+    if (state.done) {
+      Orbit.storage.recordResult(APP_ID, state.won, state.guesses.length);
+      Orbit.storage.markDailyDone(APP_ID);
+      Orbit.analytics.track("sk_done", { won: state.won, guesses: state.guesses.length });
+    }
+  }
+
+  function render() {
+    document.getElementById("puzzle-no").textContent = t("sk.cityNo").replace("{n}", daily.dayNumber());
+    var list = document.getElementById("guess-list");
+    list.innerHTML = "";
+    state.guesses.forEach(function (name) {
+      var g = guessInfo(byName[name]);
+      list.appendChild(el("div", { class: "guess-row" + (g.hit ? " win" : "") }, [
+        el("span", { class: "who" }, [
+          el("span", { text: g.city.name }),
+          el("span", { class: "place", text: g.city.country })
+        ]),
+        el("span", { class: "dist", text: g.hit ? "🎯" : g.km.toLocaleString() + " km" }),
+        el("span", { class: "dir", "aria-label": g.hit ? t("dir.correct") : t("dir.toward").replace("{d}", t("dir." + geo.bearingToDir(g.bearing))), text: g.hit ? "✅" : geo.bearingToArrow(g.bearing) }),
+        el("span", { class: "pct", text: g.pct + "%" })
+      ]));
+    });
+    for (var i = state.guesses.length; i < MAX_GUESSES; i++) {
+      list.appendChild(el("div", { class: "gc-empty", text: t("sk.guess") + " " + (i + 1) }));
+    }
+    input.disabled = state.done;
+    if (state.done) renderEnd();
+  }
+
+  function renderEnd() {
+    var end = document.getElementById("endgame");
+    end.classList.remove("hidden");
+    document.getElementById("end-emoji").textContent = state.won ? "🎉" : "🌃";
+    document.getElementById("end-title").textContent = state.won
+      ? t("sk.won").replace("{n}", state.guesses.length)
+      : t("sk.wasIt") + " " + target.name;
+    document.getElementById("end-fact").textContent =
+      target.name + ", " + target.country + " — " + t("sk.lookAgain");
+    document.getElementById("next-in").textContent = t("sk.nextIn");
+    document.getElementById("btn-share").onclick = share;
+    Orbit.ui.mountNextUp(end, "../../", APP_ID);
+  }
+
+  function share() {
+    var grid = state.guesses.map(function (name) {
+      var g = guessInfo(byName[name]);
+      return g.hit ? "🎯✅" : geo.heatSquare(g.km) + geo.bearingToArrow(g.bearing);
+    }).join("\n");
+    var head = "🌆 Skyline #" + daily.dayNumber() + " " +
+      (state.won ? state.guesses.length : "X") + "/" + MAX_GUESSES;
+    Orbit.share.shareResult({
+      title: "Skyline",
+      text: head + "\n" + grid,
+      url: Orbit.share.siteUrl("apps/skyline/index.html")
+    });
+  }
+
+  // ---- Help & stats ----------------------------------------------------------------
+  document.getElementById("btn-help").addEventListener("click", function () {
+    ui.modal({
+      title: t("sk.helpTitle"),
+      body: "<p>" + t("sk.help1") + "</p>" +
+        "<ul class='dim'>" +
+        "<li>" + t("sk.help2") + "</li>" +
+        "<li>" + t("sk.help3").replace(/</g, "&lt;") + "</li>" +
+        "<li>" + t("sk.help4") + "</li>" +
+        "</ul><p class='faint'>" + t("sk.helpFoot") + "</p>"
+    });
+  });
+
+  document.getElementById("btn-stats").addEventListener("click", function () {
+    var s = Orbit.storage.loadStats(APP_ID);
+    var body = el("div", {}, [
+      el("div", { class: "stat-row", style: "margin:14px 0" }, [
+        statBox(s.played, t("sk.played")),
+        statBox(s.played ? Math.round(100 * s.wins / s.played) + "%" : "–", t("sk.winRate")),
+        statBox(s.streak, t("sk.streak")),
+        statBox(s.bestStreak, t("sk.best"))
+      ])
+    ]);
+    var maxD = Math.max.apply(null, s.dist.concat([1]));
+    s.dist.forEach(function (n, i) {
+      body.appendChild(el("div", { class: "dist-row" }, [
+        el("span", { class: "n", text: String(i + 1) }),
+        el("span", { class: "bar", style: "width:" + Math.max(8, 100 * n / maxD) + "%", text: String(n) })
+      ]));
+    });
+    ui.modal({ title: t("sk.statsTitle"), body: body });
+  });
+
+  function statBox(num, label) {
+    return el("span", { class: "stat" }, [
+      el("div", { class: "num", text: String(num) }),
+      el("div", { class: "lab", text: label })
+    ]);
+  }
+
+  document.addEventListener("orbit:languagechange", function () { render(); });
+  drawSkyline();
+  render();
+  window.addEventListener("resize", drawSkyline);
+})();

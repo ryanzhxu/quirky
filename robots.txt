@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /promo/
+Allow: /
+
+Sitemap: https://playorbit.pages.dev/sitemap.xml

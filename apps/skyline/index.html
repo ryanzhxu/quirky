@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Skyline — guess the city from its silhouette | Quirky</title>
+  <meta name="description" content="Skyline: the daily city guessing game. Recognize the skyline silhouette, then use distance and compass hints to find the city in 6 tries. New city every day.">
+  <link rel="canonical" href="https://playorbit.pages.dev/apps/skyline/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Skyline — guess the city from its silhouette">
+  <meta property="og:description" content="One skyline. 6 guesses. Distance + bearing hints. New city daily.">
+  <meta property="og:image" content="og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Skyline — the daily city game">
+  <meta name="twitter:image" content="og.png">
+  <meta name="theme-color" content="#0b0d14">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../common/theme.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <div class="game-head">
+      <div>
+        <h1 style="margin-bottom:2px">🌆 <span data-i18n="apps.skyline.name">Skyline</span></h1>
+        <p class="faint" id="puzzle-no" style="margin:0"></p>
+      </div>
+      <div class="head-btns">
+        <button class="btn btn-ghost icon-btn" id="btn-help" aria-label="How to play">❓</button>
+        <button class="btn btn-ghost icon-btn" id="btn-stats" aria-label="Statistics">📊</button>
+      </div>
+    </div>
+
+    <div class="card sky-card">
+      <canvas id="skyline" height="300" aria-label="Stylized skyline silhouette of today's mystery city" data-i18n-attr="aria-label:sk.canvasLabel"></canvas>
+    </div>
+
+    <div class="ac-wrap">
+      <label class="visually-hidden" for="guess-input" data-i18n="sk.inputLabel">Guess the city</label>
+      <input class="field" id="guess-input" placeholder="Which city is this? (6 guesses)" data-i18n-attr="placeholder:sk.ph" autocomplete="off" autocapitalize="off" spellcheck="false">
+    </div>
+
+    <div id="guess-list" class="guess-list" aria-live="polite"></div>
+
+    <div id="endgame" class="card endgame hidden">
+      <div class="center">
+        <div class="end-emoji" id="end-emoji">🎉</div>
+        <h2 id="end-title"></h2>
+        <p class="dim" id="end-fact"></p>
+      </div>
+      <button class="btn btn-primary btn-block" id="btn-share" data-i18n="sk.share">Share result 📤</button>
+      <p class="faint center" id="next-in" style="margin-top:10px"></p>
+    </div>
+
+    <div class="ad-slot" aria-label="Advertisement"></div>
+  </main>
+  <footer id="site-footer"></footer>
+
+  <script defer src="../../common/config.js"></script>
+  <script defer src="../../common/log.js"></script>
+  <script defer src="../../common/i18n.js"></script>
+  <script defer src="../../data/i18n/en.js"></script>
+  <script defer src="../../data/i18n/zh-hk.js"></script>
+  <script defer src="../../data/i18n/zh-cn.js"></script>
+  <script defer src="../../common/daily.js"></script>
+  <script defer src="../../common/storage.js"></script>
+  <script defer src="../../common/geo.js"></script>
+  <script defer src="../../common/ui.js"></script>
+  <script defer src="../../common/share.js"></script>
+  <script defer src="../../common/ads.js"></script>
+  <script defer src="../../common/analytics.js"></script>
+  <script defer src="../../data/cities.js"></script>
+  <script defer src="silhouette.js"></script>
+  <script defer src="landmarks.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>

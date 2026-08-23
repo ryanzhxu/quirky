@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ticker Tape — guess the company from its chart | Quirky</title>
+  <meta name="description" content="Ticker Tape: the daily stock-chart guessing game. See an anonymized price chart of a famous company, get clues after each miss, and guess it in 6 tries. New chart daily.">
+  <link rel="canonical" href="https://playorbit.pages.dev/apps/tickertape/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ticker Tape — guess the company from its chart">
+  <meta property="og:description" content="One famous company's chart. 6 guesses. Clues drip after each miss. New one daily.">
+  <meta property="og:image" content="og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ticker Tape — the daily chart game">
+  <meta name="twitter:image" content="og.png">
+  <meta name="theme-color" content="#0b0d14">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../common/theme.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <div class="game-head">
+      <div>
+        <h1 style="margin-bottom:2px">📈 <span data-i18n="apps.tickertape.name">Ticker Tape</span></h1>
+        <p class="faint" id="puzzle-no" style="margin:0"></p>
+      </div>
+      <div class="head-btns">
+        <button class="btn btn-ghost icon-btn" id="btn-help" aria-label="How to play">❓</button>
+        <button class="btn btn-ghost icon-btn" id="btn-stats" aria-label="Statistics">📊</button>
+      </div>
+    </div>
+
+    <div class="card chart-card">
+      <canvas id="chart" height="260" aria-label="Anonymized stock price chart of today's mystery company"></canvas>
+      <p class="faint center" id="chart-period" style="margin:8px 0 0"></p>
+    </div>
+
+    <div id="clues" class="clue-row" aria-live="polite"></div>
+
+    <div class="ac-wrap">
+      <label class="visually-hidden" for="guess-input" data-i18n="tt.inputLabel">Guess the company</label>
+      <input class="field" id="guess-input" placeholder="Company or ticker… (6 guesses)" data-i18n-attr="placeholder:tt.ph" autocomplete="off" autocapitalize="off" spellcheck="false">
+    </div>
+
+    <div id="guess-list" class="guess-list" aria-live="polite"></div>
+
+    <div id="endgame" class="card endgame hidden">
+      <div class="center">
+        <div class="end-emoji" id="end-emoji">🎉</div>
+        <h2 id="end-title"></h2>
+        <p class="dim" id="end-fact"></p>
+      </div>
+      <button class="btn btn-primary btn-block" id="btn-share" data-i18n="tt.share">Share result 📤</button>
+      <p class="faint center" id="next-in" style="margin-top:10px"></p>
+    </div>
+
+    <p class="faint center" style="margin-top:14px"><span data-i18n="tt.disclaimer">Charts show approximate historical prices — not live or real-time market data.</span></p>
+    <div class="ad-slot" aria-label="Advertisement"></div>
+  </main>
+  <footer id="site-footer"></footer>
+
+  <script defer src="../../common/config.js"></script>
+  <script defer src="../../common/log.js"></script>
+  <script defer src="../../common/i18n.js"></script>
+  <script defer src="../../data/i18n/en.js"></script>
+  <script defer src="../../data/i18n/zh-hk.js"></script>
+  <script defer src="../../data/i18n/zh-cn.js"></script>
+  <script defer src="../../common/daily.js"></script>
+  <script defer src="../../common/storage.js"></script>
+  <script defer src="../../common/ui.js"></script>
+  <script defer src="../../common/share.js"></script>
+  <script defer src="../../common/ads.js"></script>
+  <script defer src="../../common/analytics.js"></script>
+  <script defer src="../../data/tickers.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>

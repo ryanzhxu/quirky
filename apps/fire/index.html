@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>FIRE Lab — free FIRE, compound interest & DCA calculator | Quirky</title>
+  <meta name="description" content="Free FIRE calculator with compound interest, monthly contributions (DCA), inflation adjustment, safe withdrawal rate, Coast/Lean/Fat FI milestones, a growth chart and automatic currency detection. Works in ~150 currencies, fully in your browser.">
+  <link rel="canonical" href="https://playorbit.pages.dev/apps/fire/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="FIRE Lab — when can you retire?">
+  <meta property="og:description" content="Compound interest, FIRE date, and DCA — instantly, in your currency, fully private.">
+  <meta property="og:image" content="og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="FIRE Lab — when can you retire?">
+  <meta name="twitter:image" content="og.png">
+  <meta name="theme-color" content="#0b0d14">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../common/theme.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <h1 class="center">🔥 <span data-i18n="apps.fire.name">FIRE Lab</span></h1>
+    <p class="dim center" data-i18n="fl.subtitle">When can you stop working? Run the numbers — instantly, privately, in your currency.</p>
+
+    <div class="card">
+      <div class="fire-grid">
+        <div>
+          <label class="lbl" for="in-currency" data-i18n="fl.currency">Currency</label>
+          <select class="field" id="in-currency"></select>
+        </div>
+        <div>
+          <label class="lbl" for="in-age" data-i18n="fl.age">Your age</label>
+          <input class="field" type="number" id="in-age" value="30" min="14" max="90" step="1">
+        </div>
+        <div>
+          <label class="lbl" for="in-savings" data-i18n="fl.savings">Current savings</label>
+          <input class="field" type="number" id="in-savings" value="25000" min="0" step="1000">
+        </div>
+        <div>
+          <label class="lbl" for="in-monthly" data-i18n="fl.monthly">Monthly contribution</label>
+          <input class="field" type="number" id="in-monthly" value="1000" min="0" step="100">
+        </div>
+        <div>
+          <label class="lbl" for="in-return" data-i18n="fl.returnRate">Expected return %/yr</label>
+          <input class="field" type="number" id="in-return" value="7" min="0" max="30" step="0.5">
+        </div>
+        <div>
+          <label class="lbl" for="in-inflation" data-i18n="fl.inflation">Inflation %/yr</label>
+          <input class="field" type="number" id="in-inflation" value="2.5" min="0" max="20" step="0.1">
+        </div>
+        <div>
+          <label class="lbl" for="in-spend" data-i18n="fl.spend">Annual spending (retired)</label>
+          <input class="field" type="number" id="in-spend" value="40000" min="1000" step="1000">
+        </div>
+        <div>
+          <label class="lbl" for="in-swr" data-i18n="fl.swr">Withdrawal rate %</label>
+          <input class="field" type="number" id="in-swr" value="4" min="2" max="10" step="0.25">
+        </div>
+      </div>
+    </div>
+
+    <div class="card result-strip" aria-live="polite">
+      <div class="rs-item">
+        <div class="rs-lab" data-i18n="fl.fireNumber">FIRE number</div>
+        <div class="rs-num" id="out-target">–</div>
+      </div>
+      <div class="rs-item">
+        <div class="rs-lab" data-i18n="fl.fireIn">FIRE in</div>
+        <div class="rs-num accent" id="out-years">–</div>
+      </div>
+      <div class="rs-item">
+        <div class="rs-lab" data-i18n="fl.atAge">At age</div>
+        <div class="rs-num" id="out-age">–</div>
+      </div>
+    </div>
+
+    <div class="card chart-card">
+      <canvas id="fire-chart" height="260" aria-label="Projected savings growth chart" data-i18n-attr="aria-label:fl.chartLabel"></canvas>
+      <div class="milestones" id="milestones"></div>
+    </div>
+
+    <div class="fire-actions">
+      <button class="btn btn-primary btn-block" id="btn-share-fire" data-i18n="fl.shareBtn">Share my FIRE plan 📤</button>
+    </div>
+
+    <div class="card" style="margin-top:20px">
+      <h3 data-i18n="fl.howTitle">How this works</h3>
+      <p class="dim"><span data-i18n="fl.explain1a">All amounts are in </span><strong data-i18n="fl.todaysMoney">today's money</strong><span data-i18n="fl.explain1b">: growth uses your expected return minus inflation (real return), compounded monthly with your contributions (dollar-cost averaging). Your FIRE number is annual spending ÷ withdrawal rate — the classic 4% rule when the rate is 4%.</span></p>
+      <p class="dim"><strong data-i18n="fl.coastFi">🌱 Coast FI</strong><span data-i18n="fl.coastFiDesc">: the pot that reaches your FIRE number by age 65 with zero further contributions. </span><strong data-i18n="fl.leanFi">🥬 Lean FI</strong><span data-i18n="fl.leanFiDesc">: 70% of your spending. </span><strong data-i18n="fl.fatFi">👑 Fat FI</strong><span data-i18n="fl.fatFiDesc">: 150% of it.</span></p>
+      <p class="faint" data-i18n="fl.disclaimer">Estimates for planning fun only — not financial advice. Nothing you type leaves this page.</p>
+    </div>
+
+    <div class="ad-slot" aria-label="Advertisement"></div>
+  </main>
+  <footer id="site-footer"></footer>
+
+  <script defer src="../../common/config.js"></script>
+  <script defer src="../../common/log.js"></script>
+  <script defer src="../../common/i18n.js"></script>
+  <script defer src="../../data/i18n/en.js"></script>
+  <script defer src="../../data/i18n/zh-hk.js"></script>
+  <script defer src="../../data/i18n/zh-cn.js"></script>
+  <script defer src="../../common/daily.js"></script>
+  <script defer src="../../common/storage.js"></script>
+  <script defer src="../../common/ui.js"></script>
+  <script defer src="../../common/share.js"></script>
+  <script defer src="../../common/ads.js"></script>
+  <script defer src="../../common/analytics.js"></script>
+  <script defer src="../../data/currencies.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>

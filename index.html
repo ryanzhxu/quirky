@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Quirky — daily games, vibes and tools</title>
+  <meta name="description" content="Quirky is a network of free daily games and tools: guess the airport, the stock chart, the skyline, read your stars, test your vibe, and more. New puzzles every day.">
+  <link rel="canonical" href="https://playorbit.pages.dev/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Quirky — daily games, vibes and tools">
+  <meta property="og:description" content="Free daily games: airports, stocks, skylines, stars, quizzes and one very addictive ring. Something new every day.">
+  <meta property="og:image" content="og/hub.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Quirky — daily games, vibes and tools">
+  <meta name="twitter:image" content="og/hub.png">
+  <meta name="theme-color" content="#0b0d14">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="common/theme.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    .hero { text-align: center; padding: var(--space-5) 0 var(--space-4); }
+    .hero h1 {
+      background: linear-gradient(100deg, #c4b5fd, #7dd3fc 45%, #f0abfc 90%);
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent; color: transparent;
+    }
+    .hero .orbit-mark {
+      width: 66px; height: 66px;
+      display: block; margin: 0 auto var(--space-2);
+      background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='8' y='8' width='36' height='36' rx='9' fill='%23e8b04b'/%3E%3Ccircle cx='74' cy='26' r='18' fill='%237fd3c4'/%3E%3Cpath d='M26 56 L46 92 L6 92 Z' fill='%23e0714f'/%3E%3Crect x='56' y='56' width='36' height='36' rx='9' fill='%23a78bfa' transform='rotate(21 74 74)'/%3E%3C/svg%3E");
+      filter: drop-shadow(0 0 18px rgba(139,92,246,0.35));
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { .hero .orbit-mark { animation: none; } }
+
+    .streak-strip { margin: var(--space-4) 0; padding: var(--space-3) var(--space-4); }
+    .streak-strip .row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); flex-wrap: wrap; }
+    .streak-dailies { display: flex; gap: var(--space-2); flex-wrap: wrap; }
+    .daily-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.82rem; font-weight: 650;
+      padding: 6px 12px; border-radius: var(--radius-pill);
+      background: var(--surface); color: var(--text-dim);
+      border: 1px solid var(--border); text-decoration: none;
+    }
+    .daily-pill.done { background: color-mix(in srgb, var(--good) 16%, transparent); color: var(--good); border-color: color-mix(in srgb, var(--good) 40%, transparent); }
+    .daily-pill:hover { text-decoration: none; filter: brightness(1.15); }
+
+    .app-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: var(--space-3); }
+    .app-card {
+      display: flex; gap: var(--space-3); align-items: center;
+      text-decoration: none; color: var(--text);
+      transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease), border-color var(--dur) var(--ease);
+    }
+    .app-card:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--card-accent, var(--accent)) 55%, transparent); box-shadow: 0 0 28px color-mix(in srgb, var(--card-accent, var(--accent)) 22%, transparent); text-decoration: none; }
+    .app-card .icon {
+      width: 58px; height: 58px; flex: none; font-size: 1.7rem;
+      display: grid; place-items: center;
+      border-radius: var(--radius-sm);
+      background: color-mix(in srgb, var(--card-accent, var(--accent)) 16%, transparent);
+      border: 1px solid color-mix(in srgb, var(--card-accent, var(--accent)) 35%, transparent);
+    }
+    .app-card .meta { min-width: 0; }
+    .app-card .name { font-weight: 800; font-size: 1.05rem; display: flex; gap: 8px; align-items: center; }
+    .app-card .hook { color: var(--text-dim); font-size: 0.88rem; margin: 2px 0 0; }
+    .tag-daily { font-size: 0.62rem; font-weight: 800; letter-spacing: 0.1em; padding: 2px 8px; border-radius: 999px; background: color-mix(in srgb, var(--card-accent, var(--accent)) 22%, transparent); color: var(--card-accent, var(--accent)); }
+  </style>
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <section class="hero">
+      <span class="orbit-mark" aria-hidden="true"></span>
+      <h1 data-i18n="hero.title">Something new every day.</h1>
+      <p class="dim"><span data-i18n="hero.sub1">Free daily games, identity toys and sharp little tools.</span><br><span data-i18n="hero.sub2">No account. No downloads. Just play.</span></p>
+    </section>
+
+    <section class="card streak-strip" aria-label="Daily streak">
+      <div class="row">
+        <span class="badge-streak">🔥 <span id="streak-current">0</span><span data-i18n="streak.unit">-day streak</span></span>
+        <span class="faint"><span data-i18n="streak.best">Best:</span> <strong id="streak-best">0</strong></span>
+      </div>
+      <div class="streak-dailies" id="streak-dailies" style="margin-top:10px"></div>
+    </section>
+
+    <section aria-label="All games and tools">
+      <div class="app-grid">
+        <a class="card app-card" href="apps/quiz/index.html" style="--card-accent:#e879f9">
+          <span class="icon" aria-hidden="true">✨</span>
+          <span class="meta"><span class="name"><span data-i18n="apps.quiz.name">Vibe Check</span></span>
+          <p class="hook" data-i18n="apps.quiz.hook">Which aesthetic, era or archetype are you?</p></span>
+        </a>
+        <a class="card app-card" href="apps/glowup/index.html" style="--card-accent:#fb7185">
+          <span class="icon" aria-hidden="true">🪞</span>
+          <span class="meta"><span class="name"><span data-i18n="apps.glowup.name">Glow-Up Studio</span></span>
+          <p class="hook" data-i18n="apps.glowup.hook">A kind, on-device glow-up read of your selfie.</p></span>
+        </a>
+        <a class="card app-card" href="apps/cosmic/index.html" style="--card-accent:#a78bfa">
+          <span class="icon" aria-hidden="true">🌙</span>
+          <span class="meta"><span class="name"><span data-i18n="apps.cosmic.name">Cosmic</span> <span class="tag-daily" data-i18n="tag.daily">DAILY</span></span>
+          <p class="hook" data-i18n="apps.cosmic.hook">Your chart, your daily stars, your matches.</p></span>
+        </a>
+        <a class="card app-card" href="apps/pulse/index.html" style="--card-accent:#facc15">
+          <span class="icon" aria-hidden="true">⚡</span>
+          <span class="meta"><span class="name"><span data-i18n="apps.pulse.name">Pulse</span></span>
+          <p class="hook" data-i18n="apps.pulse.hook">One tap. Perfect timing. Infinite combo.</p></span>
+        </a>
+        <a class="card app-card" href="apps/greatcircle/index.html" style="--card-accent:#38bdf8">
+          <span class="icon" aria-hidden="true">✈️</span>
+          <span class="meta"><span class="name"><span data-i18n="apps.greatcircle.name">Great Circle</span> <span class="tag-daily" data-i18n="tag.daily">DAILY</span></span>
+          <p class="hook" data-i18n="apps.greatcircle.hook">Guess the mystery airport in 6 tries.</p></span>
+        </a>
+        <a class="card app-card" href="apps/tickertape/index.html" style="--card-accent:#34d399">
+          <span class="icon" aria-hidden="true">📈</span>
+          <span class="meta"><span class="name"><span data-i18n="apps.tickertape.name">Ticker Tape</span> <span class="tag-daily" data-i18n="tag.daily">DAILY</span></span>
+          <p class="hook" data-i18n="apps.tickertape.hook">Guess the company from its chart.</p></span>
+        </a>
+        <a class="card app-card" href="apps/skyline/index.html" style="--card-accent:#fb923c">
+          <span class="icon" aria-hidden="true">🌆</span>
+          <span class="meta"><span class="name"><span data-i18n="apps.skyline.name">Skyline</span> <span class="tag-daily" data-i18n="tag.daily">DAILY</span></span>
+          <p class="hook" data-i18n="apps.skyline.hook">Guess the city from its silhouette.</p></span>
+        </a>
+        <a class="card app-card" href="apps/fire/index.html" style="--card-accent:#2dd4bf">
+          <span class="icon" aria-hidden="true">🔥</span>
+          <span class="meta"><span class="name"><span data-i18n="apps.fire.name">FIRE Lab</span></span>
+          <p class="hook" data-i18n="apps.fire.hook">When can you retire? Compound it out.</p></span>
+        </a>
+      </div>
+    </section>
+
+    <div class="ad-slot" aria-label="Advertisement"></div>
+  </main>
+  <footer id="site-footer"></footer>
+
+  <script defer src="common/config.js"></script>
+  <script defer src="common/log.js"></script>
+  <script defer src="common/i18n.js"></script>
+  <script defer src="data/i18n/en.js"></script>
+  <script defer src="data/i18n/zh-hk.js"></script>
+  <script defer src="data/i18n/zh-cn.js"></script>
+  <script defer src="common/daily.js"></script>
+  <script defer src="common/storage.js"></script>
+  <script defer src="common/ui.js"></script>
+  <script defer src="common/share.js"></script>
+  <script defer src="common/ads.js"></script>
+  <script defer src="common/analytics.js"></script>
+  <script defer src="hub.js"></script>
+</body>
+</html>

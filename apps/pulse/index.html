@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Pulse — one-tap rhythm arcade | Quirky</title>
+  <meta name="description" content="Pulse: a free one-tap arcade game. Hit the ring at the perfect moment, build an infinite combo, and try not to say 'one more'. Playable offline.">
+  <link rel="canonical" href="https://playorbit.pages.dev/apps/pulse/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Pulse — one tap. perfect timing. infinite combo.">
+  <meta property="og:description" content="The clip-worthy one-input arcade. How long can you keep the chain alive?">
+  <meta property="og:image" content="og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Pulse — one-tap rhythm arcade">
+  <meta name="twitter:image" content="og.png">
+  <meta name="theme-color" content="#0b0d14">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../common/theme.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <div class="pulse-top">
+      <span class="chip chip-neutral">⚡ Pulse</span>
+      <span class="chip" id="best-chip">Best: 0</span>
+    </div>
+
+    <div class="stage-wrap">
+      <canvas id="game" aria-label="Pulse game. Press space or tap to hit the target." data-i18n-attr="aria-label:pu.canvasLabel"></canvas>
+
+      <div class="overlay" id="overlay-start">
+        <h1>⚡ <span data-i18n="apps.pulse.name">Pulse</span></h1>
+        <p class="dim"><span data-i18n="pu.instr">Tap as the dot crosses the arc.</span><br><b data-i18n="pu.modeEndlessLabel">Endless</b><span data-i18n="pu.modeEndlessDesc">: 3 lives, hit the bullseye. </span><b data-i18n="pu.modeDailyLabel">Daily</b><span data-i18n="pu.modeDailyDesc">: 12 rounds, score your accuracy.</span></p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
+          <button class="btn btn-primary" id="btn-start" data-i18n="pu.btnEndless">Endless ♥♥♥</button>
+          <button class="btn" id="btn-daily" data-i18n="pu.btnDaily">Daily 🎯</button>
+        </div>
+      </div>
+
+      <div class="overlay hidden" id="overlay-over">
+        <div class="over-kicker" id="over-kicker">RUN OVER</div>
+        <div class="over-score" id="over-score">0</div>
+        <div class="dim" id="over-detail"></div>
+        <div class="over-actions">
+          <button class="btn btn-primary" id="btn-again" data-i18n="pu.btnAgain">One more ⚡</button>
+          <button class="btn" id="btn-share-score" data-i18n="pu.btnShare">Share score 📤</button>
+        </div>
+        <p class="faint" data-i18n="pu.restartHint">tap or space to restart</p>
+      </div>
+    </div>
+
+    <p class="faint center" data-i18n="pu.footer">One input. Bullseye for combos. 3 lives. Sound on recommended. 🔊</p>
+    <div class="ad-slot" aria-label="Advertisement"></div>
+  </main>
+  <footer id="site-footer"></footer>
+
+  <script defer src="../../common/config.js"></script>
+  <script defer src="../../common/log.js"></script>
+  <script defer src="../../common/i18n.js"></script>
+  <script defer src="../../data/i18n/en.js"></script>
+  <script defer src="../../data/i18n/zh-hk.js"></script>
+  <script defer src="../../data/i18n/zh-cn.js"></script>
+  <script defer src="../../common/daily.js"></script>
+  <script defer src="../../common/storage.js"></script>
+  <script defer src="../../common/ui.js"></script>
+  <script defer src="../../common/share.js"></script>
+  <script defer src="../../common/ads.js"></script>
+  <script defer src="../../common/analytics.js"></script>
+  <script defer src="game.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>

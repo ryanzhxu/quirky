@@ -1,0 +1,47 @@
+/* Orbit — the ONE place for brand, monetization IDs, links, and flags.
+   Classic script (no ES modules) so every page runs from file:// with a double-click. */
+(function () {
+  "use strict";
+  window.Orbit = window.Orbit || {};
+
+  Orbit.config = {
+    BRAND: "Quirky",
+    TAGLINE: "Daily games, vibes and tools. Something new every day.",
+
+    // Set after deploy. Used for canonical URLs and share links. No trailing slash.
+    // Example: "https://orbit-games.netlify.app"
+    BASE_URL: "https://playorbit.pages.dev",
+
+    // Paste your Google AdSense publisher ID here. Example: "ca-pub-1234567890123456".
+    ADSENSE_PUBLISHER_ID: "",
+    // Set to true after you paste the publisher ID above.
+    ADSENSE_ENABLED: false,
+
+    // Optional. Example: "https://buymeacoffee.com/yourname". Empty string hides the link.
+    BUYMEACOFFEE_URL: "",
+
+    // Stripe Payment Link for the $1 "remove ads" unlock. TEST link for now —
+    // swap for a live link (and enable server-side verification) before going live.
+    REMOVE_ADS_PAYMENT_LINK: "https://buy.stripe.com/test_dRm5kD9DxfjR2MeegUasg00",
+
+    // Optional privacy-friendly analytics ID. Empty string = analytics disabled (no-op).
+    ANALYTICS_ID: "",
+
+    FLAGS: {
+      // Shows a "Remove ads" toggle in the footer. It only sets a localStorage flag.
+      REMOVE_ADS_TOGGLE: true
+    }
+  };
+
+  // App registry. The hub, sitemap and cross-links stay consistent through this list.
+  Orbit.apps = [
+    { id: "quiz",        name: "Vibe Check",       dir: "apps/quiz/",        emoji: "✨", accent: "#e879f9", daily: false, hook: "Which aesthetic, era or archetype are you?" },
+    { id: "glowup",      name: "Glow-Up Studio",   dir: "apps/glowup/",      emoji: "🪞", accent: "#fb7185", daily: false, hook: "A kind, on-device glow-up read of your selfie." },
+    { id: "cosmic",      name: "Cosmic",           dir: "apps/cosmic/",      emoji: "🌙", accent: "#a78bfa", daily: true,  hook: "Your chart, your daily stars, your matches." },
+    { id: "pulse",       name: "Pulse",            dir: "apps/pulse/",       emoji: "⚡", accent: "#facc15", daily: false, hook: "One tap. Perfect timing. Infinite combo." },
+    { id: "greatcircle", name: "Great Circle",     dir: "apps/greatcircle/", emoji: "✈️", accent: "#38bdf8", daily: true,  hook: "Guess the mystery airport in 6 tries." },
+    { id: "tickertape",  name: "Ticker Tape",      dir: "apps/tickertape/",  emoji: "📈", accent: "#34d399", daily: true,  hook: "Guess the company from its chart." },
+    { id: "skyline",     name: "Skyline",          dir: "apps/skyline/",     emoji: "🌆", accent: "#fb923c", daily: true,  hook: "Guess the city from its silhouette." },
+    { id: "fire",        name: "FIRE Lab",         dir: "apps/fire/",        emoji: "🔥", accent: "#2dd4bf", daily: false, hook: "When can you retire? Compound it out." }
+  ];
+})();

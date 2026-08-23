@@ -1,0 +1,113 @@
+/* Orbit service worker — offline cache for all pages except the Glow-Up ML
+   model (which streams from its CDN and is intentionally not cached here).
+
+   Navigations use network-first + redirect-stripping: static hosts (e.g.
+   Cloudflare Pages) 308-redirect "/x/index.html" -> "/x/", and a service
+   worker may NOT hand a redirected response back to a navigation (the browser
+   shows an error page). So we refetch and rebuild a clean 200 for navigations,
+   and fall back to cache only when offline. Assets stay cache-first.
+   Bump VERSION to invalidate. */
+var VERSION = "orbit-v31";
+
+var CORE = [
+  "./",
+  "./index.html",
+  "./hub.js",
+  "./manifest.webmanifest",
+  "./icons/favicon.svg",
+  "./icons/icon-192.png",
+  "./icons/icon-512.png",
+  "./common/theme.css",
+  "./common/config.js",
+  "./common/log.js",
+  "./common/i18n.js",
+  "./data/i18n/en.js",
+  "./data/i18n/zh-hk.js",
+  "./data/i18n/zh-cn.js",
+  "./common/daily.js",
+  "./common/storage.js",
+  "./common/geo.js",
+  "./common/ui.js",
+  "./common/share.js",
+  "./common/ads.js",
+  "./common/analytics.js",
+  "./data/airports.js",
+  "./data/cities.js",
+  "./data/currencies.js",
+  "./data/horoscope.js",
+  "./data/tickers.js",
+  "./data/quizzes/aesthetic.js",
+  "./data/quizzes/era.js",
+  "./data/quizzes/archetype.js",
+  "./apps/quiz/index.html", "./apps/quiz/style.css", "./apps/quiz/app.js",
+  "./apps/glowup/index.html", "./apps/glowup/style.css", "./apps/glowup/app.js",
+  "./apps/cosmic/index.html", "./apps/cosmic/style.css", "./apps/cosmic/app.js", "./apps/cosmic/astro.js",
+  "./apps/pulse/index.html", "./apps/pulse/style.css", "./apps/pulse/app.js", "./apps/pulse/game.js",
+  "./apps/greatcircle/index.html", "./apps/greatcircle/style.css", "./apps/greatcircle/app.js",
+  "./apps/tickertape/index.html", "./apps/tickertape/style.css", "./apps/tickertape/app.js",
+  "./apps/skyline/index.html", "./apps/skyline/style.css", "./apps/skyline/app.js",
+  "./apps/skyline/silhouette.js", "./apps/skyline/landmarks.js",
+  "./apps/fire/index.html", "./apps/fire/style.css", "./apps/fire/app.js"
+];
+
+self.addEventListener("install", function (e) {
+  e.waitUntil(
+    caches.open(VERSION).then(function (cache) {
+      // Best effort: one missing file must not break the whole install.
+      return Promise.allSettled(CORE.map(function (url) { return cache.add(url); }));
+    }).then(function () { return self.skipWaiting(); })
+  );
+});
+
+self.addEventListener("activate", function (e) {
+  e.waitUntil(
+    caches.keys().then(function (keys) {
+      return Promise.all(keys.filter(function (k) { return k !== VERSION; })
+        .map(function (k) { return caches.delete(k); }));
+    }).then(function () { return self.clients.claim(); })
+  );
+});
+
+// A response that followed a redirect cannot be returned to a navigation.
+// Rebuild it as a plain 200 with the same body and headers.
+function navSafe(res) {
+  if (!res) return Promise.resolve(res);
+  if (!res.redirected) return Promise.resolve(res);
+  return res.blob().then(function (body) {
+    return new Response(body, { status: 200, statusText: "OK", headers: res.headers });
+  });
+}
+
+self.addEventListener("fetch", function (e) {
+  var req = e.request;
+  if (req.method !== "GET") return;
+  // Never intercept cross-origin (the ML model CDN, ads, analytics).
+  if (new URL(req.url).origin !== location.origin) return;
+
+  if (req.mode === "navigate") {
+    // Network-first so redirects resolve correctly; strip the redirect flag;
+    // fall back to cache (then the hub) when offline.
+    e.respondWith(
+      fetch(req).then(navSafe).catch(function () {
+        return caches.match(req).then(function (hit) {
+          return hit ? navSafe(hit) : caches.match("./").then(navSafe);
+        });
+      })
+    );
+    return;
+  }
+
+  // Assets: cache-first with network fill.
+  e.respondWith(
+    caches.match(req).then(function (hit) {
+      if (hit) return hit;
+      return fetch(req).then(function (res) {
+        if (res && res.ok) {
+          var copy = res.clone();
+          caches.open(VERSION).then(function (cache) { cache.put(req, copy); });
+        }
+        return res;
+      });
+    })
+  );
+});
