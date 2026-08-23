@@ -1,10 +1,10 @@
-/* Orbit — share utilities.
+/* Quirky — share utilities.
    - Emoji result grids for daily games (spoiler-free, Wordle-style).
    - Vertical PNG share cards drawn on <canvas> (1080x1920, story-sized).
    No third-party library needed: cards are drawn directly, so this works offline. */
 (function () {
   "use strict";
-  window.Orbit = window.Orbit || {};
+  window.Quirky = window.Quirky || {};
 
   // ---- Clipboard / native share --------------------------------------------
   function copyText(text) {
@@ -31,14 +31,14 @@
     if (navigator.share) {
       return navigator.share({ title: opts.title, text: text }).catch(function (err) {
         if (err && err.name === "AbortError") return;
-        return copyText(text).then(function () { Orbit.ui.toast("Copied to clipboard 📋"); });
+        return copyText(text).then(function () { Quirky.ui.toast("Copied to clipboard 📋"); });
       });
     }
-    return copyText(text).then(function () { Orbit.ui.toast("Copied to clipboard 📋"); });
+    return copyText(text).then(function () { Quirky.ui.toast("Copied to clipboard 📋"); });
   }
 
   function siteUrl(path) {
-    var base = Orbit.config.BASE_URL;
+    var base = Quirky.config.BASE_URL;
     if (!base) return "";
     return base + "/" + (path || "");
   }
@@ -85,7 +85,7 @@
     });
     ctx.globalAlpha = 0.5;
     ctx.fillStyle = "#ffffff";
-    var rnd = Orbit.daily.mulberry32(Orbit.daily.hashString(opts.title || "orbit"));
+    var rnd = Quirky.daily.mulberry32(Quirky.daily.hashString(opts.title || "quirky"));
     for (var i = 0; i < 70; i++) {
       var x = rnd() * W, y = rnd() * H, r = rnd() * 2.2 + 0.4;
       ctx.globalAlpha = 0.12 + rnd() * 0.4;
@@ -96,7 +96,7 @@
     // Brand mark + wordmark.
     ctx.textAlign = "center";
     drawMark(ctx, W / 2, 96, 54);
-    pill(ctx, W / 2, 172, Orbit.config.BRAND.toUpperCase(), accent);
+    pill(ctx, W / 2, 172, Quirky.config.BRAND.toUpperCase(), accent);
 
     // Emoji hero.
     if (opts.emoji) {
@@ -142,7 +142,7 @@
     // Footer: site link.
     ctx.fillStyle = "rgba(238,240,246,0.55)";
     ctx.font = "600 40px system-ui, sans-serif";
-    var footer = opts.footer || (Orbit.config.BASE_URL ? Orbit.config.BASE_URL.replace(/^https?:\/\//, "") : "play " + Orbit.config.BRAND.toLowerCase() + " daily");
+    var footer = opts.footer || (Quirky.config.BASE_URL ? Quirky.config.BASE_URL.replace(/^https?:\/\//, "") : "play " + Quirky.config.BRAND.toLowerCase() + " daily");
     ctx.fillText(footer, W / 2, H - 110);
 
     return c;
@@ -233,11 +233,11 @@
   function saveCard(canvas, filename) {
     return new Promise(function (resolve) {
       canvas.toBlob(function (blob) {
-        if (!blob) { Orbit.ui.toast("Could not render the image"); return resolve(false); }
+        if (!blob) { Quirky.ui.toast("Could not render the image"); return resolve(false); }
         var file;
-        try { file = new File([blob], filename || "orbit-card.png", { type: "image/png" }); } catch (e) { file = null; }
+        try { file = new File([blob], filename || "quirky-card.png", { type: "image/png" }); } catch (e) { file = null; }
         if (file && navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
-          navigator.share({ files: [file], title: Orbit.config.BRAND })
+          navigator.share({ files: [file], title: Quirky.config.BRAND })
             .then(function () { resolve(true); })
             .catch(function () { download(blob, filename); resolve(true); });
         } else {
@@ -250,11 +250,11 @@
   function download(blob, filename) {
     var a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = filename || "orbit-card.png";
+    a.download = filename || "quirky-card.png";
     document.body.appendChild(a);
     a.click();
     setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 800);
-    Orbit.ui.toast("Image saved 📸");
+    Quirky.ui.toast("Image saved 📸");
   }
 
   // Show a preview modal with the card + save button.
@@ -266,14 +266,14 @@
     img.style.display = "block";
     img.style.margin = "0 auto 14px";
     img.style.maxHeight = "52svh";
-    var save = Orbit.ui.el("button", {
+    var save = Quirky.ui.el("button", {
       class: "btn btn-primary btn-block", text: "Save image / Share 📤",
       onclick: function () { saveCard(canvas, filename); }
     });
-    Orbit.ui.modal({ title: "Your card", body: img, actions: [save] });
+    Quirky.ui.modal({ title: "Your card", body: img, actions: [save] });
   }
 
-  Orbit.share = {
+  Quirky.share = {
     copyText: copyText,
     shareResult: shareResult,
     siteUrl: siteUrl,

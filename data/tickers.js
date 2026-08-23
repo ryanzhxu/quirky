@@ -1,14 +1,14 @@
-/* Orbit dataset — ~97 famous public companies with APPROXIMATE historical
+/* Quirky dataset — ~97 famous public companies with APPROXIMATE historical
    quarterly closing prices (split-adjusted, USD), reconstructed from public
    knowledge for a guessing game. NOT live or exact market data — do not use
    for anything financial.
    Schema: [ticker, name, sector, hqCountry, mcapBucket, startYear, startQuarter, period, series[]] */
 (function () {
   "use strict";
-  window.Orbit = window.Orbit || {};
-  Orbit.data = Orbit.data || {};
+  window.Quirky = window.Quirky || {};
+  Quirky.data = Quirky.data || {};
 
-  Orbit.data.tickers = [
+  Quirky.data.tickers = [
     ["AAPL","Apple","Technology","United States","mega",2015,1,"Q1 2015 – Q4 2024",[27.27,26.94,26.62,26.3,26.95,27.62,28.3,29,31.87,35.02,38.49,42.3,41.56,40.82,40.11,39.4,46.03,53.78,62.83,73.4,63.6,81.27,103.8,132.7,142.7,153.5,165.1,177.6,164.2,151.9,140.5,129.9,143.3,158.1,174.5,192.5,205.6,219.5,234.5,250.4]],
     ["MSFT","Microsoft","Technology","United States","mega",2015,1,"Q1 2015 – Q4 2024",[48.52,50.75,53.07,55.5,57.08,58.71,60.38,62.1,67.27,72.87,78.93,85.5,89.27,93.2,97.31,101.6,113.4,126.6,141.3,157.7,171.9,187.3,204.1,222.4,246.6,273.5,303.3,336.3,309,284,261,239.8,268.3,300.3,336,376,386.9,398.1,409.6,421.5]],
     ["GOOGL","Alphabet (Google)","Technology","United States","mega",2015,1,"Q1 2015 – Q4 2024",[29.17,32.11,35.34,38.9,39.07,39.25,39.42,39.6,42.53,45.68,49.07,52.7,52.6,52.5,52.4,52.3,55.62,59.15,62.91,66.9,71.56,76.55,81.89,87.6,99.34,112.7,127.8,144.9,128,113,99.85,88.2,98.95,111,124.5,139.7,150.7,162.6,175.5,189.3]],

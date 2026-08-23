@@ -1,14 +1,14 @@
-/* Orbit quiz data — "Which era are you?"
+/* Quirky quiz data — "Which era are you?"
    Localized content follows the { en, "zh-hk", "zh-cn" } pattern documented
    in data/quizzes/aesthetic.js. Non-text fields (id, emoji, accent, palette,
    weights, stat values) stay as plain values. */
 (function () {
   "use strict";
-  window.Orbit = window.Orbit || {};
-  Orbit.data = Orbit.data || {};
-  Orbit.data.quizzes = Orbit.data.quizzes || [];
+  window.Quirky = window.Quirky || {};
+  Quirky.data = Quirky.data || {};
+  Quirky.data.quizzes = Quirky.data.quizzes || [];
 
-  Orbit.data.quizzes.push({
+  Quirky.data.quizzes.push({
     id: "era",
     title: { en: "Which era are you?", "zh-hk": "你屬於邊個年代?", "zh-cn": "你属于哪个年代?" },
     subtitle: { en: "Your soul has a timestamp. Let's find it.", "zh-hk": "你個靈魂係有時間戳嘅,一齊揾出嚟。", "zh-cn": "你的灵魂有个时间戳,一起找出来。" },

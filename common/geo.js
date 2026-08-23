@@ -1,7 +1,7 @@
-/* Orbit — great-circle math shared by Great Circle (airports) and Skyline (cities). */
+/* Quirky — great-circle math shared by Great Circle (airports) and Skyline (cities). */
 (function () {
   "use strict";
-  window.Orbit = window.Orbit || {};
+  window.Quirky = window.Quirky || {};
 
   var R = 6371; // km
   var MAX_KM = 20015; // half of Earth's circumference (antipode distance)
@@ -46,7 +46,7 @@
     return "⬛";                          // black
   }
 
-  Orbit.geo = {
+  Quirky.geo = {
     MAX_KM: MAX_KM,
     distanceKm: distanceKm,
     bearingDeg: bearingDeg,

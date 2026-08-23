@@ -2,7 +2,7 @@
 
 **You are Fable.** You built the first version of this site from a single super-prompt; now grow it. This document is your brief. Everything below is designed so what you build drops into the existing repo with **zero friction** and ships the same day. Read §1–§3 first (context + hard rules + the recipe), then execute §4–§8, holding the §9 quality bar.
 
-> Repo: `~/Developer/orbit` · Live: `https://playorbit.pages.dev` (moving to `quirky.gg`) · Brand: **Quirky / 奇趣** · Tagline: *"Something new every day."*
+> Repo: `~/Developer/quirky` · Live: `https://playorbit.pages.dev` (moving to `quirky.gg`) · Brand: **Quirky / 奇趣** · Tagline: *"Something new every day."*
 
 ---
 
@@ -28,24 +28,24 @@ The winning loop is **daily + shareable + instant**: one puzzle a day, a spoiler
 ## 2. Non-negotiable architecture (everything you build must obey this)
 
 - **No build step.** Plain HTML + CSS + vanilla JS only. The site must run by double-clicking `index.html` (`file://`) **and** deployed to any static host, unchanged.
-- **Classic scripts, not ES modules.** Everything attaches to the global `window.Orbit` namespace and loads via `<script defer src=…>`. Datasets are `.js` files that push onto `Orbit.data.*` (never `.json` fetched at runtime — `fetch` is blocked on `file://`).
+- **Classic scripts, not ES modules.** Everything attaches to the global `window.Quirky` namespace and loads via `<script defer src=…>`. Datasets are `.js` files that push onto `Quirky.data.*` (never `.json` fetched at runtime — `fetch` is blocked on `file://`).
 - **No backend, no API keys, no accounts.** State lives in `localStorage`. The only server pieces are Cloudflare Pages Functions in `/functions` (Stripe unlock, `/track`, `/stats`). Don't add a build/framework.
 - **Deterministic "daily."** Daily puzzles derive from the calendar date via `common/daily.js` (seeded PRNG / `pickFrom`). Same puzzle for everyone, no server.
-- **Shared modules you must reuse** (in `common/`): `ui.js` (chrome, `el()` DOM helper, modals, toasts, header/footer), `daily.js` (date→puzzle), `storage.js` (localStorage + cross-app streak — call `Orbit.storage.markDailyDone(appId)` when a daily is completed), `share.js` (`Orbit.share.makeCard(...)` renders a 1080×1920 share PNG; emoji-grid share text), `geo.js` (haversine distance, bearing→arrow/direction, heat colors — reuse for any geo guessing game), `i18n.js` (see below), `theme.css` (design tokens, dark-first), `analytics.js` (`Orbit.analytics.track(name, props)`), `log.js` (`Orbit.log.error/warn`).
-- **i18n is mandatory, three locales.** `common/i18n.js` + `data/i18n/{en,zh-hk,zh-cn}.js`. Static strings use `data-i18n="ns.key"` / `data-i18n-attr="placeholder:ns.key"`; JS-built strings use a `t()` helper; re-render on the `orbit:languagechange` event. **繁 (zh-hk) is full native Hong Kong Cantonese 口語** (估/搵/睇/嘅/係/唔使/靚/㗎/喇, mix English like locals); **簡 (zh-cn) is natural mainland casual** (小红书 tone). Keys must be identical across all three locales (a test enforces this — see §9). **Content is transcreated, not literally translated.**
+- **Shared modules you must reuse** (in `common/`): `ui.js` (chrome, `el()` DOM helper, modals, toasts, header/footer), `daily.js` (date→puzzle), `storage.js` (localStorage + cross-app streak — call `Quirky.storage.markDailyDone(appId)` when a daily is completed), `share.js` (`Quirky.share.makeCard(...)` renders a 1080×1920 share PNG; emoji-grid share text), `geo.js` (haversine distance, bearing→arrow/direction, heat colors — reuse for any geo guessing game), `i18n.js` (see below), `theme.css` (design tokens, dark-first), `analytics.js` (`Quirky.analytics.track(name, props)`), `log.js` (`Quirky.log.error/warn`).
+- **i18n is mandatory, three locales.** `common/i18n.js` + `data/i18n/{en,zh-hk,zh-cn}.js`. Static strings use `data-i18n="ns.key"` / `data-i18n-attr="placeholder:ns.key"`; JS-built strings use a `t()` helper; re-render on the `quirky:languagechange` event. **繁 (zh-hk) is full native Hong Kong Cantonese 口語** (估/搵/睇/嘅/係/唔使/靚/㗎/喇, mix English like locals); **簡 (zh-cn) is natural mainland casual** (小红书 tone). Keys must be identical across all three locales (a test enforces this — see §9). **Content is transcreated, not literally translated.**
 - **Service worker.** `sw.js` caches `CORE` assets; **bump `VERSION`** and add any new shared/app file to `CORE` when you add one. It is network-first for navigations (Cloudflare 308-redirects `/x/index.html`→`/x/`; a SW may not return a redirect to a navigation).
-- **Analytics events.** Every app fires `open` automatically (via `analytics.js`). Add `Orbit.analytics.track("<app>_<action>")` at the meaningful moments (start, finish/win, share). Keep it to milestones, not every tap.
-- **Deploy:** `cd ~/Developer/orbit && npx -y wrangler@latest pages deploy . --project-name=playorbit --branch=main`. Then verify links in a real browser (the SW redirect bug is invisible to headless checks).
+- **Analytics events.** Every app fires `open` automatically (via `analytics.js`). Add `Quirky.analytics.track("<app>_<action>")` at the meaningful moments (start, finish/win, share). Keep it to milestones, not every tap.
+- **Deploy:** `cd ~/Developer/quirky && npx -y wrangler@latest pages deploy . --project-name=playorbit --branch=main`. Then verify links in a real browser (the SW redirect bug is invisible to headless checks).
 
 ---
 
 ## 3. The recipe: how to add a new app
 
 1. `apps/<id>/index.html` — copy an existing app's `<head>` (fonts, i18n scripts, theme, log/config/analytics order); set unique `<title>`/meta/canonical/og; add the app's `<script>`s.
-2. `apps/<id>/app.js` + `style.css` — the game/tool. Reuse `common/*`. Add the `t()` helper + `orbit:languagechange` listener.
-3. `data/<id>.js` (if it needs data) — push onto `Orbit.data.<id>`. Keep proper nouns/data English by default; localize UI + generated prose.
+2. `apps/<id>/app.js` + `style.css` — the game/tool. Reuse `common/*`. Add the `t()` helper + `quirky:languagechange` listener.
+3. `data/<id>.js` (if it needs data) — push onto `Quirky.data.<id>`. Keep proper nouns/data English by default; localize UI + generated prose.
 4. **i18n:** add an `<id>:` block of keys to **all three** `data/i18n/*.js` (EN, HK Cantonese, mainland Simplified). For content-heavy apps, store locale-keyed content (`{ en, "zh-hk", "zh-cn" }`) selected by a `curLang()` helper — see `apps/glowup/app.js` (`AREA_COPY_L`) as the pattern.
-5. **Hub:** add a card to `index.html` (`.app-grid`) with the app's accent + emoji + `data-i18n` name/hook; if it's a daily, add it to the `DAILY` list in `hub.js` and to `Orbit.storage`'s `DAILY_APPS`.
+5. **Hub:** add a card to `index.html` (`.app-grid`) with the app's accent + emoji + `data-i18n` name/hook; if it's a daily, add it to the `DAILY` list in `hub.js` and to `Quirky.storage`'s `DAILY_APPS`.
 6. **Discoverability:** add the URL to `sitemap.xml`; add an OG image at `apps/<id>/og.png` (1200×630 — match the template in `/og`, 4-shape mark + name + hook + accent); add the app's files to `sw.js` `CORE` and bump `VERSION`.
 7. **Analytics:** `track("<id>_start")`, `track("<id>_done", { win, tries })`, `track("<id>_share")`.
 8. **Test:** run `node test/i18n.test.js` (must stay green: key parity, placeholders, no stale-brand strings).
@@ -59,8 +59,8 @@ The winning loop is **daily + shareable + instant**: one puzzle a day, a spoiler
 1. **Add at least one new daily game** from §5 (this is the top growth lever — pick the highest-virality one you can ship well).
 2. **Deepen existing content** — more Vibe Check quizzes (most shareable), more Skyline cities, more Great Circle airports, more Ticker Tape companies. Bigger pools = more replayability + less repetition.
 3. **SEO pass** — per-app structured data (`WebApplication` + `FAQPage` JSON-LD), richer titles/descriptions, an evergreen "How to play / tips" section on each game page (real indexable content), keep `sitemap.xml` complete, add `og.png` everywhere.
-4. **Automated smoke test** — extend `test/` with a headless-load check (a small Node script using the `chrome-headless-shell` already in `~/Developer/orbit-promo/node_modules`, or Playwright) that loads every app and asserts **zero console errors** and that `Orbit.i18n` applied. Add an `npm test` that runs i18n + smoke.
-5. **Polish** — PWA install prompt; richer streak/achievement badges; make sure **every** app produces a great `Orbit.share.makeCard` result; a Lighthouse pass for performance + accessibility (aim 95+/100).
+4. **Automated smoke test** — extend `test/` with a headless-load check (a small Node script using the `chrome-headless-shell` already in `~/Developer/quirky-promo/node_modules`, or Playwright) that loads every app and asserts **zero console errors** and that `Quirky.i18n` applied. Add an `npm test` that runs i18n + smoke.
+5. **Polish** — PWA install prompt; richer streak/achievement badges; make sure **every** app produces a great `Quirky.share.makeCard` result; a Lighthouse pass for performance + accessibility (aim 95+/100).
 
 ---
 

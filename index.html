@@ -28,14 +28,14 @@
       -webkit-background-clip: text; background-clip: text;
       -webkit-text-fill-color: transparent; color: transparent;
     }
-    .hero .orbit-mark {
+    .hero .quirky-mark {
       width: 66px; height: 66px;
       display: block; margin: 0 auto var(--space-2);
       background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='8' y='8' width='36' height='36' rx='9' fill='%23e8b04b'/%3E%3Ccircle cx='74' cy='26' r='18' fill='%237fd3c4'/%3E%3Cpath d='M26 56 L46 92 L6 92 Z' fill='%23e0714f'/%3E%3Crect x='56' y='56' width='36' height='36' rx='9' fill='%23a78bfa' transform='rotate(21 74 74)'/%3E%3C/svg%3E");
       filter: drop-shadow(0 0 18px rgba(139,92,246,0.35));
     }
     @keyframes spin { to { transform: rotate(360deg); } }
-    @media (prefers-reduced-motion: reduce) { .hero .orbit-mark { animation: none; } }
+    @media (prefers-reduced-motion: reduce) { .hero .quirky-mark { animation: none; } }
 
     .streak-strip { margin: var(--space-4) 0; padding: var(--space-3) var(--space-4); }
     .streak-strip .row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); flex-wrap: wrap; }
@@ -74,7 +74,7 @@
   <header id="site-header"></header>
   <main>
     <section class="hero">
-      <span class="orbit-mark" aria-hidden="true"></span>
+      <span class="quirky-mark" aria-hidden="true"></span>
       <h1 data-i18n="hero.title">Something new every day.</h1>
       <p class="dim"><span data-i18n="hero.sub1">Free daily games, identity toys and sharp little tools.</span><br><span data-i18n="hero.sub2">No account. No downloads. Just play.</span></p>
     </section>

@@ -1,5 +1,5 @@
-/* Orbit dictionary — English (source of truth for meaning). */
-window.Orbit && Orbit.i18n && Orbit.i18n.register("en", {
+/* Quirky dictionary — English (source of truth for meaning). */
+window.Quirky && Quirky.i18n && Quirky.i18n.register("en", {
   switcher: { label: "Language" },
   chrome: {
     about: "About", privacy: "Privacy",

@@ -1,8 +1,8 @@
-/* Orbit — shared UI: header/footer chrome, theme toggle, modals, toasts,
+/* Quirky — shared UI: header/footer chrome, theme toggle, modals, toasts,
    autocomplete, tiny DOM helpers. Requires config.js, storage.js. */
 (function () {
   "use strict";
-  window.Orbit = window.Orbit || {};
+  window.Quirky = window.Quirky || {};
 
   // ---- Tiny DOM helper ----------------------------------------------------
   function el(tag, attrs, children) {
@@ -23,17 +23,17 @@
   }
 
   // ---- i18n helper (safe to call before i18n.js loads) --------------------
-  function T(k) { return (Orbit.i18n && Orbit.i18n.t) ? Orbit.i18n.t(k) : k; }
+  function T(k) { return (Quirky.i18n && Quirky.i18n.t) ? Quirky.i18n.t(k) : k; }
 
   // ---- Theme ---------------------------------------------------------------
   function applyTheme(theme) {
     document.documentElement.setAttribute("data-theme", theme);
-    Orbit.storage.set("theme", theme);
+    Quirky.storage.set("theme", theme);
     var btn = document.querySelector(".theme-toggle");
     if (btn) btn.textContent = theme === "light" ? "🌙" : "☀️";
   }
   function initTheme() {
-    var saved = Orbit.storage.get("theme", "dark"); // dark-mode-first
+    var saved = Quirky.storage.get("theme", "dark"); // dark-mode-first
     document.documentElement.setAttribute("data-theme", saved);
   }
   function toggleTheme() {
@@ -80,17 +80,17 @@
   function initChrome(opts) {
     opts = opts || {};
     var root = opts.root || "./";
-    var cfg = Orbit.config;
+    var cfg = Quirky.config;
     initTheme();
     if (opts.accent) document.body.style.setProperty("--accent", opts.accent);
 
     // Unlock "remove ads" once the /unlock Pages Function has verified the Stripe
-    // payment server-side (it redirects back with ?unlocked=1 and sets orbit_ads=1).
+    // payment server-side (it redirects back with ?unlocked=1 and sets quirky_ads=1).
     try {
       var q = new URLSearchParams(location.search);
-      var cookieOk = /(?:^|;\s*)orbit_ads=1/.test(document.cookie);
+      var cookieOk = /(?:^|;\s*)quirky_ads=1/.test(document.cookie);
       if (q.get("unlocked") === "1" || cookieOk) {
-        Orbit.storage.set("adsRemoved", true);
+        Quirky.storage.set("adsRemoved", true);
         if (q.has("unlocked")) {
           history.replaceState(null, "", location.pathname);
           setTimeout(function () { toast(T("toast.adsThanks")); }, 500);
@@ -110,12 +110,12 @@
       ]));
       if (opts.app) header.appendChild(el("span", { class: "header-app", text: opts.app }));
       var actions = el("div", { class: "header-actions" });
-      if (Orbit.i18n) {
+      if (Quirky.i18n) {
         var langWrap = el("div", { class: "lang-switch", role: "group", "aria-label": T("switcher.label") });
-        Orbit.i18n.SUPPORTED.forEach(function (lc) {
+        Quirky.i18n.SUPPORTED.forEach(function (lc) {
           langWrap.appendChild(el("button", {
-            class: "lang-btn", "data-set-lang": lc, text: Orbit.i18n.NATIVE[lc],
-            onclick: function () { Orbit.i18n.apply(lc); }
+            class: "lang-btn", "data-set-lang": lc, text: Quirky.i18n.NATIVE[lc],
+            onclick: function () { Quirky.i18n.apply(lc); }
           }));
         });
         actions.appendChild(langWrap);
@@ -123,7 +123,7 @@
       actions.appendChild(el("button", {
         class: "btn btn-ghost icon-btn theme-toggle",
         "aria-label": "Toggle light or dark theme",
-        text: (Orbit.storage.get("theme", "dark") === "light" ? "🌙" : "☀️"),
+        text: (Quirky.storage.get("theme", "dark") === "light" ? "🌙" : "☀️"),
         onclick: toggleTheme
       }));
       header.appendChild(actions);
@@ -138,24 +138,24 @@
       if (cfg.BUYMEACOFFEE_URL) {
         links.appendChild(el("a", { href: cfg.BUYMEACOFFEE_URL, target: "_blank", rel: "noopener", "data-i18n": "chrome.coffee", text: T("chrome.coffee") }));
       }
-      if (cfg.REMOVE_ADS_PAYMENT_LINK && !Orbit.storage.get("adsRemoved", false)) {
+      if (cfg.REMOVE_ADS_PAYMENT_LINK && !Quirky.storage.get("adsRemoved", false)) {
         links.appendChild(el("a", {
           href: cfg.REMOVE_ADS_PAYMENT_LINK, target: "_blank", rel: "noopener",
           class: "linklike", "data-i18n": "chrome.removeAdsPaid", text: T("chrome.removeAdsPaid")
         }));
       }
       if (cfg.FLAGS.REMOVE_ADS_TOGGLE) {
-        var removed = Orbit.storage.get("adsRemoved", false);
+        var removed = Quirky.storage.get("adsRemoved", false);
         links.appendChild(el("button", {
           class: "linklike",
           "data-i18n": removed ? "chrome.showAds" : "chrome.removeAds",
           text: removed ? T("chrome.showAds") : T("chrome.removeAds"),
           onclick: function (e) {
-            var now = !Orbit.storage.get("adsRemoved", false);
-            Orbit.storage.set("adsRemoved", now);
+            var now = !Quirky.storage.get("adsRemoved", false);
+            Quirky.storage.set("adsRemoved", now);
             e.target.setAttribute("data-i18n", now ? "chrome.showAds" : "chrome.removeAds");
             e.target.textContent = now ? T("chrome.showAds") : T("chrome.removeAds");
-            if (Orbit.ads) Orbit.ads.refresh();
+            if (Quirky.ads) Quirky.ads.refresh();
             toast(now ? T("toast.adsHidden") : T("toast.adsRestored"));
           }
         }));
@@ -167,9 +167,9 @@
       ]));
     }
 
-    if (Orbit.i18n) Orbit.i18n.init();
-    if (Orbit.ads) Orbit.ads.init();
-    if (Orbit.analytics) Orbit.analytics.pageview();
+    if (Quirky.i18n) Quirky.i18n.init();
+    if (Quirky.ads) Quirky.ads.init();
+    if (Quirky.analytics) Quirky.analytics.pageview();
     registerSW(root);
   }
 
@@ -250,9 +250,9 @@
   // Drop into a daily game's end screen: shows the streak, X/N progress, and
   // links to the daily games not yet played today. root: path to site root.
   function nextUp(root, currentAppId) {
-    var s = Orbit.storage.computeStreak();
+    var s = Quirky.storage.computeStreak();
     var done = s.doneToday || [];
-    var dailyApps = (Orbit.apps || []).filter(function (a) { return a.daily; });
+    var dailyApps = (Quirky.apps || []).filter(function (a) { return a.daily; });
     var doneCount = dailyApps.filter(function (a) { return done.indexOf(a.id) !== -1; }).length;
 
     var dots = el("div", { class: "nextup-dots" });
@@ -301,7 +301,7 @@
     host.appendChild(nextUp(root, currentAppId));
   }
 
-  Orbit.ui = {
+  Quirky.ui = {
     el: el,
     toast: toast,
     modal: modal,

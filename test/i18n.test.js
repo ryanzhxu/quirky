@@ -14,8 +14,8 @@ function ok(msg) { console.log("  ✓ " + msg); }
 
 // ---- load the three dictionaries through a shim ----
 const store = {};
-const Orbit = { i18n: { register: (loc, dict) => { store[loc] = dict; } } };
-global.window = { Orbit }; global.Orbit = Orbit;
+const Quirky = { i18n: { register: (loc, dict) => { store[loc] = dict; } } };
+global.window = { Quirky }; global.Quirky = Quirky;
 const LOCALES = ["en", "zh-hk", "zh-cn"];
 for (const loc of LOCALES) {
   // eslint-disable-next-line no-eval
@@ -96,7 +96,7 @@ if (!missRef) ok(`${refs.size} referenced keys checked; all resolve (or are non-
 
 // ---- 4. stale-brand guard ----
 console.log("\n[4] stale brand strings");
-const BANNED = ["QuickRound", "快局", "fresh round", "A fresh round", "About Orbit", "關於 Orbit", "关于 Orbit", "orbits back"];
+const BANNED = ["QuickRound", "快局", "window.Orbit", "fresh round", "A fresh round", "About Orbit", "關於 Orbit", "关于 Orbit", "orbits back"];
 let brandBad = 0;
 const scanForBrand = codeFiles.concat(["manifest.webmanifest", "data/i18n/en.js", "data/i18n/zh-hk.js", "data/i18n/zh-cn.js"]);
 for (const rel of [...new Set(scanForBrand)]) {

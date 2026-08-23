@@ -3,10 +3,10 @@
    first letter → ticker length. */
 (function () {
   "use strict";
-  var ui = Orbit.ui, el = Orbit.ui.el, daily = Orbit.daily;
-  var t = function (k) { return (window.Orbit && Orbit.i18n) ? Orbit.i18n.t(k) : k; };
+  var ui = Quirky.ui, el = Quirky.ui.el, daily = Quirky.daily;
+  var t = function (k) { return (window.Quirky && Quirky.i18n) ? Quirky.i18n.t(k) : k; };
 
-  Orbit.ui.initChrome({ root: "../../", app: "Ticker Tape", accent: "#34d399" });
+  Quirky.ui.initChrome({ root: "../../", app: "Ticker Tape", accent: "#34d399" });
 
   var APP_ID = "tickertape";
   var MAX_GUESSES = 6;
@@ -14,7 +14,7 @@
     return m === "mega" ? t("tt.mcapMega") : m === "large" ? t("tt.mcapLarge") : m === "mid" ? t("tt.mcapMid") : t("tt.mcapSmall");
   }
 
-  var companies = Orbit.data.tickers.map(function (t) {
+  var companies = Quirky.data.tickers.map(function (t) {
     return { ticker: t[0], name: t[1], sector: t[2], hqCountry: t[3], mcap: t[4], startY: t[5], startQ: t[6], period: t[7], series: t[8] };
   });
   var byTicker = {};
@@ -22,7 +22,7 @@
 
   var target = daily.pickDaily(companies, "tickertape");
   var todayKey = daily.todayKey();
-  var state = Orbit.storage.get("tt:state", null);
+  var state = Quirky.storage.get("tt:state", null);
   if (!state || state.date !== todayKey) {
     state = { date: todayKey, guesses: [], done: false, won: false };
   }
@@ -114,7 +114,7 @@
 
   // ---- Autocomplete ---------------------------------------------------------------
   var input = document.getElementById("guess-input");
-  Orbit.ui.autocomplete(input, function (q) {
+  Quirky.ui.autocomplete(input, function (q) {
     var lq = q.toLowerCase();
     return companies
       .filter(function (c) {
@@ -133,12 +133,12 @@
     state.guesses.push(c.ticker);
     if (c.ticker === target.ticker) { state.done = true; state.won = true; }
     else if (state.guesses.length >= MAX_GUESSES) { state.done = true; }
-    Orbit.storage.set("tt:state", state);
+    Quirky.storage.set("tt:state", state);
     render();
     if (state.done) {
-      Orbit.storage.recordResult(APP_ID, state.won, state.guesses.length);
-      Orbit.storage.markDailyDone(APP_ID);
-      Orbit.analytics.track("tt_done", { won: state.won, guesses: state.guesses.length });
+      Quirky.storage.recordResult(APP_ID, state.won, state.guesses.length);
+      Quirky.storage.markDailyDone(APP_ID);
+      Quirky.analytics.track("tt_done", { won: state.won, guesses: state.guesses.length });
     }
   }
 
@@ -190,7 +190,7 @@
       " · " + (change >= 0 ? "+" : "") + change + "% " + t("tt.overWindow");
     document.getElementById("next-in").textContent = t("tt.nextIn");
     document.getElementById("btn-share").onclick = share;
-    Orbit.ui.mountNextUp(end, "../../", APP_ID);
+    Quirky.ui.mountNextUp(end, "../../", APP_ID);
   }
 
   function share() {
@@ -200,10 +200,10 @@
     }).join("");
     var head = "📈 Ticker Tape #" + daily.dayNumber() + " " +
       (state.won ? state.guesses.length : "X") + "/" + MAX_GUESSES;
-    Orbit.share.shareResult({
+    Quirky.share.shareResult({
       title: "Ticker Tape",
       text: head + "\n" + grid,
-      url: Orbit.share.siteUrl("apps/tickertape/index.html")
+      url: Quirky.share.siteUrl("apps/tickertape/index.html")
     });
   }
 
@@ -221,7 +221,7 @@
   });
 
   document.getElementById("btn-stats").addEventListener("click", function () {
-    var s = Orbit.storage.loadStats(APP_ID);
+    var s = Quirky.storage.loadStats(APP_ID);
     var body = el("div", {}, [
       el("div", { class: "stat-row", style: "margin:14px 0" }, [
         statBox(s.played, t("tt.played")),
@@ -247,7 +247,7 @@
     ]);
   }
 
-  document.addEventListener("orbit:languagechange", function () { render(); });
+  document.addEventListener("quirky:languagechange", function () { render(); });
   drawChart();
   render();
   window.addEventListener("resize", drawChart);

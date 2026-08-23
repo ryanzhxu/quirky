@@ -1,15 +1,15 @@
-/* Orbit — the ONE place for brand, monetization IDs, links, and flags.
+/* Quirky — the ONE place for brand, monetization IDs, links, and flags.
    Classic script (no ES modules) so every page runs from file:// with a double-click. */
 (function () {
   "use strict";
-  window.Orbit = window.Orbit || {};
+  window.Quirky = window.Quirky || {};
 
-  Orbit.config = {
+  Quirky.config = {
     BRAND: "Quirky",
     TAGLINE: "Daily games, vibes and tools. Something new every day.",
 
     // Set after deploy. Used for canonical URLs and share links. No trailing slash.
-    // Example: "https://orbit-games.netlify.app"
+    // Example: "https://quirky-games.netlify.app"
     BASE_URL: "https://playorbit.pages.dev",
 
     // Paste your Google AdSense publisher ID here. Example: "ca-pub-1234567890123456".
@@ -34,7 +34,7 @@
   };
 
   // App registry. The hub, sitemap and cross-links stay consistent through this list.
-  Orbit.apps = [
+  Quirky.apps = [
     { id: "quiz",        name: "Vibe Check",       dir: "apps/quiz/",        emoji: "✨", accent: "#e879f9", daily: false, hook: "Which aesthetic, era or archetype are you?" },
     { id: "glowup",      name: "Glow-Up Studio",   dir: "apps/glowup/",      emoji: "🪞", accent: "#fb7185", daily: false, hook: "A kind, on-device glow-up read of your selfie." },
     { id: "cosmic",      name: "Cosmic",           dir: "apps/cosmic/",      emoji: "🌙", accent: "#a78bfa", daily: true,  hook: "Your chart, your daily stars, your matches." },

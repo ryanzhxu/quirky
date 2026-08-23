@@ -1,11 +1,11 @@
-# CLAUDE.md — Orbit
+# CLAUDE.md — Quirky
 
 A network of viral, mobile-first, **pure-client-side** web apps and games under one hub, deployed to Cloudflare Pages at **https://playorbit.pages.dev**.
 
 ## Non-negotiable architecture
 
 - **No build step.** Plain HTML + CSS + vanilla JS only. The site must run by double-clicking `index.html` (`file://`) AND when deployed to any static host, unchanged.
-- **Classic scripts, NOT ES modules.** Chrome blocks `<script type=module>` and `fetch()` on `file://`. All shared code attaches to the global `window.Orbit` namespace and loads via `<script defer src=…>`. Datasets are `.js` files that push onto `Orbit.data.*` (never `.json` fetched at runtime).
+- **Classic scripts, NOT ES modules.** Chrome blocks `<script type=module>` and `fetch()` on `file://`. All shared code attaches to the global `window.Quirky` namespace and loads via `<script defer src=…>`. Datasets are `.js` files that push onto `Quirky.data.*` (never `.json` fetched at runtime).
 - **No backend, no API keys, no accounts.** Everything runs in the browser. State lives in `localStorage`. The ONLY external network dependency is Glow-Up's MediaPipe model (loaded from a CDN, on-device inference, photo never uploaded).
 - **Deterministic "daily."** Daily puzzles derive from the calendar date via `common/daily.js` (seeded PRNG / `pickFrom`). Same puzzle for everyone, no server.
 
@@ -17,7 +17,7 @@ common/               Shared: config.js (brand, ad ID, BASE_URL, flags), ui.js,
                       storage.js (streaks), daily.js (date→puzzle), share.js
                       (emoji grids + PNG share cards), ads.js, analytics.js, geo.js, theme.css
 apps/<id>/            One folder per app: index.html + style.css + app.js (+ extra modules)
-data/                 Bundled datasets as window.Orbit.data.* (airports, cities, tickers,
+data/                 Bundled datasets as window.Quirky.data.* (airports, cities, tickers,
                       horoscope, currencies, quizzes/*)
 sw.js                 Service worker (see gotcha below); manifest.webmanifest = PWA
 ```

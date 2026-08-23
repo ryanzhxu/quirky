@@ -1,6 +1,6 @@
-/* Orbit dictionary — 简体中文（大陆用词）. Hand-written, NOT converted.
+/* Quirky dictionary — 简体中文（大陆用词）. Hand-written, NOT converted.
    Uses mainland vocabulary: 隐私、设备、游戏、机场、走势、建议. */
-window.Orbit && Orbit.i18n && Orbit.i18n.register("zh-cn", {
+window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-cn", {
   switcher: { label: "语言" },
   chrome: {
     about: "关于", privacy: "隐私",

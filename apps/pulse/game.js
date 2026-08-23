@@ -1,4 +1,4 @@
-/* Pulse — game core. Deliberately dependency-free (no Orbit.* references) so
+/* Pulse — game core. Deliberately dependency-free (no Quirky.* references) so
    this folder can be lifted out and submitted to HTML5 game portals standalone.
 
    Mechanic: a marker sweeps a ring; press as it crosses the target arc.

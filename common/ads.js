@@ -1,10 +1,10 @@
-/* Orbit — ad-slot injector.
+/* Quirky — ad-slot injector.
    With ADSENSE_ENABLED + a publisher ID in config.js, every .ad-slot becomes a
    responsive AdSense unit. Without one, a clean labeled placeholder keeps the
    layout stable. "Remove ads" (localStorage flag) hides all slots. */
 (function () {
   "use strict";
-  window.Orbit = window.Orbit || {};
+  window.Quirky = window.Quirky || {};
 
   var loaderAdded = false;
 
@@ -19,8 +19,8 @@
   }
 
   function init() {
-    var cfg = Orbit.config;
-    var removed = Orbit.storage.get("adsRemoved", false);
+    var cfg = Quirky.config;
+    var removed = Quirky.storage.get("adsRemoved", false);
     var slots = document.querySelectorAll(".ad-slot");
     slots.forEach(function (slot) {
       slot.innerHTML = "";
@@ -42,5 +42,5 @@
     });
   }
 
-  Orbit.ads = { init: init, refresh: init };
+  Quirky.ads = { init: init, refresh: init };
 })();

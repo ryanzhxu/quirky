@@ -1,4 +1,4 @@
-/* Orbit service worker — offline cache for all pages except the Glow-Up ML
+/* Quirky service worker — offline cache for all pages except the Glow-Up ML
    model (which streams from its CDN and is intentionally not cached here).
 
    Navigations use network-first + redirect-stripping: static hosts (e.g.
@@ -7,7 +7,7 @@
    shows an error page). So we refetch and rebuild a clean 200 for navigations,
    and fall back to cache only when offline. Assets stay cache-first.
    Bump VERSION to invalidate. */
-var VERSION = "orbit-v31";
+var VERSION = "quirky-v32";
 
 var CORE = [
   "./",

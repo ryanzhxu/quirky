@@ -1,12 +1,12 @@
-/* Orbit dataset — ~380 notable airports worldwide.
+/* Quirky dataset — ~380 notable airports worldwide.
    Schema: [iata, name, city, country, latitude, longitude]
    Coordinates are the airport reference points, accurate to ~0.05°. */
 (function () {
   "use strict";
-  window.Orbit = window.Orbit || {};
-  Orbit.data = Orbit.data || {};
+  window.Quirky = window.Quirky || {};
+  Quirky.data = Quirky.data || {};
 
-  Orbit.data.airports = [
+  Quirky.data.airports = [
     // ---- United States ----
     ["ATL", "Hartsfield–Jackson", "Atlanta", "United States", 33.64, -84.43],
     ["LAX", "Los Angeles Intl", "Los Angeles", "United States", 33.94, -118.41],

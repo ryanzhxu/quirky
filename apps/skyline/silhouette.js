@@ -5,7 +5,7 @@
    to the skyline box. All silhouettes are dark shapes on a dusk-gradient sky. */
 (function () {
   "use strict";
-  window.Orbit = window.Orbit || {};
+  window.Quirky = window.Quirky || {};
 
   function draw(canvas, shapes, seedStr, opts) {
     opts = opts || {};
@@ -29,7 +29,7 @@
     ctx.fillRect(0, 0, W, H);
 
     // Stars + moon
-    var rnd = Orbit.daily.mulberry32(Orbit.daily.hashString("sky:" + seedStr));
+    var rnd = Quirky.daily.mulberry32(Quirky.daily.hashString("sky:" + seedStr));
     ctx.fillStyle = "rgba(255,255,255,0.8)";
     for (var i = 0; i < 40; i++) {
       var sx = rnd() * W, sy = rnd() * groundY * 0.55, sr = rnd() * 1.4 + 0.3;
@@ -47,7 +47,7 @@
     ctx.strokeStyle = SIL;
 
     // Background filler buildings (seeded, behind the landmarks)
-    var brnd = Orbit.daily.mulberry32(Orbit.daily.hashString("bld:" + seedStr));
+    var brnd = Quirky.daily.mulberry32(Quirky.daily.hashString("bld:" + seedStr));
     ctx.save();
     ctx.globalAlpha = 0.5;
     var bx = -10;
@@ -232,5 +232,5 @@
     }
   };
 
-  Orbit.silhouette = { draw: draw };
+  Quirky.silhouette = { draw: draw };
 })();

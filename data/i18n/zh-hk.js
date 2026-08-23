@@ -1,6 +1,6 @@
-/* Orbit dictionary — 繁體中文（香港用詞）. Hand-written, NOT converted.
+/* Quirky dictionary — 繁體中文（香港用詞）. Hand-written, NOT converted.
    Uses Hong Kong vocabulary: 私隱、裝置、遊戲、機場、走勢、貼士. */
-window.Orbit && Orbit.i18n && Orbit.i18n.register("zh-hk", {
+window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-hk", {
   switcher: { label: "語言" },
   chrome: {
     about: "關於", privacy: "私隱",

@@ -1,4 +1,4 @@
-/* Orbit quiz data — "What's your aesthetic?"
+/* Quirky quiz data — "What's your aesthetic?"
    To add a new quiz: copy this file, change the object, and add one <script>
    tag in apps/quiz/index.html. That is the whole process.
 
@@ -9,11 +9,11 @@
    (id, emoji, accent, palette, weights, stat values) stay as plain values. */
 (function () {
   "use strict";
-  window.Orbit = window.Orbit || {};
-  Orbit.data = Orbit.data || {};
-  Orbit.data.quizzes = Orbit.data.quizzes || [];
+  window.Quirky = window.Quirky || {};
+  Quirky.data = Quirky.data || {};
+  Quirky.data.quizzes = Quirky.data.quizzes || [];
 
-  Orbit.data.quizzes.push({
+  Quirky.data.quizzes.push({
     id: "aesthetic",
     title: { en: "What's your aesthetic?", "zh-hk": "你係邊種美學?", "zh-cn": "你的审美风格是什么?" },
     subtitle: { en: "Seven questions. One undeniable vibe.", "zh-hk": "七條問題,一個實實在在嘅 vibe。", "zh-cn": "七个问题,一个躲不掉的氛围感。" },

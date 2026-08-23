@@ -1,16 +1,16 @@
-/* Pulse — Orbit wrapper around the standalone game core (game.js).
+/* Pulse — Quirky wrapper around the standalone game core (game.js).
    Two modes: Endless (lives + combos) and Daily (12-round accuracy challenge,
    same targets for everyone today, shareable %). game.js stays portal-ready. */
 (function () {
   "use strict";
-  var t = function (k) { return (window.Orbit && Orbit.i18n) ? Orbit.i18n.t(k) : k; };
+  var t = function (k) { return (window.Quirky && Quirky.i18n) ? Quirky.i18n.t(k) : k; };
 
-  Orbit.ui.initChrome({ root: "../../", app: "Pulse", accent: "#facc15" });
+  Quirky.ui.initChrome({ root: "../../", app: "Pulse", accent: "#facc15" });
 
   var canvas = document.getElementById("game");
   if (!canvas.getContext || !canvas.getContext("2d")) return;
 
-  var best = Orbit.storage.get("pulse:best", 0);
+  var best = Quirky.storage.get("pulse:best", 0);
   var bestChip = document.getElementById("best-chip");
   var lastResult = null;
 
@@ -43,7 +43,7 @@
 
   // Deterministic 12-target sequence from the calendar date — same for everyone.
   function dailyTargets() {
-    var seed = ((Orbit.daily && Orbit.daily.dayNumber ? Orbit.daily.dayNumber() : 1) * 2654435761) >>> 0;
+    var seed = ((Quirky.daily && Quirky.daily.dayNumber ? Quirky.daily.dayNumber() : 1) * 2654435761) >>> 0;
     function rng() { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }
     var arr = [], a = -Math.PI / 2;
     for (var i = 0; i < 12; i++) { a += 1.5 + rng() * 2.7; arr.push(a); }
@@ -56,22 +56,22 @@
     onScore: function () { /* HUD is on-canvas */ },
     onGameOver: function (score, combo, newBest) {
       if (newBest > best) {
-        best = newBest; Orbit.storage.set("pulse:best", best); renderBestChip();
+        best = newBest; Quirky.storage.set("pulse:best", best); renderBestChip();
       }
       lastResult = { mode: "endless", score: score, combo: combo, best: best };
       renderEnd();
       overlayOver.classList.remove("hidden");
-      Orbit.analytics.track("pulse_over", { score: score, combo: combo });
+      Quirky.analytics.track("pulse_over", { score: score, combo: combo });
     },
     onDailyDone: function (avg, list) {
       lastDaily = { avg: avg, list: list };
-      var db = Orbit.storage.get("pulse:dailyBest", 0);
+      var db = Quirky.storage.get("pulse:dailyBest", 0);
       var isBest = avg > db;
-      if (isBest) Orbit.storage.set("pulse:dailyBest", avg);
+      if (isBest) Quirky.storage.set("pulse:dailyBest", avg);
       lastResult = { mode: "daily", avg: avg, list: list, isBest: isBest };
       renderEnd();
       overlayOver.classList.remove("hidden");
-      Orbit.analytics.track("pulse_daily", { avg: avg });
+      Quirky.analytics.track("pulse_daily", { avg: avg });
     }
   });
 
@@ -98,24 +98,24 @@
   document.getElementById("btn-share-score").addEventListener("click", function () {
     if (lastMode === "daily" && lastDaily) {
       var bar = lastDaily.list.map(function (a) { return a >= 80 ? "🟩" : a >= 50 ? "🟨" : "⬛"; }).join("");
-      var dn = (Orbit.daily && Orbit.daily.dayNumber) ? Orbit.daily.dayNumber() : "";
-      var card = Orbit.share.makeCard({
+      var dn = (Quirky.daily && Quirky.daily.dayNumber) ? Quirky.daily.dayNumber() : "";
+      var card = Quirky.share.makeCard({
         accent: "#facc15", emoji: "🎯", kicker: "Pulse Daily" + (dn ? " #" + dn : ""),
-        title: lastDaily.avg + "% accuracy", subtitle: "Best: " + Orbit.storage.get("pulse:dailyBest", 0) + "%",
+        title: lastDaily.avg + "% accuracy", subtitle: "Best: " + Quirky.storage.get("pulse:dailyBest", 0) + "%",
         lines: [bar], chips: ["🎯 " + lastDaily.avg + "%"], footer: undefined
       });
-      Orbit.share.previewCard(card, "orbit-pulse-daily.png");
+      Quirky.share.previewCard(card, "quirky-pulse-daily.png");
     } else {
       var score = parseInt(document.getElementById("over-score").textContent, 10) || 0;
-      var card2 = Orbit.share.makeCard({
+      var card2 = Quirky.share.makeCard({
         accent: "#facc15", emoji: "⚡", kicker: "Pulse", title: score + " points",
         subtitle: "Best: " + best, lines: ["One tap. Perfect timing. How far can you go?"],
         chips: ["⚡ chain " + score], footer: undefined
       });
-      Orbit.share.previewCard(card2, "orbit-pulse-" + score + ".png");
+      Quirky.share.previewCard(card2, "quirky-pulse-" + score + ".png");
     }
   });
 
-  document.addEventListener("orbit:languagechange", function () { renderBestChip(); renderEnd(); });
+  document.addEventListener("quirky:languagechange", function () { renderBestChip(); renderEnd(); });
   renderBestChip();
 })();

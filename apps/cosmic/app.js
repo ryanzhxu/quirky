@@ -3,16 +3,16 @@
    per sign + date, so everyone with the same sign sees the same stars today. */
 (function () {
   "use strict";
-  var ui = Orbit.ui, el = Orbit.ui.el, daily = Orbit.daily;
-  var SIGNS = Orbit.data.signs;
-  var H = Orbit.data.horoscope;
-  var t = function (k) { return (window.Orbit && Orbit.i18n) ? Orbit.i18n.t(k) : k; };
+  var ui = Quirky.ui, el = Quirky.ui.el, daily = Quirky.daily;
+  var SIGNS = Quirky.data.signs;
+  var H = Quirky.data.horoscope;
+  var t = function (k) { return (window.Quirky && Quirky.i18n) ? Quirky.i18n.t(k) : k; };
   function curLang() { return document.documentElement.getAttribute("data-lang") || "en"; }
   function signName(s) { return s.name[curLang()] || s.name.en; }
   function signBlurb(s) { return s.blurb[curLang()] || s.blurb.en; }
   function localePool(loc) { return loc[curLang()] || loc.en; }
 
-  Orbit.ui.initChrome({ root: "../../", app: "Cosmic", accent: "#a78bfa" });
+  Quirky.ui.initChrome({ root: "../../", app: "Cosmic", accent: "#a78bfa" });
 
   // ---- Tabs -----------------------------------------------------------------
   var tabs = document.querySelectorAll(".tab");
@@ -27,8 +27,8 @@
 
   // ---- Sun sign from a date (exact, via solar longitude) ----------------------
   function sunSignForDate(y, m, d, hoursUTC) {
-    var jd = Orbit.astro.julianDay(y, m, d, hoursUTC === undefined ? 12 : hoursUTC);
-    return SIGNS[Orbit.astro.signIndex(Orbit.astro.sunLongitude(jd))];
+    var jd = Quirky.astro.julianDay(y, m, d, hoursUTC === undefined ? 12 : hoursUTC);
+    return SIGNS[Quirky.astro.signIndex(Quirky.astro.sunLongitude(jd))];
   }
 
   // =================== TODAY ====================================================
@@ -49,7 +49,7 @@
 
   function pickSign(s) {
     currentSign = s;
-    Orbit.storage.set("cosmic:sign", s.id);
+    Quirky.storage.set("cosmic:sign", s.id);
     renderSignPicker();
     renderToday();
   }
@@ -81,27 +81,27 @@
     lucky.appendChild(el("span", { class: "chip", text: t("co.luckyCharm") + " " + today.emoji }));
 
     var btn = document.getElementById("btn-checkin");
-    if (Orbit.storage.isDoneToday("cosmic")) {
+    if (Quirky.storage.isDoneToday("cosmic")) {
       btn.textContent = t("co.checkedIn");
       btn.disabled = true;
     } else {
       btn.textContent = t("co.checkin");
       btn.disabled = false;
     }
-    Orbit.ui.mountNextUp(document.getElementById("tab-today"), "../../", "cosmic");
+    Quirky.ui.mountNextUp(document.getElementById("tab-today"), "../../", "cosmic");
   }
 
   document.getElementById("btn-checkin").addEventListener("click", function () {
-    var s = Orbit.storage.markDailyDone("cosmic");
+    var s = Quirky.storage.markDailyDone("cosmic");
     ui.toast(t("co.streakToast").replace("{n}", s.current).replace("{s}", s.current === 1 ? "" : "s"));
-    Orbit.analytics.track("cosmic_checkin", { streak: s.current });
+    Quirky.analytics.track("cosmic_checkin", { streak: s.current });
     renderToday();
   });
 
   document.getElementById("btn-share-today").addEventListener("click", function () {
     if (!currentSign) return;
     var today = composeToday(currentSign, new Date());
-    var canvas = Orbit.share.makeCard({
+    var canvas = Quirky.share.makeCard({
       accent: "#a78bfa",
       emoji: currentSign.emoji,
       kicker: t("co.kickerToday"),
@@ -111,14 +111,14 @@
       chips: ["🎨 " + today.color, "#" + today.number, today.emoji],
       footer: undefined
     });
-    Orbit.share.previewCard(canvas, "orbit-cosmic-today.png");
+    Quirky.share.previewCard(canvas, "quirky-cosmic-today.png");
   });
 
   // =================== MY CHART ==================================================
-  var cities = Orbit.data.cities;
+  var cities = Quirky.data.cities;
   var chosenCity = null;
 
-  Orbit.ui.autocomplete(
+  Quirky.ui.autocomplete(
     document.getElementById("birth-city"),
     function (q) {
       var lq = q.toLowerCase();
@@ -181,22 +181,22 @@
     var p = dateStr.split("-").map(Number);
     var tp = timeStr.split(":").map(Number);
     var hoursUTC = tp[0] + tp[1] / 60 - tz;
-    var jd = Orbit.astro.julianDay(p[0], p[1], p[2], hoursUTC);
+    var jd = Quirky.astro.julianDay(p[0], p[1], p[2], hoursUTC);
 
-    var sun = SIGNS[Orbit.astro.signIndex(Orbit.astro.sunLongitude(jd))];
-    var moon = SIGNS[Orbit.astro.signIndex(Orbit.astro.moonLongitude(jd))];
-    var rising = SIGNS[Orbit.astro.signIndex(Orbit.astro.ascendant(jd, lat, lon))];
+    var sun = SIGNS[Quirky.astro.signIndex(Quirky.astro.sunLongitude(jd))];
+    var moon = SIGNS[Quirky.astro.signIndex(Quirky.astro.moonLongitude(jd))];
+    var rising = SIGNS[Quirky.astro.signIndex(Quirky.astro.ascendant(jd, lat, lon))];
 
     renderBig3(sun, moon, rising, placeLabel);
     document.getElementById("chart-result").classList.remove("hidden");
     lastChart = { sun: sun, moon: moon, rising: rising, place: placeLabel };
 
-    Orbit.storage.set("cosmic:birth", { date: dateStr, time: timeStr, lat: lat, lon: lon, tz: tz, place: placeLabel });
+    Quirky.storage.set("cosmic:birth", { date: dateStr, time: timeStr, lat: lat, lon: lon, tz: tz, place: placeLabel });
     if (!currentSign) pickSign(sun);
-    Orbit.analytics.track("cosmic_chart", { sun: sun.id });
+    Quirky.analytics.track("cosmic_chart", { sun: sun.id });
 
     document.getElementById("btn-share-chart").onclick = function () {
-      var canvas = Orbit.share.makeCard({
+      var canvas = Quirky.share.makeCard({
         accent: "#a78bfa",
         emoji: "🌌",
         kicker: t("co.kickerChart"),
@@ -206,13 +206,13 @@
         chips: [sun.emoji + " " + t("co.sun"), moon.emoji + " " + t("co.moon"), rising.emoji + " " + t("co.rising")],
         footer: undefined
       });
-      Orbit.share.previewCard(canvas, "orbit-cosmic-chart.png");
+      Quirky.share.previewCard(canvas, "quirky-cosmic-chart.png");
     };
   });
 
   // Restore saved birth details.
   (function restoreBirth() {
-    var b = Orbit.storage.get("cosmic:birth");
+    var b = Quirky.storage.get("cosmic:birth");
     if (!b) return;
     document.getElementById("birth-date").value = b.date;
     document.getElementById("birth-time").value = b.time;
@@ -252,7 +252,7 @@
     var score = matchScore(a, b);
     var tier = score >= 84 ? "high" : score >= 70 ? "good" : "growth";
     var tierLabel = tier === "high" ? t("co.tierHigh") : tier === "good" ? t("co.tierGood") : t("co.tierGrowth");
-    var arr = localePool(Orbit.data.compat[tier]);
+    var arr = localePool(Quirky.data.compat[tier]);
     var text = arr[daily.hashString("compat:" + [a.id, b.id].sort().join("+")) % arr.length];
 
     document.getElementById("match-emojis").textContent = a.emoji + " ✦ " + b.emoji;
@@ -262,7 +262,7 @@
     document.getElementById("match-result").classList.remove("hidden");
 
     document.getElementById("btn-share-match").onclick = function () {
-      var canvas = Orbit.share.makeCard({
+      var canvas = Quirky.share.makeCard({
         accent: "#a78bfa",
         emoji: a.emoji + b.emoji,
         kicker: t("co.compatibility"),
@@ -272,7 +272,7 @@
         chips: [tierLabel],
         footer: undefined
       });
-      Orbit.share.previewCard(canvas, "orbit-cosmic-match.png");
+      Quirky.share.previewCard(canvas, "quirky-cosmic-match.png");
     };
   }
 
@@ -281,14 +281,14 @@
     var b = SIGNS.find(function (s) { return s.id === selB.value; });
     renderMatch(a, b);
     lastMatch = { a: a, b: b };
-    Orbit.analytics.track("cosmic_match", { a: a.id, b: b.id, score: matchScore(a, b) });
+    Quirky.analytics.track("cosmic_match", { a: a.id, b: b.id, score: matchScore(a, b) });
   });
 
   // ---- Boot -------------------------------------------------------------------
-  var savedSign = Orbit.storage.get("cosmic:sign");
+  var savedSign = Quirky.storage.get("cosmic:sign");
   if (savedSign) currentSign = SIGNS.find(function (s) { return s.id === savedSign; }) || null;
   renderSignPicker();
-  document.addEventListener("orbit:languagechange", function () {
+  document.addEventListener("quirky:languagechange", function () {
     renderSignPicker();
     renderToday();
 

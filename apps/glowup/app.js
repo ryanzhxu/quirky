@@ -1,13 +1,13 @@
 /* Glow-Up Studio — encouraging, on-device face analysis.
    Uses MediaPipe FaceLandmarker (Tasks Vision) loaded from its official CDN.
    The photo is analyzed in the browser and NEVER uploaded anywhere.
-   This is the only Orbit feature that needs internet (to fetch the model once). */
+   This is the only Quirky feature that needs internet (to fetch the model once). */
 (function () {
   "use strict";
-  var ui = Orbit.ui, el = Orbit.ui.el;
-  var t = function (k) { return (window.Orbit && Orbit.i18n) ? Orbit.i18n.t(k) : k; };
+  var ui = Quirky.ui, el = Quirky.ui.el;
+  var t = function (k) { return (window.Quirky && Quirky.i18n) ? Quirky.i18n.t(k) : k; };
 
-  Orbit.ui.initChrome({ root: "../../", app: "Glow-Up Studio", accent: "#fb7185" });
+  Quirky.ui.initChrome({ root: "../../", app: "Glow-Up Studio", accent: "#fb7185" });
 
   var CDN = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14";
   var MODEL_URL = "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task";
@@ -118,7 +118,7 @@
       }
       var metrics = computeMetrics(result.faceLandmarks[0], canvas.width, canvas.height);
       setTimeout(function () { renderResult(metrics); }, 350);
-      Orbit.analytics.track("glowup_result", { score: metrics.overall });
+      Quirky.analytics.track("glowup_result", { score: metrics.overall });
     }).catch(function () {
       clearInterval(tick);
       showError("gu.errorModelTitle", "gu.errorModelMsg");
@@ -265,7 +265,7 @@
       ]));
     });
 
-    document.getElementById("tip-of-day").textContent = Orbit.daily.pickFrom(DAILY_TIPS_L[curLang()] || DAILY_TIPS_L.en, "glowup-tip");
+    document.getElementById("tip-of-day").textContent = Quirky.daily.pickFrom(DAILY_TIPS_L[curLang()] || DAILY_TIPS_L.en, "glowup-tip");
     show("result");
   }
 
@@ -275,7 +275,7 @@
     var titleRow = GLOW_TITLES.find(function (r) { return m.overall >= r[0]; });
     var title = t(titleRow[2]);
     var top = m.areas.slice().sort(function (a, b) { return b.score - a.score; }).slice(0, 3);
-    var canvas = Orbit.share.makeCard({
+    var canvas = Quirky.share.makeCard({
       accent: "#fb7185",
       emoji: "🪞",
       kicker: "Glow-Up Studio",
@@ -285,8 +285,8 @@
       chips: top.map(function (a) { return a.emoji + " " + t(AREA_NAME_KEYS[a.id]) + " " + a.score + "%"; }),
       footer: undefined
     });
-    Orbit.share.previewCard(canvas, "orbit-glowup-card.png");
-    Orbit.analytics.track("glowup_share", { score: m.overall });
+    Quirky.share.previewCard(canvas, "quirky-glowup-card.png");
+    Quirky.analytics.track("glowup_share", { score: m.overall });
   }
 
   // ---- Wire up -----------------------------------------------------------------------
@@ -305,10 +305,10 @@
   document.getElementById("btn-share-glow").addEventListener("click", shareGlowCard);
 
   // Re-render whatever's currently on screen when the language changes.
-  // Static chrome (buttons, headings) is handled by Orbit.i18n itself via
+  // Static chrome (buttons, headings) is handled by Quirky.i18n itself via
   // [data-i18n]; here we only need to re-apply the JS-rendered result/error
   // views, since their text was written once as plain strings.
-  document.addEventListener("orbit:languagechange", function () {
+  document.addEventListener("quirky:languagechange", function () {
     if (lastResult) renderResult(lastResult);
     if (lastErrorKeys && !document.getElementById("view-error").classList.contains("hidden")) {
       document.getElementById("error-title").textContent = t(lastErrorKeys.title);

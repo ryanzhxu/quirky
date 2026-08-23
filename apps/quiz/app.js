@@ -1,9 +1,9 @@
 /* Vibe Check — data-driven personality quiz engine.
-   Quizzes come from data/quizzes/*.js (each pushes into Orbit.data.quizzes). */
+   Quizzes come from data/quizzes/*.js (each pushes into Quirky.data.quizzes). */
 (function () {
   "use strict";
-  var ui = Orbit.ui, el = Orbit.ui.el;
-  var t = function (k) { return (window.Orbit && Orbit.i18n) ? Orbit.i18n.t(k) : k; };
+  var ui = Quirky.ui, el = Quirky.ui.el;
+  var t = function (k) { return (window.Quirky && Quirky.i18n) ? Quirky.i18n.t(k) : k; };
   function curLang() { return document.documentElement.getAttribute("data-lang") || "en"; }
   // Quiz content fields (title/subtitle/text/label/name/tagline/description/vibe/stat-label)
   // are stored as { en, "zh-hk", "zh-cn" } in data/quizzes/*.js. L() picks the
@@ -13,9 +13,9 @@
     return field[curLang()] || field.en;
   }
 
-  Orbit.ui.initChrome({ root: "../../", app: "Vibe Check", accent: "#e879f9" });
+  Quirky.ui.initChrome({ root: "../../", app: "Vibe Check", accent: "#e879f9" });
 
-  var quizzes = (Orbit.data && Orbit.data.quizzes) || [];
+  var quizzes = (Quirky.data && Quirky.data.quizzes) || [];
   var views = {
     landing: document.getElementById("view-landing"),
     quiz: document.getElementById("view-quiz"),
@@ -56,7 +56,7 @@
     state.tally = {};
     quiz.results.forEach(function (r) { state.tally[r.id] = 0; });
     document.body.style.setProperty("--accent", quiz.accent);
-    Orbit.analytics.track("quiz_start", { quiz: quiz.id });
+    Quirky.analytics.track("quiz_start", { quiz: quiz.id });
     show("quiz");
     renderQuestion();
   }
@@ -119,8 +119,8 @@
   function reveal() {
     var quiz = state.quiz;
     var result = topResult();
-    Orbit.analytics.track("quiz_finish", { quiz: quiz.id, result: result.id });
-    Orbit.storage.set("quizResult:" + quiz.id, result.id);
+    Quirky.analytics.track("quiz_finish", { quiz: quiz.id, result: result.id });
+    Quirky.storage.set("quizResult:" + quiz.id, result.id);
     lastRevealed = { quiz: quiz, result: result };
     renderResultView(quiz, result);
   }
@@ -162,8 +162,8 @@
 
     document.getElementById("btn-share-card").onclick = function () { shareCard(quiz, result); };
     document.getElementById("btn-copy-text").onclick = function () {
-      var url = Orbit.share.siteUrl("apps/quiz/index.html");
-      Orbit.share.shareResult({
+      var url = Quirky.share.siteUrl("apps/quiz/index.html");
+      Quirky.share.shareResult({
         title: L(quiz.title),
         text: quiz.emoji + " " + L(quiz.title) + "\n" + t("vq.iGot") + " " + result.emoji + " " + L(result.name) + " — " + L(result.tagline),
         url: url
@@ -178,7 +178,7 @@
   }
 
   function shareCard(quiz, result) {
-    var canvas = Orbit.share.makeCard({
+    var canvas = Quirky.share.makeCard({
       accent: quiz.accent,
       emoji: result.emoji,
       kicker: L(quiz.title),
@@ -188,8 +188,8 @@
       chips: (L(result.vibe) || []).slice(0, 4),
       footer: undefined
     });
-    Orbit.share.previewCard(canvas, "orbit-" + quiz.id + "-" + result.id + ".png");
-    Orbit.analytics.track("quiz_share", { quiz: quiz.id, result: result.id });
+    Quirky.share.previewCard(canvas, "quirky-" + quiz.id + "-" + result.id + ".png");
+    Quirky.analytics.track("quiz_share", { quiz: quiz.id, result: result.id });
   }
 
   document.getElementById("btn-quit").addEventListener("click", function () {
@@ -197,7 +197,7 @@
     show("landing");
   });
 
-  document.addEventListener("orbit:languagechange", function () {
+  document.addEventListener("quirky:languagechange", function () {
     if (!views.landing.classList.contains("hidden")) { renderLanding(); return; }
     if (!views.quiz.classList.contains("hidden")) { renderQuestion(); return; }
     if (!views.result.classList.contains("hidden") && lastRevealed) {

@@ -1,12 +1,12 @@
-/* Orbit dataset — ISO currency codes + names, and a locale-region → currency
+/* Quirky dataset — ISO currency codes + names, and a locale-region → currency
    map for auto-detection. Formatting is done by Intl.NumberFormat, so no
    symbols or FX rates are needed here. */
 (function () {
   "use strict";
-  window.Orbit = window.Orbit || {};
-  Orbit.data = Orbit.data || {};
+  window.Quirky = window.Quirky || {};
+  Quirky.data = Quirky.data || {};
 
-  Orbit.data.currencies = [
+  Quirky.data.currencies = [
     ["USD","US Dollar"],["EUR","Euro"],["GBP","British Pound"],["JPY","Japanese Yen"],["CNY","Chinese Yuan"],
     ["CAD","Canadian Dollar"],["AUD","Australian Dollar"],["NZD","New Zealand Dollar"],["CHF","Swiss Franc"],["SEK","Swedish Krona"],
     ["NOK","Norwegian Krone"],["DKK","Danish Krone"],["ISK","Icelandic Króna"],["PLN","Polish Złoty"],["CZK","Czech Koruna"],
@@ -38,7 +38,7 @@
   ];
 
   // navigator.language region → currency (standard/typical).
-  Orbit.data.regionCurrency = {
+  Quirky.data.regionCurrency = {
     US:"USD",CA:"CAD",MX:"MXN",GB:"GBP",IE:"EUR",FR:"EUR",DE:"EUR",ES:"EUR",PT:"EUR",IT:"EUR",NL:"EUR",BE:"EUR",LU:"EUR",
     AT:"EUR",FI:"EUR",GR:"EUR",CY:"EUR",MT:"EUR",SK:"EUR",SI:"EUR",EE:"EUR",LV:"EUR",LT:"EUR",HR:"EUR",
     CH:"CHF",LI:"CHF",SE:"SEK",NO:"NOK",DK:"DKK",IS:"ISK",PL:"PLN",CZ:"CZK",HU:"HUF",RO:"RON",BG:"BGN",RS:"RSD",UA:"UAH",

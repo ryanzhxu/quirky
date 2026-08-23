@@ -1,8 +1,8 @@
-/* Orbit — deterministic daily-puzzle utilities.
+/* Quirky — deterministic daily-puzzle utilities.
    Same local calendar date -> same puzzle for everyone. No server needed. */
 (function () {
   "use strict";
-  window.Orbit = window.Orbit || {};
+  window.Quirky = window.Quirky || {};
 
   // Puzzle #1 is 2026-01-01 (local time).
   var EPOCH = { y: 2026, m: 0, d: 1 };
@@ -74,7 +74,7 @@
     return pool[Math.floor(rng() * pool.length)];
   }
 
-  Orbit.daily = {
+  Quirky.daily = {
     todayKey: todayKey,
     dayNumber: dayNumber,
     hashString: hashString,

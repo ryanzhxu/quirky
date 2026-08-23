@@ -76,4 +76,4 @@ Everything else (branding, icons, clips, drafts) proceeds in parallel and is nea
 - Name: **Quirky** (was Orbit → QuickRound) · Chinese: **奇趣** · tagline "A fresh round every day."
 - Mark: **4-shape** (amber/teal/coral/violet, one tilted) (not ⚡ — Pulse keeps ⚡; not a ring — that's Pulse's gameplay)
 - Clips carry **no domain in the art** — permanently (URL lives in post text)
-- KEEP internal, do not rename: `window.Orbit` namespace, storage key `orbit:`, sw prefix `orbit-`
+- KEEP internal, do not rename: `window.Quirky` namespace, storage key `orbit:`, sw prefix `orbit-`

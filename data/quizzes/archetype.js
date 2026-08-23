@@ -1,14 +1,14 @@
-/* Orbit quiz data — "What's your inner archetype?"
+/* Quirky quiz data — "What's your inner archetype?"
    Localized content follows the { en, "zh-hk", "zh-cn" } pattern documented
    in data/quizzes/aesthetic.js. Non-text fields (id, emoji, accent, palette,
    weights, stat values) stay as plain values. */
 (function () {
   "use strict";
-  window.Orbit = window.Orbit || {};
-  Orbit.data = Orbit.data || {};
-  Orbit.data.quizzes = Orbit.data.quizzes || [];
+  window.Quirky = window.Quirky || {};
+  Quirky.data = Quirky.data || {};
+  Quirky.data.quizzes = Quirky.data.quizzes || [];
 
-  Orbit.data.quizzes.push({
+  Quirky.data.quizzes.push({
     id: "archetype",
     title: { en: "What's your inner archetype?", "zh-hk": "你內心嘅原型係邊種?", "zh-cn": "你内心的原型是哪一种?" },
     subtitle: { en: "The character you've been playing all along.", "zh-hk": "你一直有喺度做緊嘅嗰個角色。", "zh-cn": "你一直在扮演的那个角色。" },

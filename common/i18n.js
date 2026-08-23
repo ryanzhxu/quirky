@@ -1,4 +1,4 @@
-/* Orbit i18n — runtime, no-build. Ported from the portfolio-site i18n report.
+/* Quirky i18n — runtime, no-build. Ported from the portfolio-site i18n report.
    Locales: en, zh-hk (Traditional, Hong Kong vocabulary), zh-cn (Simplified).
    Simplified and Traditional are SEPARATE hand-written dictionaries — never
    machine-converted (they are different vocabularies, not just glyphs).
@@ -8,7 +8,7 @@
    Ship real English inside elements so the page reads if JS fails. */
 (function () {
   "use strict";
-  window.Orbit = window.Orbit || {};
+  window.Quirky = window.Quirky || {};
 
   var STORAGE_KEY = "lang";
   var SUPPORTED = ["en", "zh-hk", "zh-cn"];
@@ -33,7 +33,7 @@
     var v = lookup(dicts[loc], key);
     if (v == null) v = lookup(dicts[DEFAULT], key);
     if (v == null) {
-      if (Orbit.log && !missWarned[key]) { missWarned[key] = 1; Orbit.log.warn("i18n", "missing key", key, "(locale " + loc + ")"); }
+      if (Quirky.log && !missWarned[key]) { missWarned[key] = 1; Quirky.log.warn("i18n", "missing key", key, "(locale " + loc + ")"); }
       return key;
     }
     return v;
@@ -60,13 +60,13 @@
     document.querySelectorAll("[data-set-lang]").forEach(function (b) {
       b.setAttribute("aria-pressed", String(b.getAttribute("data-set-lang") === locale));
     });
-    try { localStorage.setItem("orbit:" + STORAGE_KEY, JSON.stringify(locale)); } catch (e) {}
-    document.dispatchEvent(new CustomEvent("orbit:languagechange", { detail: locale }));
+    try { localStorage.setItem("quirky:" + STORAGE_KEY, JSON.stringify(locale)); } catch (e) {}
+    document.dispatchEvent(new CustomEvent("quirky:languagechange", { detail: locale }));
   }
 
   function detect() {
     try {
-      var raw = localStorage.getItem("orbit:" + STORAGE_KEY);
+      var raw = localStorage.getItem("quirky:" + STORAGE_KEY);
       var saved = raw && JSON.parse(raw);
       if (SUPPORTED.indexOf(saved) !== -1) return saved;
     } catch (e) {}
@@ -85,7 +85,7 @@
   function init() { apply(detect()); }
   function htmlLang() { return HTML_LANG[current] || current; }
 
-  Orbit.i18n = {
+  Quirky.i18n = {
     register: register, apply: apply, t: t, init: init, detect: detect,
     htmlLang: htmlLang, SUPPORTED: SUPPORTED, NATIVE: NATIVE,
     get current() { return current; }

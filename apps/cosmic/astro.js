@@ -4,7 +4,7 @@
    given an approximate birth time/timezone. The UI is honest about this. */
 (function () {
   "use strict";
-  window.Orbit = window.Orbit || {};
+  window.Quirky = window.Quirky || {};
 
   var D2R = Math.PI / 180;
   function norm360(x) { return ((x % 360) + 360) % 360; }
@@ -88,7 +88,7 @@
   function signIndex(lon) { return Math.floor(norm360(lon) / 30); }
   function degInSign(lon) { return norm360(lon) % 30; }
 
-  Orbit.astro = {
+  Quirky.astro = {
     julianDay: julianDay,
     sunLongitude: sunLongitude,
     moonLongitude: moonLongitude,

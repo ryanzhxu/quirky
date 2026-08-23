@@ -1,23 +1,23 @@
-/* Orbit — localStorage wrappers. All state stays on the device.
+/* Quirky — localStorage wrappers. All state stays on the device.
    Requires: daily.js (for todayKey). */
 (function () {
   "use strict";
-  window.Orbit = window.Orbit || {};
+  window.Quirky = window.Quirky || {};
 
-  var NS = "orbit:";
+  var NS = "quirky:";
 
   function get(key, fallback) {
     try {
       var raw = localStorage.getItem(NS + key);
       return raw === null ? (fallback === undefined ? null : fallback) : JSON.parse(raw);
     } catch (e) {
-      if (Orbit.log) Orbit.log.warn("storage", "get failed", key, e.message);
+      if (Quirky.log) Quirky.log.warn("storage", "get failed", key, e.message);
       return fallback === undefined ? null : fallback;
     }
   }
 
   function set(key, value) {
-    try { localStorage.setItem(NS + key, JSON.stringify(value)); } catch (e) { if (Orbit.log) Orbit.log.warn("storage", "set failed", key, e.message); }
+    try { localStorage.setItem(NS + key, JSON.stringify(value)); } catch (e) { if (Quirky.log) Quirky.log.warn("storage", "set failed", key, e.message); }
   }
 
   function remove(key) {
@@ -33,7 +33,7 @@
   function getDailyLog() { return get("dailyLog", {}); }
 
   function markDailyDone(appId) {
-    var todayKey = Orbit.daily.todayKey;
+    var todayKey = Quirky.daily.todayKey;
     var log = getDailyLog();
     var today = todayKey();
     var day = log[today] || [];
@@ -49,7 +49,7 @@
   }
 
   function computeStreak(logArg) {
-    var todayKey = Orbit.daily.todayKey;
+    var todayKey = Quirky.daily.todayKey;
     var log = logArg || getDailyLog();
     var current = 0;
     var d = new Date();
@@ -62,7 +62,7 @@
 
   function isDoneToday(appId) {
     var log = getDailyLog();
-    var day = log[Orbit.daily.todayKey()] || [];
+    var day = log[Quirky.daily.todayKey()] || [];
     return day.indexOf(appId) !== -1;
   }
 
@@ -79,9 +79,9 @@
       s.wins++;
       var i = Math.min(Math.max(guessCount - 1, 0), s.dist.length - 1);
       s.dist[i]++;
-      var today = Orbit.daily.todayKey();
+      var today = Quirky.daily.todayKey();
       var y = new Date(); y.setDate(y.getDate() - 1);
-      var yesterday = Orbit.daily.todayKey(y);
+      var yesterday = Quirky.daily.todayKey(y);
       s.streak = (s.lastWinDate === yesterday || s.lastWinDate === today) ? s.streak + 1 : 1;
       if (s.lastWinDate === today) s.streak--; // same-day double count guard
       s.lastWinDate = today;
@@ -93,7 +93,7 @@
     return s;
   }
 
-  Orbit.storage = {
+  Quirky.storage = {
     get: get,
     set: set,
     remove: remove,

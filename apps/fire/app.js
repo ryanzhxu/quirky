@@ -2,24 +2,24 @@
    Everything computes in "today's money" (real returns). Fully client-side. */
 (function () {
   "use strict";
-  var ui = Orbit.ui, el = Orbit.ui.el;
-  var t = function (k) { return (window.Orbit && Orbit.i18n) ? Orbit.i18n.t(k) : k; };
+  var ui = Quirky.ui, el = Quirky.ui.el;
+  var t = function (k) { return (window.Quirky && Quirky.i18n) ? Quirky.i18n.t(k) : k; };
 
-  Orbit.ui.initChrome({ root: "../../", app: "FIRE Lab", accent: "#2dd4bf" });
+  Quirky.ui.initChrome({ root: "../../", app: "FIRE Lab", accent: "#2dd4bf" });
 
   // ---- Currency ------------------------------------------------------------
   var sel = document.getElementById("in-currency");
-  Orbit.data.currencies.forEach(function (c) {
+  Quirky.data.currencies.forEach(function (c) {
     sel.appendChild(el("option", { value: c[0], text: c[0] + " — " + c[1] }));
   });
 
   function detectCurrency() {
-    var saved = Orbit.storage.get("fire:currency");
+    var saved = Quirky.storage.get("fire:currency");
     if (saved) return saved;
     try {
       var loc = new Intl.Locale(navigator.language || "en-US");
       var region = loc.region || (loc.maximize && loc.maximize().region);
-      return (region && Orbit.data.regionCurrency[region]) || "USD";
+      return (region && Quirky.data.regionCurrency[region]) || "USD";
     } catch (e) { return "USD"; }
   }
   sel.value = detectCurrency();
@@ -156,7 +156,7 @@
     var p = readInputs();
     var r = project(p);
     lastRun = { p: p, r: r };
-    Orbit.storage.set("fire:currency", sel.value);
+    Quirky.storage.set("fire:currency", sel.value);
 
     document.getElementById("out-target").textContent = fmt(r.target);
     if (r.fireMonth === 0) {
@@ -200,7 +200,7 @@
     var when = r.fireMonth === 0 ? t("fl.alreadyThere")
       : r.fireMonth > 0 ? t("fl.inYearsAge").replace("{y}", Math.round(r.fireMonth / 12 * 10) / 10).replace("{a}", Math.round(p.age + r.fireMonth / 12))
       : t("fl.beyondHorizon");
-    var canvas = Orbit.share.makeCard({
+    var canvas = Quirky.share.makeCard({
       accent: "#2dd4bf",
       emoji: "🔥",
       kicker: t("fl.myPlan"),
@@ -210,10 +210,10 @@
       chips: ["🌱 " + fmt(r.coast), "🎯 " + fmt(r.target)],
       footer: undefined
     });
-    Orbit.share.previewCard(canvas, "orbit-fire-plan.png");
-    Orbit.analytics.track("fire_share", {});
+    Quirky.share.previewCard(canvas, "quirky-fire-plan.png");
+    Quirky.analytics.track("fire_share", {});
   });
 
-  document.addEventListener("orbit:languagechange", function () { recalc(); });
+  document.addEventListener("quirky:languagechange", function () { recalc(); });
   recalc();
 })();

@@ -1,13 +1,13 @@
-/* Orbit dataset — ~150 world cities.
+/* Quirky dataset — ~150 world cities.
    Schema: [name, country, latitude, longitude, utcOffsetStandardHours]
    Offsets are STANDARD time (no DST) — used only for approximate astrology math.
    Coordinates are accurate to ~0.01 degrees. */
 (function () {
   "use strict";
-  window.Orbit = window.Orbit || {};
-  Orbit.data = Orbit.data || {};
+  window.Quirky = window.Quirky || {};
+  Quirky.data = Quirky.data || {};
 
-  Orbit.data.cities = [
+  Quirky.data.cities = [
     ["London", "United Kingdom", 51.51, -0.13, 0],
     ["Paris", "France", 48.86, 2.35, 1],
     ["Berlin", "Germany", 52.52, 13.40, 1],

@@ -17,7 +17,7 @@ export async function onRequestGet(context) {
   function bounce(ok) {
     var headers = new Headers({ Location: origin + "/?unlocked=" + (ok ? "1" : "0") });
     if (ok) {
-      headers.append("Set-Cookie", "orbit_ads=1; Path=/; Max-Age=31536000; SameSite=Lax; Secure");
+      headers.append("Set-Cookie", "quirky_ads=1; Path=/; Max-Age=31536000; SameSite=Lax; Secure");
     }
     return new Response(null, { status: 302, headers: headers });
   }

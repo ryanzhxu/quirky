@@ -1,4 +1,4 @@
-/* Orbit dataset — zodiac signs + horoscope/compatibility copy pools.
+/* Quirky dataset — zodiac signs + horoscope/compatibility copy pools.
    Daily text is composed deterministically (sign + date seed) from these pools.
    `name`/`blurb`/pool entries are locale-keyed { en, "zh-hk", "zh-cn" }; app.js
    picks the active locale at render time (see curLang() in apps/cosmic/app.js).
@@ -6,11 +6,11 @@
    same seeded index picks the "same" (translated) line in every language. */
 (function () {
   "use strict";
-  window.Orbit = window.Orbit || {};
-  Orbit.data = Orbit.data || {};
+  window.Quirky = window.Quirky || {};
+  Quirky.data = Quirky.data || {};
 
   // Tropical zodiac. `start` = [month, day] the sign begins (sun-sign date ranges).
-  Orbit.data.signs = [
+  Quirky.data.signs = [
     { id: "aries", name: { en: "Aries", "zh-hk": "牡羊座", "zh-cn": "白羊座" }, emoji: "♈", start: [3, 21], dates: "Mar 21 – Apr 19", element: "fire", modality: "cardinal",
       blurb: { en: "First in line, first to leap. Aries runs on courage and momentum.",
         "zh-hk": "牡羊座永遠企喺最前面，諗都未諗完就已經衝咗出去，靠嘅就係一股勇氣同衝勁。",
@@ -64,7 +64,7 @@
   // ---- Daily horoscope pools ------------------------------------------------
   // Each pool is { en, "zh-hk", "zh-cn" } with matching length/order per locale
   // (index i in every locale is the "same" line, translated).
-  Orbit.data.horoscope = {
+  Quirky.data.horoscope = {
     opener: {
       en: [
         "The sky is quietly working in your favor today.",
@@ -246,7 +246,7 @@
   };
 
   // ---- Compatibility copy ------------------------------------------------------
-  Orbit.data.compat = {
+  Quirky.data.compat = {
     high: {
       en: [
         "This pairing runs on the same current — effortless understanding, occasional chaos, zero boredom.",

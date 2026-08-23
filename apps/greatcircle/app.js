@@ -3,16 +3,16 @@
    guesses come from the full ~330-airport dataset with autocomplete. */
 (function () {
   "use strict";
-  var ui = Orbit.ui, el = Orbit.ui.el, geo = Orbit.geo, daily = Orbit.daily;
-  var t = function (k) { return (window.Orbit && Orbit.i18n) ? Orbit.i18n.t(k) : k; };
+  var ui = Quirky.ui, el = Quirky.ui.el, geo = Quirky.geo, daily = Quirky.daily;
+  var t = function (k) { return (window.Quirky && Quirky.i18n) ? Quirky.i18n.t(k) : k; };
 
-  Orbit.ui.initChrome({ root: "../../", app: "Great Circle", accent: "#38bdf8" });
+  Quirky.ui.initChrome({ root: "../../", app: "Great Circle", accent: "#38bdf8" });
 
   var APP_ID = "greatcircle";
   var MAX_GUESSES = 6;
 
   // Airports as objects.
-  var airports = Orbit.data.airports.map(function (a) {
+  var airports = Quirky.data.airports.map(function (a) {
     return { iata: a[0], name: a[1], city: a[2], country: a[3], lat: a[4], lon: a[5] };
   });
   var byIata = {};
@@ -205,7 +205,7 @@
   // ---- Daily target + state ------------------------------------------------
   var target = daily.pickDaily(POOL, "greatcircle");
   var todayKey = daily.todayKey();
-  var state = Orbit.storage.get("gc:state", null);
+  var state = Quirky.storage.get("gc:state", null);
   if (!state || state.date !== todayKey) {
     state = { date: todayKey, guesses: [], done: false, won: false };
   }
@@ -213,7 +213,7 @@
 
   // ---- Autocomplete -----------------------------------------------------------
   var input = document.getElementById("guess-input");
-  Orbit.ui.autocomplete(input, function (q) {
+  Quirky.ui.autocomplete(input, function (q) {
     var lq = q.toLowerCase();
     var starts = [], contains = [];
     airports.forEach(function (a) {
@@ -249,15 +249,15 @@
     var g = guessInfo(a);
     if (g.hit) { state.done = true; state.won = true; }
     else if (state.guesses.length >= MAX_GUESSES) { state.done = true; }
-    Orbit.storage.set("gc:state", state);
+    Quirky.storage.set("gc:state", state);
     render();
     if (state.done) finish();
   }
 
   function finish() {
-    Orbit.storage.recordResult(APP_ID, state.won, state.guesses.length);
-    Orbit.storage.markDailyDone(APP_ID);
-    Orbit.analytics.track("gc_done", { won: state.won, guesses: state.guesses.length });
+    Quirky.storage.recordResult(APP_ID, state.won, state.guesses.length);
+    Quirky.storage.markDailyDone(APP_ID);
+    Quirky.analytics.track("gc_done", { won: state.won, guesses: state.guesses.length });
   }
 
   // ---- Rendering -------------------------------------------------------------------
@@ -303,7 +303,7 @@
       ((FACTS_L[curLang()] || FACTS_L.en)[target.iata] || "");
     document.getElementById("next-in").textContent = t("gc.nextIn");
     document.getElementById("btn-share").onclick = share;
-    Orbit.ui.mountNextUp(end, "../../", APP_ID);
+    Quirky.ui.mountNextUp(end, "../../", APP_ID);
   }
 
   function shareGrid() {
@@ -316,10 +316,10 @@
   function share() {
     var head = "✈️ Great Circle #" + daily.dayNumber() + " " +
       (state.won ? state.guesses.length : "X") + "/" + MAX_GUESSES;
-    Orbit.share.shareResult({
+    Quirky.share.shareResult({
       title: "Great Circle",
       text: head + "\n" + shareGrid(),
-      url: Orbit.share.siteUrl("apps/greatcircle/index.html")
+      url: Quirky.share.siteUrl("apps/greatcircle/index.html")
     });
   }
 
@@ -338,7 +338,7 @@
   });
 
   document.getElementById("btn-stats").addEventListener("click", function () {
-    var s = Orbit.storage.loadStats(APP_ID);
+    var s = Quirky.storage.loadStats(APP_ID);
     var body = el("div", {}, [
       el("div", { class: "stat-row stats-grid" }, [
         statBox(s.played, t("gc.played")),
@@ -364,6 +364,6 @@
     ]);
   }
 
-  document.addEventListener("orbit:languagechange", function () { render(); });
+  document.addEventListener("quirky:languagechange", function () { render(); });
   render();
 })();

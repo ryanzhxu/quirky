@@ -1,7 +1,7 @@
-/* Orbit hub — chrome + cross-app daily streak strip. */
+/* Quirky hub — chrome + cross-app daily streak strip. */
 (function () {
   "use strict";
-  Orbit.ui.initChrome({ root: "./", accent: "#8b5cf6" });
+  Quirky.ui.initChrome({ root: "./", accent: "#8b5cf6" });
 
   var DAILY = [
     { id: "cosmic", name: "Cosmic", href: "apps/cosmic/index.html", emoji: "🌙" },
@@ -10,18 +10,18 @@
     { id: "skyline", name: "Skyline", href: "apps/skyline/index.html", emoji: "🌆" }
   ];
 
-  var s = Orbit.storage.computeStreak();
+  var s = Quirky.storage.computeStreak();
   document.getElementById("streak-current").textContent = s.current;
   document.getElementById("streak-best").textContent = s.best;
 
   var zone = document.getElementById("streak-dailies");
-  var t = function (k, fb) { return (window.Orbit && Orbit.i18n) ? Orbit.i18n.t(k) : fb; };
+  var t = function (k, fb) { return (window.Quirky && Quirky.i18n) ? Quirky.i18n.t(k) : fb; };
   function renderPills() {
     zone.innerHTML = "";
     DAILY.forEach(function (d) {
       var done = s.doneToday.indexOf(d.id) !== -1;
       var nm = t("apps." + d.id + ".name", d.name);
-      zone.appendChild(Orbit.ui.el("a", {
+      zone.appendChild(Quirky.ui.el("a", {
         class: "daily-pill" + (done ? " done" : ""),
         href: d.href,
         "aria-label": nm + (done ? " — done today" : " — not done today")
@@ -29,5 +29,5 @@
     });
   }
   renderPills();
-  document.addEventListener("orbit:languagechange", renderPills);
+  document.addEventListener("quirky:languagechange", renderPills);
 })();

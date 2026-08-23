@@ -3,10 +3,10 @@
    Shape spec: [type, xFrac(0..1), hFrac(0..1), wFrac(0..1)] — see silhouette.js. */
 (function () {
   "use strict";
-  window.Orbit = window.Orbit || {};
-  Orbit.data = Orbit.data || {};
+  window.Quirky = window.Quirky || {};
+  Quirky.data = Quirky.data || {};
 
-  Orbit.data.landmarks = {
+  Quirky.data.landmarks = {
     "New York": [["box",0.08,0.5,0.06],["spire",0.2,0.86,0.075],["box",0.3,0.44,0.05],["spire",0.4,0.68,0.05],["box",0.52,0.4,0.06],["box",0.66,0.98,0.05],["spire",0.66,1.0,0.012],["box",0.8,0.55,0.06],["box",0.9,0.42,0.05]],
     "Paris": [["box",0.09,0.28,0.07],["eiffel",0.33,1.0,0.24],["dome",0.6,0.34,0.1],["box",0.78,0.6,0.07],["box",0.9,0.26,0.06]],
     "London": [["wheel",0.14,0.6,0.14],["spire",0.32,0.62,0.032],["spire",0.5,0.98,0.06],["capsule",0.66,0.55,0.055],["bridge",0.85,0.42,0.24]],
