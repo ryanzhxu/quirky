@@ -7,7 +7,7 @@
    shows an error page). So we refetch and rebuild a clean 200 for navigations,
    and fall back to cache only when offline. Assets stay cache-first.
    Bump VERSION to invalidate. */
-var VERSION = "quirky-v43";
+var VERSION = "quirky-v44";
 
 var CORE = [
   "./",
@@ -63,7 +63,8 @@ var CORE = [
   "./data/rewind.js",
   "./apps/rewind/index.html", "./apps/rewind/style.css", "./apps/rewind/app.js",
   "./data/countries.js",
-  "./apps/atlas/index.html", "./apps/atlas/style.css", "./apps/atlas/app.js"
+  "./apps/atlas/index.html", "./apps/atlas/style.css", "./apps/atlas/app.js",
+  "./apps/reflex/index.html", "./apps/reflex/style.css", "./apps/reflex/app.js"
 ];
 
 self.addEventListener("install", function (e) {

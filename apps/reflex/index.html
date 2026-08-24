@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Reflex — free reaction time test | Quirky</title>
+  <meta name="description" content="Reflex: a free reaction time test. Wait for green, tap as fast as you can — 5 rounds, your average in milliseconds, and a rank from Lightning to Sloth. Compare with friends.">
+  <link rel="canonical" href="https://quirky.gg/apps/reflex/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Reflex — test your reaction time">
+  <meta property="og:description" content="Wait for green. Tap fast. 5 rounds, ranked from ⚡ Lightning to 🦥 Sloth.">
+  <meta property="og:image" content="og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Reflex — the reaction time test">
+  <meta name="twitter:image" content="og.png">
+  <meta name="theme-color" content="#0b0d14">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../common/theme.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Reflex",
+    "url": "https://quirky.gg/apps/reflex/",
+    "applicationCategory": "GameApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "A free reaction time test: five rounds of wait-for-green, your average in milliseconds, and a shareable rank."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "What is a good reaction time?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Most people average 250–350 ms on a visual tap test. Under 250 ms is quick, under 200 ms is exceptional. Phones add some touch latency, so compare on the same device." } },
+      { "@type": "Question", "name": "How does the Reflex test work?",
+        "acceptedAnswer": { "@type": "Answer", "text": "The screen turns red — wait. When it turns green, tap as fast as you can. Five rounds are averaged; tapping early restarts that round." } },
+      { "@type": "Question", "name": "Can I improve my reaction time?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Sleep, caffeine timing and practice all measurably help. Retest at different times of day and watch your average move." } }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <div class="game-head">
+      <div>
+        <h1 style="margin-bottom:2px">🚦 <span data-i18n="apps.reflex.name">Reflex</span></h1>
+        <p class="faint" style="margin:0" data-i18n="rx.tagline">How fast are you, really?</p>
+      </div>
+      <div class="head-btns">
+        <button class="btn btn-ghost icon-btn" id="btn-help" aria-label="How to play">❓</button>
+      </div>
+    </div>
+
+    <div id="stage" class="rx-stage idle" role="button" tabindex="0" aria-label="Reaction test area — tap to start">
+      <div id="stage-text"></div>
+      <div id="stage-sub"></div>
+    </div>
+    <p id="round-label" class="faint"></p>
+
+    <div id="results" class="card hidden">
+      <div id="round-times"></div>
+      <p class="dim" id="best-line"></p>
+      <button class="btn btn-primary btn-block" id="btn-share" data-i18n="rx.share">Share result 📤</button>
+      <button class="btn btn-ghost btn-block" id="btn-card" data-i18n="rx.card">Make a share card 🖼️</button>
+    </div>
+
+    <section class="card" style="margin-top:var(--space-4)">
+      <h2 data-i18n="rx.tipsTitle" style="font-size:1.05rem">Reaction time — what's good?</h2>
+      <ul class="dim" style="margin:8px 0 0; padding-left:1.2em">
+        <li data-i18n="rx.tip1">Most people land between 250 and 350 ms. Under 200 ms is elite — F1 drivers train to react around 200 ms to lights.</li>
+        <li data-i18n="rx.tip2">Phones add touch latency, so compare scores on the same device, not across devices.</li>
+        <li data-i18n="rx.tip3">Tired? Your average shows it. Sleep is the best legal performance enhancer there is.</li>
+      </ul>
+    </section>
+
+    <div class="ad-slot" aria-label="Advertisement"></div>
+  </main>
+  <footer id="site-footer"></footer>
+
+  <script defer src="../../common/config.js"></script>
+  <script defer src="../../common/log.js"></script>
+  <script defer src="../../common/i18n.js"></script>
+  <script defer src="../../data/i18n/en.js"></script>
+  <script defer src="../../data/i18n/zh-hk.js"></script>
+  <script defer src="../../data/i18n/zh-cn.js"></script>
+  <script defer src="../../common/daily.js"></script>
+  <script defer src="../../common/storage.js"></script>
+  <script defer src="../../common/ui.js"></script>
+  <script defer src="../../common/share.js"></script>
+  <script defer src="../../common/ads.js"></script>
+  <script defer src="../../common/analytics.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>

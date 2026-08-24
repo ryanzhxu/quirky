@@ -56,7 +56,30 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("en", {
     plottwist: { name: "Plot Twist", hook: "A famous movie, told in emoji. Guess it in 6." },
     babel: { name: "Babel", hook: "One phrase, one mystery language. Name it in 6." },
     rewind: { name: "Rewind", hook: "3 real events, 1 mystery year. Pin it in 6." },
-    atlas: { name: "Atlas", hook: "Guess the country from its outline." }
+    atlas: { name: "Atlas", hook: "Guess the country from its outline." },
+    reflex: { name: "Reflex", hook: "Wait for green. Tap fast. Rank up." }
+  },
+  rx: {
+    tagline: "How fast are you, really?",
+    tapToStart: "Tap to start", idleSub: "5 rounds. Wait for green, then tap.",
+    wait: "Wait for green…", waitSub: "don't jump the gun 🚦",
+    go: "GO!", nice: "logged ✓",
+    tooSoon: "Too soon! 😅", tooSoonSub: "that round restarts",
+    round: "Round {r}/{n}",
+    newBest: "new best! 🏆",
+    bestTap: "Fastest tap: {n} ms", allTime: "All-time best avg: {n} ms",
+    share: "Share result 📤", card: "Make a share card 🖼️",
+    tierLightning: "Lightning", tierCheetah: "Cheetah", tierSharp: "Sharp",
+    tierHuman: "Certified Human", tierRelaxed: "Relaxed", tierSloth: "Sloth mode",
+    helpTitle: "How it works",
+    help1: "The box turns red — wait. When it turns green, tap as fast as you can.",
+    help2: "5 rounds are averaged. Tapping early just restarts that round.",
+    help3: "Space bar works on desktop.",
+    helpFoot: "Averages 250–350 ms are normal. Under 200 ms is elite.",
+    tipsTitle: "Reaction time — what's good?",
+    tip1: "Most people land between 250 and 350 ms. Under 200 ms is elite — F1 drivers train to react around 200 ms to lights.",
+    tip2: "Phones add touch latency, so compare scores on the same device, not across devices.",
+    tip3: "Tired? Your average shows it. Sleep is the best legal performance enhancer there is."
   },
   at: {
     instr: "Which country is this? Distance and bearing guide you.",

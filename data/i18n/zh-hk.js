@@ -57,7 +57,30 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-hk", {
     plottwist: { name: "戲名估估吓", hook: "一套名片用 emoji 講晒俾你聽，6 次機會估中佢。" },
     babel: { name: "估語言", hook: "一句真嘢，一種神秘語言，6 次機會估中佢。" },
     rewind: { name: "邊一年", hook: "三件真人真事，一個神秘年份，6 次機會鎖定佢。" },
-    atlas: { name: "估國家", hook: "淨係睇個輪廓，估吓係邊個國家。" }
+    atlas: { name: "估國家", hook: "淨係睇個輪廓，估吓係邊個國家。" },
+    reflex: { name: "反應力", hook: "等綠燈，快手㩒，睇吓你級數去到邊。" }
+  },
+  rx: {
+    tagline: "你反應究竟有幾快？",
+    tapToStart: "㩒一下開始", idleSub: "5 round。等轉綠色，即刻㩒。",
+    wait: "等綠燈……", waitSub: "咪偷步 🚦",
+    go: "㩒呀！", nice: "紀錄咗 ✓",
+    tooSoon: "太快喇！😅", tooSoonSub: "呢round重新嚟過",
+    round: "第 {r}/{n} round",
+    newBest: "新紀錄！🏆",
+    bestTap: "最快嗰下：{n} 毫秒", allTime: "歷史最佳平均：{n} 毫秒",
+    share: "分享成績 📤", card: "整張分享卡 🖼️",
+    tierLightning: "閃電俠", tierCheetah: "獵豹級", tierSharp: "醒目仔",
+    tierHuman: "正常人類", tierRelaxed: "慢活派", tierSloth: "樹懶mode",
+    helpTitle: "點樣玩",
+    help1: "個框轉紅色——等。一轉綠色，即刻㩒落去。",
+    help2: "計 5 round 嘅平均。偷步嗰round會重新嚟過，唔會罰你。",
+    help3: "用電腦嘅話，撳 space 掣都得。",
+    helpFoot: "平均 250 至 350 毫秒係正常。200 以下係精英級。",
+    tipsTitle: "反應時間幾多先算快？",
+    tip1: "大部分人喺 250 至 350 毫秒之間。200 以下係精英級——F1 車手練到對燈嘅反應大約 200 毫秒。",
+    tip2: "手機螢幕有觸控延遲，所以要鬥就喺同一部機鬥，唔好跨機比較。",
+    tip3: "攰嘅話個平均即刻現形。瞓覺係最合法嘅提升藥。"
   },
   at: {
     instr: "呢個係邊個國家？距離同方位會引路。",

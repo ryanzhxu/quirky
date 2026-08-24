@@ -57,7 +57,30 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-cn", {
     plottwist: { name: "看图猜电影", hook: "一部名片全用 emoji 讲给你听，6 次机会猜中它。" },
     babel: { name: "猜语言", hook: "一句真话，一种神秘语言，6 次机会猜中它。" },
     rewind: { name: "哪一年", hook: "三件真实大事，一个神秘年份，6 次机会锁定它。" },
-    atlas: { name: "猜国家", hook: "只看轮廓，猜猜是哪个国家。" }
+    atlas: { name: "猜国家", hook: "只看轮廓，猜猜是哪个国家。" },
+    reflex: { name: "反应力", hook: "等绿灯，快点按，看看你是什么段位。" }
+  },
+  rx: {
+    tagline: "你的反应到底有多快？",
+    tapToStart: "点一下开始", idleSub: "5 轮。等变绿，马上点。",
+    wait: "等绿灯……", waitSub: "别抢跑 🚦",
+    go: "点！", nice: "记录了 ✓",
+    tooSoon: "太快了！😅", tooSoonSub: "这轮重新来",
+    round: "第 {r}/{n} 轮",
+    newBest: "新纪录！🏆",
+    bestTap: "最快一下：{n} 毫秒", allTime: "历史最佳平均：{n} 毫秒",
+    share: "分享成绩 📤", card: "生成分享卡 🖼️",
+    tierLightning: "闪电侠", tierCheetah: "猎豹级", tierSharp: "机灵鬼",
+    tierHuman: "正常人类", tierRelaxed: "慢活派", tierSloth: "树懒模式",
+    helpTitle: "怎么玩",
+    help1: "方框变红——等。一变绿,马上点下去。",
+    help2: "取 5 轮的平均。抢跑那轮会重来,不扣分。",
+    help3: "电脑上按空格键也行。",
+    helpFoot: "平均 250 到 350 毫秒是正常水平。200 以下是精英级。",
+    tipsTitle: "反应时间多少算快？",
+    tip1: "大部分人在 250 到 350 毫秒之间。200 以下是精英级——F1 车手对灯的反应能练到 200 毫秒左右。",
+    tip2: "手机屏幕有触控延迟,所以要比就在同一台设备上比,别跨设备比较。",
+    tip3: "累了平均值立刻现形。睡觉是最合法的提升药。"
   },
   at: {
     instr: "这是哪个国家？距离和方位会指路。",
