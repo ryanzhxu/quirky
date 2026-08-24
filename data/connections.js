@@ -324,6 +324,216 @@
         { name: "五金店", words: ["螺丝", "钉子", "钳子", "扳手"] },
         { name: "厨房常备", words: ["米", "淀粉", "酱油", "蚝油"] }
       ] }
+    },
+
+    { // 16
+      en: { groups: [
+        { name: "Things you throw that come back… ideally", words: ["KITE", "DRONE", "FRISBEE", "BOOMERANG"] },
+        { name: "Insects", words: ["MOTH", "BEETLE", "CRICKET", "MANTIS"] },
+        { name: "___ market", words: ["FLEA", "STOCK", "BLACK", "NIGHT"] },
+        { name: "Found in a cave", words: ["BAT", "ECHO", "STALACTITE", "TORCH"] }
+      ] },
+      "zh-hk": { groups: [
+        { name: "識飛嘅玩具", words: ["紙鳶", "航拍機", "飛碟", "回力鏢"] },
+        { name: "昆蟲", words: ["飛蛾", "甲蟲", "草蜢仔", "螳螂"] },
+        { name: "「墟」同市集", words: ["天光墟", "女人街", "跳蚤市場", "年宵"] },
+        { name: "山窿入面有", words: ["蝙蝠", "回音", "鐘乳石", "電筒"] }
+      ] },
+      "zh-cn": { groups: [
+        { name: "会飞的玩具", words: ["风筝", "无人机", "飞盘", "回旋镖"] },
+        { name: "昆虫", words: ["飞蛾", "甲虫", "蟋蟀", "螳螂"] },
+        { name: "各种「市」", words: ["夜市", "早市", "跳蚤市场", "黑市"] },
+        { name: "山洞里有", words: ["蝙蝠", "回声", "钟乳石", "手电筒"] }
+      ] }
+    },
+
+    { // 17
+      en: { groups: [
+        { name: "Pizza toppings", words: ["HAM", "OLIVE", "MUSHROOM", "PINEAPPLE"] },
+        { name: "Shades of green", words: ["SAGE", "MINT", "EMERALD", "LIME"] },
+        { name: "Herbs", words: ["BASIL", "THYME", "ROSEMARY", "DILL"] },
+        { name: "Flower first names", words: ["DAISY", "IRIS", "HAZEL", "VIOLET"] }
+      ] },
+      "zh-hk": { groups: [
+        { name: "薄餅配料", words: ["火腿", "菠蘿", "蘑菇", "芝士"] },
+        { name: "綠色系", words: ["薄荷綠", "祖母綠", "青檸色", "軍綠"] },
+        { name: "香料", words: ["羅勒", "迷迭香", "百里香", "刁草"] },
+        { name: "似花名嘅名", words: ["小菊", "紫羅蘭", "茉莉", "杜鵑"] }
+      ] },
+      "zh-cn": { groups: [
+        { name: "披萨配料", words: ["火腿", "菠萝", "蘑菇", "芝士"] },
+        { name: "绿色系", words: ["薄荷绿", "祖母绿", "青柠色", "军绿"] },
+        { name: "香料", words: ["罗勒", "迷迭香", "百里香", "莳萝"] },
+        { name: "像花名的名字", words: ["小菊", "紫罗兰", "茉莉", "杜鹃"] }
+      ] }
+    },
+
+    { // 18
+      en: { groups: [
+        { name: "Beach bag", words: ["TOWEL", "UMBRELLA", "SUNSCREEN", "COOLER"] },
+        { name: "Browser parts", words: ["TAB", "BOOKMARK", "HISTORY", "COOKIE"] },
+        { name: "Sweet treats", words: ["BROWNIE", "FUDGE", "TART", "ECLAIR"] },
+        { name: "School subjects", words: ["MATH", "PHYSICS", "ART", "DRAMA"] }
+      ] },
+      "zh-hk": { groups: [
+        { name: "去沙灘帶", words: ["毛巾", "太陽傘", "防曬", "冰箱袋"] },
+        { name: "瀏覽器有", words: ["分頁", "書籤", "瀏覽紀錄", "Cookie"] },
+        { name: "甜品舖", words: ["布朗尼", "軟糖", "撻", "泡芙"] },
+        { name: "上堂科目", words: ["數學", "物理", "美術", "戲劇"] }
+      ] },
+      "zh-cn": { groups: [
+        { name: "去海边带", words: ["毛巾", "遮阳伞", "防晒霜", "保温袋"] },
+        { name: "浏览器里有", words: ["标签页", "书签", "浏览记录", "Cookie"] },
+        { name: "甜品店", words: ["布朗尼", "软糖", "挞", "泡芙"] },
+        { name: "上课科目", words: ["数学", "物理", "美术", "戏剧"] }
+      ] }
+    },
+
+    { // 19
+      en: { groups: [
+        { name: "Chess pieces", words: ["PAWN", "ROOK", "BISHOP", "KNIGHT"] },
+        { name: "Black birds", words: ["CROW", "RAVEN", "MAGPIE", "JAY"] },
+        { name: "Clergy", words: ["DEACON", "VICAR", "ABBOT", "CARDINAL"] },
+        { name: "Rappers, familiarly", words: ["DRAKE", "KANYE", "NICKI", "CARDI"] }
+      ] },
+      "zh-hk": { groups: [
+        { name: "中國象棋", words: ["車", "馬", "炮", "卒"] },
+        { name: "黑色雀鳥", words: ["烏鴉", "渡鴉", "喜鵲", "八哥"] },
+        { name: "廟宇人物", words: ["方丈", "住持", "沙彌", "居士"] },
+        { name: "香港歌手花名", words: ["歌神", "校長", "阿Lam", "四大天王"] }
+      ] },
+      "zh-cn": { groups: [
+        { name: "中国象棋", words: ["车", "马", "炮", "卒"] },
+        { name: "黑色的鸟", words: ["乌鸦", "渡鸦", "喜鹊", "八哥"] },
+        { name: "寺庙人物", words: ["方丈", "住持", "沙弥", "居士"] },
+        { name: "歌手外号", words: ["周董", "薛之谦", "凤凰传奇", "刀郎"] }
+      ] }
+    },
+
+    { // 20
+      en: { groups: [
+        { name: "Coffee orders", words: ["LATTE", "MOCHA", "AMERICANO", "CORTADO"] },
+        { name: "Shades of brown", words: ["TAN", "BEIGE", "CHESTNUT", "KHAKI"] },
+        { name: "Horse tack & parts", words: ["MANE", "HOOF", "SADDLE", "BRIDLE"] },
+        { name: "At a wedding", words: ["VEIL", "BOUQUET", "VOWS", "RING"] }
+      ] },
+      "zh-hk": { groups: [
+        { name: "咖啡舖落單", words: ["鮮奶咖啡", "摩卡", "齋啡", "特濃"] },
+        { name: "啡色系", words: ["泥黃", "米色", "栗子色", "卡其"] },
+        { name: "馬場相關", words: ["馬鬃", "馬蹄", "馬鞍", "騎師"] },
+        { name: "婚禮見到", words: ["頭紗", "花球", "誓詞", "戒指"] }
+      ] },
+      "zh-cn": { groups: [
+        { name: "咖啡店点单", words: ["拿铁", "摩卡", "美式", "浓缩"] },
+        { name: "棕色系", words: ["土黄", "米色", "栗色", "卡其"] },
+        { name: "赛马场相关", words: ["马鬃", "马蹄", "马鞍", "骑师"] },
+        { name: "婚礼上有", words: ["头纱", "手捧花", "誓词", "戒指"] }
+      ] }
+    },
+
+    { // 21
+      en: { groups: [
+        { name: "Animals with shells", words: ["TURTLE", "SNAIL", "COCONUT CRAB", "ARMADILLO"] },
+        { name: "Mexican menu", words: ["BURRITO", "QUESADILLA", "NACHOS", "TAMALE"] },
+        { name: "Renaissance artists", words: ["RAPHAEL", "DONATELLO", "MICHELANGELO", "LEONARDO"] },
+        { name: "___ butter", words: ["PEANUT", "COCOA", "SHEA", "APPLE"] }
+      ] },
+      "zh-hk": { groups: [
+        { name: "有殼嘅動物", words: ["烏龜", "蝸牛", "寄居蟹", "犰狳"] },
+        { name: "墨西哥菜", words: ["捲餅", "夾餅", "粟米片", "塔可"] },
+        { name: "文藝復興大師（兼忍者龜）", words: ["拉斐爾", "多納太羅", "米高安哲羅", "達文西"] },
+        { name: "「醬」料", words: ["花生醬", "朱古力醬", "沙茶醬", "XO醬"] }
+      ] },
+      "zh-cn": { groups: [
+        { name: "有壳的动物", words: ["乌龟", "蜗牛", "寄居蟹", "犰狳"] },
+        { name: "墨西哥菜", words: ["卷饼", "夹饼", "玉米片", "塔可"] },
+        { name: "文艺复兴大师（兼忍者神龟）", words: ["拉斐尔", "多纳太罗", "米开朗基罗", "达芬奇"] },
+        { name: "各种「酱」", words: ["花生酱", "巧克力酱", "沙茶酱", "老干妈"] }
+      ] }
+    },
+
+    { // 22
+      en: { groups: [
+        { name: "Dog breeds, shortened", words: ["BOXER", "HUSKY", "LAB", "CORGI"] },
+        { name: "Chemistry class", words: ["BEAKER", "FLASK", "PIPETTE", "BUNSEN"] },
+        { name: "Muppets", words: ["KERMIT", "PIGGY", "GONZO", "FOZZIE"] },
+        { name: "Slang for home", words: ["PAD", "CRIB", "DIGS", "DEN"] }
+      ] },
+      "zh-hk": { groups: [
+        { name: "狗品種", words: ["拳師狗", "哈士奇", "拉布拉多", "哥基"] },
+        { name: "化學堂", words: ["燒杯", "試管", "滴管", "本生燈"] },
+        { name: "芝麻街角色", words: ["Elmo", "曲奇怪獸", "大鳥", "Bert"] },
+        { name: "屋企嘅講法", words: ["竇", "老巢", "安樂窩", "蝸居"] }
+      ] },
+      "zh-cn": { groups: [
+        { name: "狗的品种", words: ["拳师犬", "哈士奇", "拉布拉多", "柯基"] },
+        { name: "化学课", words: ["烧杯", "试管", "滴管", "本生灯"] },
+        { name: "芝麻街角色", words: ["艾摩", "饼干怪兽", "大鸟", "伯特"] },
+        { name: "家的说法", words: ["窝", "老巢", "安乐窝", "蜗居"] }
+      ] }
+    },
+
+    { // 23
+      en: { groups: [
+        { name: "___ moon", words: ["HARVEST", "BLOOD", "NEW", "BLUE"] },
+        { name: "Cheeses", words: ["BRIE", "GOUDA", "FETA", "SWISS"] },
+        { name: "___ roll", words: ["DRUM", "BARREL", "EGG", "HONOR"] },
+        { name: "___ belt", words: ["BLACK", "SEAT", "TOOL", "CONVEYOR"] }
+      ] },
+      "zh-hk": { groups: [
+        { name: "「月」字組詞", words: ["蜜", "歲", "滿", "閏"] },
+        { name: "芝士", words: ["巴馬臣", "車打", "藍芝士", "水牛芝士"] },
+        { name: "「卷」狀食物", words: ["蛋卷", "春卷", "瑞士卷", "腸粉"] },
+        { name: "「帶」啲乜", words: ["安全帶", "皮帶", "輸送帶", "黑帶"] }
+      ] },
+      "zh-cn": { groups: [
+        { name: "「月」字组词", words: ["蜜", "岁", "满", "闰"] },
+        { name: "芝士", words: ["帕玛森", "切达", "蓝纹", "马苏里拉"] },
+        { name: "「卷」状食物", words: ["蛋卷", "春卷", "瑞士卷", "肠粉"] },
+        { name: "各种「带」", words: ["安全带", "皮带", "传送带", "黑带"] }
+      ] }
+    },
+
+    { // 24
+      en: { groups: [
+        { name: "Sushi menu", words: ["NIGIRI", "MAKI", "TEMAKI", "SASHIMI"] },
+        { name: "Japanese words English borrowed", words: ["KARAOKE", "TSUNAMI", "EMOJI", "FUTON"] },
+        { name: "Japanese martial arts", words: ["JUDO", "SUMO", "KARATE", "KENDO"] },
+        { name: "Rice dishes worldwide", words: ["RISOTTO", "PAELLA", "CONGEE", "BIRYANI"] }
+      ] },
+      "zh-hk": { groups: [
+        { name: "壽司店嘢食", words: ["握壽司", "卷物", "手卷", "刺身"] },
+        { name: "日文外來語", words: ["卡拉OK", "海嘯", "榻榻米", "便當"] },
+        { name: "日本武術", words: ["柔道", "相撲", "空手道", "劍道"] },
+        { name: "米飯料理", words: ["意大利飯", "西班牙炒飯", "粥", "印度香飯"] }
+      ] },
+      "zh-cn": { groups: [
+        { name: "寿司店菜单", words: ["握寿司", "卷物", "手卷", "刺身"] },
+        { name: "日语外来词", words: ["卡拉OK", "海啸", "榻榻米", "便当"] },
+        { name: "日本武术", words: ["柔道", "相扑", "空手道", "剑道"] },
+        { name: "米饭料理", words: ["意大利烩饭", "西班牙海鲜饭", "粥", "印度香饭"] }
+      ] }
+    },
+
+    { // 25
+      en: { groups: [
+        { name: "Board games", words: ["CHESS", "MONOPOLY", "SCRABBLE", "CLUE"] },
+        { name: "Detective's checklist", words: ["SUSPECT", "MOTIVE", "ALIBI", "WITNESS"] },
+        { name: "In the courtroom", words: ["JUDGE", "JURY", "VERDICT", "OBJECTION"] },
+        { name: "Cluedo weapons", words: ["ROPE", "WRENCH", "CANDLESTICK", "DAGGER"] }
+      ] },
+      "zh-hk": { groups: [
+        { name: "枱面遊戲", words: ["飛行棋", "大富翁", "康樂棋", "波子棋"] },
+        { name: "查案要素", words: ["疑犯", "動機", "不在場證明", "目擊者"] },
+        { name: "法庭入面", words: ["法官", "陪審團", "裁決", "反對"] },
+        { name: "武俠奇案兵器", words: ["繩", "燭台", "匕首", "摺凳"] }
+      ] },
+      "zh-cn": { groups: [
+        { name: "桌面游戏", words: ["飞行棋", "大富翁", "五子棋", "跳棋"] },
+        { name: "破案要素", words: ["嫌疑人", "动机", "不在场证明", "目击者"] },
+        { name: "法庭里面", words: ["法官", "陪审团", "裁决", "反对"] },
+        { name: "剧本杀道具", words: ["绳子", "烛台", "匕首", "扳手"] }
+      ] }
     }
 
   ];
