@@ -32,7 +32,7 @@ Attach **quirky.gg to the existing playorbit project** (do NOT create a new one)
 
 ---
 
-## ✅ GO-LIVE COMPLETE (2026-08-24): quirky.gg bought, DNS live, atomic deploy verified (5/5) — canonical swap + 301 middleware + counter reset. 13 apps live incl. 5 new overnight (Connections, Rankle, Plot Twist, Life in Weeks, Fair Split).
+## ✅ GO-LIVE COMPLETE (2026-08-24): quirky.gg bought, DNS live, atomic deploy verified (5/5) — canonical swap + 301 middleware + counter reset. 14 apps / 8 dailies live: originals + Connections, Rankle, Plot Twist, Life in Weeks, Fair Split, Babel; +2 Vibe Check quizzes; hub share-my-day. sw quirky-v40.
 
 ## ⏭️ PHASE B — after quirky.gg is bought + DNS live (APP session does this SOLO, no setup)
 1. **developer-7e (domain session):** DNS + attach `quirky.gg` to the playorbit project + redirect from pages.dev.
