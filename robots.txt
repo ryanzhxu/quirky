@@ -2,4 +2,4 @@ User-agent: *
 Disallow: /promo/
 Allow: /
 
-Sitemap: https://playorbit.pages.dev/sitemap.xml
+Sitemap: https://quirky.gg/sitemap.xml

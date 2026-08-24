@@ -10,7 +10,7 @@
 
     // Set after deploy. Used for canonical URLs and share links. No trailing slash.
     // Example: "https://quirky-games.netlify.app"
-    BASE_URL: "https://playorbit.pages.dev",
+    BASE_URL: "https://quirky.gg",
 
     // Paste your Google AdSense publisher ID here. Example: "ca-pub-1234567890123456".
     ADSENSE_PUBLISHER_ID: "",
