@@ -42,6 +42,7 @@
     { id: "greatcircle", name: "Great Circle",     dir: "apps/greatcircle/", emoji: "✈️", accent: "#38bdf8", daily: true,  hook: "Guess the mystery airport in 6 tries." },
     { id: "tickertape",  name: "Ticker Tape",      dir: "apps/tickertape/",  emoji: "📈", accent: "#34d399", daily: true,  hook: "Guess the company from its chart." },
     { id: "skyline",     name: "Skyline",          dir: "apps/skyline/",     emoji: "🌆", accent: "#fb923c", daily: true,  hook: "Guess the city from its silhouette." },
-    { id: "fire",        name: "FIRE Lab",         dir: "apps/fire/",        emoji: "🔥", accent: "#2dd4bf", daily: false, hook: "When can you retire? Compound it out." }
+    { id: "fire",        name: "FIRE Lab",         dir: "apps/fire/",        emoji: "🔥", accent: "#2dd4bf", daily: false, hook: "When can you retire? Compound it out." },
+    { id: "connections", name: "Connections",      dir: "apps/connections/", emoji: "🧩", accent: "#818cf8", daily: true,  hook: "16 words hide 4 secret groups. Find them." }
   ];
 })();

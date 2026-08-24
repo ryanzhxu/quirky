@@ -36,7 +36,30 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("en", {
     greatcircle: { name: "Great Circle", hook: "Guess the mystery airport in 6 tries." },
     tickertape: { name: "Ticker Tape", hook: "Guess the company from its chart." },
     skyline: { name: "Skyline", hook: "Guess the city from its silhouette." },
-    fire: { name: "FIRE Lab", hook: "When can you retire? Compound it out." }
+    fire: { name: "FIRE Lab", hook: "When can you retire? Compound it out." },
+    connections: { name: "Connections", hook: "16 words hide 4 secret groups. Find them." }
+  },
+  cx: {
+    instr: "Find the four hidden groups of four. Four mistakes allowed.",
+    mistakes: "Lives:", submit: "Submit", shuffle: "Shuffle", deselect: "Deselect",
+    oneAway: "One away! 👀", nope: "Not a group — try again", already: "Already guessed that",
+    won: "Solved it — {n} mistake(s)!", perfect: "Flawless. All four, zero mistakes! 🏆",
+    lost: "Out of lives — here's how it fits together",
+    share: "Share result 📤",
+    nextIn: "New puzzle at midnight (your time) 🧩",
+    puzzleNo: "Puzzle #{n}",
+    helpTitle: "How to play",
+    help1: "The 16 words hide four secret groups of four.",
+    help2: "Tap four words, then Submit. Solve all four groups before four mistakes.",
+    help3: "Groups run easy → tricky: 🟨 🟩 🟦 🟪.",
+    help4: "“One away!” means exactly three of your picks belong together.",
+    helpFoot: "Same board for everyone each day — and each language gets its own board.",
+    tipsTitle: "How to play Connections — tips",
+    tip1: "Scan all 16 words before touching anything — the trap words look like they belong to two groups.",
+    tip2: "Start with the group you are most sure of. Yellow is usually the friendliest; purple loves wordplay.",
+    tip3: "“One away!” means exactly three of your four picks share a group — swap one word, not all four.",
+    tip4: "If a word seems too obvious, ask what else it could mean. That is usually the trick.",
+    statsTitle: "Your stats", played: "Played", winRate: "Win rate", streak: "Streak", best: "Best"
   },
   gc: {
     instr: "Guess the mystery airport. Distance, bearing and heat guide you.",

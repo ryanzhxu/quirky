@@ -37,7 +37,30 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-hk", {
     greatcircle: { name: "大圓航線", hook: "得六次機會，估中神秘機場。" },
     tickertape: { name: "圖表估股", hook: "睇走勢圖，估間公司。" },
     skyline: { name: "都市天際線", hook: "睇城市天際線剪影，估出邊個城市。" },
-    fire: { name: "FIRE 實驗室", hook: "幾時可以唔使打工？用複利幫你計出嚟。" }
+    fire: { name: "FIRE 實驗室", hook: "幾時可以唔使打工？用複利幫你計出嚟。" },
+    connections: { name: "連連睇", hook: "16 個詞收埋 4 組秘密關聯，睇你搵唔搵到。" }
+  },
+  cx: {
+    instr: "16 個詞收埋 4 組四個一組嘅秘密關聯，錯 4 次就完。",
+    mistakes: "命：", submit: "確定", shuffle: "洗牌", deselect: "取消揀選",
+    oneAway: "差一個咋！👀", nope: "唔係一組喎，再諗吓", already: "呢組啱啱估過喇",
+    won: "破解咗——錯咗 {n} 次！", perfect: "勁！四組全中，零失誤！🏆",
+    lost: "冇命喇——答案係咁樣拼埋一齊",
+    share: "分享戰績 📤",
+    nextIn: "聽日午夜有新一局 🧩",
+    puzzleNo: "第 {n} 期",
+    helpTitle: "點樣玩",
+    help1: "16 個詞入面收埋咗四組、每組四個嘅秘密關聯。",
+    help2: "㩒四個詞再撳「確定」。錯滿四次之前搵晒四組就贏。",
+    help3: "難度由淺入深：🟨 🟩 🟦 🟪。",
+    help4: "「差一個咋！」即係你揀嗰四個有三個係同一組。",
+    helpFoot: "全世界同一日玩同一版——每種語言仲有自己獨立嘅一版。",
+    tipsTitle: "連連睇貼士",
+    tip1: "郁手之前先掃勻 16 個詞——啲陷阱詞睇落好似兩組都啱。",
+    tip2: "由最有把握嗰組開始。黃色通常最易，紫色最鍾意玩食字。",
+    tip3: "見到「差一個咋！」即係四個有三個啱——換一個就得，唔使全部換。",
+    tip4: "如果一個詞「明顯」到你唔信，諗吓佢仲有咩意思——通常詐你嗰下就係咁。",
+    statsTitle: "你嘅統計", played: "玩過", winRate: "勝率", streak: "連勝", best: "最佳"
   },
   gc: {
     instr: "估中神秘機場——距離、方位同冷熱提示幫你搵到佢。",

@@ -7,7 +7,8 @@
     { id: "cosmic", name: "Cosmic", href: "apps/cosmic/index.html", emoji: "🌙" },
     { id: "greatcircle", name: "Great Circle", href: "apps/greatcircle/index.html", emoji: "✈️" },
     { id: "tickertape", name: "Ticker Tape", href: "apps/tickertape/index.html", emoji: "📈" },
-    { id: "skyline", name: "Skyline", href: "apps/skyline/index.html", emoji: "🌆" }
+    { id: "skyline", name: "Skyline", href: "apps/skyline/index.html", emoji: "🌆" },
+    { id: "connections", name: "Connections", href: "apps/connections/index.html", emoji: "🧩" }
   ];
 
   var s = Quirky.storage.computeStreak();

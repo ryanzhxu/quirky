@@ -1,0 +1,49 @@
+/* Quirky Connections — board styles. */
+
+.game-head { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-3); }
+.head-btns { display: flex; gap: 6px; }
+
+#solved-zone { display: grid; gap: 8px; margin-bottom: 8px; }
+.cx-banner {
+  border-radius: var(--radius-sm);
+  padding: 12px 14px; text-align: center;
+  background: color-mix(in srgb, var(--gcol) 26%, var(--bg-elev));
+  border: 1px solid color-mix(in srgb, var(--gcol) 55%, transparent);
+  animation: floatUp 300ms var(--ease) both;
+}
+.cx-banner-name { font-weight: 800; letter-spacing: 0.02em; }
+.cx-banner-words { color: var(--text-dim); font-size: 0.85rem; margin-top: 2px; }
+
+#tile-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;
+  margin-bottom: var(--space-3);
+}
+.cx-tile {
+  appearance: none; -webkit-appearance: none;
+  background: var(--bg-elev); color: var(--text);
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+  min-height: 62px; padding: 6px 4px;
+  font-weight: 700; font-size: clamp(0.68rem, 2.9vw, 0.95rem);
+  line-height: 1.15; word-break: break-word;
+  cursor: pointer;
+  transition: transform 120ms var(--ease), background 120ms var(--ease), border-color 120ms var(--ease);
+}
+.cx-tile:hover { border-color: color-mix(in srgb, var(--accent) 55%, transparent); }
+.cx-tile:active { transform: scale(0.96); }
+.cx-tile.sel {
+  background: color-mix(in srgb, var(--accent) 30%, var(--bg-elev));
+  border-color: var(--accent);
+  transform: scale(0.97);
+}
+
+.cx-controls { display: flex; gap: 8px; align-items: center; justify-content: center; flex-wrap: wrap; }
+.cx-mistakes { display: flex; gap: 6px; align-items: center; margin-right: 6px; }
+.cx-dot {
+  width: 12px; height: 12px; border-radius: 50%;
+  background: var(--border);
+  transition: background 200ms var(--ease);
+}
+.cx-dot.on { background: var(--accent); }
+
+.endgame { margin-top: var(--space-4); }
+.end-emoji { font-size: 3rem; }

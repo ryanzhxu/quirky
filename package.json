@@ -3,6 +3,6 @@
   "private": true,
   "description": "Quirky — daily games hub (no build step). package.json exists only for `npm test`.",
   "scripts": {
-    "test": "node test/i18n.test.js"
+    "test": "node test/i18n.test.js && node test/data.test.js && node test/smoke.test.js"
   }
 }

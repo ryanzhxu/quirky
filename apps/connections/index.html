@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Quirky Connections — find the four groups of four | Quirky</title>
+  <meta name="description" content="Quirky Connections: a free daily word puzzle. 16 words hide four secret groups of four — find them all in 4 mistakes or fewer. New puzzle every day, playable in English, Cantonese and Simplified Chinese.">
+  <link rel="canonical" href="https://playorbit.pages.dev/apps/connections/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Quirky Connections — find the four groups">
+  <meta property="og:description" content="16 words. 4 hidden groups. 4 mistakes allowed. A new puzzle every day.">
+  <meta property="og:image" content="og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Quirky Connections — the daily grouping game">
+  <meta name="twitter:image" content="og.png">
+  <meta name="theme-color" content="#0b0d14">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../common/theme.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Quirky Connections",
+    "url": "https://playorbit.pages.dev/apps/connections/",
+    "applicationCategory": "GameApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "A free daily word puzzle: 16 words hide four secret groups of four. Find them all with at most 4 mistakes."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "How do you play Quirky Connections?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Tap four words that share a hidden connection, then press Submit. Solve all four groups before making four mistakes. The groups range from easy (yellow) to tricky (purple)." } },
+      { "@type": "Question", "name": "When does a new Connections puzzle come out?",
+        "acceptedAnswer": { "@type": "Answer", "text": "A new puzzle appears every day at midnight in your local time zone. Everyone gets the same puzzle on the same day." } },
+      { "@type": "Question", "name": "Is Quirky Connections free?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes — completely free, no account needed, and playable in English, Hong Kong Cantonese and Simplified Chinese with unique puzzles per language." } }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <div class="game-head">
+      <div>
+        <h1 style="margin-bottom:2px">🧩 <span data-i18n="apps.connections.name">Connections</span></h1>
+        <p class="faint" id="puzzle-no" style="margin:0"></p>
+      </div>
+      <div class="head-btns">
+        <button class="btn btn-ghost icon-btn" id="btn-help" aria-label="How to play">❓</button>
+        <button class="btn btn-ghost icon-btn" id="btn-stats" aria-label="Statistics">📊</button>
+      </div>
+    </div>
+
+    <p class="dim" data-i18n="cx.instr">Find the four hidden groups of four. Four mistakes allowed.</p>
+
+    <div id="solved-zone" aria-live="polite"></div>
+    <div id="tile-grid" role="group" aria-label="Word tiles"></div>
+
+    <div class="cx-controls">
+      <span class="cx-mistakes" aria-label="Mistakes remaining"><span data-i18n="cx.mistakes" class="faint">Lives:</span>&nbsp;<span id="mistake-dots"></span></span>
+      <button class="btn btn-ghost" id="btn-shuffle" data-i18n="cx.shuffle">Shuffle</button>
+      <button class="btn btn-ghost" id="btn-deselect" data-i18n="cx.deselect">Deselect</button>
+      <button class="btn btn-primary" id="btn-submit" data-i18n="cx.submit" disabled>Submit</button>
+    </div>
+
+    <div id="endgame" class="card endgame hidden">
+      <div class="center">
+        <div class="end-emoji" id="end-emoji">🎉</div>
+        <h2 id="end-title"></h2>
+      </div>
+      <button class="btn btn-primary btn-block" id="btn-share" data-i18n="cx.share">Share result 📤</button>
+      <p class="faint center" id="next-in" style="margin-top:10px"></p>
+    </div>
+
+    <section class="card" style="margin-top:var(--space-4)">
+      <h2 data-i18n="cx.tipsTitle" style="font-size:1.05rem">How to play Connections — tips</h2>
+      <ul class="dim" style="margin:8px 0 0; padding-left:1.2em">
+        <li data-i18n="cx.tip1">Scan all 16 words before touching anything — the trap words look like they belong to two groups.</li>
+        <li data-i18n="cx.tip2">Start with the group you are most sure of. Yellow is usually the friendliest; purple loves wordplay.</li>
+        <li data-i18n="cx.tip3">"One away!" means exactly three of your four picks share a group — swap one word, not all four.</li>
+        <li data-i18n="cx.tip4">If a word seems too obvious, ask what else it could mean. That is usually the trick.</li>
+      </ul>
+    </section>
+
+    <div class="ad-slot" aria-label="Advertisement"></div>
+  </main>
+  <footer id="site-footer"></footer>
+
+  <script defer src="../../common/config.js"></script>
+  <script defer src="../../common/log.js"></script>
+  <script defer src="../../common/i18n.js"></script>
+  <script defer src="../../data/i18n/en.js"></script>
+  <script defer src="../../data/i18n/zh-hk.js"></script>
+  <script defer src="../../data/i18n/zh-cn.js"></script>
+  <script defer src="../../common/daily.js"></script>
+  <script defer src="../../common/storage.js"></script>
+  <script defer src="../../common/ui.js"></script>
+  <script defer src="../../common/share.js"></script>
+  <script defer src="../../common/ads.js"></script>
+  <script defer src="../../common/analytics.js"></script>
+  <script defer src="../../data/connections.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>
