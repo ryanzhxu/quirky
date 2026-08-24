@@ -28,6 +28,17 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-cn", {
   },
   streak: { unit: " 天连续", best: "最佳：", shareDay: "分享今日战绩 📤" },
   pwa: { title: "安装 Quirky", body: "把每日谜题放上主屏幕，一点就玩。", install: "安装", later: "以后再说" },
+  badge: {
+    title: "徽章",
+    firstWin: "开张", firstWinHint: "赢下任意一局每日游戏",
+    streak7: "连烧七天", streak7Hint: "连续玩满 7 天",
+    streak30: "火力全月", streak30Hint: "连续玩满 30 天",
+    streak100: "百日长明灯", streak100Hint: "连续玩满 100 天",
+    fullHouse: "全套制霸", fullHouseHint: "一天内完成所有每日游戏",
+    allGames: "十项全能", allGamesHint: "每款每日游戏都玩过至少一次",
+    fifty: "常客", fiftyHint: "累计完成 50 个每日谜题",
+    firstTry: "一击即中", firstTryHint: "任意每日游戏一次猜中"
+  },
   tag: { daily: "每日" },
   dir: { N:"北", NE:"东北", E:"东", SE:"东南", S:"南", SW:"西南", W:"西", NW:"西北", toward:"朝{d}方向", correct:"正确" },
   apps: {

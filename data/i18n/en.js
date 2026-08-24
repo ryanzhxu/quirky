@@ -27,6 +27,17 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("en", {
   },
   streak: { unit: "-day streak", best: "Best:", shareDay: "Share my day 📤" },
   pwa: { title: "Install Quirky", body: "Your daily puzzles, one tap from the home screen.", install: "Install", later: "Later" },
+  badge: {
+    title: "Badges",
+    firstWin: "First Win", firstWinHint: "Win any daily game",
+    streak7: "One-Week Flame", streak7Hint: "A 7-day streak",
+    streak30: "Monthly Inferno", streak30Hint: "A 30-day streak",
+    streak100: "Eternal Flame", streak100Hint: "A 100-day streak",
+    fullHouse: "Full House", fullHouseHint: "Every daily game in one day",
+    allGames: "Tried Them All", allGamesHint: "Complete each daily game at least once",
+    fifty: "Regular", fiftyHint: "50 dailies completed in total",
+    firstTry: "Hole in One", firstTryHint: "Solve any daily on the first guess"
+  },
   tag: { daily: "DAILY" },
   dir: { N:"north", NE:"northeast", E:"east", SE:"southeast", S:"south", SW:"southwest", W:"west", NW:"northwest", toward:"toward the {d}", correct:"correct" },
   apps: {

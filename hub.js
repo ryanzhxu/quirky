@@ -69,6 +69,62 @@
   }
   renderShareBtn();
 
+  // ---- Badge case -----------------------------------------------------------
+  // Purely DERIVED from existing storage (dailyLog + per-game stats): no new
+  // state is written, so badges appear retroactively and cannot corrupt saves.
+  function badgeState() {
+    var log = Quirky.storage.getDailyLog();
+    var days = Object.keys(log);
+    var totalDone = 0, maxInDay = 0, playedIds = {};
+    days.forEach(function (d) {
+      totalDone += log[d].length;
+      if (log[d].length > maxInDay) maxInDay = log[d].length;
+      log[d].forEach(function (id) { playedIds[id] = 1; });
+    });
+    var anyWin = false, anyFirstTry = false;
+    DAILY.forEach(function (d) {
+      var st = Quirky.storage.get("stats:" + d.id, null);
+      if (st && st.wins > 0) anyWin = true;
+      if (st && st.dist && st.dist[0] > 0) anyFirstTry = true;
+    });
+    var best = Quirky.storage.computeStreak().best;
+    return [
+      { id: "firstWin", emoji: "🎯", on: anyWin },
+      { id: "streak7", emoji: "🔥", on: best >= 7 },
+      { id: "streak30", emoji: "🌋", on: best >= 30 },
+      { id: "streak100", emoji: "💯", on: best >= 100 },
+      { id: "fullHouse", emoji: "🌈", on: maxInDay >= DAILY.length },
+      { id: "allGames", emoji: "🧠", on: DAILY.every(function (d) { return playedIds[d.id]; }) },
+      { id: "fifty", emoji: "📚", on: totalDone >= 50 },
+      { id: "firstTry", emoji: "⚡", on: anyFirstTry }
+    ];
+  }
+
+  function renderBadges() {
+    var zone = document.getElementById("badge-zone");
+    if (!zone) return;
+    var badges = badgeState();
+    var earned = badges.filter(function (b) { return b.on; }).length;
+    zone.innerHTML = "";
+    zone.appendChild(Quirky.ui.el("div", { class: "row", style: "display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px" }, [
+      Quirky.ui.el("strong", {}, ["🏅 ", Quirky.ui.el("span", { "data-i18n": "badge.title", text: t("badge.title", "Badges") })]),
+      Quirky.ui.el("span", { class: "faint", text: earned + "/" + badges.length })
+    ]));
+    var grid = Quirky.ui.el("div", { class: "badge-grid" });
+    badges.forEach(function (b) {
+      grid.appendChild(Quirky.ui.el("span", {
+        class: "badge-chip" + (b.on ? " on" : ""),
+        title: t("badge." + b.id + "Hint", ""),
+        "aria-label": t("badge." + b.id, b.id) + (b.on ? "" : " (locked)")
+      }, [
+        Quirky.ui.el("span", { class: "be", text: b.emoji }),
+        Quirky.ui.el("span", { class: "bn", "data-i18n": "badge." + b.id, text: t("badge." + b.id, b.id) })
+      ]));
+    });
+    zone.appendChild(grid);
+  }
+  renderBadges();
+
   // ---- PWA install prompt ---------------------------------------------------
   // Only appears when the browser says the site is installable; dismissal is
   // remembered for 14 days. (iOS has no beforeinstallprompt — nothing shows.)
@@ -115,5 +171,5 @@
     renderInstallCard();
   });
 
-  document.addEventListener("quirky:languagechange", function () { renderPills(); renderShareBtn(); });
+  document.addEventListener("quirky:languagechange", function () { renderPills(); renderShareBtn(); renderBadges(); });
 })();
