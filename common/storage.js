@@ -28,7 +28,7 @@
   // A day counts toward the streak when the player completes at least one
   // daily game that day. Log shape: { "2026-08-20": ["greatcircle", "cosmic"] }
 
-  var DAILY_APPS = ["cosmic", "greatcircle", "tickertape", "skyline", "connections", "rankle", "plottwist", "babel"];
+  var DAILY_APPS = ["cosmic", "greatcircle", "tickertape", "skyline", "connections", "rankle", "plottwist", "babel", "rewind"];
 
   function getDailyLog() { return get("dailyLog", {}); }
 

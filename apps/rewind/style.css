@@ -1,0 +1,48 @@
+/* Rewind — guess-the-year styles. */
+
+.game-head { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-3); }
+.head-btns { display: flex; gap: 6px; }
+
+#events { display: grid; gap: 8px; margin: var(--space-3) 0; }
+.rw-event {
+  display: flex; gap: 12px; align-items: flex-start;
+  padding: 14px 16px; font-weight: 600; line-height: 1.5;
+}
+.rw-ev-no {
+  flex: none; width: 26px; height: 26px;
+  display: grid; place-items: center;
+  border-radius: 50%; font-size: 0.8rem; font-weight: 800;
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  color: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+}
+
+#range {
+  text-align: center; font-weight: 700; color: var(--accent);
+  margin-bottom: var(--space-2); font-variant-numeric: tabular-nums;
+}
+
+.rw-input-row { display: flex; gap: 8px; }
+.rw-input-row .field { flex: 1; font-variant-numeric: tabular-nums; }
+
+.guess-list { display: grid; gap: 8px; margin-top: var(--space-3); }
+.guess-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center; gap: 12px;
+  background: var(--bg-elev); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 11px 14px;
+  animation: floatUp 300ms var(--ease) both;
+}
+.guess-row.win { border-color: var(--good); background: color-mix(in srgb, var(--good) 12%, var(--bg-elev)); }
+.guess-row .who { font-weight: 800; font-variant-numeric: tabular-nums; font-size: 1.05rem; }
+.rw-heat { font-weight: 600; color: var(--text-dim); }
+.guess-row .dir { font-weight: 700; white-space: nowrap; }
+
+.gc-empty {
+  border: 1px dashed var(--border); border-radius: var(--radius-sm);
+  padding: 10px 14px; color: var(--text-faint); font-size: 0.85rem; text-align: center;
+}
+
+.endgame { margin-top: var(--space-4); }
+.end-emoji { font-size: 3rem; }

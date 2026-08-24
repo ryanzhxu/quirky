@@ -108,6 +108,24 @@ for (const map of ["families", "scripts", "regions", "meanings"]) {
 }
 if (failures === beforeLg) ok(`${langs.length} languages: 3-locale names, valid family/script/region keys, 2 phrases each`);
 
+// ---- rewind ----
+console.log("\n[rewind] year integrity");
+load("data/rewind.js");
+const beforeRw = failures;
+const years = Quirky.data.rewind || [];
+if (years.length < 30) fail(`rewind: expected ≥30 years, has ${years.length}`);
+const seenY = new Set();
+years.forEach((it) => {
+  if (!(it.y >= 1900 && it.y <= 2025)) fail(`rewind: year ${it.y} out of the 1900–2025 guess range`);
+  if (seenY.has(it.y)) fail(`rewind: duplicate year ${it.y}`);
+  seenY.add(it.y);
+  if (!Array.isArray(it.e) || it.e.length !== 3) fail(`rewind ${it.y}: needs exactly 3 events`);
+  (it.e || []).forEach((ev, i) => {
+    for (const loc of LOCALES) if (!ev[loc]) fail(`rewind ${it.y} event ${i + 1}: missing locale ${loc}`);
+  });
+});
+if (failures === beforeRw) ok(`${years.length} years: unique, in range, 3 events × 3 locales each`);
+
 // ---- summary ----
 console.log("\n" + (failures ? `FAILED — ${failures} issue(s)` : "PASSED — all dataset checks green"));
 process.exit(failures ? 1 : 0);

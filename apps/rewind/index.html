@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Rewind — guess the year daily | Quirky</title>
+  <meta name="description" content="Rewind: the free daily history game. Three real events, one mystery year — pin it down in 6 guesses with hotter/colder hints. From the Wright brothers to Barbenheimer.">
+  <link rel="canonical" href="https://quirky.gg/apps/rewind/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Rewind — guess the year">
+  <meta property="og:description" content="3 real events. 1 mystery year. 6 guesses. New year every day.">
+  <meta property="og:image" content="og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Rewind — the daily guess-the-year game">
+  <meta name="twitter:image" content="og.png">
+  <meta name="theme-color" content="#0b0d14">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../common/theme.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Rewind",
+    "url": "https://quirky.gg/apps/rewind/",
+    "applicationCategory": "GameApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "A free daily history game: three real events from one mystery year. Guess the year in 6 tries with hotter/colder hints."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "How do you play Rewind?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Read three real events that happened in the same year, then guess the year. Each guess tells you hotter or colder and whether the answer is earlier or later, and the possible range narrows as you go. Six guesses." } },
+      { "@type": "Question", "name": "What years can appear in Rewind?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Years from 1900 to the present, each with three famous, verifiable events mixing world history, science and pop culture." } },
+      { "@type": "Question", "name": "When does a new Rewind come out?",
+        "acceptedAnswer": { "@type": "Answer", "text": "At midnight in your local time zone, every day. Free, no account needed." } }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <div class="game-head">
+      <div>
+        <h1 style="margin-bottom:2px">🕰️ <span data-i18n="apps.rewind.name">Rewind</span></h1>
+        <p class="faint" id="puzzle-no" style="margin:0"></p>
+      </div>
+      <div class="head-btns">
+        <button class="btn btn-ghost icon-btn" id="btn-help" aria-label="How to play">❓</button>
+        <button class="btn btn-ghost icon-btn" id="btn-stats" aria-label="Statistics">📊</button>
+      </div>
+    </div>
+
+    <p class="dim"><span data-i18n="rw.instr">Three things happened in one mystery year. Which year?</span> <strong id="guesses-left">6</strong> <span data-i18n="rw.guesses">guesses.</span></p>
+
+    <div id="events" aria-live="polite"></div>
+    <p id="range" class="hidden" aria-live="polite"></p>
+
+    <div class="rw-input-row">
+      <label class="visually-hidden" for="year-input" data-i18n="rw.inputLabel">Type a year</label>
+      <input class="field" id="year-input" type="number" inputmode="numeric" min="1900" max="2025" placeholder="Year… (1900–2025)" data-i18n-attr="placeholder:rw.ph">
+      <button class="btn btn-primary" id="btn-guess" data-i18n="rw.guessBtn">Guess</button>
+    </div>
+
+    <div id="guess-list" class="guess-list" aria-live="polite"></div>
+
+    <div id="endgame" class="card endgame hidden">
+      <div class="center">
+        <div class="end-emoji" id="end-emoji">🕰️</div>
+        <h2 id="end-title"></h2>
+      </div>
+      <button class="btn btn-primary btn-block" id="btn-share" data-i18n="rw.share">Share result 📤</button>
+      <p class="faint center" id="next-in" style="margin-top:10px"></p>
+    </div>
+
+    <section class="card" style="margin-top:var(--space-4)">
+      <h2 data-i18n="rw.tipsTitle" style="font-size:1.05rem">How to play Rewind — tips</h2>
+      <ul class="dim" style="margin:8px 0 0; padding-left:1.2em">
+        <li data-i18n="rw.tip1">Date the technology first: smartphones mean after 2007, the web after 1991, television after 1936.</li>
+        <li data-i18n="rw.tip2">Binary-search with your guesses — each ▲▼ arrow cuts the remaining range, and the range line does the math for you.</li>
+        <li data-i18n="rw.tip3">Olympics happen in even years and jump out fast — use them to lock the decade.</li>
+      </ul>
+    </section>
+
+    <div class="ad-slot" aria-label="Advertisement"></div>
+  </main>
+  <footer id="site-footer"></footer>
+
+  <script defer src="../../common/config.js"></script>
+  <script defer src="../../common/log.js"></script>
+  <script defer src="../../common/i18n.js"></script>
+  <script defer src="../../data/i18n/en.js"></script>
+  <script defer src="../../data/i18n/zh-hk.js"></script>
+  <script defer src="../../data/i18n/zh-cn.js"></script>
+  <script defer src="../../common/daily.js"></script>
+  <script defer src="../../common/storage.js"></script>
+  <script defer src="../../common/ui.js"></script>
+  <script defer src="../../common/share.js"></script>
+  <script defer src="../../common/ads.js"></script>
+  <script defer src="../../common/analytics.js"></script>
+  <script defer src="../../data/rewind.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>

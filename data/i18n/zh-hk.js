@@ -43,7 +43,32 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-hk", {
     connections: { name: "連連睇", hook: "16 個詞收埋 4 組秘密關聯，睇你搵唔搵到。" },
     rankle: { name: "高定低", hook: "邊個大啲？10 round 真實數據任你估。" },
     plottwist: { name: "戲名估估吓", hook: "一套名片用 emoji 講晒俾你聽，6 次機會估中佢。" },
-    babel: { name: "估語言", hook: "一句真嘢，一種神秘語言，6 次機會估中佢。" }
+    babel: { name: "估語言", hook: "一句真嘢，一種神秘語言，6 次機會估中佢。" },
+    rewind: { name: "邊一年", hook: "三件真人真事，一個神秘年份，6 次機會鎖定佢。" }
+  },
+  rw: {
+    instr: "三件事發生喺同一個神秘年份。係邊一年？",
+    guesses: "次機會。", ph: "年份……（1900–2025）",
+    inputLabel: "輸入年份", guessBtn: "估", guess: "估",
+    share: "分享戰績 📤",
+    badYear: "請輸入 {a} 至 {b} 之間嘅年份", already: "呢個年份啱啱估過喇",
+    later: "再遲啲", earlier: "再早啲",
+    scorching: "貼到極", hot: "好貼", warm: "有啲暖", cool: "凍凍哋", cold: "凍過水",
+    range: "答案喺 {a} 同 {b} 之間",
+    won: "{n} 次就鎖定！🕰️", wasIt: "答案係 {y}——歷史真係唔易讀",
+    nextIn: "聽日午夜有新年份 🕰️",
+    puzzleNo: "第 {n} 期",
+    helpTitle: "點樣玩",
+    help1: "三件真實事件，同一個神秘年份。6 次機會估中佢。",
+    help2: "每次估完會話你知有幾貼：🔥 差 2 年內、🟧 5 年內、🟨 10 年內、🟦 25 年內。",
+    help3: "▲ 即係答案比你估嘅遲，▼ 即係更早。",
+    help4: "個範圍提示會幫你計住仲有邊啲年份可能。",
+    helpFoot: "年份由 1900 到 2025。全世界同一日玩同一年。",
+    tipsTitle: "邊一年貼士",
+    tip1: "先用科技斷代：有智能電話即係 2007 之後，有互聯網即係 1991 之後，有電視即係 1936 之後。",
+    tip2: "用二分法咁估——每個 ▲▼ 箭嘴都會斬窄範圍，條範圍提示仲會幫你計埋數。",
+    tip3: "奧運係雙數年舉行，一眼認得出——用嚟鎖定年代一流。",
+    statsTitle: "你嘅統計", played: "玩過", winRate: "勝率", streak: "連勝", best: "最佳"
   },
   bb: {
     instr: "一句真實嘅句子，一種神秘語言。估吓係邊種？",

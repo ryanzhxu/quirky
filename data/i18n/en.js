@@ -42,7 +42,32 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("en", {
     connections: { name: "Connections", hook: "16 words hide 4 secret groups. Find them." },
     rankle: { name: "Rankle", hook: "Higher or lower? 10 rounds of real stats." },
     plottwist: { name: "Plot Twist", hook: "A famous movie, told in emoji. Guess it in 6." },
-    babel: { name: "Babel", hook: "One phrase, one mystery language. Name it in 6." }
+    babel: { name: "Babel", hook: "One phrase, one mystery language. Name it in 6." },
+    rewind: { name: "Rewind", hook: "3 real events, 1 mystery year. Pin it in 6." }
+  },
+  rw: {
+    instr: "Three things happened in one mystery year. Which year?",
+    guesses: "guesses.", ph: "Year… (1900–2025)",
+    inputLabel: "Type a year", guessBtn: "Guess", guess: "Guess",
+    share: "Share result 📤",
+    badYear: "Enter a year between {a} and {b}", already: "You tried that year already",
+    later: "later", earlier: "earlier",
+    scorching: "scorching", hot: "hot", warm: "warm", cool: "cool", cold: "cold",
+    range: "It's between {a} and {b}",
+    won: "Nailed it in {n}! 🕰️", wasIt: "It was {y} — history is hard",
+    nextIn: "New year at midnight (your time) 🕰️",
+    puzzleNo: "Rewind #{n}",
+    helpTitle: "How to play",
+    help1: "Three real events from one mystery year. Guess the year in 6.",
+    help2: "Each guess shows hotter/colder: 🔥 within 2, 🟧 within 5, 🟨 within 10, 🟦 within 25.",
+    help3: "▲ means the answer is later than your guess, ▼ earlier.",
+    help4: "The range line keeps track of what's still possible.",
+    helpFoot: "Years run 1900–2025. Same year for everyone each day.",
+    tipsTitle: "How to play Rewind — tips",
+    tip1: "Date the technology first: smartphones mean after 2007, the web after 1991, television after 1936.",
+    tip2: "Binary-search with your guesses — each ▲▼ arrow cuts the remaining range, and the range line does the math for you.",
+    tip3: "Olympics happen in even years and jump out fast — use them to lock the decade.",
+    statsTitle: "Your stats", played: "Played", winRate: "Win rate", streak: "Streak", best: "Best"
   },
   bb: {
     instr: "A real phrase in a mystery language. Which one is it?",

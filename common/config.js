@@ -48,6 +48,7 @@
     { id: "plottwist",   name: "Plot Twist",       dir: "apps/plottwist/",   emoji: "🎬", accent: "#f87171", daily: true,  hook: "A famous movie, told in emoji. Guess it in 6." },
     { id: "babel",       name: "Babel",            dir: "apps/babel/",       emoji: "🗣️", accent: "#4ade80", daily: true,  hook: "One phrase, one mystery language. Name it in 6." },
     { id: "weeks",       name: "Life in Weeks",    dir: "apps/weeks/",       emoji: "🗓️", accent: "#93c5fd", daily: false, hook: "Your whole life as ~4,000 little squares." },
-    { id: "split",       name: "Fair Split",       dir: "apps/split/",       emoji: "🧾", accent: "#a3e635", daily: false, hook: "Bill, tip, people — the per-person share in one second." }
+    { id: "split",       name: "Fair Split",       dir: "apps/split/",       emoji: "🧾", accent: "#a3e635", daily: false, hook: "Bill, tip, people — the per-person share in one second." },
+    { id: "rewind",      name: "Rewind",           dir: "apps/rewind/",      emoji: "🕰️", accent: "#22d3ee", daily: true,  hook: "3 real events, 1 mystery year. Pin it in 6." }
   ];
 })();
