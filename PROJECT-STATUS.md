@@ -21,15 +21,12 @@ Attach **quirky.gg to the existing playorbit project** (do NOT create a new one)
 
 ---
 
-## 🟡 SETTLE NOW — unblocked by the domain (mostly one-time dashboard clicks)
-1. **KV traffic counter — needs ONE dashboard binding.** Namespace already created:
-   `COUNTER` = id **`a4bc3f2495e4442ebabe56bdfa80a32a`**.
-   Bind it: CF dashboard → **Workers & Pages → playorbit → Settings → Functions → KV namespace bindings → add `COUNTER` → that namespace → Save**, then redeploy (or ping APP session to redeploy). → `playorbit.pages.dev/stats` goes live.
-   ⚠️ Do NOT use a `wrangler.toml` for this — it breaks the Pages Functions bundle (`node:stream` error). Dashboard binding only.
+## ✅ SETTLE-NOW LIST — COMPLETE (all unblocked-by-domain items done)
+1. ~~KV traffic counter~~ ✅ LIVE at `/stats` (KV `COUNTER` bound via API; verified counting). Optional: set a `STATS_KEY` to make it private; reset to 0 before launch.
 2. **Mixpanel** — confirm events are landing: Mixpanel → Live view (test events already sent: `setup-test`, `kv-test`, `heal`).
-3. **Cloudflare Web Analytics** — optional one-click toggle (Mixpanel + counter already cover traffic).
+3. **Cloudflare Web Analytics** — OPTIONAL, skippable (Mixpanel + `/stats` counter already cover traffic).
 4. ~~Stripe product rename~~ ✅ DONE by APP session via API ("Quirky — Remove Ads (lifetime)").
-5. **Meta** — click **"Add"** on `threads_manage_replies` in the app dashboard (so the autoposter can OAuth/publish later).
+5. ~~Meta `threads_manage_replies`~~ ✅ DONE (now "ready for testing"; added to App Review).
 
 ---
 
