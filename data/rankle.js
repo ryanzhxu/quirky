@@ -250,6 +250,89 @@
         { n: { en: "La La Land", "zh-hk": "星聲夢裡人", "zh-cn": "爱乐之城" }, v: 472 },
         { n: { en: "Parasite", "zh-hk": "上流寄生族", "zh-cn": "寄生虫" }, v: 262 }
       ]
+    },
+    {
+      id: "invented",
+      label: { en: "Year it was invented", "zh-hk": "發明年份", "zh-cn": "发明年份" },
+      unit: { en: "", "zh-hk": "年", "zh-cn": "年" },
+      gap: 8,
+      items: [
+        { n: { en: "The bicycle", "zh-hk": "單車", "zh-cn": "自行车" }, v: 1817 },
+        { n: { en: "The telephone", "zh-hk": "電話", "zh-cn": "电话" }, v: 1876 },
+        { n: { en: "The car", "zh-hk": "汽車", "zh-cn": "汽车" }, v: 1886 },
+        { n: { en: "The escalator", "zh-hk": "扶手電梯", "zh-cn": "自动扶梯" }, v: 1896 },
+        { n: { en: "The teabag", "zh-hk": "茶包", "zh-cn": "茶包" }, v: 1908 },
+        { n: { en: "The zipper", "zh-hk": "拉鏈", "zh-cn": "拉链" }, v: 1913 },
+        { n: { en: "Television", "zh-hk": "電視", "zh-cn": "电视" }, v: 1927 },
+        { n: { en: "The ballpoint pen", "zh-hk": "原子筆", "zh-cn": "圆珠笔" }, v: 1938 },
+        { n: { en: "The microwave oven", "zh-hk": "微波爐", "zh-cn": "微波炉" }, v: 1946 },
+        { n: { en: "Instant noodles", "zh-hk": "即食麵", "zh-cn": "方便面" }, v: 1958 },
+        { n: { en: "Email", "zh-hk": "電郵", "zh-cn": "电子邮件" }, v: 1971 },
+        { n: { en: "The World Wide Web", "zh-hk": "萬維網", "zh-cn": "万维网" }, v: 1989 },
+        { n: { en: "The iPhone", "zh-hk": "iPhone", "zh-cn": "iPhone" }, v: 2007 }
+      ]
+    },
+    {
+      id: "speakers",
+      label: { en: "Speakers worldwide (incl. 2nd language)", "zh-hk": "全球使用人數（連第二語言）", "zh-cn": "全球使用人数（含第二语言）" },
+      unit: { en: "people", "zh-hk": "人", "zh-cn": "人" },
+      items: [
+        { n: { en: "English", "zh-hk": "英文", "zh-cn": "英语" }, v: 1500000000 },
+        { n: { en: "Mandarin", "zh-hk": "普通話", "zh-cn": "普通话" }, v: 1100000000 },
+        { n: { en: "Hindi", "zh-hk": "印地語", "zh-cn": "印地语" }, v: 600000000 },
+        { n: { en: "Spanish", "zh-hk": "西班牙語", "zh-cn": "西班牙语" }, v: 560000000 },
+        { n: { en: "Arabic", "zh-hk": "阿拉伯語", "zh-cn": "阿拉伯语" }, v: 380000000 },
+        { n: { en: "French", "zh-hk": "法語", "zh-cn": "法语" }, v: 310000000 },
+        { n: { en: "Bengali", "zh-hk": "孟加拉語", "zh-cn": "孟加拉语" }, v: 270000000 },
+        { n: { en: "Portuguese", "zh-hk": "葡萄牙語", "zh-cn": "葡萄牙语" }, v: 260000000 },
+        { n: { en: "Russian", "zh-hk": "俄語", "zh-cn": "俄语" }, v: 255000000 },
+        { n: { en: "German", "zh-hk": "德語", "zh-cn": "德语" }, v: 135000000 },
+        { n: { en: "Japanese", "zh-hk": "日語", "zh-cn": "日语" }, v: 123000000 },
+        { n: { en: "Cantonese", "zh-hk": "廣東話", "zh-cn": "粤语" }, v: 86000000 },
+        { n: { en: "Korean", "zh-hk": "韓語", "zh-cn": "韩语" }, v: 82000000 },
+        { n: { en: "Thai", "zh-hk": "泰語", "zh-cn": "泰语" }, v: 61000000 }
+      ]
+    },
+    {
+      id: "gdp",
+      label: { en: "GDP (nominal, US$B)", "zh-hk": "GDP（名義，十億美元）", "zh-cn": "GDP（名义，十亿美元）" },
+      unit: { en: "US$B", "zh-hk": "十億美元", "zh-cn": "十亿美元" },
+      items: [
+        { n: { en: "United States", "zh-hk": "美國", "zh-cn": "美国" }, v: 27000 },
+        { n: { en: "China", "zh-hk": "中國", "zh-cn": "中国" }, v: 17700 },
+        { n: { en: "Germany", "zh-hk": "德國", "zh-cn": "德国" }, v: 4400 },
+        { n: { en: "India", "zh-hk": "印度", "zh-cn": "印度" }, v: 3700 },
+        { n: { en: "United Kingdom", "zh-hk": "英國", "zh-cn": "英国" }, v: 3300 },
+        { n: { en: "France", "zh-hk": "法國", "zh-cn": "法国" }, v: 3000 },
+        { n: { en: "Italy", "zh-hk": "意大利", "zh-cn": "意大利" }, v: 2250 },
+        { n: { en: "South Korea", "zh-hk": "南韓", "zh-cn": "韩国" }, v: 1710 },
+        { n: { en: "Spain", "zh-hk": "西班牙", "zh-cn": "西班牙" }, v: 1580 },
+        { n: { en: "Indonesia", "zh-hk": "印尼", "zh-cn": "印度尼西亚" }, v: 1370 },
+        { n: { en: "Netherlands", "zh-hk": "荷蘭", "zh-cn": "荷兰" }, v: 1120 },
+        { n: { en: "Switzerland", "zh-hk": "瑞士", "zh-cn": "瑞士" }, v: 885 },
+        { n: { en: "Argentina", "zh-hk": "阿根廷", "zh-cn": "阿根廷" }, v: 640 },
+        { n: { en: "Thailand", "zh-hk": "泰國", "zh-cn": "泰国" }, v: 515 },
+        { n: { en: "Hong Kong", "zh-hk": "香港", "zh-cn": "香港" }, v: 385 }
+      ]
+    },
+    {
+      id: "vehiclespeed",
+      label: { en: "Typical top speed (vehicles)", "zh-hk": "最高速度（交通工具）", "zh-cn": "最高速度（交通工具）" },
+      unit: { en: "km/h", "zh-hk": "公里／小時", "zh-cn": "公里／小时" },
+      items: [
+        { n: { en: "Rocket reaching orbit", "zh-hk": "入軌火箭", "zh-cn": "入轨火箭" }, v: 28000 },
+        { n: { en: "Apollo capsule re-entry", "zh-hk": "阿波羅返回艙", "zh-cn": "阿波罗返回舱" }, v: 39000 },
+        { n: { en: "Concorde", "zh-hk": "和諧式客機", "zh-cn": "协和式客机" }, v: 2180 },
+        { n: { en: "Fighter jet", "zh-hk": "戰鬥機", "zh-cn": "战斗机" }, v: 2400 },
+        { n: { en: "Airliner (cruise)", "zh-hk": "民航機（巡航）", "zh-cn": "民航客机（巡航）" }, v: 900 },
+        { n: { en: "Formula 1 car", "zh-hk": "一級方程式賽車", "zh-cn": "F1赛车" }, v: 370 },
+        { n: { en: "Shinkansen bullet train", "zh-hk": "新幹線", "zh-cn": "新干线" }, v: 320 },
+        { n: { en: "Highway speed limit (typical)", "zh-hk": "高速公路限速", "zh-cn": "高速公路限速" }, v: 120 },
+        { n: { en: "Racing bicycle (sprint)", "zh-hk": "公路單車（衝刺）", "zh-cn": "公路自行车（冲刺）" }, v: 70 },
+        { n: { en: "Cargo ship", "zh-hk": "貨櫃船", "zh-cn": "货轮" }, v: 45 },
+        { n: { en: "City e-scooter", "zh-hk": "電動滑板車", "zh-cn": "电动滑板车" }, v: 25 },
+        { n: { en: "Walking", "zh-hk": "行路", "zh-cn": "步行" }, v: 5 }
+      ]
     }
   ];
 })();

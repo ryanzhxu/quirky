@@ -26,18 +26,24 @@
       a = cat.items[Math.floor(rng() * cat.items.length)];
       b = cat.items[Math.floor(rng() * cat.items.length)];
       tries++;
-    } while ((a === b || closeCall(a.v, b.v)) && tries < 40);
+    } while ((a === b || closeCall(cat, a.v, b.v)) && tries < 40);
     if (a === b) b = cat.items[(cat.items.indexOf(a) + 1) % cat.items.length];
     return { cat: cat, a: a, b: b };
   });
-  function closeCall(x, y) { return Math.abs(x - y) / Math.max(x, y) < 0.05; }
+  // Year-like categories set an ABSOLUTE gap (5% of 1996 vs 1997 means nothing);
+  // everything else uses the 5% relative rule.
+  function closeCall(cat, x, y) {
+    if (cat.gap) return Math.abs(x - y) < cat.gap;
+    return Math.abs(x - y) / Math.max(x, y) < 0.05;
+  }
 
   var state = Quirky.storage.get("rk:state", null);
   if (!state || state.date !== todayKey) {
     state = { date: todayKey, round: 0, answers: [], score: 0, done: false };
   }
 
-  function fmt(v) {
+  function fmt(v, cat) {
+    if (cat && cat.gap) return String(v); // year-like: no thousands separator
     return v.toLocaleString(undefined, { maximumFractionDigits: v < 10 ? 1 : 0 });
   }
 
@@ -99,7 +105,7 @@
     document.getElementById("cat-label").textContent = L(r.cat.label);
 
     document.getElementById("a-name").textContent = L(r.a.n);
-    document.getElementById("a-value").textContent = fmt(r.a.v) + " " + L(r.cat.unit);
+    document.getElementById("a-value").textContent = fmt(r.a.v, r.cat) + " " + L(r.cat.unit);
     document.getElementById("b-name").textContent = L(r.b.n);
 
     var bval = document.getElementById("b-value");
@@ -107,7 +113,7 @@
     var btns = document.getElementById("hl-btns");
     if (revealed) {
       var correct = state.answers[state.answers.length - 1];
-      bval.textContent = fmt(r.b.v) + " " + L(r.cat.unit);
+      bval.textContent = fmt(r.b.v, r.cat) + " " + L(r.cat.unit);
       bval.classList.remove("mystery");
       verdict.textContent = correct ? t("rk.right") : t("rk.wrong");
       verdict.className = "rk-verdict " + (correct ? "good" : "bad");
