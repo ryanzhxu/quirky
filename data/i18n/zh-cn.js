@@ -26,7 +26,7 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-cn", {
     sub1: "免费每日小游戏、性格测验，还有好用的小工具。",
     sub2: "不用注册、免下载，打开就玩。"
   },
-  streak: { unit: " 天连续", best: "最佳：" },
+  streak: { unit: " 天连续", best: "最佳：", shareDay: "分享今日战绩 📤" },
   tag: { daily: "每日" },
   dir: { N:"北", NE:"东北", E:"东", SE:"东南", S:"南", SW:"西南", W:"西", NW:"西北", toward:"朝{d}方向", correct:"正确" },
   apps: {

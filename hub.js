@@ -33,5 +33,39 @@
     });
   }
   renderPills();
-  document.addEventListener("quirky:languagechange", renderPills);
+
+  // "Share my day" — one combined result for all dailies (shows once ≥1 done).
+  function doneCount() {
+    return DAILY.filter(function (d) { return s.doneToday.indexOf(d.id) !== -1; }).length;
+  }
+  function shareDay() {
+    var line = DAILY.map(function (d) {
+      return d.emoji + (s.doneToday.indexOf(d.id) !== -1 ? "✅" : "·");
+    }).join(" ");
+    var text = "🎨 " + Quirky.config.BRAND + " Daily #" + Quirky.daily.dayNumber() +
+      " — " + doneCount() + "/" + DAILY.length + "\n" + line +
+      "\n🔥 " + s.current + t("streak.unit", "-day streak");
+    Quirky.share.shareResult({
+      title: Quirky.config.BRAND + " Daily",
+      text: text,
+      url: Quirky.share.siteUrl("")
+    });
+    Quirky.analytics.track("hub_share_day", { done: doneCount() });
+  }
+  function renderShareBtn() {
+    var row = document.querySelector(".streak-strip .row");
+    if (!row) return;
+    var old = document.getElementById("btn-share-day");
+    if (old) old.remove();
+    if (doneCount() < 1) return;
+    row.appendChild(Quirky.ui.el("button", {
+      id: "btn-share-day",
+      class: "btn btn-sm btn-ghost",
+      text: t("streak.shareDay", "Share my day 📤"),
+      onclick: shareDay
+    }));
+  }
+  renderShareBtn();
+
+  document.addEventListener("quirky:languagechange", function () { renderPills(); renderShareBtn(); });
 })();

@@ -25,7 +25,7 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("en", {
     sub1: "Free daily games, identity toys and sharp little tools.",
     sub2: "No account. No downloads. Just play."
   },
-  streak: { unit: "-day streak", best: "Best:" },
+  streak: { unit: "-day streak", best: "Best:", shareDay: "Share my day 📤" },
   tag: { daily: "DAILY" },
   dir: { N:"north", NE:"northeast", E:"east", SE:"southeast", S:"south", SW:"southwest", W:"west", NW:"northwest", toward:"toward the {d}", correct:"correct" },
   apps: {
