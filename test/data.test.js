@@ -148,6 +148,25 @@ countries.forEach((c) => {
 });
 if (failures === beforeAt) ok(`${countries.length} countries: 3-locale names, valid centroids, normalized rings`);
 
+// ---- airports (Great Circle guess pool) ----
+console.log("\n[airports] row integrity");
+load("data/airports.js");
+const beforeAp = failures;
+const airports = Quirky.data.airports || [];
+if (airports.length < 300) fail(`airports: expected ≥300, has ${airports.length}`);
+const seenIata = new Set();
+airports.forEach((a) => {
+  if (!Array.isArray(a) || a.length !== 6) { fail(`airports: bad row shape ${JSON.stringify(a).slice(0, 60)}`); return; }
+  const [iata, name, city, country, lat, lon] = a;
+  if (!/^[A-Z]{3}$/.test(iata)) fail(`airports: bad IATA "${iata}"`);
+  if (seenIata.has(iata)) fail(`airports: duplicate IATA ${iata}`);
+  seenIata.add(iata);
+  if (!name || !city || !country) fail(`airports ${iata}: missing name/city/country`);
+  if (!(typeof lat === "number" && Math.abs(lat) <= 90)) fail(`airports ${iata}: bad lat ${lat}`);
+  if (!(typeof lon === "number" && Math.abs(lon) <= 180)) fail(`airports ${iata}: bad lon ${lon}`);
+});
+if (failures === beforeAp) ok(`${airports.length} airports: unique IATA, valid coordinates, complete rows`);
+
 // ---- summary ----
 console.log("\n" + (failures ? `FAILED — ${failures} issue(s)` : "PASSED — all dataset checks green"));
 process.exit(failures ? 1 : 0);
