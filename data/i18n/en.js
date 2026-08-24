@@ -26,6 +26,7 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("en", {
     sub2: "No account. No downloads. Just play."
   },
   streak: { unit: "-day streak", best: "Best:", shareDay: "Share my day 📤" },
+  pwa: { title: "Install Quirky", body: "Your daily puzzles, one tap from the home screen.", install: "Install", later: "Later" },
   tag: { daily: "DAILY" },
   dir: { N:"north", NE:"northeast", E:"east", SE:"southeast", S:"south", SW:"southwest", W:"west", NW:"northwest", toward:"toward the {d}", correct:"correct" },
   apps: {

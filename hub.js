@@ -69,5 +69,51 @@
   }
   renderShareBtn();
 
+  // ---- PWA install prompt ---------------------------------------------------
+  // Only appears when the browser says the site is installable; dismissal is
+  // remembered for 14 days. (iOS has no beforeinstallprompt — nothing shows.)
+  var deferredInstall = null;
+  var DISMISS_MS = 14 * 86400000;
+
+  function renderInstallCard() {
+    if (document.getElementById("install-card")) return;
+    var strip = document.querySelector(".streak-strip");
+    if (!strip) return;
+    var card = Quirky.ui.el("section", { class: "card", id: "install-card", style: "margin:0 0 var(--space-4); padding:var(--space-3) var(--space-4); display:flex; align-items:center; gap:12px; flex-wrap:wrap" }, [
+      Quirky.ui.el("span", { style: "font-size:1.6rem", "aria-hidden": "true" }, ["📲"]),
+      Quirky.ui.el("span", { style: "flex:1; min-width:180px" }, [
+        Quirky.ui.el("strong", { "data-i18n": "pwa.title", text: t("pwa.title", "Install Quirky") }),
+        Quirky.ui.el("div", { class: "dim", style: "font-size:0.85rem", "data-i18n": "pwa.body", text: t("pwa.body", "Your daily puzzles, one tap from the home screen.") })
+      ]),
+      Quirky.ui.el("button", {
+        class: "btn btn-primary btn-sm", "data-i18n": "pwa.install", text: t("pwa.install", "Install"),
+        onclick: function () {
+          if (!deferredInstall) return;
+          deferredInstall.prompt();
+          deferredInstall.userChoice.then(function (choice) {
+            Quirky.analytics.track("hub_install", { outcome: choice.outcome });
+            if (choice.outcome === "accepted") card.remove();
+          });
+        }
+      }),
+      Quirky.ui.el("button", {
+        class: "btn btn-ghost btn-sm", "data-i18n": "pwa.later", text: t("pwa.later", "Later"),
+        onclick: function () {
+          Quirky.storage.set("installDismissedAt", Date.now());
+          card.remove();
+        }
+      })
+    ]);
+    strip.parentNode.insertBefore(card, strip.nextSibling);
+  }
+
+  window.addEventListener("beforeinstallprompt", function (e) {
+    e.preventDefault();
+    deferredInstall = e;
+    var dismissed = Quirky.storage.get("installDismissedAt", 0);
+    if (Date.now() - dismissed < DISMISS_MS) return;
+    renderInstallCard();
+  });
+
   document.addEventListener("quirky:languagechange", function () { renderPills(); renderShareBtn(); });
 })();
