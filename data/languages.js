@@ -1,0 +1,140 @@
+/* Quirky dataset — Babel (guess the language).
+   ~50 languages. Each entry: locale-keyed display name, family/script/region
+   keys (maps below), and 2 short REAL phrases (a morning greeting and a
+   thank-you) with locale-keyed meanings. Phrases are deliberately simple and
+   verifiable. Deliberate traps: Nordic trio, Lao vs Thai, Nepali vs Hindi
+   (same script), Urdu vs Persian vs Arabic (same script), Uralic trio that
+   looks European but is not Indo-European, and Basque the isolate.
+   English and Chinese are excluded — they are the UI languages. */
+(function () {
+  "use strict";
+  window.Quirky = window.Quirky || {};
+  Quirky.data = Quirky.data || {};
+
+  Quirky.data.languages = {
+    families: {
+      romance:  { en: "Romance (Indo-European)", "zh-hk": "羅曼語族（印歐）", "zh-cn": "罗曼语族（印欧）" },
+      germanic: { en: "Germanic (Indo-European)", "zh-hk": "日耳曼語族（印歐）", "zh-cn": "日耳曼语族（印欧）" },
+      slavic:   { en: "Slavic (Indo-European)", "zh-hk": "斯拉夫語族（印歐）", "zh-cn": "斯拉夫语族（印欧）" },
+      celtic:   { en: "Celtic (Indo-European)", "zh-hk": "凱爾特語族（印歐）", "zh-cn": "凯尔特语族（印欧）" },
+      hellenic: { en: "Hellenic (Indo-European)", "zh-hk": "希臘語族（印歐）", "zh-cn": "希腊语族（印欧）" },
+      indoAryan:{ en: "Indo-Aryan (Indo-European)", "zh-hk": "印度-雅利安語族（印歐）", "zh-cn": "印度-雅利安语族（印欧）" },
+      iranian:  { en: "Iranian (Indo-European)", "zh-hk": "伊朗語族（印歐）", "zh-cn": "伊朗语族（印欧）" },
+      armenian: { en: "Armenian (Indo-European)", "zh-hk": "亞美尼亞語族（印歐）", "zh-cn": "亚美尼亚语族（印欧）" },
+      uralic:   { en: "Uralic", "zh-hk": "烏拉爾語系", "zh-cn": "乌拉尔语系" },
+      turkic:   { en: "Turkic", "zh-hk": "突厥語系", "zh-cn": "突厥语系" },
+      semitic:  { en: "Semitic (Afro-Asiatic)", "zh-hk": "閃米特語族", "zh-cn": "闪米特语族" },
+      dravidian:{ en: "Dravidian", "zh-hk": "達羅毗荼語系", "zh-cn": "达罗毗荼语系" },
+      taiKadai: { en: "Kra–Dai", "zh-hk": "壯侗語系", "zh-cn": "壮侗语系" },
+      austroasiatic: { en: "Austroasiatic", "zh-hk": "南亞語系", "zh-cn": "南亚语系" },
+      austronesian:  { en: "Austronesian", "zh-hk": "南島語系", "zh-cn": "南岛语系" },
+      sinoTibetan:   { en: "Sino-Tibetan", "zh-hk": "漢藏語系", "zh-cn": "汉藏语系" },
+      japonic:  { en: "Japonic", "zh-hk": "日本語系", "zh-cn": "日本语系" },
+      koreanic: { en: "Koreanic", "zh-hk": "朝鮮語系", "zh-cn": "朝鲜语系" },
+      mongolic: { en: "Mongolic", "zh-hk": "蒙古語系", "zh-cn": "蒙古语系" },
+      kartvelian: { en: "Kartvelian", "zh-hk": "卡特維爾語系", "zh-cn": "卡特维尔语系" },
+      bantu:    { en: "Bantu (Niger–Congo)", "zh-hk": "班圖語族", "zh-cn": "班图语族" },
+      nigerCongo: { en: "Niger–Congo", "zh-hk": "尼日爾-剛果語系", "zh-cn": "尼日尔-刚果语系" },
+      isolate:  { en: "Language isolate", "zh-hk": "孤立語言", "zh-cn": "孤立语言" }
+    },
+    scripts: {
+      latin:      { en: "Latin alphabet", "zh-hk": "拉丁字母", "zh-cn": "拉丁字母" },
+      cyrillic:   { en: "Cyrillic alphabet", "zh-hk": "西里爾字母", "zh-cn": "西里尔字母" },
+      arabic:     { en: "Arabic script", "zh-hk": "阿拉伯字母", "zh-cn": "阿拉伯字母" },
+      hebrew:     { en: "Hebrew alphabet", "zh-hk": "希伯來字母", "zh-cn": "希伯来字母" },
+      greek:      { en: "Greek alphabet", "zh-hk": "希臘字母", "zh-cn": "希腊字母" },
+      devanagari: { en: "Devanagari script", "zh-hk": "天城文", "zh-cn": "天城文" },
+      bengali:    { en: "Bengali script", "zh-hk": "孟加拉文", "zh-cn": "孟加拉文" },
+      gurmukhi:   { en: "Gurmukhi script", "zh-hk": "古木基文", "zh-cn": "古木基文" },
+      tamil:      { en: "Tamil script", "zh-hk": "泰米爾文", "zh-cn": "泰米尔文" },
+      telugu:     { en: "Telugu script", "zh-hk": "泰盧固文", "zh-cn": "泰卢固文" },
+      sinhala:    { en: "Sinhala script", "zh-hk": "僧伽羅文", "zh-cn": "僧伽罗文" },
+      thai:       { en: "Thai script", "zh-hk": "泰文", "zh-cn": "泰文" },
+      lao:        { en: "Lao script", "zh-hk": "老撾文", "zh-cn": "老挝文" },
+      khmer:      { en: "Khmer script", "zh-hk": "高棉文", "zh-cn": "高棉文" },
+      burmese:    { en: "Burmese script", "zh-hk": "緬甸文", "zh-cn": "缅甸文" },
+      kana:       { en: "Kanji + kana", "zh-hk": "漢字＋假名", "zh-cn": "汉字＋假名" },
+      hangul:     { en: "Hangul", "zh-hk": "諺文", "zh-cn": "谚文" },
+      geez:       { en: "Ge'ez script", "zh-hk": "吉茲文", "zh-cn": "吉兹文" },
+      georgian:   { en: "Georgian script", "zh-hk": "格魯吉亞文", "zh-cn": "格鲁吉亚文" },
+      armenianS:  { en: "Armenian alphabet", "zh-hk": "亞美尼亞字母", "zh-cn": "亚美尼亚字母" }
+    },
+    regions: {
+      weur: { en: "Western Europe", "zh-hk": "西歐", "zh-cn": "西欧" },
+      seur: { en: "Southern Europe", "zh-hk": "南歐", "zh-cn": "南欧" },
+      neur: { en: "Northern Europe", "zh-hk": "北歐", "zh-cn": "北欧" },
+      eeur: { en: "Eastern Europe", "zh-hk": "東歐", "zh-cn": "东欧" },
+      mena: { en: "Middle East / North Africa", "zh-hk": "中東／北非", "zh-cn": "中东／北非" },
+      safr: { en: "Sub-Saharan Africa", "zh-hk": "撒哈拉以南非洲", "zh-cn": "撒哈拉以南非洲" },
+      sasia: { en: "South Asia", "zh-hk": "南亞", "zh-cn": "南亚" },
+      easia: { en: "East Asia", "zh-hk": "東亞", "zh-cn": "东亚" },
+      seasia: { en: "Southeast Asia", "zh-hk": "東南亞", "zh-cn": "东南亚" },
+      casia: { en: "Central Asia", "zh-hk": "中亞", "zh-cn": "中亚" },
+      caucasus: { en: "The Caucasus", "zh-hk": "高加索", "zh-cn": "高加索" },
+      oceania: { en: "Oceania", "zh-hk": "大洋洲", "zh-cn": "大洋洲" }
+    },
+    meanings: {
+      greet: { en: "“Good morning, how are you?”", "zh-hk": "「早晨，你好嗎？」", "zh-cn": "「早上好，你好吗？」" },
+      thanks: { en: "“Thank you very much.”", "zh-hk": "「非常多謝。」", "zh-cn": "「非常感谢。」" }
+    },
+    list: [
+      { id: "es", name: { en: "Spanish", "zh-hk": "西班牙語", "zh-cn": "西班牙语" }, fam: "romance", script: "latin", region: "seur", p: ["Buenos días, ¿cómo estás?", "Muchas gracias."] },
+      { id: "fr", name: { en: "French", "zh-hk": "法語", "zh-cn": "法语" }, fam: "romance", script: "latin", region: "weur", p: ["Bonjour, comment ça va ?", "Merci beaucoup."] },
+      { id: "it", name: { en: "Italian", "zh-hk": "意大利語", "zh-cn": "意大利语" }, fam: "romance", script: "latin", region: "seur", p: ["Buongiorno, come stai?", "Grazie mille."] },
+      { id: "pt", name: { en: "Portuguese", "zh-hk": "葡萄牙語", "zh-cn": "葡萄牙语" }, fam: "romance", script: "latin", region: "seur", p: ["Bom dia, tudo bem?", "Muito obrigado."] },
+      { id: "ro", name: { en: "Romanian", "zh-hk": "羅馬尼亞語", "zh-cn": "罗马尼亚语" }, fam: "romance", script: "latin", region: "eeur", p: ["Bună dimineața, ce mai faci?", "Mulțumesc mult."] },
+      { id: "ca", name: { en: "Catalan", "zh-hk": "加泰羅尼亞語", "zh-cn": "加泰罗尼亚语" }, fam: "romance", script: "latin", region: "seur", p: ["Bon dia, com estàs?", "Moltes gràcies."] },
+      { id: "de", name: { en: "German", "zh-hk": "德語", "zh-cn": "德语" }, fam: "germanic", script: "latin", region: "weur", p: ["Guten Morgen, wie geht es dir?", "Vielen Dank."] },
+      { id: "nl", name: { en: "Dutch", "zh-hk": "荷蘭語", "zh-cn": "荷兰语" }, fam: "germanic", script: "latin", region: "weur", p: ["Goedemorgen, hoe gaat het?", "Dank je wel."] },
+      { id: "sv", name: { en: "Swedish", "zh-hk": "瑞典語", "zh-cn": "瑞典语" }, fam: "germanic", script: "latin", region: "neur", p: ["God morgon, hur mår du?", "Tack så mycket."] },
+      { id: "no", name: { en: "Norwegian", "zh-hk": "挪威語", "zh-cn": "挪威语" }, fam: "germanic", script: "latin", region: "neur", p: ["God morgen, hvordan har du det?", "Tusen takk."] },
+      { id: "da", name: { en: "Danish", "zh-hk": "丹麥語", "zh-cn": "丹麦语" }, fam: "germanic", script: "latin", region: "neur", p: ["Godmorgen, hvordan går det?", "Mange tak."] },
+      { id: "is", name: { en: "Icelandic", "zh-hk": "冰島語", "zh-cn": "冰岛语" }, fam: "germanic", script: "latin", region: "neur", p: ["Góðan daginn, hvað segir þú gott?", "Takk fyrir."] },
+      { id: "ru", name: { en: "Russian", "zh-hk": "俄語", "zh-cn": "俄语" }, fam: "slavic", script: "cyrillic", region: "eeur", p: ["Доброе утро, как дела?", "Большое спасибо."] },
+      { id: "uk", name: { en: "Ukrainian", "zh-hk": "烏克蘭語", "zh-cn": "乌克兰语" }, fam: "slavic", script: "cyrillic", region: "eeur", p: ["Доброго ранку, як справи?", "Дуже дякую."] },
+      { id: "pl", name: { en: "Polish", "zh-hk": "波蘭語", "zh-cn": "波兰语" }, fam: "slavic", script: "latin", region: "eeur", p: ["Dzień dobry, jak się masz?", "Dziękuję bardzo."] },
+      { id: "cs", name: { en: "Czech", "zh-hk": "捷克語", "zh-cn": "捷克语" }, fam: "slavic", script: "latin", region: "eeur", p: ["Dobré ráno, jak se máš?", "Děkuji mockrát."] },
+      { id: "sr", name: { en: "Serbian", "zh-hk": "塞爾維亞語", "zh-cn": "塞尔维亚语" }, fam: "slavic", script: "cyrillic", region: "seur", p: ["Добро јутро, како си?", "Хвала лепо."] },
+      { id: "bg", name: { en: "Bulgarian", "zh-hk": "保加利亞語", "zh-cn": "保加利亚语" }, fam: "slavic", script: "cyrillic", region: "eeur", p: ["Добро утро, как си?", "Благодаря много."] },
+      { id: "el", name: { en: "Greek", "zh-hk": "希臘語", "zh-cn": "希腊语" }, fam: "hellenic", script: "greek", region: "seur", p: ["Καλημέρα, τι κάνεις;", "Ευχαριστώ πολύ."] },
+      { id: "cy", name: { en: "Welsh", "zh-hk": "威爾斯語", "zh-cn": "威尔士语" }, fam: "celtic", script: "latin", region: "weur", p: ["Bore da, sut wyt ti?", "Diolch yn fawr."] },
+      { id: "ga", name: { en: "Irish", "zh-hk": "愛爾蘭語", "zh-cn": "爱尔兰语" }, fam: "celtic", script: "latin", region: "weur", p: ["Maidin mhaith, conas atá tú?", "Go raibh maith agat."] },
+      { id: "fi", name: { en: "Finnish", "zh-hk": "芬蘭語", "zh-cn": "芬兰语" }, fam: "uralic", script: "latin", region: "neur", p: ["Hyvää huomenta, mitä kuuluu?", "Kiitos paljon."] },
+      { id: "hu", name: { en: "Hungarian", "zh-hk": "匈牙利語", "zh-cn": "匈牙利语" }, fam: "uralic", script: "latin", region: "eeur", p: ["Jó reggelt, hogy vagy?", "Köszönöm szépen."] },
+      { id: "et", name: { en: "Estonian", "zh-hk": "愛沙尼亞語", "zh-cn": "爱沙尼亚语" }, fam: "uralic", script: "latin", region: "neur", p: ["Tere hommikust, kuidas läheb?", "Tänan väga."] },
+      { id: "eu", name: { en: "Basque", "zh-hk": "巴斯克語", "zh-cn": "巴斯克语" }, fam: "isolate", script: "latin", region: "weur", p: ["Egun on, zer moduz?", "Eskerrik asko."] },
+      { id: "tr", name: { en: "Turkish", "zh-hk": "土耳其語", "zh-cn": "土耳其语" }, fam: "turkic", script: "latin", region: "mena", p: ["Günaydın, nasılsın?", "Çok teşekkür ederim."] },
+      { id: "kk", name: { en: "Kazakh", "zh-hk": "哈薩克語", "zh-cn": "哈萨克语" }, fam: "turkic", script: "cyrillic", region: "casia", p: ["Қайырлы таң, қалайсыз?", "Көп рақмет."] },
+      { id: "uz", name: { en: "Uzbek", "zh-hk": "烏茲別克語", "zh-cn": "乌兹别克语" }, fam: "turkic", script: "latin", region: "casia", p: ["Xayrli tong, qalaysiz?", "Katta rahmat."] },
+      { id: "ar", name: { en: "Arabic", "zh-hk": "阿拉伯語", "zh-cn": "阿拉伯语" }, fam: "semitic", script: "arabic", region: "mena", p: ["صباح الخير، كيف حالك؟", "شكراً جزيلاً."] },
+      { id: "he", name: { en: "Hebrew", "zh-hk": "希伯來語", "zh-cn": "希伯来语" }, fam: "semitic", script: "hebrew", region: "mena", p: ["בוקר טוב, מה שלומך?", "תודה רבה."] },
+      { id: "am", name: { en: "Amharic", "zh-hk": "阿姆哈拉語", "zh-cn": "阿姆哈拉语" }, fam: "semitic", script: "geez", region: "safr", p: ["እንደምን አደርክ?", "በጣም አመሰግናለሁ።"] },
+      { id: "fa", name: { en: "Persian", "zh-hk": "波斯語", "zh-cn": "波斯语" }, fam: "iranian", script: "arabic", region: "mena", p: ["صبح بخیر، حال شما چطور است؟", "خیلی ممنون."] },
+      { id: "ur", name: { en: "Urdu", "zh-hk": "烏爾都語", "zh-cn": "乌尔都语" }, fam: "indoAryan", script: "arabic", region: "sasia", p: ["صبح بخیر، آپ کیسے ہیں؟", "بہت شکریہ۔"] },
+      { id: "hi", name: { en: "Hindi", "zh-hk": "印地語", "zh-cn": "印地语" }, fam: "indoAryan", script: "devanagari", region: "sasia", p: ["सुप्रभात, आप कैसे हैं?", "बहुत धन्यवाद।"] },
+      { id: "ne", name: { en: "Nepali", "zh-hk": "尼泊爾語", "zh-cn": "尼泊尔语" }, fam: "indoAryan", script: "devanagari", region: "sasia", p: ["शुभ प्रभात, तपाईं कस्तो हुनुहुन्छ?", "धेरै धन्यवाद।"] },
+      { id: "bn", name: { en: "Bengali", "zh-hk": "孟加拉語", "zh-cn": "孟加拉语" }, fam: "indoAryan", script: "bengali", region: "sasia", p: ["শুভ সকাল, কেমন আছেন?", "অনেক ধন্যবাদ।"] },
+      { id: "pa", name: { en: "Punjabi", "zh-hk": "旁遮普語", "zh-cn": "旁遮普语" }, fam: "indoAryan", script: "gurmukhi", region: "sasia", p: ["ਸ਼ੁਭ ਸਵੇਰ, ਤੁਸੀਂ ਕਿਵੇਂ ਹੋ?", "ਬਹੁਤ ਧੰਨਵਾਦ।"] },
+      { id: "si", name: { en: "Sinhala", "zh-hk": "僧伽羅語", "zh-cn": "僧伽罗语" }, fam: "indoAryan", script: "sinhala", region: "sasia", p: ["සුබ උදෑසනක්, කොහොමද?", "බොහොම ස්තූතියි."] },
+      { id: "ta", name: { en: "Tamil", "zh-hk": "泰米爾語", "zh-cn": "泰米尔语" }, fam: "dravidian", script: "tamil", region: "sasia", p: ["காலை வணக்கம், எப்படி இருக்கிறீர்கள்?", "மிக்க நன்றி."] },
+      { id: "te", name: { en: "Telugu", "zh-hk": "泰盧固語", "zh-cn": "泰卢固语" }, fam: "dravidian", script: "telugu", region: "sasia", p: ["శుభోదయం, మీరు ఎలా ఉన్నారు?", "చాలా ధన్యవాదాలు."] },
+      { id: "th", name: { en: "Thai", "zh-hk": "泰語", "zh-cn": "泰语" }, fam: "taiKadai", script: "thai", region: "seasia", p: ["สวัสดีตอนเช้า สบายดีไหม", "ขอบคุณมาก ๆ"] },
+      { id: "lo", name: { en: "Lao", "zh-hk": "老撾語", "zh-cn": "老挝语" }, fam: "taiKadai", script: "lao", region: "seasia", p: ["ສະບາຍດີຕອນເຊົ້າ, ສະບາຍດີບໍ?", "ຂອບໃຈຫຼາຍໆ."] },
+      { id: "km", name: { en: "Khmer", "zh-hk": "高棉語", "zh-cn": "高棉语" }, fam: "austroasiatic", script: "khmer", region: "seasia", p: ["អរុណសួស្តី តើអ្នកសុខសប្បាយទេ?", "អរគុណច្រើន។"] },
+      { id: "vi", name: { en: "Vietnamese", "zh-hk": "越南語", "zh-cn": "越南语" }, fam: "austroasiatic", script: "latin", region: "seasia", p: ["Chào buổi sáng, bạn khỏe không?", "Cảm ơn rất nhiều."] },
+      { id: "my", name: { en: "Burmese", "zh-hk": "緬甸語", "zh-cn": "缅甸语" }, fam: "sinoTibetan", script: "burmese", region: "seasia", p: ["မင်္ဂလာနံနက်ခင်းပါ။ နေကောင်းလား။", "ကျေးဇူးအများကြီးတင်ပါတယ်။"] },
+      { id: "id", name: { en: "Indonesian", "zh-hk": "印尼語", "zh-cn": "印尼语" }, fam: "austronesian", script: "latin", region: "seasia", p: ["Selamat pagi, apa kabar?", "Terima kasih banyak."] },
+      { id: "tl", name: { en: "Tagalog", "zh-hk": "他加祿語", "zh-cn": "他加禄语" }, fam: "austronesian", script: "latin", region: "seasia", p: ["Magandang umaga, kumusta ka?", "Maraming salamat."] },
+      { id: "haw", name: { en: "Hawaiian", "zh-hk": "夏威夷語", "zh-cn": "夏威夷语" }, fam: "austronesian", script: "latin", region: "oceania", p: ["Aloha kakahiaka, pehea ʻoe?", "Mahalo nui loa."] },
+      { id: "mi", name: { en: "Māori", "zh-hk": "毛利語", "zh-cn": "毛利语" }, fam: "austronesian", script: "latin", region: "oceania", p: ["Mōrena, kei te pēhea koe?", "Ngā mihi nui."] },
+      { id: "ja", name: { en: "Japanese", "zh-hk": "日語", "zh-cn": "日语" }, fam: "japonic", script: "kana", region: "easia", p: ["おはようございます。お元気ですか？", "どうもありがとうございます。"] },
+      { id: "ko", name: { en: "Korean", "zh-hk": "韓語", "zh-cn": "韩语" }, fam: "koreanic", script: "hangul", region: "easia", p: ["좋은 아침이에요. 잘 지내세요?", "정말 감사합니다."] },
+      { id: "mn", name: { en: "Mongolian", "zh-hk": "蒙古語", "zh-cn": "蒙古语" }, fam: "mongolic", script: "cyrillic", region: "easia", p: ["Өглөөний мэнд, сайн байна уу?", "Маш их баярлалаа."] },
+      { id: "ka", name: { en: "Georgian", "zh-hk": "格魯吉亞語", "zh-cn": "格鲁吉亚语" }, fam: "kartvelian", script: "georgian", region: "caucasus", p: ["დილა მშვიდობისა, როგორ ხარ?", "დიდი მადლობა."] },
+      { id: "hy", name: { en: "Armenian", "zh-hk": "亞美尼亞語", "zh-cn": "亚美尼亚语" }, fam: "armenian", script: "armenianS", region: "caucasus", p: ["Բարի լույս, ինչպե՞ս ես։", "Շատ շնորհակալ եմ։"] },
+      { id: "sw", name: { en: "Swahili", "zh-hk": "斯瓦希里語", "zh-cn": "斯瓦希里语" }, fam: "bantu", script: "latin", region: "safr", p: ["Habari za asubuhi?", "Asante sana."] },
+      { id: "zu", name: { en: "Zulu", "zh-hk": "祖魯語", "zh-cn": "祖鲁语" }, fam: "bantu", script: "latin", region: "safr", p: ["Sawubona, unjani namhlanje?", "Ngiyabonga kakhulu."] },
+      { id: "yo", name: { en: "Yoruba", "zh-hk": "約魯巴語", "zh-cn": "约鲁巴语" }, fam: "nigerCongo", script: "latin", region: "safr", p: ["Ẹ káàárọ̀, báwo ni o ṣe wà?", "Ẹ ṣé púpọ̀."] }
+    ]
+  };
+})();

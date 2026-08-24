@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Babel — guess the language daily | Quirky</title>
+  <meta name="description" content="Babel: a free daily language guessing game. A real phrase in a mystery language — identify it in 6 tries with script, family and region hints. Around 55 languages from Basque to Burmese.">
+  <link rel="canonical" href="https://quirky.gg/apps/babel/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Babel — guess the language">
+  <meta property="og:description" content="One real phrase, one mystery language, 6 guesses. New language every day.">
+  <meta property="og:image" content="og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Babel — the daily language game">
+  <meta name="twitter:image" content="og.png">
+  <meta name="theme-color" content="#0b0d14">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../common/theme.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Babel",
+    "url": "https://quirky.gg/apps/babel/",
+    "applicationCategory": "GameApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "A free daily language game: identify the mystery language from a real phrase, with script, family and region hints."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "How do you play Babel?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Read a real phrase in a mystery language and guess which language it is in 6 tries. Each miss reveals a hint: the writing system, the language family, the region, a second phrase, then the first letter." } },
+      { "@type": "Question", "name": "How many languages are in Babel?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Around 55, from global giants like Spanish and Arabic to Basque, Georgian, Māori and Icelandic. Wrong guesses show whether your pick shares the script, family or region." } },
+      { "@type": "Question", "name": "When does a new Babel puzzle come out?",
+        "acceptedAnswer": { "@type": "Answer", "text": "At midnight in your local time zone, every day. Free, no account needed." } }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <div class="game-head">
+      <div>
+        <h1 style="margin-bottom:2px">🗣️ <span data-i18n="apps.babel.name">Babel</span></h1>
+        <p class="faint" id="puzzle-no" style="margin:0"></p>
+      </div>
+      <div class="head-btns">
+        <button class="btn btn-ghost icon-btn" id="btn-help" aria-label="How to play">❓</button>
+        <button class="btn btn-ghost icon-btn" id="btn-stats" aria-label="Statistics">📊</button>
+      </div>
+    </div>
+
+    <p class="dim"><span data-i18n="bb.instr">A real phrase in a mystery language. Which one is it?</span> <strong id="guesses-left">6</strong> <span data-i18n="bb.guesses">guesses.</span></p>
+
+    <div class="card bb-phrase-card">
+      <div class="bb-phrase" id="phrase-1" lang=""></div>
+      <div class="bb-meaning" id="phrase-1-meaning"></div>
+      <div id="phrase-2-wrap" class="hidden" style="margin-top:14px; padding-top:14px; border-top:1px dashed var(--border)">
+        <div class="bb-phrase" id="phrase-2" lang=""></div>
+        <div class="bb-meaning" id="phrase-2-meaning"></div>
+      </div>
+    </div>
+
+    <div id="hints" aria-live="polite"></div>
+
+    <div class="ac-wrap">
+      <label class="visually-hidden" for="guess-input" data-i18n="bb.inputLabel">Type a language</label>
+      <input class="field" id="guess-input" placeholder="Language… (English or Chinese name)" data-i18n-attr="placeholder:bb.ph" autocomplete="off" autocapitalize="off" spellcheck="false">
+    </div>
+
+    <div id="guess-list" class="guess-list" aria-live="polite"></div>
+
+    <div id="endgame" class="card endgame hidden">
+      <div class="center">
+        <div class="end-emoji" id="end-emoji">🗣️</div>
+        <h2 id="end-title"></h2>
+        <p class="dim" id="end-answer"></p>
+      </div>
+      <button class="btn btn-primary btn-block" id="btn-share" data-i18n="bb.share">Share result 📤</button>
+      <p class="faint center" id="next-in" style="margin-top:10px"></p>
+    </div>
+
+    <section class="card" style="margin-top:var(--space-4)">
+      <h2 data-i18n="bb.tipsTitle" style="font-size:1.05rem">How to play Babel — tips</h2>
+      <ul class="dim" style="margin:8px 0 0; padding-left:1.2em">
+        <li data-i18n="bb.tip1">Special letters are fingerprints: ñ is Spanish, ã is Portuguese, ø is Danish or Norwegian, ő is Hungarian, ç with ğ is Turkish.</li>
+        <li data-i18n="bb.tip2">Same script ≠ same family — Finnish looks European but is not Indo-European, and Urdu shares a script with Persian and Arabic.</li>
+        <li data-i18n="bb.tip3">Wrong guesses still pay: the 🔤🌳🗺️ badges tell you which properties you already got right.</li>
+      </ul>
+    </section>
+
+    <div class="ad-slot" aria-label="Advertisement"></div>
+  </main>
+  <footer id="site-footer"></footer>
+
+  <script defer src="../../common/config.js"></script>
+  <script defer src="../../common/log.js"></script>
+  <script defer src="../../common/i18n.js"></script>
+  <script defer src="../../data/i18n/en.js"></script>
+  <script defer src="../../data/i18n/zh-hk.js"></script>
+  <script defer src="../../data/i18n/zh-cn.js"></script>
+  <script defer src="../../common/daily.js"></script>
+  <script defer src="../../common/storage.js"></script>
+  <script defer src="../../common/ui.js"></script>
+  <script defer src="../../common/share.js"></script>
+  <script defer src="../../common/ads.js"></script>
+  <script defer src="../../common/analytics.js"></script>
+  <script defer src="../../data/languages.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>

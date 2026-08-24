@@ -41,7 +41,29 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("en", {
     split: { name: "Fair Split", hook: "Bill, tip, people — the per-person share in one second." },
     connections: { name: "Connections", hook: "16 words hide 4 secret groups. Find them." },
     rankle: { name: "Rankle", hook: "Higher or lower? 10 rounds of real stats." },
-    plottwist: { name: "Plot Twist", hook: "A famous movie, told in emoji. Guess it in 6." }
+    plottwist: { name: "Plot Twist", hook: "A famous movie, told in emoji. Guess it in 6." },
+    babel: { name: "Babel", hook: "One phrase, one mystery language. Name it in 6." }
+  },
+  bb: {
+    instr: "A real phrase in a mystery language. Which one is it?",
+    guesses: "guesses.", ph: "Language… (English or Chinese name)",
+    inputLabel: "Type a language", guess: "Guess", share: "Share result 📤",
+    hintsSoon: "hints unlock as you miss: script → family → region 👀",
+    startsWith: "Starts with “{c}”",
+    won: "Named it in {n}! 🌍", wasIt: "It was:",
+    nextIn: "New language at midnight (your time) 🗣️",
+    puzzleNo: "Language #{n}",
+    helpTitle: "How to play",
+    help1: "One real phrase in a mystery language per day. 6 guesses.",
+    help2: "Each miss reveals a hint: writing system → language family → region → a second phrase → first letter.",
+    help3: "Wrong guesses show badges: 🔤 same script, 🌳 same family, 🗺️ same region.",
+    help4: "Around 55 languages, from Spanish to Basque to Burmese.",
+    helpFoot: "Same language for everyone each day. Phrases are real, simple greetings and thanks.",
+    tipsTitle: "How to play Babel — tips",
+    tip1: "Special letters are fingerprints: ñ is Spanish, ã is Portuguese, ø is Danish or Norwegian, ő is Hungarian, ç with ğ is Turkish.",
+    tip2: "Same script ≠ same family — Finnish looks European but is not Indo-European, and Urdu shares a script with Persian and Arabic.",
+    tip3: "Wrong guesses still pay: the 🔤🌳🗺️ badges tell you which properties you already got right.",
+    statsTitle: "Your stats", played: "Played", winRate: "Win rate", streak: "Streak", best: "Best"
   },
   pt: {
     instr: "A famous movie, told in emoji. More reveal as you miss.",

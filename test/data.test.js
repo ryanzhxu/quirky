@@ -84,6 +84,30 @@ for (const gk in glist) for (const loc of LOCALES) {
 }
 if (failures === beforeMv) ok(`${films.length} films: unique titles, 3 title variants, valid genres, 4–6 emoji each`);
 
+// ---- languages (Babel) ----
+console.log("\n[languages] list integrity");
+load("data/languages.js");
+const beforeLg = failures;
+const lg = Quirky.data.languages || {};
+const langs = lg.list || [];
+if (langs.length < 40) fail(`languages: expected ≥40, has ${langs.length}`);
+const seenId = new Set();
+langs.forEach((l) => {
+  if (seenId.has(l.id)) fail(`languages: duplicate id ${l.id}`);
+  seenId.add(l.id);
+  for (const loc of LOCALES) if (!l.name || !l.name[loc]) fail(`languages ${l.id}: name missing locale ${loc}`);
+  if (!lg.families[l.fam]) fail(`languages ${l.id}: unknown family "${l.fam}"`);
+  if (!lg.scripts[l.script]) fail(`languages ${l.id}: unknown script "${l.script}"`);
+  if (!lg.regions[l.region]) fail(`languages ${l.id}: unknown region "${l.region}"`);
+  if (!Array.isArray(l.p) || l.p.length !== 2 || !l.p[0] || !l.p[1]) fail(`languages ${l.id}: needs exactly 2 phrases`);
+});
+for (const map of ["families", "scripts", "regions", "meanings"]) {
+  for (const k in lg[map]) for (const loc of LOCALES) {
+    if (!lg[map][k][loc]) fail(`languages: ${map}.${k} missing locale ${loc}`);
+  }
+}
+if (failures === beforeLg) ok(`${langs.length} languages: 3-locale names, valid family/script/region keys, 2 phrases each`);
+
 // ---- summary ----
 console.log("\n" + (failures ? `FAILED — ${failures} issue(s)` : "PASSED — all dataset checks green"));
 process.exit(failures ? 1 : 0);
