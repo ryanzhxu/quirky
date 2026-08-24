@@ -12,4 +12,6 @@
   <url><loc>https://playorbit.pages.dev/apps/connections/</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://playorbit.pages.dev/apps/rankle/</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://playorbit.pages.dev/apps/plottwist/</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://playorbit.pages.dev/apps/weeks/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://playorbit.pages.dev/apps/split/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
 </urlset>

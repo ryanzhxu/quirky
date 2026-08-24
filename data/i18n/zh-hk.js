@@ -38,6 +38,8 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-hk", {
     tickertape: { name: "圖表估股", hook: "睇走勢圖，估間公司。" },
     skyline: { name: "都市天際線", hook: "睇城市天際線剪影，估出邊個城市。" },
     fire: { name: "FIRE 實驗室", hook: "幾時可以唔使打工？用複利幫你計出嚟。" },
+    weeks: { name: "人生格仔", hook: "成世人原來係 4,000 個格仔——睇吓你填咗幾多。" },
+    split: { name: "夾錢神器", hook: "食完飯夾錢唔使嗌交——一秒計好每人幾多。" },
     connections: { name: "連連睇", hook: "16 個詞收埋 4 組秘密關聯，睇你搵唔搵到。" },
     rankle: { name: "高定低", hook: "邊個大啲？10 round 真實數據任你估。" },
     plottwist: { name: "戲名估估吓", hook: "一套名片用 emoji 講晒俾你聽，6 次機會估中佢。" }
@@ -255,6 +257,31 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-hk", {
     runOver: "遊戲玩完", dailyKicker: "每日 🎯",
     newBest: "🏆 破咗個人最勁紀錄！", longestChain: "最長連擊：{n}",
     accuracyOver: "{n} 回合嘅準確度", bestSuffix: " · 🏆 最勁！"
+  },
+  wk: {
+    sub: "一個格仔＝一個禮拜，成世人大約 4,000 個。",
+    instr: "入你個生日，成世人一眼睇晒——填咗色嘅格仔，同埋仲等緊你嘅格仔。",
+    birthLabel: "你嘅生日", spanLabel: "格仔畫到", years: "歲",
+    emptyHint: "\ud83d\udc46 揀咗生日，就幫你畫格仔。",
+    gentle: "唔係倒數——只係提你，今個禮拜都係其中一個格仔。填靚佢。\ud83d\udc9b",
+    shareBtn: "Share 我嘅格仔 \ud83d\udce4",
+    weekTitle: "第 {n} 個禮拜（總共 {t} 個）", pctUsed: "用咗 {p}%", lived: "活咗 {n} 個禮拜",
+    left: "仲有 {n} 個禮拜", daysOld: "嚟咗地球 {n} 日", summers: "仲有大約 {n} 個夏天",
+    futureBirth: "你重未出世喎 \ud83e\udd14",
+    kicker: "人生格仔", cardTitle: "我嘅人生格仔，填咗 {p}%。",
+    helpTitle: "呢啲格仔係乜？",
+    help1: "一個格仔＝一個禮拜。一行＝一年，成幅圖＝你揀嘅人生長度。",
+    help2: "概念嚟自出名嘅《Your Life in Weeks》文章——一次過見晒所有禮拜，你會對今個禮拜另眼相看。",
+    help3: "你嘅生日唔會離開部機——啲格仔全部喺你個瀏覽器度畫。"
+  },
+  sp: {
+    sub: "張單 \u2192 貼士 \u2192 幾多人。搞掂。",
+    billLabel: "張單幾多錢", tipLabel: "貼士（小費）", custom: "自訂 %",
+    peopleLabel: "幾多人夾", roundLabel: "每人夾整數（進一位）",
+    each: "每人", tipOut: "貼士 {p}%：{v}", totalOut: "總共：{v}",
+    over: "進位多夾咗 +{v}", copyBtn: "Copy 條數 \ud83d\udccb",
+    noBill: "先入咗張單幾錢先啦 \ud83d\ude05",
+    copyText: "張單 {bill} + {p}% 貼士 = {total}，{n} 個人夾 \u2192 每人 {each}"
   },
   toast: {
     adsHidden: "呢部機嘅廣告已經熄咗 🙌",

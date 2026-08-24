@@ -38,6 +38,8 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-cn", {
     tickertape: { name: "看图识股", hook: "看走势图，猜出企业。" },
     skyline: { name: "城市天际线", hook: "看城市天际线剪影，猜出是哪座城。" },
     fire: { name: "FIRE 实验室", hook: "何时可以退休？用复利算出来。" },
+    weeks: { name: "人生格子", hook: "一辈子就是 4000 个小格子，看看你涂了多少。" },
+    split: { name: "AA神器", hook: "吃完饭 AA 不用吵——一秒算好每人多少。" },
     connections: { name: "连连看", hook: "16 个词藏着 4 组秘密关联，看你能不能找齐。" },
     rankle: { name: "高还是低", hook: "哪个更大？10 轮真实数据等你猜。" },
     plottwist: { name: "看图猜电影", hook: "一部名片全用 emoji 讲给你听，6 次机会猜中它。" }
@@ -255,6 +257,31 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-cn", {
     runOver: "游戏结束", dailyKicker: "每日 🎯",
     newBest: "🏆 刷新最佳纪录！", longestChain: "最长连击：{n}",
     accuracyOver: "{n} 轮的准确度", bestSuffix: " · 🏆 最佳！"
+  },
+  wk: {
+    sub: "一个格子＝一周，一辈子大约 4000 个。",
+    instr: "输入你的生日，一屏看完你的一生——涂了色的格子，和还在等你的格子。",
+    birthLabel: "你的生日", spanLabel: "格子画到", years: "岁",
+    emptyHint: "\ud83d\udc46 选好生日，就帮你画格子。",
+    gentle: "不是倒计时——只是提醒你，这一周也是其中一个格子。把它涂好看点。\ud83d\udc9b",
+    shareBtn: "分享我的格子 \ud83d\udce4",
+    weekTitle: "第 {n} 周（共 {t} 周）", pctUsed: "用了 {p}%", lived: "活了 {n} 周",
+    left: "还有 {n} 周", daysOld: "来地球 {n} 天了", summers: "大约还有 {n} 个夏天",
+    futureBirth: "你还没出生呢 \ud83e\udd14",
+    kicker: "人生格子", cardTitle: "我的人生格子，涂了 {p}%。",
+    helpTitle: "这些格子是什么？",
+    help1: "一个格子＝一周。一行＝一年，整张图＝你选的人生长度。",
+    help2: "灵感来自著名的《Your Life in Weeks》——一次看完所有的周，你会对这一周刮目相看。",
+    help3: "你的生日不会离开设备——格子全部在你的浏览器里画。"
+  },
+  sp: {
+    sub: "账单 \u2192 小费 \u2192 几个人。搞定。",
+    billLabel: "账单多少钱", tipLabel: "小费", custom: "自定义 %",
+    peopleLabel: "几个人分", roundLabel: "每人凑个整（向上取整）",
+    each: "每人", tipOut: "小费 {p}%：{v}", totalOut: "一共：{v}",
+    over: "取整多出 +{v}", copyBtn: "复制账目 \ud83d\udccb",
+    noBill: "先输入账单金额啦 \ud83d\ude05",
+    copyText: "账单 {bill} + {p}% 小费 = {total}，{n} 人分 \u2192 每人 {each}"
   },
   toast: {
     adsHidden: "已在此设备隐藏广告 🙌",
