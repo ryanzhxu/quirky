@@ -46,6 +46,8 @@
     { id: "connections", name: "Connections",      dir: "apps/connections/", emoji: "🧩", accent: "#818cf8", daily: true,  hook: "16 words hide 4 secret groups. Find them." },
     { id: "rankle",      name: "Rankle",           dir: "apps/rankle/",      emoji: "⚖️", accent: "#f472b6", daily: true,  hook: "Higher or lower? 10 rounds of real stats." },
     { id: "plottwist",   name: "Plot Twist",       dir: "apps/plottwist/",   emoji: "🎬", accent: "#f87171", daily: true,  hook: "A famous movie, told in emoji. Guess it in 6." },
-    { id: "babel",       name: "Babel",            dir: "apps/babel/",       emoji: "🗣️", accent: "#4ade80", daily: true,  hook: "One phrase, one mystery language. Name it in 6." }
+    { id: "babel",       name: "Babel",            dir: "apps/babel/",       emoji: "🗣️", accent: "#4ade80", daily: true,  hook: "One phrase, one mystery language. Name it in 6." },
+    { id: "weeks",       name: "Life in Weeks",    dir: "apps/weeks/",       emoji: "🗓️", accent: "#93c5fd", daily: false, hook: "Your whole life as ~4,000 little squares." },
+    { id: "split",       name: "Fair Split",       dir: "apps/split/",       emoji: "🧾", accent: "#a3e635", daily: false, hook: "Bill, tip, people — the per-person share in one second." }
   ];
 })();
