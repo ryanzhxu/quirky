@@ -38,7 +38,31 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-hk", {
     tickertape: { name: "圖表估股", hook: "睇走勢圖，估間公司。" },
     skyline: { name: "都市天際線", hook: "睇城市天際線剪影，估出邊個城市。" },
     fire: { name: "FIRE 實驗室", hook: "幾時可以唔使打工？用複利幫你計出嚟。" },
-    connections: { name: "連連睇", hook: "16 個詞收埋 4 組秘密關聯，睇你搵唔搵到。" }
+    connections: { name: "連連睇", hook: "16 個詞收埋 4 組秘密關聯，睇你搵唔搵到。" },
+    rankle: { name: "高定低", hook: "邊個大啲？10 round 真實數據任你估。" }
+  },
+  rk: {
+    instr: "兩樣真嘢，一個數據。第二樣係高啲定低啲？",
+    round: "第 {r}/{n} round", score: "攞咗 {s} 分", vs: "— VS —",
+    higher: "高啲 🔺", lower: "低啲 🔻", next: "下一題 →", results: "睇成績 →",
+    right: "估中咗 ✅", wrong: "估錯咗 ❌",
+    endPerfect: "10/10 全中，眼光勁到冇朋友！🏆",
+    endGreat: "{s}/10——好眼光！",
+    endGood: "{s}/10——都幾準喎。",
+    endMeh: "{s}/10——今日俾啲數字蝦咗。",
+    share: "分享分數 📤",
+    nextIn: "聽日午夜有新一局 ⚖️",
+    puzzleNo: "第 {n} 場",
+    helpTitle: "點樣玩",
+    help1: "每一 round 有兩樣真實嘅嘢同一個數據，第一樣嘅數會顯示出嚟。",
+    help2: "估第二樣嘅數字係「高啲」定「低啲」。",
+    help3: "一日 10 round，全世界玩同一版。冇擲毫題：每一對都有真差距。",
+    helpFoot: "數據係真實世界數字，來源有出入嘅會取近似值。",
+    tipsTitle: "高定低貼士",
+    tip1: "搵個錨位先：巴黎鐵塔大約 330 米，珠峰大約 8,800 米，東京都會區大約 3,700 萬人。",
+    tip2: "計每克計，肥嘢勁過甜嘢——牛油嘅卡路里係蜜糖兩倍有多。",
+    tip3: "每一對都有真差距——如果覺得似擲毫，即係你未知嗰個冷知識，唔關手氣事。",
+    statsTitle: "你嘅統計", played: "玩過", avg: "平均分", best: "最高分", perfect: "滿分次數"
   },
   cx: {
     instr: "16 個詞收埋 4 組四個一組嘅秘密關聯，錯 4 次就完。",

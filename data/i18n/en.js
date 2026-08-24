@@ -37,7 +37,31 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("en", {
     tickertape: { name: "Ticker Tape", hook: "Guess the company from its chart." },
     skyline: { name: "Skyline", hook: "Guess the city from its silhouette." },
     fire: { name: "FIRE Lab", hook: "When can you retire? Compound it out." },
-    connections: { name: "Connections", hook: "16 words hide 4 secret groups. Find them." }
+    connections: { name: "Connections", hook: "16 words hide 4 secret groups. Find them." },
+    rankle: { name: "Rankle", hook: "Higher or lower? 10 rounds of real stats." }
+  },
+  rk: {
+    instr: "Two real things, one stat. Is the second one higher or lower?",
+    round: "Round {r}/{n}", score: "Score {s}", vs: "— VS —",
+    higher: "Higher 🔺", lower: "Lower 🔻", next: "Next →", results: "See results →",
+    right: "Called it ✅", wrong: "Nope ❌",
+    endPerfect: "10/10. Flawless judgment. 🏆",
+    endGreat: "{s}/10 — sharp eye!",
+    endGood: "{s}/10 — solid instincts.",
+    endMeh: "{s}/10 — the numbers won today.",
+    share: "Share score 📤",
+    nextIn: "New duel at midnight (your time) ⚖️",
+    puzzleNo: "Duel #{n}",
+    helpTitle: "How to play",
+    help1: "Each round shows two real things and one stat. The first value is revealed.",
+    help2: "Guess whether the second thing's number is HIGHER or LOWER.",
+    help3: "10 rounds a day — same 10 for everyone. No coin flips: every pair has a real gap.",
+    helpFoot: "Stats are real-world figures, approximate where sources vary.",
+    tipsTitle: "How to play Rankle — tips",
+    tip1: "Anchor to something you know: the Eiffel Tower is about 330 m, Everest is about 8,800 m, Tokyo's metro is around 37 million people.",
+    tip2: "Fatty foods beat sugary ones per gram — butter outscores honey more than twice over.",
+    tip3: "Every matchup has a real gap — if it feels like a coin flip, you are missing a fact, not luck.",
+    statsTitle: "Your stats", played: "Played", avg: "Avg score", best: "Best", perfect: "Perfect 10s"
   },
   cx: {
     instr: "Find the four hidden groups of four. Four mistakes allowed.",

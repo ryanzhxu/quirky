@@ -1,0 +1,49 @@
+/* Rankle — higher/lower styles. */
+
+.game-head { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-3); }
+.head-btns { display: flex; gap: 6px; }
+
+.rk-cat {
+  text-align: center; font-weight: 800; letter-spacing: 0.04em;
+  color: var(--accent); margin: var(--space-3) 0 var(--space-2);
+  text-transform: uppercase; font-size: 0.82rem;
+}
+
+.rk-cards { display: grid; gap: 10px; }
+.rk-card {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  padding: 18px 20px;
+}
+.rk-card .rk-name { font-weight: 800; font-size: 1.05rem; min-width: 0; }
+.rk-card .rk-value { font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rk-value.mystery {
+  color: var(--accent); font-size: 1.4rem;
+  animation: pulseQ 1.2s ease-in-out infinite;
+}
+@keyframes pulseQ { 50% { opacity: 0.45; } }
+@media (prefers-reduced-motion: reduce) { .rk-value.mystery { animation: none; } }
+
+.rk-vs {
+  text-align: center; color: var(--text-faint); font-weight: 800;
+  margin: 2px 0; font-size: 0.8rem; letter-spacing: 0.12em;
+}
+
+.rk-verdict { text-align: center; font-weight: 800; min-height: 1.4em; margin-top: var(--space-2); }
+.rk-verdict.good { color: var(--good); }
+.rk-verdict.bad { color: #f87171; }
+
+#hl-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: var(--space-2); }
+#btn-next { margin-top: var(--space-2); }
+
+#progress { display: flex; gap: 6px; justify-content: center; margin-top: var(--space-3); }
+.rk-dot {
+  width: 11px; height: 11px; border-radius: 50%;
+  background: var(--border);
+}
+.rk-dot.now { background: var(--accent); }
+.rk-dot.good { background: var(--good); }
+.rk-dot.bad { background: #f87171; }
+
+.endgame { margin-top: var(--space-3); }
+.end-emoji { font-size: 3rem; }
+#end-grid { font-size: 1.3rem; letter-spacing: 2px; white-space: pre-line; line-height: 1.7; }

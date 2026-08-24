@@ -38,7 +38,31 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-cn", {
     tickertape: { name: "看图识股", hook: "看走势图，猜出企业。" },
     skyline: { name: "城市天际线", hook: "看城市天际线剪影，猜出是哪座城。" },
     fire: { name: "FIRE 实验室", hook: "何时可以退休？用复利算出来。" },
-    connections: { name: "连连看", hook: "16 个词藏着 4 组秘密关联，看你能不能找齐。" }
+    connections: { name: "连连看", hook: "16 个词藏着 4 组秘密关联，看你能不能找齐。" },
+    rankle: { name: "高还是低", hook: "哪个更大？10 轮真实数据等你猜。" }
+  },
+  rk: {
+    instr: "两样真实的东西，一个数据。第二个是更高还是更低？",
+    round: "第 {r}/{n} 轮", score: "得分 {s}", vs: "— VS —",
+    higher: "更高 🔺", lower: "更低 🔻", next: "下一题 →", results: "看成绩 →",
+    right: "猜对了 ✅", wrong: "猜错了 ❌",
+    endPerfect: "10/10 全对，判断力拉满！🏆",
+    endGreat: "{s}/10——好眼力！",
+    endGood: "{s}/10——挺靠谱的。",
+    endMeh: "{s}/10——今天被数字上了一课。",
+    share: "分享得分 📤",
+    nextIn: "明天零点上新一场 ⚖️",
+    puzzleNo: "第 {n} 场",
+    helpTitle: "怎么玩",
+    help1: "每轮给出两样真实的东西和一个数据，第一个的数值是公开的。",
+    help2: "猜第二个的数字是「更高」还是「更低」。",
+    help3: "一天 10 轮，全世界玩同一版。没有抛硬币题：每一对都有真实差距。",
+    helpFoot: "数据来自真实世界，来源不一时取近似值。",
+    tipsTitle: "高还是低小技巧",
+    tip1: "先找个锚点：埃菲尔铁塔约 330 米，珠峰约 8,800 米，东京都市圈约 3,700 万人。",
+    tip2: "按每克算，油脂类完胜甜食——黄油的卡路里是蜂蜜的两倍还多。",
+    tip3: "每一对都有真实差距——如果感觉像抛硬币，说明你缺的是知识点，不是运气。",
+    statsTitle: "你的统计", played: "玩过", avg: "平均分", best: "最高分", perfect: "满分次数"
   },
   cx: {
     instr: "16 个词里藏着 4 组四个一组的秘密关联，错 4 次就结束。",

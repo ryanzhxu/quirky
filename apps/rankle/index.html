@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Rankle — the daily higher-or-lower game | Quirky</title>
+  <meta name="description" content="Rankle: a free daily higher-or-lower trivia game. 10 rounds of real-world stats — populations, mountains, calories, box office. Guess which is bigger and share your score.">
+  <link rel="canonical" href="https://playorbit.pages.dev/apps/rankle/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Rankle — higher or lower?">
+  <meta property="og:description" content="10 rounds of real-world stats. Guess which is bigger. New duel every day.">
+  <meta property="og:image" content="og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Rankle — the daily higher-or-lower game">
+  <meta name="twitter:image" content="og.png">
+  <meta name="theme-color" content="#0b0d14">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../common/theme.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Rankle",
+    "url": "https://playorbit.pages.dev/apps/rankle/",
+    "applicationCategory": "GameApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "A free daily higher-or-lower game: 10 rounds of real-world stats, from metro populations to movie box office."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "How do you play Rankle?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Each round shows two real things and one stat. The first value is revealed; guess whether the second is higher or lower. Ten rounds a day — everyone plays the same ten." } },
+      { "@type": "Question", "name": "Are Rankle's numbers real?",
+        "acceptedAnswer": { "@type": "Answer", "text": "The stats are real-world figures (approximate where sources vary), and every matchup keeps a clear gap so the order is never a coin flip." } },
+      { "@type": "Question", "name": "When does a new Rankle come out?",
+        "acceptedAnswer": { "@type": "Answer", "text": "At midnight in your local time zone, every day, free, no account needed." } }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <div class="game-head">
+      <div>
+        <h1 style="margin-bottom:2px">⚖️ <span data-i18n="apps.rankle.name">Rankle</span></h1>
+        <p class="faint" id="puzzle-no" style="margin:0"></p>
+      </div>
+      <div class="head-btns">
+        <button class="btn btn-ghost icon-btn" id="btn-help" aria-label="How to play">❓</button>
+        <button class="btn btn-ghost icon-btn" id="btn-stats" aria-label="Statistics">📊</button>
+      </div>
+    </div>
+
+    <p class="dim"><span data-i18n="rk.instr">Two real things, one stat. Is the second one higher or lower?</span></p>
+
+    <div id="stage">
+      <p class="faint center" id="round-no" style="margin:0"></p>
+      <div class="rk-cat" id="cat-label"></div>
+      <div class="rk-cards">
+        <div class="card rk-card">
+          <span class="rk-name" id="a-name"></span>
+          <span class="rk-value" id="a-value"></span>
+        </div>
+        <div class="rk-vs" data-i18n="rk.vs">— VS —</div>
+        <div class="card rk-card">
+          <span class="rk-name" id="b-name"></span>
+          <span class="rk-value mystery" id="b-value">?</span>
+        </div>
+      </div>
+      <div class="rk-verdict" id="verdict" aria-live="polite"></div>
+      <div id="hl-btns">
+        <button class="btn btn-primary" id="btn-higher" data-i18n="rk.higher">Higher 🔺</button>
+        <button class="btn btn-primary" id="btn-lower" data-i18n="rk.lower">Lower 🔻</button>
+      </div>
+      <button class="btn btn-ghost btn-block hidden" id="btn-next" data-i18n="rk.next">Next →</button>
+      <div id="progress" aria-label="Round progress"></div>
+    </div>
+
+    <div id="endgame" class="card endgame hidden">
+      <div class="center">
+        <div class="end-emoji" id="end-emoji">⚖️</div>
+        <h2 id="end-title"></h2>
+        <p id="end-grid" aria-label="Round results"></p>
+      </div>
+      <button class="btn btn-primary btn-block" id="btn-share" data-i18n="rk.share">Share score 📤</button>
+      <p class="faint center" id="next-in" style="margin-top:10px"></p>
+    </div>
+
+    <section class="card" style="margin-top:var(--space-4)">
+      <h2 data-i18n="rk.tipsTitle" style="font-size:1.05rem">How to play Rankle — tips</h2>
+      <ul class="dim" style="margin:8px 0 0; padding-left:1.2em">
+        <li data-i18n="rk.tip1">Anchor to something you know: the Eiffel Tower is about 330 m, Everest is about 8,800 m, Tokyo's metro is around 37 million people.</li>
+        <li data-i18n="rk.tip2">Fatty foods beat sugary ones per gram — butter outscores honey more than twice over.</li>
+        <li data-i18n="rk.tip3">Every matchup has a real gap — if it feels like a coin flip, you are missing a fact, not luck.</li>
+      </ul>
+    </section>
+
+    <div class="ad-slot" aria-label="Advertisement"></div>
+  </main>
+  <footer id="site-footer"></footer>
+
+  <script defer src="../../common/config.js"></script>
+  <script defer src="../../common/log.js"></script>
+  <script defer src="../../common/i18n.js"></script>
+  <script defer src="../../data/i18n/en.js"></script>
+  <script defer src="../../data/i18n/zh-hk.js"></script>
+  <script defer src="../../data/i18n/zh-cn.js"></script>
+  <script defer src="../../common/daily.js"></script>
+  <script defer src="../../common/storage.js"></script>
+  <script defer src="../../common/ui.js"></script>
+  <script defer src="../../common/share.js"></script>
+  <script defer src="../../common/ads.js"></script>
+  <script defer src="../../common/analytics.js"></script>
+  <script defer src="../../data/rankle.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>

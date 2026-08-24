@@ -39,6 +39,29 @@ puzzles.forEach((p, i) => {
 });
 if (!failures) ok(`${puzzles.length} puzzles × ${LOCALES.length} locales: 4×4 groups, all 16 words unique per board`);
 
+// ---- rankle ----
+console.log("\n[rankle] category integrity");
+load("data/rankle.js");
+const beforeRk = failures;
+const cats = Quirky.data.rankle || [];
+if (cats.length < 10) fail(`rankle needs ≥10 categories for distinct daily rounds (has ${cats.length})`);
+cats.forEach((c) => {
+  if (!c.id) fail("rankle category missing id");
+  for (const loc of LOCALES) {
+    if (!c.label || !c.label[loc]) fail(`rankle ${c.id}: label missing locale ${loc}`);
+    if (!c.unit || !(loc in c.unit)) fail(`rankle ${c.id}: unit missing locale ${loc}`);
+  }
+  if (!Array.isArray(c.items) || c.items.length < 8) fail(`rankle ${c.id}: needs ≥8 items`);
+  const vals = new Set();
+  (c.items || []).forEach((it) => {
+    for (const loc of LOCALES) if (!it.n || !it.n[loc]) fail(`rankle ${c.id}: item missing name locale ${loc}`);
+    if (typeof it.v !== "number" || !(it.v > 0)) fail(`rankle ${c.id}: item "${it.n && it.n.en}" needs a positive numeric v`);
+    if (vals.has(it.v)) fail(`rankle ${c.id}: duplicate value ${it.v} — the game cannot compare a tie`);
+    vals.add(it.v);
+  });
+});
+if (failures === beforeRk) ok(`${cats.length} categories: labels/units/names in 3 locales, all values unique per category`);
+
 // ---- summary ----
 console.log("\n" + (failures ? `FAILED — ${failures} issue(s)` : "PASSED — all dataset checks green"));
 process.exit(failures ? 1 : 0);
