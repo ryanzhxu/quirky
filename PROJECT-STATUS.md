@@ -1,6 +1,6 @@
 # Quirky — project status (resume here)
 
-_Last synced: 2026-08-23 (APP session). Repo: `~/Developer/quirky` · Live (temp): https://playorbit.pages.dev → moving to **quirky.gg**._
+_Last synced: 2026-08-24 (APP session). Repo: `~/Developer/quirky` · **LIVE at https://quirky.gg** (playorbit.pages.dev 301s to it)._
 
 Brand: **Quirky / 奇趣** · tagline "Something new every day." (繁 日日都有新奇趣 · 簡 每天都有新奇趣) · mark = 4-shape (amber/teal/coral/violet, one tilted).
 
@@ -32,7 +32,7 @@ Attach **quirky.gg to the existing playorbit project** (do NOT create a new one)
 
 ---
 
-## 🔴 THE ONE BLOCKER: buy `quirky.gg`
+## ✅ GO-LIVE COMPLETE (2026-08-24): quirky.gg bought, DNS live, atomic deploy verified (5/5) — canonical swap + 301 middleware + counter reset. 13 apps live incl. 5 new overnight (Connections, Rankle, Plot Twist, Life in Weeks, Fair Split).
 
 ## ⏭️ PHASE B — after quirky.gg is bought + DNS live (APP session does this SOLO, no setup)
 1. **developer-7e (domain session):** DNS + attach `quirky.gg` to the playorbit project + redirect from pages.dev.
