@@ -62,6 +62,28 @@ cats.forEach((c) => {
 });
 if (failures === beforeRk) ok(`${cats.length} categories: labels/units/names in 3 locales, all values unique per category`);
 
+// ---- movies (Plot Twist) ----
+console.log("\n[movies] list integrity");
+load("data/movies.js");
+const beforeMv = failures;
+const mv = Quirky.data.movies || {};
+const glist = mv.genres || {};
+const films = mv.list || [];
+if (films.length < 80) fail(`movies: expected a rich pool (≥80), has ${films.length}`);
+const seenT = new Set();
+films.forEach((m) => {
+  if (!m.t || !m.hk || !m.cn) fail(`movies: "${m.t || "?"}" missing a title variant (t/hk/cn)`);
+  if (seenT.has(m.t)) fail(`movies: duplicate title ${m.t}`);
+  seenT.add(m.t);
+  if (!(m.y > 1900 && m.y < 2100)) fail(`movies: "${m.t}" has bad year ${m.y}`);
+  if (!glist[m.g]) fail(`movies: "${m.t}" has unknown genre key "${m.g}"`);
+  if (!Array.isArray(m.e) || m.e.length < 4 || m.e.length > 6) fail(`movies: "${m.t}" needs 4–6 emoji (has ${(m.e || []).length})`);
+});
+for (const gk in glist) for (const loc of LOCALES) {
+  if (!glist[gk][loc]) fail(`movies: genre ${gk} missing locale ${loc}`);
+}
+if (failures === beforeMv) ok(`${films.length} films: unique titles, 3 title variants, valid genres, 4–6 emoji each`);
+
 // ---- summary ----
 console.log("\n" + (failures ? `FAILED — ${failures} issue(s)` : "PASSED — all dataset checks green"));
 process.exit(failures ? 1 : 0);

@@ -38,7 +38,29 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("en", {
     skyline: { name: "Skyline", hook: "Guess the city from its silhouette." },
     fire: { name: "FIRE Lab", hook: "When can you retire? Compound it out." },
     connections: { name: "Connections", hook: "16 words hide 4 secret groups. Find them." },
-    rankle: { name: "Rankle", hook: "Higher or lower? 10 rounds of real stats." }
+    rankle: { name: "Rankle", hook: "Higher or lower? 10 rounds of real stats." },
+    plottwist: { name: "Plot Twist", hook: "A famous movie, told in emoji. Guess it in 6." }
+  },
+  pt: {
+    instr: "A famous movie, told in emoji. More reveal as you miss.",
+    guesses: "guesses.", ph: "Movie title… (any language)",
+    inputLabel: "Type a movie title", skip: "Skip ⏭️", skipped: "Skipped",
+    guess: "Guess", share: "Share result 📤",
+    hintsSoon: "decade & genre hints unlock after more misses 👀",
+    won: "Called it in {n}! 🍿", wasIt: "Roll credits — it was:",
+    nextIn: "New film at midnight (your time) 🎬",
+    puzzleNo: "Film #{n}",
+    helpTitle: "How to play",
+    help1: "One famous movie per day, told as an emoji plot.",
+    help2: "You start with 2 emoji and 6 guesses. Each miss or skip reveals another emoji.",
+    help3: "After 3 misses the decade appears; after 4, the genre.",
+    help4: "Search accepts English, Hong Kong and mainland titles — type whichever you know.",
+    helpFoot: "Same film for everyone each day. No posters, just emoji.",
+    tipsTitle: "How to play Plot Twist — tips",
+    tip1: "The first two emoji usually set the scene; the last ones are the twist. Guess early for bragging rights.",
+    tip2: "Search in whatever language you know the film by — English, 港譯 or 中譯 titles all work.",
+    tip3: "Stuck at half the reel? Wait for the decade and genre hints before burning your last guesses.",
+    statsTitle: "Your stats", played: "Played", winRate: "Win rate", streak: "Streak", best: "Best"
   },
   rk: {
     instr: "Two real things, one stat. Is the second one higher or lower?",

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Plot Twist — guess the movie from emoji | Quirky</title>
+  <meta name="description" content="Plot Twist: the free daily movie guessing game. A famous film told in emoji — guess it in 6 tries as more emoji and hints reveal. Playable in English, Cantonese and Simplified Chinese with official regional titles.">
+  <link rel="canonical" href="https://playorbit.pages.dev/apps/plottwist/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Plot Twist — the emoji movie game">
+  <meta property="og:description" content="A famous movie, told in emoji. Guess it in 6. New film every day.">
+  <meta property="og:image" content="og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Plot Twist — guess the movie from emoji">
+  <meta name="twitter:image" content="og.png">
+  <meta name="theme-color" content="#0b0d14">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../common/theme.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Plot Twist",
+    "url": "https://playorbit.pages.dev/apps/plottwist/",
+    "applicationCategory": "GameApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "A free daily movie game: a famous film told in emoji. Guess it in 6 tries as more emoji, the decade and the genre reveal."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "How do you play Plot Twist?",
+        "acceptedAnswer": { "@type": "Answer", "text": "A famous movie is shown as emoji. You start with two emoji and six guesses; each miss reveals another emoji, then the decade, then the genre. Type any part of a title to search." } },
+      { "@type": "Question", "name": "Can I guess movies in Chinese?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes — the search accepts English titles, Hong Kong theatrical titles (like 鐵達尼號) and mainland titles (like 泰坦尼克号), whichever you know." } },
+      { "@type": "Question", "name": "When does a new movie come out?",
+        "acceptedAnswer": { "@type": "Answer", "text": "A new film appears at midnight in your local time zone. Everyone gets the same movie on the same day — free, no account needed." } }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <div class="game-head">
+      <div>
+        <h1 style="margin-bottom:2px">🎬 <span data-i18n="apps.plottwist.name">Plot Twist</span></h1>
+        <p class="faint" id="puzzle-no" style="margin:0"></p>
+      </div>
+      <div class="head-btns">
+        <button class="btn btn-ghost icon-btn" id="btn-help" aria-label="How to play">❓</button>
+        <button class="btn btn-ghost icon-btn" id="btn-stats" aria-label="Statistics">📊</button>
+      </div>
+    </div>
+
+    <p class="dim"><span data-i18n="pt.instr">A famous movie, told in emoji. More reveal as you miss.</span> <strong id="guesses-left">6</strong> <span data-i18n="pt.guesses">guesses.</span></p>
+
+    <div id="emoji-reel" aria-label="Emoji plot clues" aria-live="polite"></div>
+    <div id="hints" aria-live="polite"></div>
+
+    <div class="pt-actions">
+      <div class="ac-wrap">
+        <label class="visually-hidden" for="guess-input" data-i18n="pt.inputLabel">Type a movie title</label>
+        <input class="field" id="guess-input" placeholder="Movie title… (any language)" data-i18n-attr="placeholder:pt.ph" autocomplete="off" autocapitalize="off" spellcheck="false">
+      </div>
+      <button class="btn btn-ghost" id="btn-skip" data-i18n="pt.skip">Skip ⏭️</button>
+    </div>
+
+    <div id="guess-list" class="guess-list" aria-live="polite"></div>
+
+    <div id="endgame" class="card endgame hidden">
+      <div class="center">
+        <div class="end-emoji" id="end-emoji">🎬</div>
+        <h2 id="end-title"></h2>
+        <p class="dim" id="end-answer"></p>
+      </div>
+      <button class="btn btn-primary btn-block" id="btn-share" data-i18n="pt.share">Share result 📤</button>
+      <p class="faint center" id="next-in" style="margin-top:10px"></p>
+    </div>
+
+    <section class="card" style="margin-top:var(--space-4)">
+      <h2 data-i18n="pt.tipsTitle" style="font-size:1.05rem">How to play Plot Twist — tips</h2>
+      <ul class="dim" style="margin:8px 0 0; padding-left:1.2em">
+        <li data-i18n="pt.tip1">The first two emoji usually set the scene; the last ones are the twist. Guess early for bragging rights.</li>
+        <li data-i18n="pt.tip2">Search in whatever language you know the film by — English, 港譯 or 中譯 titles all work.</li>
+        <li data-i18n="pt.tip3">Stuck at half the reel? Wait for the decade and genre hints before burning your last guesses.</li>
+      </ul>
+    </section>
+
+    <div class="ad-slot" aria-label="Advertisement"></div>
+  </main>
+  <footer id="site-footer"></footer>
+
+  <script defer src="../../common/config.js"></script>
+  <script defer src="../../common/log.js"></script>
+  <script defer src="../../common/i18n.js"></script>
+  <script defer src="../../data/i18n/en.js"></script>
+  <script defer src="../../data/i18n/zh-hk.js"></script>
+  <script defer src="../../data/i18n/zh-cn.js"></script>
+  <script defer src="../../common/daily.js"></script>
+  <script defer src="../../common/storage.js"></script>
+  <script defer src="../../common/ui.js"></script>
+  <script defer src="../../common/share.js"></script>
+  <script defer src="../../common/ads.js"></script>
+  <script defer src="../../common/analytics.js"></script>
+  <script defer src="../../data/movies.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>

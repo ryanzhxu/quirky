@@ -1,0 +1,54 @@
+/* Plot Twist — emoji movie styles. */
+
+.game-head { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-3); }
+.head-btns { display: flex; gap: 6px; }
+
+#emoji-reel {
+  display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;
+  margin: var(--space-3) 0;
+}
+.pt-frame {
+  width: 62px; height: 62px;
+  display: grid; place-items: center;
+  font-size: 2rem;
+  background: var(--bg-elev); border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  filter: grayscale(1) opacity(0.35);
+}
+.pt-frame.shown {
+  filter: none;
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  animation: floatUp 300ms var(--ease) both;
+}
+
+#hints { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; min-height: 34px; margin-bottom: var(--space-2); }
+.pt-hint {
+  font-size: 0.85rem; font-weight: 700;
+  padding: 5px 12px; border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+}
+.pt-hint.faint { background: none; border-color: var(--border); color: var(--text-faint); font-weight: 500; }
+
+.pt-actions { display: flex; gap: 8px; align-items: stretch; }
+.pt-actions .ac-wrap { flex: 1; }
+
+.guess-list { display: grid; gap: 8px; margin-top: var(--space-3); }
+.guess-row {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  background: var(--bg-elev); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 11px 14px;
+  animation: floatUp 300ms var(--ease) both;
+}
+.guess-row.win { border-color: var(--good); background: color-mix(in srgb, var(--good) 12%, var(--bg-elev)); }
+.guess-row .who { min-width: 0; font-weight: 700; }
+.guess-row .dir { font-size: 1.15rem; }
+
+.gc-empty {
+  border: 1px dashed var(--border); border-radius: var(--radius-sm);
+  padding: 10px 14px; color: var(--text-faint); font-size: 0.85rem; text-align: center;
+}
+
+.endgame { margin-top: var(--space-4); }
+.end-emoji { font-size: 3rem; }
+#end-answer { font-size: 1.05rem; }

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Life in Weeks — your whole life as 4,000 little squares | Quirky</title>
+  <meta name="description" content="Life in Weeks: enter your birthday and see your entire life drawn as one square per week — weeks lived, weeks to go, summers left. A gentle, private memento-mori calendar that runs entirely in your browser.">
+  <link rel="canonical" href="https://playorbit.pages.dev/apps/weeks/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Life in Weeks — your life as ~4,000 squares">
+  <meta property="og:description" content="One square per week. How many have you coloured in? Private, on-device, strangely motivating.">
+  <meta property="og:image" content="og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Life in Weeks — your life as ~4,000 squares">
+  <meta name="twitter:image" content="og.png">
+  <meta name="theme-color" content="#0b0d14">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../common/theme.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Life in Weeks",
+    "url": "https://playorbit.pages.dev/apps/weeks/",
+    "applicationCategory": "LifestyleApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "A free life-in-weeks calendar: your whole life drawn as one square per week, computed privately in your browser from your birthday."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "What is a life-in-weeks calendar?",
+        "acceptedAnswer": { "@type": "Answer", "text": "A grid with one square for every week of a human life — about 4,000 squares for 80 years. Squares you have lived are coloured in; the rest are still blank. Seeing it all on one screen is a famous perspective trick popularised by the Wait But Why essay 'Your Life in Weeks'." } },
+      { "@type": "Question", "name": "Is my birthday uploaded anywhere?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. The grid is computed and drawn entirely in your browser. Your birthday is saved only in your own device's local storage so the page can redraw it next visit." } },
+      { "@type": "Question", "name": "Is Life in Weeks meant to be depressing?",
+        "acceptedAnswer": { "@type": "Answer", "text": "The opposite — it is a gentle reminder that this week is one of the squares, so it may as well be a good one. Most people find it clarifying rather than sad." } }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <div class="game-head">
+      <div>
+        <h1 style="margin-bottom:2px">🗓️ <span data-i18n="apps.weeks.name">Life in Weeks</span></h1>
+        <p class="faint" style="margin:0" data-i18n="wk.sub">One square per week. ~4,000 in a life.</p>
+      </div>
+      <div class="head-btns">
+        <button class="btn btn-ghost icon-btn" id="btn-help" aria-label="About this tool">❓</button>
+      </div>
+    </div>
+
+    <p class="dim" data-i18n="wk.instr">Enter your birthday. See your whole life on one screen — the squares you've coloured in, and the ones still waiting.</p>
+
+    <div class="card wk-controls">
+      <label for="birth">
+        <span data-i18n="wk.birthLabel">Your birthday</span>
+        <input class="field" type="date" id="birth" min="1920-01-01">
+      </label>
+      <label for="span">
+        <span><span data-i18n="wk.spanLabel">Grid length</span>: <strong id="span-out">80</strong> <span data-i18n="wk.years">years</span></span>
+        <input type="range" id="span" min="60" max="100" step="5" value="80">
+      </label>
+    </div>
+
+    <div id="readout" class="hidden">
+      <h2 class="center" id="week-title" style="margin:14px 0 4px"></h2>
+      <div class="wk-chips" id="chips"></div>
+      <div class="wk-canvas-wrap"><canvas id="grid" aria-label="Your life drawn as a grid of weeks"></canvas></div>
+      <p class="faint center" data-i18n="wk.gentle" style="margin-top:10px">Not a countdown — a reminder that this week is one of the squares. Make it a good one. 💛</p>
+      <button class="btn btn-primary btn-block" id="btn-share" data-i18n="wk.shareBtn" style="margin-top:12px">Share my grid 📤</button>
+    </div>
+
+    <p class="dim center" id="empty-hint" data-i18n="wk.emptyHint" style="margin-top:24px">👆 Pick your birthday to draw your grid.</p>
+
+    <div class="ad-slot" aria-label="Advertisement"></div>
+  </main>
+  <footer id="site-footer"></footer>
+
+  <script defer src="../../common/config.js"></script>
+  <script defer src="../../common/log.js"></script>
+  <script defer src="../../common/i18n.js"></script>
+  <script defer src="../../data/i18n/en.js"></script>
+  <script defer src="../../data/i18n/zh-hk.js"></script>
+  <script defer src="../../data/i18n/zh-cn.js"></script>
+  <script defer src="../../common/daily.js"></script>
+  <script defer src="../../common/storage.js"></script>
+  <script defer src="../../common/ui.js"></script>
+  <script defer src="../../common/share.js"></script>
+  <script defer src="../../common/ads.js"></script>
+  <script defer src="../../common/analytics.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>

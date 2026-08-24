@@ -9,7 +9,8 @@
     { id: "tickertape", name: "Ticker Tape", href: "apps/tickertape/index.html", emoji: "📈" },
     { id: "skyline", name: "Skyline", href: "apps/skyline/index.html", emoji: "🌆" },
     { id: "connections", name: "Connections", href: "apps/connections/index.html", emoji: "🧩" },
-    { id: "rankle", name: "Rankle", href: "apps/rankle/index.html", emoji: "⚖️" }
+    { id: "rankle", name: "Rankle", href: "apps/rankle/index.html", emoji: "⚖️" },
+    { id: "plottwist", name: "Plot Twist", href: "apps/plottwist/index.html", emoji: "🎬" }
   ];
 
   var s = Quirky.storage.computeStreak();

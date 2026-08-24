@@ -39,7 +39,29 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-cn", {
     skyline: { name: "城市天际线", hook: "看城市天际线剪影，猜出是哪座城。" },
     fire: { name: "FIRE 实验室", hook: "何时可以退休？用复利算出来。" },
     connections: { name: "连连看", hook: "16 个词藏着 4 组秘密关联，看你能不能找齐。" },
-    rankle: { name: "高还是低", hook: "哪个更大？10 轮真实数据等你猜。" }
+    rankle: { name: "高还是低", hook: "哪个更大？10 轮真实数据等你猜。" },
+    plottwist: { name: "看图猜电影", hook: "一部名片全用 emoji 讲给你听，6 次机会猜中它。" }
+  },
+  pt: {
+    instr: "一部很有名的电影，用 emoji 讲剧情。猜错会逐个解锁。",
+    guesses: "次机会。", ph: "电影名……（中英文都行）",
+    inputLabel: "输入电影名", skip: "跳过 ⏭️", skipped: "跳过了",
+    guess: "猜", share: "分享战绩 📤",
+    hintsSoon: "多猜错几次会解锁年代和类型提示 👀",
+    won: "{n} 次就猜中！🍿", wasIt: "揭晓——答案是：",
+    nextIn: "明天零点上映新片 🎬",
+    puzzleNo: "第 {n} 部",
+    helpTitle: "怎么玩",
+    help1: "一天一部名片，整个剧情用 emoji 讲出来。",
+    help2: "开场有 2 个 emoji 和 6 次机会，每猜错或跳过一次就多解锁一个。",
+    help3: "错 3 次出年代提示，错 4 次出类型提示。",
+    help4: "搜索支持英文名、港译名和大陆译名——你认识哪个就打哪个。",
+    helpFoot: "全世界同一天猜同一部电影。没有海报，只有 emoji。",
+    tipsTitle: "看图猜电影小技巧",
+    tip1: "前两个 emoji 通常是背景，最后几个才是戏眼——越早猜中越有面子。",
+    tip2: "你平时怎么叫那部电影就怎么搜——「泰坦尼克号」或「Titanic」都行。",
+    tip3: "看了一半还没头绪？留着机会，等年代和类型提示出来再出手。",
+    statsTitle: "你的统计", played: "玩过", winRate: "胜率", streak: "连胜", best: "最佳"
   },
   rk: {
     instr: "两样真实的东西，一个数据。第二个是更高还是更低？",

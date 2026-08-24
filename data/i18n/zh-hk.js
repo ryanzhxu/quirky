@@ -39,7 +39,29 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-hk", {
     skyline: { name: "都市天際線", hook: "睇城市天際線剪影，估出邊個城市。" },
     fire: { name: "FIRE 實驗室", hook: "幾時可以唔使打工？用複利幫你計出嚟。" },
     connections: { name: "連連睇", hook: "16 個詞收埋 4 組秘密關聯，睇你搵唔搵到。" },
-    rankle: { name: "高定低", hook: "邊個大啲？10 round 真實數據任你估。" }
+    rankle: { name: "高定低", hook: "邊個大啲？10 round 真實數據任你估。" },
+    plottwist: { name: "戲名估估吓", hook: "一套名片用 emoji 講晒俾你聽，6 次機會估中佢。" }
+  },
+  pt: {
+    instr: "一套好出名嘅戲，用 emoji 講劇情。估錯會逐粒解鎖。",
+    guesses: "次機會。", ph: "戲名……（中英文都得）",
+    inputLabel: "輸入戲名", skip: "跳過 ⏭️", skipped: "跳過咗",
+    guess: "估", share: "分享戰績 📤",
+    hintsSoon: "估錯多幾次會解鎖年代同片種提示 👀",
+    won: "{n} 次就估中！🍿", wasIt: "落幕喇——answer 係：",
+    nextIn: "聽日午夜有新戲上映 🎬",
+    puzzleNo: "第 {n} 套",
+    helpTitle: "點樣玩",
+    help1: "一日一套名片，成個劇情用 emoji 講出嚟。",
+    help2: "開場有 2 粒 emoji 同 6 次機會，每估錯或跳過一次就多一粒。",
+    help3: "錯 3 次會出年代提示，錯 4 次出片種。",
+    help4: "搜尋支援英文名、港譯名同大陸譯名——你識邊個打邊個。",
+    helpFoot: "全世界同一日估同一套戲。冇海報，淨係 emoji。",
+    tipsTitle: "戲名估估吓貼士",
+    tip1: "頭兩粒 emoji 通常係背景，最尾嗰啲先係戲肉——早啲估中先夠威。",
+    tip2: "你平時點叫嗰套戲就點搜——「鐵達尼號」定「Titanic」都得。",
+    tip3: "睇咗一半都冇頭緒？留返啲機會，等埋年代同片種提示先出手。",
+    statsTitle: "你嘅統計", played: "玩過", winRate: "勝率", streak: "連勝", best: "最佳"
   },
   rk: {
     instr: "兩樣真嘢，一個數據。第二樣係高啲定低啲？",
