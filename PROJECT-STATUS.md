@@ -4,6 +4,8 @@ _Last synced: 2026-08-23 (APP session). Repo: `~/Developer/quirky` · Live (temp
 
 Brand: **Quirky / 奇趣** · tagline "Something new every day." (繁 日日都有新奇趣 · 簡 每天都有新奇趣) · mark = 4-shape (amber/teal/coral/violet, one tilted).
 
+> ⚠️ **Never find/replace or sweep `vendor/`** — it's third-party (three.js `OrbitControls`). It contains `orbit` tokens that are functional control-type keys, NOT the brand. Renaming them breaks the globe on Great Circle **silently**. "Eliminate all Orbit" means app code only; `vendor/` is off-limits.
+
 ---
 
 ## ✅ DONE (app is launch-ready)

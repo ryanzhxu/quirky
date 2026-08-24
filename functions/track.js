@@ -1,13 +1,11 @@
 /* /track — receives an anonymous usage event from the browser.
-   Two independent jobs, each active only when its binding/env is present:
+   Independent jobs, each active only when its binding/env is present:
      1. COUNTER (KV binding)   → bumps total + per-day pageview counts (see /stats)
-     2. Mixpanel (env)         → forwards the event to Mixpanel, so each anonymous
-                                 uid becomes a distinct_id whose journey across the
-                                 8 games is visible in Mixpanel's reports/flows.
+     2. Mixpanel (env)         → product analytics: uid becomes a distinct_id whose
+                                 journey across the games is visible in Mixpanel.
+     3. Grafana Cloud Loki (env) → raw log stream for a Grafana log-tail / LogQL view.
    Missing binding/env = that job is skipped; the endpoint still returns 204.
-   The browser loads no Mixpanel script — ingestion is server-side only.
-   Set MIXPANEL_TOKEN (project token) and, for EU residency,
-   MIXPANEL_HOST=https://api-eu.mixpanel.com, on the Pages project in Phase B. */
+   The browser loads no third-party script — all forwarding is server-side. */
 export async function onRequestPost({ request, env }) {
   let ev;
   try { ev = await request.json(); } catch (e) { return new Response(null, { status: 204 }); }
@@ -24,7 +22,7 @@ export async function onRequestPost({ request, env }) {
     } catch (e) { /* KV write cap or transient — best effort */ }
   }
 
-  // 2) forward to Mixpanel (Ingestion API /track, JSON body).
+  // 2) Mixpanel (product analytics). Set MIXPANEL_TOKEN (+ MIXPANEL_HOST for EU).
   if (env.MIXPANEL_TOKEN && ev) {
     try {
       const host = (env.MIXPANEL_HOST || "https://api.mixpanel.com").replace(/\/$/, "");
@@ -40,5 +38,20 @@ export async function onRequestPost({ request, env }) {
       });
     } catch (e) { /* best effort */ }
   }
+
+  // 3) Grafana Cloud Loki (raw logs). Set LOKI_URL, LOKI_USER, LOKI_TOKEN.
+  if (env.LOKI_URL && env.LOKI_USER && env.LOKI_TOKEN && ev) {
+    try {
+      const line = JSON.stringify({ uid: ev.uid, app: ev.app, event: ev.event, props: ev.props, path: ev.path });
+      const auth = btoa(env.LOKI_USER + ":" + env.LOKI_TOKEN);
+      await fetch(env.LOKI_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Authorization": "Basic " + auth },
+        body: JSON.stringify({ streams: [{ stream: { source: "quirky", app: ev.app || "hub", event: ev.event || "open" },
+                                            values: [[String(Date.now()) + "000000", line]] }] })
+      });
+    } catch (e) { /* best effort */ }
+  }
+
   return new Response(null, { status: 204 });
 }
