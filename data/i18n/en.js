@@ -43,7 +43,27 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("en", {
     rankle: { name: "Rankle", hook: "Higher or lower? 10 rounds of real stats." },
     plottwist: { name: "Plot Twist", hook: "A famous movie, told in emoji. Guess it in 6." },
     babel: { name: "Babel", hook: "One phrase, one mystery language. Name it in 6." },
-    rewind: { name: "Rewind", hook: "3 real events, 1 mystery year. Pin it in 6." }
+    rewind: { name: "Rewind", hook: "3 real events, 1 mystery year. Pin it in 6." },
+    atlas: { name: "Atlas", hook: "Guess the country from its outline." }
+  },
+  at: {
+    instr: "Which country is this? Distance and bearing guide you.",
+    guesses: "guesses.", ph: "Country… (English or Chinese name)",
+    inputLabel: "Type a country", guess: "Guess", share: "Share result 📤",
+    won: "Found it in {n}! 🌍", wasIt: "It was:",
+    nextIn: "New country at midnight (your time) 🗺️",
+    puzzleNo: "Country #{n}",
+    helpTitle: "How to play",
+    help1: "Guess the mystery country from its outline. 6 tries.",
+    help2: "Each guess shows the distance and a compass arrow pointing from your guess toward the answer.",
+    help3: "% is proximity — 100% means you found it.",
+    help4: "Heat: 🟩 <500 km · 🟨 <2,000 km · 🟧 <5,000 km · ⬛ farther.",
+    helpFoot: "167 countries. Same one for everyone each day.",
+    tipsTitle: "How to play Atlas — tips",
+    tip1: "Coastline is information: jagged fjords say Norway or Chile, smooth bulges say landlocked Africa or Central Asia.",
+    tip2: "Use big anchor countries first — one guess on Brazil or China turns the arrow into a treasure map.",
+    tip3: "The arrow points from your guess toward the answer, and the % is proximity — 100% means you found it.",
+    statsTitle: "Your stats", played: "Played", winRate: "Win rate", streak: "Streak", best: "Best"
   },
   rw: {
     instr: "Three things happened in one mystery year. Which year?",

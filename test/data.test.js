@@ -126,6 +126,28 @@ years.forEach((it) => {
 });
 if (failures === beforeRw) ok(`${years.length} years: unique, in range, 3 events × 3 locales each`);
 
+// ---- countries (Atlas) ----
+console.log("\n[countries] outline integrity");
+load("data/countries.js");
+const beforeAt = failures;
+const countries = Quirky.data.countries || [];
+if (countries.length < 150) fail(`countries: expected ≥150, has ${countries.length}`);
+const seenC = new Set();
+countries.forEach((c) => {
+  for (const loc of LOCALES) if (!c.n || !c.n[loc]) fail(`countries: "${c.n && c.n.en}" missing name locale ${loc}`);
+  if (seenC.has(c.n.en)) fail(`countries: duplicate ${c.n.en}`);
+  seenC.add(c.n.en);
+  if (!Array.isArray(c.c) || c.c.length !== 2 || Math.abs(c.c[0]) > 90 || Math.abs(c.c[1]) > 180) fail(`countries ${c.n.en}: bad centroid ${JSON.stringify(c.c)}`);
+  if (!Array.isArray(c.r) || !c.r.length) { fail(`countries ${c.n.en}: no rings`); return; }
+  c.r.forEach((ring) => {
+    if (ring.length < 4) fail(`countries ${c.n.en}: degenerate ring (${ring.length} pts)`);
+    ring.forEach(([x, y]) => {
+      if (!(x >= 0 && x <= 100 && y >= 0 && y <= 100)) fail(`countries ${c.n.en}: point out of 100-box (${x},${y})`);
+    });
+  });
+});
+if (failures === beforeAt) ok(`${countries.length} countries: 3-locale names, valid centroids, normalized rings`);
+
 // ---- summary ----
 console.log("\n" + (failures ? `FAILED — ${failures} issue(s)` : "PASSED — all dataset checks green"));
 process.exit(failures ? 1 : 0);

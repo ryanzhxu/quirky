@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Atlas — guess the country from its outline | Quirky</title>
+  <meta name="description" content="Atlas: the free daily country guessing game. One mystery country outline, 6 guesses, distance and compass hints after each try. 167 countries, playable in English and Chinese.">
+  <link rel="canonical" href="https://quirky.gg/apps/atlas/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Atlas — guess the country">
+  <meta property="og:description" content="One mystery outline. 6 guesses. Distance + bearing hints. New country every day.">
+  <meta property="og:image" content="og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Atlas — the daily country outline game">
+  <meta name="twitter:image" content="og.png">
+  <meta name="theme-color" content="#0b0d14">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../common/theme.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Atlas",
+    "url": "https://quirky.gg/apps/atlas/",
+    "applicationCategory": "GameApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "A free daily geography game: guess the country from its outline in 6 tries, guided by distance and compass-bearing hints."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "How do you play Atlas?",
+        "acceptedAnswer": { "@type": "Answer", "text": "A mystery country is shown as a silhouette. Guess any country: each wrong guess shows the distance to the answer, a compass arrow pointing toward it, and a proximity percentage. Six guesses." } },
+      { "@type": "Question", "name": "How many countries are in Atlas?",
+        "acceptedAnswer": { "@type": "Answer", "text": "167 countries with outlines from Natural Earth data. The search accepts English and Chinese country names." } },
+      { "@type": "Question", "name": "When does a new Atlas country come out?",
+        "acceptedAnswer": { "@type": "Answer", "text": "At midnight in your local time zone, every day. Everyone gets the same country — free, no account needed." } }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <div class="game-head">
+      <div>
+        <h1 style="margin-bottom:2px">🗺️ <span data-i18n="apps.atlas.name">Atlas</span></h1>
+        <p class="faint" id="puzzle-no" style="margin:0"></p>
+      </div>
+      <div class="head-btns">
+        <button class="btn btn-ghost icon-btn" id="btn-help" aria-label="How to play">❓</button>
+        <button class="btn btn-ghost icon-btn" id="btn-stats" aria-label="Statistics">📊</button>
+      </div>
+    </div>
+
+    <p class="dim"><span data-i18n="at.instr">Which country is this? Distance and bearing guide you.</span> <strong id="guesses-left">6</strong> <span data-i18n="at.guesses">guesses.</span></p>
+
+    <div class="card at-card">
+      <canvas id="outline" aria-label="Silhouette of today's mystery country" role="img"></canvas>
+    </div>
+
+    <div class="ac-wrap">
+      <label class="visually-hidden" for="guess-input" data-i18n="at.inputLabel">Type a country</label>
+      <input class="field" id="guess-input" placeholder="Country… (English or Chinese name)" data-i18n-attr="placeholder:at.ph" autocomplete="off" autocapitalize="off" spellcheck="false">
+    </div>
+
+    <div id="guess-list" class="guess-list" aria-live="polite"></div>
+
+    <div id="endgame" class="card endgame hidden">
+      <div class="center">
+        <div class="end-emoji" id="end-emoji">🗺️</div>
+        <h2 id="end-title"></h2>
+        <p class="dim" id="end-answer"></p>
+      </div>
+      <button class="btn btn-primary btn-block" id="btn-share" data-i18n="at.share">Share result 📤</button>
+      <p class="faint center" id="next-in" style="margin-top:10px"></p>
+    </div>
+
+    <section class="card" style="margin-top:var(--space-4)">
+      <h2 data-i18n="at.tipsTitle" style="font-size:1.05rem">How to play Atlas — tips</h2>
+      <ul class="dim" style="margin:8px 0 0; padding-left:1.2em">
+        <li data-i18n="at.tip1">Coastline is information: jagged fjords say Norway or Chile, smooth bulges say landlocked Africa or Central Asia.</li>
+        <li data-i18n="at.tip2">Use big anchor countries first — one guess on Brazil or China turns the arrow into a treasure map.</li>
+        <li data-i18n="at.tip3">The arrow points from your guess toward the answer, and the % is proximity — 100% means you found it.</li>
+      </ul>
+    </section>
+
+    <div class="ad-slot" aria-label="Advertisement"></div>
+  </main>
+  <footer id="site-footer"></footer>
+
+  <script defer src="../../common/config.js"></script>
+  <script defer src="../../common/log.js"></script>
+  <script defer src="../../common/i18n.js"></script>
+  <script defer src="../../data/i18n/en.js"></script>
+  <script defer src="../../data/i18n/zh-hk.js"></script>
+  <script defer src="../../data/i18n/zh-cn.js"></script>
+  <script defer src="../../common/daily.js"></script>
+  <script defer src="../../common/storage.js"></script>
+  <script defer src="../../common/geo.js"></script>
+  <script defer src="../../common/ui.js"></script>
+  <script defer src="../../common/share.js"></script>
+  <script defer src="../../common/ads.js"></script>
+  <script defer src="../../common/analytics.js"></script>
+  <script defer src="../../data/countries.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>

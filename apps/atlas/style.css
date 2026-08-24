@@ -1,0 +1,33 @@
+/* Atlas — country outline styles (row layout mirrors Great Circle). */
+
+.game-head { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-3); }
+.head-btns { display: flex; gap: 6px; }
+
+.at-card {
+  display: grid; place-items: center;
+  padding: 14px; margin-bottom: var(--space-3);
+}
+#outline { display: block; max-width: 100%; }
+
+.guess-list { display: grid; gap: 8px; margin-top: var(--space-3); }
+.guess-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto auto;
+  align-items: center; gap: 10px;
+  background: var(--bg-elev); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 11px 14px;
+  animation: floatUp 300ms var(--ease) both;
+}
+.guess-row.win { border-color: var(--good); background: color-mix(in srgb, var(--good) 12%, var(--bg-elev)); }
+.guess-row .who { min-width: 0; font-weight: 700; }
+.guess-row .dist { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.guess-row .dir { font-size: 1.25rem; }
+.guess-row .pct { font-weight: 800; min-width: 46px; text-align: right; }
+
+.gc-empty {
+  border: 1px dashed var(--border); border-radius: var(--radius-sm);
+  padding: 10px 14px; color: var(--text-faint); font-size: 0.85rem; text-align: center;
+}
+
+.endgame { margin-top: var(--space-4); }
+.end-emoji { font-size: 3rem; }
