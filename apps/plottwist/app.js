@@ -124,6 +124,7 @@
       (curLang() === "en" ? "" : " · " + target.t);
     document.getElementById("next-in").textContent = t("pt.nextIn");
     document.getElementById("btn-share").onclick = share;
+    document.getElementById("btn-card").onclick = shareCard;
     Quirky.ui.mountNextUp(end, "../../", APP_ID);
   }
 
@@ -134,6 +135,19 @@
     });
     for (var i = state.guesses.length; i < MAX_GUESSES; i++) out += "⬜";
     return out;
+  }
+
+  function shareCard() {
+    Quirky.share.resultCard({
+      accent: "#f87171",
+      emoji: "🎬",
+      kicker: "Plot Twist",
+      title: document.getElementById("end-title").textContent,
+      subtitle: t("pt.puzzleNo").replace("{n}", daily.dayNumber()),
+      grid: shareGrid(),
+      file: "quirky-plottwist"
+    });
+    Quirky.analytics.track("pt_card");
   }
 
   function share() {

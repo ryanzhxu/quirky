@@ -273,12 +273,29 @@
     Quirky.ui.modal({ title: "Your card", body: img, actions: [save] });
   }
 
+  // One-call "result card" for daily games: renders the emoji grid + headline
+  // into a story-sized card and opens the preview modal.
+  // opts: { accent, emoji, kicker, title, subtitle, grid, chips, file }
+  function resultCard(opts) {
+    var canvas = makeCard({
+      accent: opts.accent,
+      emoji: opts.emoji,
+      kicker: opts.kicker,
+      title: opts.title || "",
+      subtitle: opts.subtitle || "",
+      lines: opts.grid ? String(opts.grid).split("\n") : [],
+      chips: opts.chips || []
+    });
+    previewCard(canvas, (opts.file || "quirky-card") + ".png");
+  }
+
   Quirky.share = {
     copyText: copyText,
     shareResult: shareResult,
     siteUrl: siteUrl,
     makeCard: makeCard,
     saveCard: saveCard,
-    previewCard: previewCard
+    previewCard: previewCard,
+    resultCard: resultCard
   };
 })();

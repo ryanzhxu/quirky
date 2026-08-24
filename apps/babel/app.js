@@ -136,6 +136,7 @@
       L(DATA.families[target.fam]) + " · " + L(DATA.regions[target.region]);
     document.getElementById("next-in").textContent = t("bb.nextIn");
     document.getElementById("btn-share").onclick = share;
+    document.getElementById("btn-card").onclick = shareCard;
     Quirky.ui.mountNextUp(end, "../../", APP_ID);
   }
 
@@ -147,6 +148,19 @@
     });
     for (var i = state.guesses.length; i < MAX_GUESSES; i++) out += "⬜";
     return out;
+  }
+
+  function shareCard() {
+    Quirky.share.resultCard({
+      accent: "#4ade80",
+      emoji: "🗣️",
+      kicker: "Babel",
+      title: document.getElementById("end-title").textContent,
+      subtitle: t("bb.puzzleNo").replace("{n}", daily.dayNumber()),
+      grid: shareGrid(),
+      file: "quirky-babel"
+    });
+    Quirky.analytics.track("bb_card");
   }
 
   function share() {

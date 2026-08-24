@@ -131,6 +131,7 @@
       nameOf(target) + (curLang() === "en" ? "" : " · " + target.n.en);
     document.getElementById("next-in").textContent = t("at.nextIn");
     document.getElementById("btn-share").onclick = share;
+    document.getElementById("btn-card").onclick = shareCard;
     Quirky.ui.mountNextUp(end, "../../", APP_ID);
   }
 
@@ -139,6 +140,19 @@
       var g = guessInfo(i);
       return g.hit ? "🎯✅" : geo.heatSquare(g.km) + geo.bearingToArrow(g.bearing);
     }).join("\n");
+  }
+
+  function shareCard() {
+    Quirky.share.resultCard({
+      accent: "#f59e0b",
+      emoji: "🗺️",
+      kicker: "Atlas",
+      title: document.getElementById("end-title").textContent,
+      subtitle: t("at.puzzleNo").replace("{n}", daily.dayNumber()),
+      grid: shareGrid(),
+      file: "quirky-atlas"
+    });
+    Quirky.analytics.track("at_card");
   }
 
   function share() {

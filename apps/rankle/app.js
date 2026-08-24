@@ -155,6 +155,7 @@
     document.getElementById("end-grid").textContent = shareGrid();
     document.getElementById("next-in").textContent = t("rk.nextIn");
     document.getElementById("btn-share").onclick = share;
+    document.getElementById("btn-card").onclick = shareCard;
     Quirky.ui.mountNextUp(document.getElementById("endgame"), "../../", APP_ID);
   }
 
@@ -165,6 +166,19 @@
       if (i === 4) out += "\n";
     }
     return out;
+  }
+
+  function shareCard() {
+    Quirky.share.resultCard({
+      accent: "#f472b6",
+      emoji: "⚖️",
+      kicker: "Rankle",
+      title: state.score + "/" + ROUNDS,
+      subtitle: t("rk.puzzleNo").replace("{n}", daily.dayNumber()),
+      grid: shareGrid(),
+      file: "quirky-rankle"
+    });
+    Quirky.analytics.track("rk_card");
   }
 
   function share() {

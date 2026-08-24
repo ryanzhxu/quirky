@@ -138,6 +138,7 @@
       : t("cx.lost");
     document.getElementById("next-in").textContent = t("cx.nextIn");
     document.getElementById("btn-share").onclick = share;
+    document.getElementById("btn-card").onclick = shareCard;
     Quirky.ui.mountNextUp(end, "../../", APP_ID);
   }
 
@@ -145,6 +146,19 @@
     return state.guesses.map(function (guess) {
       return guess.map(function (k) { return SQUARES[Number(k.split(",")[0])]; }).join("");
     }).join("\n");
+  }
+
+  function shareCard() {
+    Quirky.share.resultCard({
+      accent: "#818cf8",
+      emoji: "🧩",
+      kicker: "Connections",
+      title: document.getElementById("end-title").textContent,
+      subtitle: t("cx.puzzleNo").replace("{n}", daily.dayNumber()),
+      grid: shareGrid(),
+      file: "quirky-connections"
+    });
+    Quirky.analytics.track("cx_card");
   }
 
   function share() {
