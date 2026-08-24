@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Stargaze — guess the constellation daily | Quirky</title>
+  <meta name="description" content="Stargaze: a free daily astronomy game. One constellation drawn as a star map — name it in 6 tries with hemisphere, season and mythology hints. From Orion to the Southern Cross.">
+  <link rel="canonical" href="https://quirky.gg/apps/stargaze/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Stargaze — guess the constellation">
+  <meta property="og:description" content="One star map. 6 guesses. Hemisphere, season and mythology hints. New constellation every day.">
+  <meta property="og:image" content="og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Stargaze — the daily constellation game">
+  <meta name="twitter:image" content="og.png">
+  <meta name="theme-color" content="#0b0d14">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../common/theme.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Stargaze",
+    "url": "https://quirky.gg/apps/stargaze/",
+    "applicationCategory": "GameApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "A free daily astronomy game: identify the constellation from its star map, with hemisphere, season and mythology hints."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "How do you play Stargaze?",
+        "acceptedAnswer": { "@type": "Answer", "text": "A constellation is drawn as a connected star map. Name it in 6 guesses; each miss reveals a hint — which sky it's in, its best viewing season, then its mythology." } },
+      { "@type": "Question", "name": "Are the star maps accurate?",
+        "acceptedAnswer": { "@type": "Answer", "text": "They are stylized: each figure keeps its classic shape and star layout (Orion's belt, the Dipper's bowl, Cassiopeia's W) without being a precise sky chart." } },
+      { "@type": "Question", "name": "When does a new constellation come out?",
+        "acceptedAnswer": { "@type": "Answer", "text": "At midnight in your local time zone, every day. Free, no account needed." } }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <div class="game-head">
+      <div>
+        <h1 style="margin-bottom:2px">🔭 <span data-i18n="apps.stargaze.name">Stargaze</span></h1>
+        <p class="faint" id="puzzle-no" style="margin:0"></p>
+      </div>
+      <div class="head-btns">
+        <button class="btn btn-ghost icon-btn" id="btn-help" aria-label="How to play">❓</button>
+        <button class="btn btn-ghost icon-btn" id="btn-stats" aria-label="Statistics">📊</button>
+      </div>
+    </div>
+
+    <p class="dim"><span data-i18n="sg.instr">One constellation, drawn star by star. Which is it?</span> <strong id="guesses-left">6</strong> <span data-i18n="sg.guesses">guesses.</span></p>
+
+    <div class="card sg-card">
+      <canvas id="starmap" aria-label="Stylized star map of today's mystery constellation" role="img"></canvas>
+    </div>
+
+    <div id="hints" aria-live="polite"></div>
+
+    <div class="ac-wrap">
+      <label class="visually-hidden" for="guess-input" data-i18n="sg.inputLabel">Type a constellation</label>
+      <input class="field" id="guess-input" placeholder="Constellation… (English or Chinese name)" data-i18n-attr="placeholder:sg.ph" autocomplete="off" autocapitalize="off" spellcheck="false">
+    </div>
+
+    <div id="guess-list" class="guess-list" aria-live="polite"></div>
+
+    <div id="endgame" class="card endgame hidden">
+      <div class="center">
+        <div class="end-emoji" id="end-emoji">🔭</div>
+        <h2 id="end-title"></h2>
+        <p class="dim" id="end-answer"></p>
+      </div>
+      <button class="btn btn-primary btn-block" id="btn-share" data-i18n="sg.share">Share result 📤</button>
+      <button class="btn btn-ghost btn-block" id="btn-card" data-i18n="sg.card">Make a share card 🖼️</button>
+      <p class="faint center" id="next-in" style="margin-top:10px"></p>
+    </div>
+
+    <section class="card" style="margin-top:var(--space-4)">
+      <h2 data-i18n="sg.tipsTitle" style="font-size:1.05rem">How to play Stargaze — tips</h2>
+      <ul class="dim" style="margin:8px 0 0; padding-left:1.2em">
+        <li data-i18n="sg.tip1">Count the bright stars first: a W is Cassiopeia, a teapot is Sagittarius, three-in-a-row is Orion's belt.</li>
+        <li data-i18n="sg.tip2">The 🧭 badge on wrong guesses tells you if you at least had the right sky — northern, southern or the zodiac band.</li>
+        <li data-i18n="sg.tip3">Zodiac constellations sit in one band and rise with their season — the 🗓️ hint narrows them fast.</li>
+      </ul>
+    </section>
+
+    <div class="ad-slot" aria-label="Advertisement"></div>
+  </main>
+  <footer id="site-footer"></footer>
+
+  <script defer src="../../common/config.js"></script>
+  <script defer src="../../common/log.js"></script>
+  <script defer src="../../common/i18n.js"></script>
+  <script defer src="../../data/i18n/en.js"></script>
+  <script defer src="../../data/i18n/zh-hk.js"></script>
+  <script defer src="../../data/i18n/zh-cn.js"></script>
+  <script defer src="../../common/daily.js"></script>
+  <script defer src="../../common/storage.js"></script>
+  <script defer src="../../common/ui.js"></script>
+  <script defer src="../../common/share.js"></script>
+  <script defer src="../../common/ads.js"></script>
+  <script defer src="../../common/analytics.js"></script>
+  <script defer src="../../data/constellations.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>

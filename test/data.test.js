@@ -167,6 +167,37 @@ airports.forEach((a) => {
 });
 if (failures === beforeAp) ok(`${airports.length} airports: unique IATA, valid coordinates, complete rows`);
 
+// ---- constellations (Stargaze) ----
+console.log("\n[constellations] map integrity");
+load("data/constellations.js");
+const beforeSg = failures;
+const sg = Quirky.data.constellations || {};
+const cons = sg.list || [];
+if (cons.length < 15) fail(`constellations: expected ≥15, has ${cons.length}`);
+const seenSg = new Set();
+cons.forEach((c) => {
+  if (seenSg.has(c.id)) fail(`constellations: duplicate id ${c.id}`);
+  seenSg.add(c.id);
+  for (const loc of LOCALES) {
+    if (!c.name || !c.name[loc]) fail(`constellations ${c.id}: name missing ${loc}`);
+    if (!c.hint || !c.hint[loc]) fail(`constellations ${c.id}: hint missing ${loc}`);
+  }
+  if (!sg.hemis[c.hemi]) fail(`constellations ${c.id}: unknown hemi "${c.hemi}"`);
+  if (!sg.seasons[c.season]) fail(`constellations ${c.id}: unknown season "${c.season}"`);
+  if (!Array.isArray(c.stars) || c.stars.length < 4) fail(`constellations ${c.id}: needs ≥4 stars`);
+  (c.stars || []).forEach(([x, y, m], i) => {
+    if (!(x >= 0 && x <= 100 && y >= 0 && y <= 100)) fail(`constellations ${c.id} star ${i}: out of box (${x},${y})`);
+    if (!(m >= 1 && m <= 4)) fail(`constellations ${c.id} star ${i}: bad magnitude ${m}`);
+  });
+  (c.lines || []).forEach(([a, b]) => {
+    if (!(a >= 0 && a < c.stars.length && b >= 0 && b < c.stars.length)) fail(`constellations ${c.id}: line refs bad star index [${a},${b}]`);
+  });
+});
+for (const map of ["seasons", "hemis"]) for (const k in sg[map]) for (const loc of LOCALES) {
+  if (!sg[map][k][loc]) fail(`constellations: ${map}.${k} missing locale ${loc}`);
+}
+if (failures === beforeSg) ok(`${cons.length} constellations: names/hints ×3, valid hemi/season, stars in box, line indices valid`);
+
 // ---- summary ----
 console.log("\n" + (failures ? `FAILED — ${failures} issue(s)` : "PASSED — all dataset checks green"));
 process.exit(failures ? 1 : 0);

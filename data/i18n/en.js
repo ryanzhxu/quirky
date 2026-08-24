@@ -57,7 +57,30 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("en", {
     babel: { name: "Babel", hook: "One phrase, one mystery language. Name it in 6." },
     rewind: { name: "Rewind", hook: "3 real events, 1 mystery year. Pin it in 6." },
     atlas: { name: "Atlas", hook: "Guess the country from its outline." },
-    reflex: { name: "Reflex", hook: "Wait for green. Tap fast. Rank up." }
+    reflex: { name: "Reflex", hook: "Wait for green. Tap fast. Rank up." },
+    stargaze: { name: "Stargaze", hook: "One star map, one constellation. Name it in 6." }
+  },
+  sg: {
+    instr: "One constellation, drawn star by star. Which is it?",
+    guesses: "guesses.", ph: "Constellation… (English or Chinese name)",
+    inputLabel: "Type a constellation", guess: "Guess", share: "Share result 📤",
+    card: "Make a share card 🖼️",
+    hintsSoon: "hints unlock as you miss: sky → season → mythology 👀",
+    startsWith: "Starts with “{c}”",
+    won: "Spotted it in {n}! ✨", wasIt: "It was:",
+    nextIn: "New constellation at midnight (your time) 🔭",
+    puzzleNo: "Constellation #{n}",
+    helpTitle: "How to play",
+    help1: "One constellation per day, drawn as a connected star map. 6 guesses.",
+    help2: "Each miss reveals a hint: which sky → best season → its mythology → first letter.",
+    help3: "Wrong guesses show 🧭 — whether your pick is at least in the right sky.",
+    help4: "18 constellations, from Orion to the Southern Cross.",
+    helpFoot: "Maps are stylized: classic shapes, not a precise chart. Seasons are northern-hemisphere evenings.",
+    tipsTitle: "How to play Stargaze — tips",
+    tip1: "Count the bright stars first: a W is Cassiopeia, a teapot is Sagittarius, three-in-a-row is Orion's belt.",
+    tip2: "The 🧭 badge on wrong guesses tells you if you at least had the right sky — northern, southern or the zodiac band.",
+    tip3: "Zodiac constellations sit in one band and rise with their season — the 🗓️ hint narrows them fast.",
+    statsTitle: "Your stats", played: "Played", winRate: "Win rate", streak: "Streak", best: "Best"
   },
   rx: {
     tagline: "How fast are you, really?",

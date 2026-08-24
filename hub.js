@@ -13,7 +13,8 @@
     { id: "plottwist", name: "Plot Twist", href: "apps/plottwist/index.html", emoji: "🎬" },
     { id: "babel", name: "Babel", href: "apps/babel/index.html", emoji: "🗣️" },
     { id: "rewind", name: "Rewind", href: "apps/rewind/index.html", emoji: "🕰️" },
-    { id: "atlas", name: "Atlas", href: "apps/atlas/index.html", emoji: "🗺️" }
+    { id: "atlas", name: "Atlas", href: "apps/atlas/index.html", emoji: "🗺️" },
+    { id: "stargaze", name: "Stargaze", href: "apps/stargaze/index.html", emoji: "🔭" }
   ];
 
   var s = Quirky.storage.computeStreak();
