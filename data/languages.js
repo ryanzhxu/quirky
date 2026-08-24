@@ -35,7 +35,11 @@
       kartvelian: { en: "Kartvelian", "zh-hk": "卡特維爾語系", "zh-cn": "卡特维尔语系" },
       bantu:    { en: "Bantu (Niger–Congo)", "zh-hk": "班圖語族", "zh-cn": "班图语族" },
       nigerCongo: { en: "Niger–Congo", "zh-hk": "尼日爾-剛果語系", "zh-cn": "尼日尔-刚果语系" },
-      isolate:  { en: "Language isolate", "zh-hk": "孤立語言", "zh-cn": "孤立语言" }
+      isolate:  { en: "Language isolate", "zh-hk": "孤立語言", "zh-cn": "孤立语言" },
+      albanian: { en: "Albanian (Indo-European)", "zh-hk": "阿爾巴尼亞語族（印歐）", "zh-cn": "阿尔巴尼亚语族（印欧）" },
+      quechuan: { en: "Quechuan", "zh-hk": "克丘亞語系", "zh-cn": "克丘亚语系" },
+      creole:   { en: "French-based creole", "zh-hk": "法語基礎克里奧爾語", "zh-cn": "法语基础克里奥尔语" },
+      constructed: { en: "Constructed language", "zh-hk": "人造語言", "zh-cn": "人造语言" }
     },
     scripts: {
       latin:      { en: "Latin alphabet", "zh-hk": "拉丁字母", "zh-cn": "拉丁字母" },
@@ -71,7 +75,9 @@
       seasia: { en: "Southeast Asia", "zh-hk": "東南亞", "zh-cn": "东南亚" },
       casia: { en: "Central Asia", "zh-hk": "中亞", "zh-cn": "中亚" },
       caucasus: { en: "The Caucasus", "zh-hk": "高加索", "zh-cn": "高加索" },
-      oceania: { en: "Oceania", "zh-hk": "大洋洲", "zh-cn": "大洋洲" }
+      oceania: { en: "Oceania", "zh-hk": "大洋洲", "zh-cn": "大洋洲" },
+      amer: { en: "The Americas", "zh-hk": "美洲", "zh-cn": "美洲" },
+      world: { en: "Everywhere (by design)", "zh-hk": "全世界（有心設計）", "zh-cn": "全世界（有意为之）" }
     },
     meanings: {
       greet: { en: "“Good morning, how are you?”", "zh-hk": "「早晨，你好嗎？」", "zh-cn": "「早上好，你好吗？」" },
@@ -134,7 +140,13 @@
       { id: "hy", name: { en: "Armenian", "zh-hk": "亞美尼亞語", "zh-cn": "亚美尼亚语" }, fam: "armenian", script: "armenianS", region: "caucasus", p: ["Բարի լույս, ինչպե՞ս ես։", "Շատ շնորհակալ եմ։"] },
       { id: "sw", name: { en: "Swahili", "zh-hk": "斯瓦希里語", "zh-cn": "斯瓦希里语" }, fam: "bantu", script: "latin", region: "safr", p: ["Habari za asubuhi?", "Asante sana."] },
       { id: "zu", name: { en: "Zulu", "zh-hk": "祖魯語", "zh-cn": "祖鲁语" }, fam: "bantu", script: "latin", region: "safr", p: ["Sawubona, unjani namhlanje?", "Ngiyabonga kakhulu."] },
-      { id: "yo", name: { en: "Yoruba", "zh-hk": "約魯巴語", "zh-cn": "约鲁巴语" }, fam: "nigerCongo", script: "latin", region: "safr", p: ["Ẹ káàárọ̀, báwo ni o ṣe wà?", "Ẹ ṣé púpọ̀."] }
+      { id: "yo", name: { en: "Yoruba", "zh-hk": "約魯巴語", "zh-cn": "约鲁巴语" }, fam: "nigerCongo", script: "latin", region: "safr", p: ["Ẹ káàárọ̀, báwo ni o ṣe wà?", "Ẹ ṣé púpọ̀."] },
+      { id: "sq", name: { en: "Albanian", "zh-hk": "阿爾巴尼亞語", "zh-cn": "阿尔巴尼亚语" }, fam: "albanian", script: "latin", region: "seur", p: ["Mirëmëngjes, si je?", "Faleminderit shumë."] },
+      { id: "mg", name: { en: "Malagasy", "zh-hk": "馬拉加斯語", "zh-cn": "马拉加斯语" }, fam: "austronesian", script: "latin", region: "safr", p: ["Manao ahoana ianao?", "Misaotra betsaka."] },
+      { id: "qu", name: { en: "Quechua", "zh-hk": "克丘亞語", "zh-cn": "克丘亚语" }, fam: "quechuan", script: "latin", region: "amer", p: ["Allin p'unchay, imaynallan kashanki?", "Sulpayki."] },
+      { id: "sm", name: { en: "Samoan", "zh-hk": "薩摩亞語", "zh-cn": "萨摩亚语" }, fam: "austronesian", script: "latin", region: "oceania", p: ["Talofa, o ā mai oe?", "Faʻafetai tele lava."] },
+      { id: "ht", name: { en: "Haitian Creole", "zh-hk": "海地克里奧爾語", "zh-cn": "海地克里奥尔语" }, fam: "creole", script: "latin", region: "amer", p: ["Bonjou, kòman ou ye?", "Mèsi anpil."] },
+      { id: "eo", name: { en: "Esperanto", "zh-hk": "世界語", "zh-cn": "世界语" }, fam: "constructed", script: "latin", region: "world", p: ["Bonan matenon, kiel vi fartas?", "Koran dankon."] }
     ]
   };
 })();

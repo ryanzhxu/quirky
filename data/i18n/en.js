@@ -140,7 +140,7 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("en", {
     help1: "One real phrase in a mystery language per day. 6 guesses.",
     help2: "Each miss reveals a hint: writing system → language family → region → a second phrase → first letter.",
     help3: "Wrong guesses show badges: 🔤 same script, 🌳 same family, 🗺️ same region.",
-    help4: "Around 55 languages, from Spanish to Basque to Burmese.",
+    help4: "Over 60 languages, from Spanish to Basque to Esperanto.",
     helpFoot: "Same language for everyone each day. Phrases are real, simple greetings and thanks.",
     tipsTitle: "How to play Babel — tips",
     tip1: "Special letters are fingerprints: ñ is Spanish, ã is Portuguese, ø is Danish or Norwegian, ő is Hungarian, ç with ğ is Turkish.",
