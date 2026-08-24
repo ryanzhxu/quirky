@@ -28,7 +28,7 @@ Attach **quirky.gg to the existing playorbit project** (do NOT create a new one)
    ⚠️ Do NOT use a `wrangler.toml` for this — it breaks the Pages Functions bundle (`node:stream` error). Dashboard binding only.
 2. **Mixpanel** — confirm events are landing: Mixpanel → Live view (test events already sent: `setup-test`, `kv-test`, `heal`).
 3. **Cloudflare Web Analytics** — optional one-click toggle (Mixpanel + counter already cover traffic).
-4. **Stripe** — rename the "remove ads" product to **Quirky** (dashboard-only; buyer-facing).
+4. ~~Stripe product rename~~ ✅ DONE by APP session via API ("Quirky — Remove Ads (lifetime)").
 5. **Meta** — click **"Add"** on `threads_manage_replies` in the app dashboard (so the autoposter can OAuth/publish later).
 
 ---
@@ -37,7 +37,7 @@ Attach **quirky.gg to the existing playorbit project** (do NOT create a new one)
 
 ## ⏭️ PHASE B — after quirky.gg is bought + DNS live (APP session does this SOLO, no setup)
 1. **developer-7e (domain session):** DNS + attach `quirky.gg` to the playorbit project + redirect from pages.dev.
-2. **APP session (me):** swap the **20 `playorbit.pages.dev` → `quirky.gg`** strings (config BASE_URL, sitemap, robots, 8 canonicals), redeploy, verify. *(Script is trivial; ready to run the moment DNS resolves.)*
+2. **APP session (me):** run `scripts/domain-swap.sh` (swaps all 20 `playorbit.pages.dev → quirky.gg` strings — READY), bump SW, redeploy, verify.
 3. **Campaign:** swap post-body links → quirky.gg, then publish (after Ryan's per-post review — never auto).
 4. **Ryan:** apply to **AdSense** with quirky.gg (needs the live domain).
 
