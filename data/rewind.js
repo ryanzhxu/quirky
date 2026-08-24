@@ -233,6 +233,56 @@
       { en: "King Charles III is crowned", "zh-hk": "英王查理斯三世加冕", "zh-cn": "英王查尔斯三世加冕" },
       { en: "Barbie and Oppenheimer create the 'Barbenheimer' summer", "zh-hk": "《芭比》同《奧本海默》製造 Barbenheimer 現象", "zh-cn": "《芭比》和《奥本海默》造就 Barbenheimer 现象" },
       { en: "India's Chandrayaan-3 lands near the Moon's south pole", "zh-hk": "印度月船三號喺月球南極附近着陸", "zh-cn": "印度月船三号在月球南极附近着陆" }
+    ] },
+    { y: 1919, e: [
+      { en: "The Treaty of Versailles formally ends World War I", "zh-hk": "《凡爾賽條約》正式為一戰畫上句號", "zh-cn": "《凡尔赛条约》正式为一战画上句号" },
+      { en: "Alcock and Brown fly non-stop across the Atlantic", "zh-hk": "Alcock 同 Brown 首次不停站飛越大西洋", "zh-cn": "阿尔科克和布朗首次不间断飞越大西洋" },
+      { en: "An eclipse proves Einstein's general relativity", "zh-hk": "日食觀測證實愛因斯坦廣義相對論", "zh-cn": "日食观测证实爱因斯坦广义相对论" }
+    ] },
+    { y: 1924, e: [
+      { en: "The first Winter Olympics are held in Chamonix", "zh-hk": "第一屆冬季奧運喺夏蒙尼舉行", "zh-cn": "第一届冬奥会在夏蒙尼举行" },
+      { en: "The first insulin-treated patients transform diabetes care", "zh-hk": "胰島素療法開始改寫糖尿病治療", "zh-cn": "胰岛素疗法开始改写糖尿病治疗" },
+      { en: "The Ottoman caliphate is abolished", "zh-hk": "奧斯曼哈里發制度被廢除", "zh-cn": "奥斯曼哈里发制度被废除" }
+    ] },
+    { y: 1933, e: [
+      { en: "Franklin D. Roosevelt launches the New Deal", "zh-hk": "羅斯福推出新政", "zh-cn": "罗斯福推出新政" },
+      { en: "King Kong climbs the Empire State Building on screen", "zh-hk": "《金剛》喺大銀幕爬上帝國大廈", "zh-cn": "《金刚》在大银幕爬上帝国大厦" },
+      { en: "Prohibition ends in the United States", "zh-hk": "美國廢除禁酒令", "zh-cn": "美国废除禁酒令" }
+    ] },
+    { y: 1941, e: [
+      { en: "Pearl Harbor is attacked; the US enters World War II", "zh-hk": "珍珠港遇襲，美國參戰", "zh-cn": "珍珠港遇袭，美国参战" },
+      { en: "Citizen Kane premieres", "zh-hk": "《大國民》上映", "zh-cn": "《公民凯恩》上映" },
+      { en: "Penicillin is first used on a human patient", "zh-hk": "青霉素首次用喺病人身上", "zh-cn": "青霉素首次用在病人身上" }
+    ] },
+    { y: 1951, e: [
+      { en: "The first color TV broadcasts begin in the US", "zh-hk": "美國開始彩色電視廣播", "zh-cn": "美国开始彩色电视广播" },
+      { en: "UNIVAC I, the first commercial computer, is delivered", "zh-hk": "首部商用電腦 UNIVAC I 交付使用", "zh-cn": "首台商用电脑 UNIVAC I 交付使用" },
+      { en: "J.D. Salinger publishes The Catcher in the Rye", "zh-hk": "沙林傑出版《麥田捕手》", "zh-cn": "塞林格出版《麦田里的守望者》" }
+    ] },
+    { y: 1959, e: [
+      { en: "The Barbie doll debuts at a New York toy fair", "zh-hk": "Barbie 公仔喺紐約玩具展首度亮相", "zh-cn": "芭比娃娃在纽约玩具展首次亮相" },
+      { en: "Alaska and Hawaii become US states", "zh-hk": "阿拉斯加同夏威夷成為美國州份", "zh-cn": "阿拉斯加和夏威夷成为美国州" },
+      { en: "The Soviet Luna 2 becomes the first craft to reach the Moon", "zh-hk": "蘇聯月球2號成為首個登月探測器", "zh-cn": "苏联月球2号成为首个抵达月球的探测器" }
+    ] },
+    { y: 1967, e: [
+      { en: "The first human heart transplant is performed", "zh-hk": "人類首次心臟移植手術成功", "zh-cn": "人类首例心脏移植手术完成" },
+      { en: "The Beatles release Sgt. Pepper's", "zh-hk": "披頭四推出《Sgt. Pepper's》大碟", "zh-cn": "披头士发行《佩珀军士》专辑" },
+      { en: "The first Super Bowl is played", "zh-hk": "第一屆超級碗開波", "zh-cn": "第一届超级碗开赛" }
+    ] },
+    { y: 1982, e: [
+      { en: "The compact disc goes on sale", "zh-hk": "CD 光碟開始發售", "zh-cn": "CD 光盘开始发售" },
+      { en: "E.T. becomes the biggest film of the decade", "zh-hk": "《E.T.外星人》成為十年最賣座電影", "zh-cn": "《E.T.外星人》成为十年最卖座电影" },
+      { en: "Michael Jackson releases Thriller", "zh-hk": "米高積遜推出《Thriller》", "zh-cn": "迈克尔·杰克逊发行《颤栗》" }
+    ] },
+    { y: 1996, e: [
+      { en: "Dolly the sheep, the first cloned mammal, is born", "zh-hk": "首隻複製哺乳動物綿羊多莉誕生", "zh-cn": "首只克隆哺乳动物多莉羊诞生" },
+      { en: "Nintendo launches Pokémon in Japan", "zh-hk": "任天堂喺日本推出 Pokémon", "zh-cn": "任天堂在日本推出宝可梦" },
+      { en: "The Spice Girls release Wannabe", "zh-hk": "Spice Girls 推出《Wannabe》", "zh-cn": "辣妹组合发行《Wannabe》" }
+    ] },
+    { y: 2005, e: [
+      { en: "YouTube uploads its first video, 'Me at the zoo'", "zh-hk": "YouTube 上載第一條片《Me at the zoo》", "zh-cn": "YouTube 上传第一条视频《我在动物园》" },
+      { en: "Hurricane Katrina devastates New Orleans", "zh-hk": "颶風卡特里娜重創新奧爾良", "zh-cn": "飓风卡特里娜重创新奥尔良" },
+      { en: "The Kyoto Protocol on climate change takes effect", "zh-hk": "《京都議定書》正式生效", "zh-cn": "《京都议定书》正式生效" }
     ] }
   ];
 })();
