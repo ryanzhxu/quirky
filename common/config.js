@@ -33,7 +33,7 @@
 
     // Contact address shown on /privacy/. Empty string hides that section.
     // AdSense review and GDPR both expect a reachable contact — set one.
-    CONTACT_EMAIL: "",
+    CONTACT_EMAIL: "hello@quirky.gg",
 
     FLAGS: {
       // Shows a "Remove ads" toggle in the footer. It only sets a localStorage flag.

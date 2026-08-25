@@ -3,6 +3,7 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("en", {
   switcher: { label: "Language" },
   chrome: {
     about: "About", privacy: "Privacy",
+    terms: "Terms", refunds: "Refunds", contact: "Contact",
     removeAds: "Remove ads", showAds: "Show ads", removeAdsPaid: "✨ Remove ads · $2.99",
     coffee: "☕ Buy me a coffee", madeWith: "made with 🎨", brandSuffix: ""
   },
@@ -462,6 +463,51 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("en", {
     over: "+{v} extra from rounding", copyBtn: "Copy the breakdown \ud83d\udccb",
     noBill: "Type the bill first \ud83d\ude05",
     copyText: "Bill {bill} + {p}% tip = {total} \u00b7 split by {n} \u2192 {each} each"
+  },
+  tm: {
+    s1t: "Play as-is",
+    s1b: "Quirky is provided as-is and as-available, free of charge. Games may change, break, or retire at any time, and we can't guarantee uptime or that streaks and local data survive browser changes.",
+    s2t: "For fun — not advice",
+    s2b: "Everything here is entertainment. Ticker Tape uses approximate historical prices and is not investment advice; FIRE Lab is an educational calculator, not financial planning; Cosmic is astrology for fun; Glow-Up Studio is a playful toy, not a medical or cosmetic assessment. Decisions you make remain your own.",
+    s3t: "Fair use",
+    s3b: "Don't attack, overload, scrape, or repackage the site, and don't pretend to be affiliated with Quirky. Sharing your results and cards anywhere is welcome — that's what they're for.",
+    s4t: "Ownership",
+    s4b: "The site's design, code, and content belong to the operator. Third-party names and marks (like the companies in Ticker Tape) belong to their owners and appear only to identify them.",
+    s5t: "The paid unlock",
+    s5b: "If the one-time \"Remove ads\" purchase is offered, it unlocks an ad-free experience on the browser and device where you bought it. Refunds are covered by the Refund Policy.",
+    s6t: "Liability, in plain words",
+    s6b: "To the maximum extent the law allows, we're not liable for indirect or consequential damages from using a free games site, and our total liability is capped at what you paid us — or CAD $10 if you've paid nothing.",
+    s7t: "Law and changes",
+    s7b: "These terms are governed by the law of British Columbia, Canada. If they change, the date above changes; continuing to play means you accept the current version.",
+    title: "Terms of Service",
+    lead: "Quirky is a collection of free browser games and little tools. Using it means you agree to these short, human-readable terms.",
+    contactLine: "Questions about these terms?"
+  },
+  rf: {
+    s1t: "What you're buying",
+    s1b: "A single one-time payment that removes ads on the browser and device where you complete checkout. It's delivered instantly — no account, no subscription, no recurring charge.",
+    s2t: "14 days, no questions",
+    s2b: "Within 14 days of purchase, email us and you get a full refund. No reason required. Include your Stripe receipt or the email you used at checkout so we can find the payment.",
+    s3t: "How the money comes back",
+    s3b: "Refunds are issued through Stripe to your original payment method, typically arriving within 5–10 business days after we confirm.",
+    s4t: "After a refund",
+    s4b: "The unlock may be switched off, and ads (when the site shows them) will reappear on that device.",
+    s5t: "Something broke?",
+    s5b: "Paid but didn't get the unlock? Email us — we'll fix it or refund you, regardless of the 14-day window.",
+    title: "Refund Policy",
+    lead: "This policy covers Quirky's only paid item — the optional one-time \"Remove ads\" unlock — whenever it is offered for sale. There are no subscriptions and nothing else is sold.",
+    contactLine: "To request a refund:"
+  },
+  ct: {
+    title: "Contact",
+    lead: "Quirky is a small site with a real inbox. Email is the way to reach us:",
+    pending: "(contact address coming online shortly)",
+    s1t: "What to include",
+    s1a: "Bug or game feedback: which game, what happened, and your device or browser.",
+    s1b: "Privacy request: the anonymous ID shown at the bottom of the Privacy page, so we can find and delete your usage events.",
+    s1c: "Refunds: your Stripe receipt (or the email you paid with) — see the Refund Policy.",
+    reply: "A real person reads everything; replies usually come within a few days.",
+    contactLine: "There's no other channel — email is it:"
   },
   toast: {
     adsHidden: "Ads hidden on this device 🙌",

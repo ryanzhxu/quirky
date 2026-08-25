@@ -61,7 +61,7 @@ if (!phBad) ok("all placeholders preserved across locales ({s} plural exempt)");
 
 // ---- 3. every code-referenced key exists in en ----
 console.log("\n[3] code-referenced keys resolve");
-const PREFIXES = "gc|sk|tt|co|vq|gu|fl|pu|cx|rk|pt|bb|rw|at|rx|sg|pwa|badge|pp|chrome|about|privacy|hero|streak|tag|apps|switcher|toast|dir|wk|sp";
+const PREFIXES = "gc|sk|tt|co|vq|gu|fl|pu|cx|rk|pt|bb|rw|at|rx|sg|pwa|badge|pp|chrome|about|privacy|hero|streak|tag|apps|switcher|toast|dir|wk|sp|tm|rf|ct";
 const codeFiles = [];
 (function walk(dir) {
   for (const f of fs.readdirSync(path.join(ROOT, dir))) {

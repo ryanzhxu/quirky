@@ -135,6 +135,9 @@
       var links = el("div", { class: "foot-links" });
       links.appendChild(el("button", { class: "linklike", "data-i18n": "chrome.about", text: T("chrome.about"), onclick: function () { showAbout(root); } }));
       links.appendChild(el("a", { class: "linklike", href: root + "privacy/index.html", "data-i18n": "chrome.privacy", text: T("chrome.privacy") }));
+      links.appendChild(el("a", { class: "linklike", href: root + "terms/index.html", "data-i18n": "chrome.terms", text: T("chrome.terms") }));
+      links.appendChild(el("a", { class: "linklike", href: root + "refunds/index.html", "data-i18n": "chrome.refunds", text: T("chrome.refunds") }));
+      links.appendChild(el("a", { class: "linklike", href: root + "contact/index.html", "data-i18n": "chrome.contact", text: T("chrome.contact") }));
       if (cfg.BUYMEACOFFEE_URL) {
         links.appendChild(el("a", { href: cfg.BUYMEACOFFEE_URL, target: "_blank", rel: "noopener", "data-i18n": "chrome.coffee", text: T("chrome.coffee") }));
       }
