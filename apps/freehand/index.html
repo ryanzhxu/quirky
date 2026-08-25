@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Freehand — draw the shape from memory | Quirky</title>
+  <meta name="description" content="Freehand: a free daily drawing game. Draw two countries and a mystery shape from memory with your finger — one stroke each — and get graded 0-100 on how close you got.">
+  <link rel="canonical" href="https://quirky.gg/apps/freehand/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Freehand — draw it from memory">
+  <meta property="og:description" content="Two countries, one mystery shape. Draw each from memory in one stroke and get graded. New targets every day.">
+  <meta property="og:image" content="og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Freehand — the daily drawing game">
+  <meta name="twitter:image" content="og.png">
+  <meta name="theme-color" content="#0b0d14">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../common/theme.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Freehand",
+    "url": "https://quirky.gg/apps/freehand/",
+    "applicationCategory": "GameApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "A free daily drawing game: draw two countries and a mystery shape from memory in one stroke each, graded 0-100 on shape accuracy."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "How do you play Freehand?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Each round names a target — a country or a mystery shape. Draw it from memory with your finger in one continuous stroke, then it is scored 0-100 on how close the shape is. Three rounds, one score out of 300." } },
+      { "@type": "Question", "name": "How is the drawing scored?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Your stroke is compared to the target's outline after both are resized and centered to the same scale, so getting the size or position slightly off never costs you — only the shape itself is graded." } },
+      { "@type": "Question", "name": "When does a new Freehand challenge come out?",
+        "acceptedAnswer": { "@type": "Answer", "text": "At midnight in your local time zone, every day. Everyone gets the same two countries and the same mystery shape — free, no account needed." } }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <div class="game-head">
+      <div>
+        <h1 style="margin-bottom:2px">✏️ <span data-i18n="apps.freehand.name">Freehand</span></h1>
+        <p class="faint" id="puzzle-no" style="margin:0"></p>
+      </div>
+      <div class="head-btns">
+        <button class="btn btn-ghost icon-btn" id="btn-help" aria-label="How to play">❓</button>
+        <button class="btn btn-ghost icon-btn" id="btn-stats" aria-label="Statistics">📊</button>
+      </div>
+    </div>
+
+    <p class="dim" id="fh-round-line">
+      <span data-i18n="fh.instr">Draw it from memory, in one line.</span>
+    </p>
+
+    <div class="card fh-card" id="game-card">
+      <div class="fh-target" id="fh-target"></div>
+      <div class="fh-canvas-wrap" id="fh-canvas-wrap">
+        <canvas id="fh-canvas" aria-label="Drawing area — draw the named shape with your finger" role="img"></canvas>
+        <div class="fh-score-pop hidden" id="fh-score-pop">
+          <div class="fh-score-num" id="fh-score-num">0</div>
+        </div>
+      </div>
+      <div class="fh-controls" id="fh-controls">
+        <button class="btn btn-ghost" id="btn-redo" hidden data-i18n="fh.redo1">redo (1 left)</button>
+        <button class="btn btn-primary" id="btn-score" hidden data-i18n="fh.scoreIt">Score it →</button>
+        <button class="btn btn-primary" id="btn-next" hidden data-i18n="fh.nextRound">Next round →</button>
+      </div>
+    </div>
+
+    <div id="round-pips" class="round-pips" aria-live="polite"></div>
+
+    <div id="endgame" class="card endgame hidden">
+      <div class="center">
+        <div class="end-emoji" id="end-emoji">✏️</div>
+        <h2 id="end-title"></h2>
+        <p class="dim" id="end-total"></p>
+      </div>
+      <div id="end-tiles" class="fh-tiles"></div>
+      <button class="btn btn-primary btn-block" id="btn-share" data-i18n="fh.share">Share result 📤</button>
+      <button class="btn btn-ghost btn-block" id="btn-card" data-i18n="fh.card">Make a share card 🖼️</button>
+      <p class="faint center" id="next-in" style="margin-top:10px"></p>
+    </div>
+
+    <section class="card" style="margin-top:var(--space-4)">
+      <h2 data-i18n="fh.tipsTitle" style="font-size:1.05rem">How to play Freehand — tips</h2>
+      <ul class="dim" style="margin:8px 0 0; padding-left:1.2em">
+        <li data-i18n="fh.tip1">Draw the whole outline in one continuous stroke — lifting your finger ends the attempt.</li>
+        <li data-i18n="fh.tip2">Size and position never matter — only the shape. A tiny, off-center sketch can still score 100.</li>
+        <li data-i18n="fh.tip3">Close the loop: finish near where you started, or the score gets capped.</li>
+      </ul>
+    </section>
+
+    <div class="ad-slot" aria-label="Advertisement"></div>
+  </main>
+  <footer id="site-footer"></footer>
+
+  <script defer src="../../common/config.js"></script>
+  <script defer src="../../common/log.js"></script>
+  <script defer src="../../common/i18n.js"></script>
+  <script defer src="../../data/i18n/en.js"></script>
+  <script defer src="../../data/i18n/zh-hk.js"></script>
+  <script defer src="../../data/i18n/zh-cn.js"></script>
+  <script defer src="../../common/daily.js"></script>
+  <script defer src="../../common/storage.js"></script>
+  <script defer src="../../common/ui.js"></script>
+  <script defer src="../../common/share.js"></script>
+  <script defer src="../../common/ads.js"></script>
+  <script defer src="../../common/analytics.js"></script>
+  <script defer src="../../data/countries.js"></script>
+  <script defer src="../../data/freehand.js"></script>
+  <script defer src="score.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>

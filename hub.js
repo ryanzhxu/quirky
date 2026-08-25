@@ -16,7 +16,8 @@
     { id: "atlas", name: "Atlas", href: "apps/atlas/index.html", emoji: "🗺️" },
     { id: "stargaze", name: "Stargaze", href: "apps/stargaze/index.html", emoji: "🔭" },
     { id: "push", name: "Push", href: "apps/push/index.html", emoji: "🃏" },
-    { id: "takes", name: "Takes", href: "apps/takes/index.html", emoji: "💅" }
+    { id: "takes", name: "Takes", href: "apps/takes/index.html", emoji: "💅" },
+    { id: "freehand", name: "Freehand", href: "apps/freehand/index.html", emoji: "✏️" }
   ];
 
   var s = Quirky.storage.computeStreak();

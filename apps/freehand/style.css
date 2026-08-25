@@ -1,0 +1,61 @@
+/* Freehand — draw-from-memory game styles. */
+
+.game-head { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-3); }
+.head-btns { display: flex; gap: 6px; }
+
+.fh-card { padding: var(--space-3); margin-bottom: var(--space-2); }
+
+.fh-target { text-align: center; margin-bottom: var(--space-2); }
+.fh-target-emoji { font-size: 2rem; line-height: 1.1; }
+.fh-target-name { font-weight: 800; font-size: 1.15rem; }
+.fh-target-sub { color: var(--text-faint); font-size: 0.82rem; }
+
+.fh-canvas-wrap { position: relative; display: grid; place-items: center; }
+#fh-canvas {
+  display: block; max-width: 100%; aspect-ratio: 1 / 1;
+  touch-action: none; user-select: none;
+  background: var(--bg-elev); border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.fh-score-pop {
+  position: absolute; top: 8px; right: 8px;
+  background: color-mix(in srgb, var(--accent) 22%, var(--bg-elev) 78%);
+  border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent);
+  border-radius: var(--radius-pill);
+  padding: 6px 14px;
+  font-weight: 800; font-size: 1.05rem;
+  animation: floatUp 250ms var(--ease) both;
+}
+.fh-score-pop.hidden { display: none; }
+
+.fh-controls { display: flex; gap: 8px; justify-content: center; margin-top: var(--space-3); flex-wrap: wrap; }
+.fh-controls [hidden] { display: none !important; }
+
+.round-pips {
+  display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+  margin: var(--space-2) 0; min-height: 28px;
+}
+.round-pips.hidden { display: none; }
+.fh-round-of { font-weight: 700; color: var(--text-dim); font-size: 0.9rem; }
+.fh-pip {
+  font-size: 0.82rem; font-weight: 700;
+  padding: 4px 10px; border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
+}
+
+.endgame { margin-top: var(--space-4); }
+.end-emoji { font-size: 3rem; }
+
+.fh-tiles {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+  margin: var(--space-3) 0;
+}
+.fh-tile { text-align: center; }
+.fh-tile-canvas {
+  display: block; margin: 0 auto 6px; max-width: 100%;
+  background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius-sm);
+}
+.fh-tile-label { font-size: 0.8rem; color: var(--text-dim); }
+.fh-tile-score { font-weight: 800; font-size: 1.05rem; }

@@ -225,6 +225,31 @@ boards.forEach((b, i) => {
 });
 if (failures === beforeTk) ok(`${boards.length} boards x ${LOCALES.length} locales: 8 items each, emoji+label present, no duplicate labels`);
 
+// ---- freehand (wildcard shapes) ----
+console.log("\n[freehand] shape integrity");
+load("data/freehand.js");
+const beforeFh = failures;
+const shapes = Quirky.data.freehand || [];
+if (shapes.length < 20) fail(`freehand: expected >=20 wildcard shapes, has ${shapes.length}`);
+const seenFh = new Set();
+shapes.forEach((sh) => {
+  if (seenFh.has(sh.id)) fail(`freehand: duplicate id ${sh.id}`);
+  seenFh.add(sh.id);
+  if (!sh.emoji) fail(`freehand ${sh.id}: missing emoji`);
+  for (const loc of LOCALES) if (!sh.n || !sh.n[loc]) fail(`freehand ${sh.id}: name missing locale ${loc}`);
+  if (!Array.isArray(sh.pts) || sh.pts.length < 10 || sh.pts.length > 41) {
+    fail(`freehand ${sh.id}: needs 10-41 points (has ${(sh.pts || []).length})`);
+    return;
+  }
+  sh.pts.forEach(([x, y]) => {
+    if (!(x >= 0 && x <= 100 && y >= 0 && y <= 100)) fail(`freehand ${sh.id}: point out of 100-box (${x},${y})`);
+  });
+  const first = sh.pts[0], last = sh.pts[sh.pts.length - 1];
+  const gap = Math.hypot(first[0] - last[0], first[1] - last[1]);
+  if (gap > 12) fail(`freehand ${sh.id}: outline not closed (start-end gap ${gap.toFixed(1)})`);
+});
+if (failures === beforeFh) ok(`${shapes.length} wildcard shapes: unique ids, 3-locale names, closed outlines in the 100-box`);
+
 // ---- summary ----
 console.log("\n" + (failures ? `FAILED — ${failures} issue(s)` : "PASSED — all dataset checks green"));
 process.exit(failures ? 1 : 0);
