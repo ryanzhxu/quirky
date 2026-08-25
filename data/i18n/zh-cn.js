@@ -90,7 +90,7 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-cn", {
     fifty: "常客", fiftyHint: "累计完成 50 个每日谜题",
     firstTry: "一击即中", firstTryHint: "任意每日游戏一次猜中"
   },
-  tag: { daily: "每日" },
+  tag: { daily: "每日", new: "新" },
   dir: { N:"北", NE:"东北", E:"东", SE:"东南", S:"南", SW:"西南", W:"西", NW:"西北", toward:"朝{d}方向", correct:"正确" },
   apps: {
     quiz: { name: "气质测验", hook: "你是哪种美学、哪个年代、哪种人设？" },
@@ -233,6 +233,15 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-cn", {
     nextIn: "明天换新题目 — 记得回来再画！",
     cardTagline: "每天都能凭记忆画，免费玩 →"
   },
+  hb: {
+    today: "今天玩什么",
+    jumpBack: "接着玩",
+    everything: "全部游戏",
+    done: "✓ 完成",
+    lineupDone: "今天这三个都玩完了。下面还有整个目录 👇",
+    firstVisit: "第一次来？今天精选三个，大概五分钟搞定。"
+  },
+  nextup: { try: "今天还有：" },
   sg: {
     instr: "一个星座，一颗一颗星画出来。是哪个？",
     guesses: "次机会。", ph: "星座名……（中英文都行）",

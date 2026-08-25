@@ -1,55 +1,174 @@
-/* Quirky hub — chrome + cross-app daily streak strip. */
+/* Quirky hub — today's lineup, your games, the catalog.
+   The hub's job is to express TODAY, not to dump the registry. A stranger
+   should see three games to play, not a scoreboard of what they haven't done;
+   a returning player should see their own games above the fold.
+   Everything here derives from Quirky.apps + existing storage — no new state. */
 (function () {
   "use strict";
   Quirky.ui.initChrome({ root: "./", accent: "#8b5cf6" });
 
-  var DAILY = [
-    { id: "cosmic", name: "Cosmic", href: "apps/cosmic/index.html", emoji: "🌙" },
-    { id: "greatcircle", name: "Great Circle", href: "apps/greatcircle/index.html", emoji: "✈️" },
-    { id: "tickertape", name: "Ticker Tape", href: "apps/tickertape/index.html", emoji: "📈" },
-    { id: "skyline", name: "Skyline", href: "apps/skyline/index.html", emoji: "🌆" },
-    { id: "connections", name: "Connections", href: "apps/connections/index.html", emoji: "🧩" },
-    { id: "rankle", name: "Rankle", href: "apps/rankle/index.html", emoji: "⚖️" },
-    { id: "plottwist", name: "Plot Twist", href: "apps/plottwist/index.html", emoji: "🎬" },
-    { id: "babel", name: "Babel", href: "apps/babel/index.html", emoji: "🗣️" },
-    { id: "rewind", name: "Rewind", href: "apps/rewind/index.html", emoji: "🕰️" },
-    { id: "atlas", name: "Atlas", href: "apps/atlas/index.html", emoji: "🗺️" },
-    { id: "stargaze", name: "Stargaze", href: "apps/stargaze/index.html", emoji: "🔭" },
-    { id: "push", name: "Push", href: "apps/push/index.html", emoji: "🃏" },
-    { id: "takes", name: "Takes", href: "apps/takes/index.html", emoji: "💅" },
-    { id: "freehand", name: "Freehand", href: "apps/freehand/index.html", emoji: "✏️" }
-  ];
+  var el = Quirky.ui.el;
+  var t = function (k, fb) { return (window.Quirky && Quirky.i18n) ? Quirky.i18n.t(k) : fb; };
+
+  var APPS = Quirky.apps || [];
+  var DAILIES = APPS.filter(function (a) { return a.daily; });
+  var byId = {};
+  APPS.forEach(function (a) { byId[a.id] = a; });
+
+  function nameOf(a) { return t("apps." + a.id + ".name", a.name); }
+  function hookOf(a) { return t("apps." + a.id + ".hook", a.hook); }
+  function hrefOf(a) { return a.dir + "index.html"; }
 
   var s = Quirky.storage.computeStreak();
-  document.getElementById("streak-current").textContent = s.current;
-  document.getElementById("streak-best").textContent = s.best;
 
-  var zone = document.getElementById("streak-dailies");
-  var t = function (k, fb) { return (window.Quirky && Quirky.i18n) ? Quirky.i18n.t(k) : fb; };
-  function renderPills() {
+  // ---- First visit ----------------------------------------------------------
+  // A stranger has no streak to be proud of and no badges to have earned, so
+  // showing them is showing a wall of zeros. Any app state at all counts as
+  // history; keys written merely by loading the page (lang/uid) do not.
+  var VISIT_ONLY = { theme: 1, lang: 1, uid: 1, installDismissedAt: 1, adsRemoved: 1 };
+  function hasHistory() {
+    if (Object.keys(Quirky.storage.getDailyLog()).length) return true;
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (k && k.indexOf("quirky:") === 0 && !VISIT_ONLY[k.slice(7)]) return true;
+      }
+    } catch (e) { /* private mode — treat as first visit */ }
+    return false;
+  }
+  var returning = hasHistory();
+
+  // ---- Today's lineup -------------------------------------------------------
+  // Three dailies, same three for everyone on the same local date, reshuffled
+  // daily so all 14 rotate through the front page over roughly five days.
+  function lineup() {
+    var ids = DAILIES.map(function (a) { return a.id; });
+    return Quirky.daily.pickDailyN(ids, "lineup", 3).map(function (id) { return byId[id]; });
+  }
+
+  function appCard(a, opts) {
+    opts = opts || {};
+    var done = s.doneToday.indexOf(a.id) !== -1;
+    var tag = done
+      ? el("span", { class: "tag-daily tag-done", text: t("hb.done", "✓ Done") })
+      : el("span", { class: "tag-daily", text: t("tag.daily", "DAILY") });
+    return el("a", {
+      class: "card app-card" + (opts.big ? " app-card-big" : ""),
+      href: hrefOf(a),
+      style: "--card-accent:" + a.accent,
+      onclick: function () { Quirky.analytics.track(opts.track || "hub_card_click", { id: a.id }); }
+    }, [
+      el("span", { class: "icon", "aria-hidden": "true", text: a.emoji }),
+      el("span", { class: "meta" }, [
+        el("span", { class: "name" }, [el("span", { text: nameOf(a) }), tag]),
+        el("p", { class: "hook", text: hookOf(a) })
+      ])
+    ]);
+  }
+
+  function renderToday() {
+    var zone = document.getElementById("today-zone");
+    if (!zone) return;
     zone.innerHTML = "";
-    DAILY.forEach(function (d) {
-      var done = s.doneToday.indexOf(d.id) !== -1;
-      var nm = t("apps." + d.id + ".name", d.name);
-      zone.appendChild(Quirky.ui.el("a", {
+    var picks = lineup();
+    var doneCount = picks.filter(function (a) { return s.doneToday.indexOf(a.id) !== -1; }).length;
+
+    zone.appendChild(el("div", { class: "sec-head" }, [
+      el("h2", { text: t("hb.today", "Today at Quirky") }),
+      el("span", { class: "faint", text: doneCount + "/" + picks.length })
+    ]));
+    var grid = el("div", { class: "app-grid" });
+    picks.forEach(function (a) { grid.appendChild(appCard(a, { track: "hub_lineup_click" })); });
+    zone.appendChild(grid);
+
+    if (doneCount === picks.length) {
+      zone.appendChild(el("p", { class: "faint center", style: "margin-top:10px",
+        text: t("hb.lineupDone", "Lineup complete. The rest of the catalog is below 👇") }));
+    }
+  }
+
+  // ---- Jump back in ---------------------------------------------------------
+  // The games this player actually plays, most recent first. Replaces the wall
+  // of 14 pills, which asked everyone to scan the whole catalog every visit.
+  function recentlyPlayed() {
+    var log = Quirky.storage.getDailyLog();
+    var last = {};
+    Object.keys(log).sort().forEach(function (day) {
+      (log[day] || []).forEach(function (id) { last[id] = day; });
+    });
+    return Object.keys(last)
+      .filter(function (id) { return byId[id]; })
+      .sort(function (a, b) { return last[a] < last[b] ? 1 : -1; })
+      .slice(0, 6)
+      .map(function (id) { return byId[id]; });
+  }
+
+  function renderJumpBack() {
+    var zone = document.getElementById("jump-zone");
+    if (!zone) return;
+    var recent = returning ? recentlyPlayed() : [];
+    zone.innerHTML = "";
+    zone.classList.toggle("hidden", recent.length === 0);
+    if (!recent.length) return;
+    zone.appendChild(el("div", { class: "sec-head" }, [
+      el("h2", { text: t("hb.jumpBack", "Jump back in") })
+    ]));
+    var row = el("div", { class: "streak-dailies" });
+    recent.forEach(function (a) {
+      var done = s.doneToday.indexOf(a.id) !== -1;
+      row.appendChild(el("a", {
         class: "daily-pill" + (done ? " done" : ""),
-        href: d.href,
-        "aria-label": nm + (done ? " — done today" : " — not done today")
-      }, [d.emoji + " " + nm + " " + (done ? "✓" : "·")]));
+        href: hrefOf(a),
+        "aria-label": nameOf(a) + (done ? " — done today" : ""),
+        onclick: function () { Quirky.analytics.track("hub_jump_click", { id: a.id }); }
+      }, [a.emoji + " " + nameOf(a) + " " + (done ? "✓" : "·")]));
+    });
+    zone.appendChild(row);
+  }
+
+  // ---- NEW chips on the static catalog --------------------------------------
+  var NEW_DAYS = 21;
+  function markNewCards() {
+    var now = new Date();
+    APPS.forEach(function (a) {
+      if (!a.added) return;
+      var parts = a.added.split("-");
+      var added = new Date(+parts[0], +parts[1] - 1, +parts[2]);
+      if ((now - added) / 86400000 > NEW_DAYS) return;
+      var card = document.querySelector('.app-grid a[href="' + hrefOf(a) + '"]');
+      if (!card || card.querySelector(".tag-new")) return;
+      var nameEl = card.querySelector(".name");
+      if (nameEl) nameEl.appendChild(el("span", { class: "tag-new", text: t("tag.new", "NEW") }));
     });
   }
-  renderPills();
 
-  // "Share my day" — one combined result for all dailies (shows once ≥1 done).
+  // ---- First-run line -------------------------------------------------------
+  function renderFirstRun() {
+    var zone = document.getElementById("firstrun-zone");
+    if (!zone) return;
+    zone.innerHTML = "";
+    zone.classList.toggle("hidden", returning);
+    if (returning) return;
+    zone.appendChild(el("p", { class: "dim center",
+      text: t("hb.firstVisit", "New here? Today's lineup is 3 games, about 5 minutes.") }));
+  }
+
+  // Streak strip and badge case are for players, not strangers.
+  function applyReturningVisibility() {
+    var strip = document.querySelector(".streak-strip");
+    if (strip) strip.classList.toggle("hidden", !returning);
+  }
+
+  // ---- Share my day ---------------------------------------------------------
   function doneCount() {
-    return DAILY.filter(function (d) { return s.doneToday.indexOf(d.id) !== -1; }).length;
+    return DAILIES.filter(function (a) { return s.doneToday.indexOf(a.id) !== -1; }).length;
   }
   function shareDay() {
-    var line = DAILY.map(function (d) {
-      return d.emoji + (s.doneToday.indexOf(d.id) !== -1 ? "✅" : "·");
+    var line = DAILIES.map(function (a) {
+      return a.emoji + (s.doneToday.indexOf(a.id) !== -1 ? "✅" : "·");
     }).join(" ");
     var text = "🎨 " + Quirky.config.BRAND + " Daily #" + Quirky.daily.dayNumber() +
-      " — " + doneCount() + "/" + DAILY.length + "\n" + line +
+      " — " + doneCount() + "/" + DAILIES.length + "\n" + line +
       "\n🔥 " + s.current + t("streak.unit", "-day streak");
     Quirky.share.shareResult({
       title: Quirky.config.BRAND + " Daily",
@@ -64,41 +183,38 @@
     var old = document.getElementById("btn-share-day");
     if (old) old.remove();
     if (doneCount() < 1) return;
-    row.appendChild(Quirky.ui.el("button", {
+    row.appendChild(el("button", {
       id: "btn-share-day",
       class: "btn btn-sm btn-ghost",
       text: t("streak.shareDay", "Share my day 📤"),
       onclick: shareDay
     }));
   }
-  renderShareBtn();
 
   // ---- Badge case -----------------------------------------------------------
   // Purely DERIVED from existing storage (dailyLog + per-game stats): no new
   // state is written, so badges appear retroactively and cannot corrupt saves.
   function badgeState() {
     var log = Quirky.storage.getDailyLog();
-    var days = Object.keys(log);
     var totalDone = 0, maxInDay = 0, playedIds = {};
-    days.forEach(function (d) {
+    Object.keys(log).forEach(function (d) {
       totalDone += log[d].length;
       if (log[d].length > maxInDay) maxInDay = log[d].length;
       log[d].forEach(function (id) { playedIds[id] = 1; });
     });
     var anyWin = false, anyFirstTry = false;
-    DAILY.forEach(function (d) {
-      var st = Quirky.storage.get("stats:" + d.id, null);
+    DAILIES.forEach(function (a) {
+      var st = Quirky.storage.get("stats:" + a.id, null);
       if (st && st.wins > 0) anyWin = true;
       if (st && st.dist && st.dist[0] > 0) anyFirstTry = true;
     });
-    var best = Quirky.storage.computeStreak().best;
     return [
       { id: "firstWin", emoji: "🎯", on: anyWin },
-      { id: "streak7", emoji: "🔥", on: best >= 7 },
-      { id: "streak30", emoji: "🌋", on: best >= 30 },
-      { id: "streak100", emoji: "💯", on: best >= 100 },
-      { id: "fullHouse", emoji: "🌈", on: maxInDay >= DAILY.length },
-      { id: "allGames", emoji: "🧠", on: DAILY.every(function (d) { return playedIds[d.id]; }) },
+      { id: "streak7", emoji: "🔥", on: s.best >= 7 },
+      { id: "streak30", emoji: "🌋", on: s.best >= 30 },
+      { id: "streak100", emoji: "💯", on: s.best >= 100 },
+      { id: "fullHouse", emoji: "🌈", on: maxInDay >= DAILIES.length },
+      { id: "allGames", emoji: "🧠", on: DAILIES.every(function (a) { return playedIds[a.id]; }) },
       { id: "fifty", emoji: "📚", on: totalDone >= 50 },
       { id: "firstTry", emoji: "⚡", on: anyFirstTry }
     ];
@@ -110,24 +226,36 @@
     var badges = badgeState();
     var earned = badges.filter(function (b) { return b.on; }).length;
     zone.innerHTML = "";
-    zone.appendChild(Quirky.ui.el("div", { class: "row", style: "display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px" }, [
-      Quirky.ui.el("strong", {}, ["🏅 ", Quirky.ui.el("span", { "data-i18n": "badge.title", text: t("badge.title", "Badges") })]),
-      Quirky.ui.el("span", { class: "faint", text: earned + "/" + badges.length })
+    zone.appendChild(el("div", { class: "row", style: "display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px" }, [
+      el("strong", {}, ["🏅 ", el("span", { "data-i18n": "badge.title", text: t("badge.title", "Badges") })]),
+      el("span", { class: "faint", text: earned + "/" + badges.length })
     ]));
-    var grid = Quirky.ui.el("div", { class: "badge-grid" });
+    var grid = el("div", { class: "badge-grid" });
     badges.forEach(function (b) {
-      grid.appendChild(Quirky.ui.el("span", {
+      grid.appendChild(el("span", {
         class: "badge-chip" + (b.on ? " on" : ""),
         title: t("badge." + b.id + "Hint", ""),
         "aria-label": t("badge." + b.id, b.id) + (b.on ? "" : " (locked)")
       }, [
-        Quirky.ui.el("span", { class: "be", text: b.emoji }),
-        Quirky.ui.el("span", { class: "bn", "data-i18n": "badge." + b.id, text: t("badge." + b.id, b.id) })
+        el("span", { class: "be", text: b.emoji }),
+        el("span", { class: "bn", "data-i18n": "badge." + b.id, text: t("badge." + b.id, b.id) })
       ]));
     });
     zone.appendChild(grid);
   }
-  renderBadges();
+
+  function renderAll() {
+    document.getElementById("streak-current").textContent = s.current;
+    document.getElementById("streak-best").textContent = s.best;
+    renderFirstRun();
+    applyReturningVisibility();
+    renderToday();
+    renderJumpBack();
+    renderShareBtn();
+    renderBadges();
+    markNewCards();
+  }
+  renderAll();
 
   // ---- PWA install prompt ---------------------------------------------------
   // Only appears when the browser says the site is installable; dismissal is
@@ -137,15 +265,15 @@
 
   function renderInstallCard() {
     if (document.getElementById("install-card")) return;
-    var strip = document.querySelector(".streak-strip");
-    if (!strip) return;
-    var card = Quirky.ui.el("section", { class: "card", id: "install-card", style: "margin:0 0 var(--space-4); padding:var(--space-3) var(--space-4); display:flex; align-items:center; gap:12px; flex-wrap:wrap" }, [
-      Quirky.ui.el("span", { style: "font-size:1.6rem", "aria-hidden": "true" }, ["📲"]),
-      Quirky.ui.el("span", { style: "flex:1; min-width:180px" }, [
-        Quirky.ui.el("strong", { "data-i18n": "pwa.title", text: t("pwa.title", "Install Quirky") }),
-        Quirky.ui.el("div", { class: "dim", style: "font-size:0.85rem", "data-i18n": "pwa.body", text: t("pwa.body", "Your daily puzzles, one tap from the home screen.") })
+    var anchor = document.getElementById("today-zone");
+    if (!anchor) return;
+    var card = el("section", { class: "card", id: "install-card", style: "margin:0 0 var(--space-4); padding:var(--space-3) var(--space-4); display:flex; align-items:center; gap:12px; flex-wrap:wrap" }, [
+      el("span", { style: "font-size:1.6rem", "aria-hidden": "true" }, ["📲"]),
+      el("span", { style: "flex:1; min-width:180px" }, [
+        el("strong", { "data-i18n": "pwa.title", text: t("pwa.title", "Install Quirky") }),
+        el("div", { class: "dim", style: "font-size:0.85rem", "data-i18n": "pwa.body", text: t("pwa.body", "Your daily puzzles, one tap from the home screen.") })
       ]),
-      Quirky.ui.el("button", {
+      el("button", {
         class: "btn btn-primary btn-sm", "data-i18n": "pwa.install", text: t("pwa.install", "Install"),
         onclick: function () {
           if (!deferredInstall) return;
@@ -156,7 +284,7 @@
           });
         }
       }),
-      Quirky.ui.el("button", {
+      el("button", {
         class: "btn btn-ghost btn-sm", "data-i18n": "pwa.later", text: t("pwa.later", "Later"),
         onclick: function () {
           Quirky.storage.set("installDismissedAt", Date.now());
@@ -164,7 +292,7 @@
         }
       })
     ]);
-    strip.parentNode.insertBefore(card, strip.nextSibling);
+    anchor.parentNode.insertBefore(card, anchor);
   }
 
   window.addEventListener("beforeinstallprompt", function (e) {
@@ -175,5 +303,5 @@
     renderInstallCard();
   });
 
-  document.addEventListener("quirky:languagechange", function () { renderPills(); renderShareBtn(); renderBadges(); });
+  document.addEventListener("quirky:languagechange", renderAll);
 })();

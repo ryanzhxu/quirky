@@ -89,7 +89,7 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("en", {
     fifty: "Regular", fiftyHint: "50 dailies completed in total",
     firstTry: "Hole in One", firstTryHint: "Solve any daily on the first guess"
   },
-  tag: { daily: "DAILY" },
+  tag: { daily: "DAILY", new: "NEW" },
   dir: { N:"north", NE:"northeast", E:"east", SE:"southeast", S:"south", SW:"southwest", W:"west", NW:"northwest", toward:"toward the {d}", correct:"correct" },
   apps: {
     quiz: { name: "Vibe Check", hook: "Which aesthetic, era or archetype are you?" },
@@ -232,6 +232,15 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("en", {
     nextIn: "New targets tomorrow — come back and draw again!",
     cardTagline: "Draw yours free, every day →"
   },
+  hb: {
+    today: "Today at Quirky",
+    jumpBack: "Jump back in",
+    everything: "Everything",
+    done: "✓ Done",
+    lineupDone: "Lineup complete. The rest of the catalog is below 👇",
+    firstVisit: "New here? Today's lineup is 3 games, about 5 minutes."
+  },
+  nextup: { try: "Up next today:" },
   sg: {
     instr: "One constellation, drawn star by star. Which is it?",
     guesses: "guesses.", ph: "Constellation… (English or Chinese name)",

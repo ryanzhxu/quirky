@@ -90,7 +90,7 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-hk", {
     fifty: "常客", fiftyHint: "累積完成 50 個每日謎題",
     firstTry: "一擊即中", firstTryHint: "任何每日遊戲一 Q 過關"
   },
-  tag: { daily: "每日" },
+  tag: { daily: "每日", new: "新" },
   dir: { N:"北", NE:"東北", E:"東", SE:"東南", S:"南", SW:"西南", W:"西", NW:"西北", toward:"朝{d}方向", correct:"啱" },
   apps: {
     quiz: { name: "型格測驗", hook: "你係邊種美學、年代定原型？" },
@@ -233,6 +233,15 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-hk", {
     nextIn: "聽日換新題目 — 記得返嚟再畫過！",
     cardTagline: "日日都有得憑記憶畫，免費玩 →"
   },
+  hb: {
+    today: "今日玩咩",
+    jumpBack: "繼續玩返",
+    everything: "全部遊戲",
+    done: "✓ 完成",
+    lineupDone: "今日三隻玩晒喇。下面仲有成個目錄 👇",
+    firstVisit: "第一次嚟？今日精選三隻，大概五分鐘搞掂。"
+  },
+  nextup: { try: "今日仲有：" },
   sg: {
     instr: "一個星座，一粒一粒星畫出嚟。係邊個？",
     guesses: "次機會。", ph: "星座名……（中英文都得）",

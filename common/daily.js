@@ -74,6 +74,14 @@
     return pool[Math.floor(rng() * pool.length)];
   }
 
+  // Deterministic pick of N distinct items for a salt + date. Used for the
+  // hub's daily lineup: same set for everyone, reshuffled every day, so the
+  // whole catalog rotates through the front page over time.
+  function pickDailyN(list, salt, n, date) {
+    var order = seededShuffle(list, hashString(salt + ":" + todayKey(date)));
+    return order.slice(0, Math.min(n, order.length));
+  }
+
   Quirky.daily = {
     todayKey: todayKey,
     dayNumber: dayNumber,
@@ -82,6 +90,7 @@
     rngFor: rngFor,
     seededShuffle: seededShuffle,
     pickDaily: pickDaily,
+    pickDailyN: pickDailyN,
     pickFrom: pickFrom
   };
 })();

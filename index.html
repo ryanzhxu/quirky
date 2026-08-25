@@ -67,6 +67,15 @@
     .app-card .meta { min-width: 0; }
     .app-card .name { font-weight: 800; font-size: 1.05rem; display: flex; gap: 8px; align-items: center; }
     .app-card .hook { color: var(--text-dim); font-size: 0.88rem; margin: 2px 0 0; }
+    .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3); margin: var(--space-4) 0 var(--space-2); }
+    .sec-head h2 { font-size: 1.05rem; margin: 0; }
+    #today-zone .app-grid { grid-template-columns: 1fr; }
+    .tag-done { background: color-mix(in srgb, var(--good) 22%, transparent) !important; color: var(--good) !important; }
+    .tag-new {
+      font-size: 0.62rem; font-weight: 800; letter-spacing: 0.1em;
+      padding: 2px 8px; border-radius: 999px;
+      background: color-mix(in srgb, #f472b6 24%, transparent); color: #f9a8d4;
+    }
     .tag-daily { font-size: 0.62rem; font-weight: 800; letter-spacing: 0.1em; padding: 2px 8px; border-radius: 999px; background: color-mix(in srgb, var(--card-accent, var(--accent)) 22%, transparent); color: var(--card-accent, var(--accent)); }
 
     .badge-grid { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
@@ -95,16 +104,20 @@
       <p class="dim"><span data-i18n="hero.sub1">Free daily games, identity toys and sharp little tools.</span><br><span data-i18n="hero.sub2">No account. No downloads. Just play.</span></p>
     </section>
 
+    <div id="firstrun-zone" class="hidden"></div>
+    <section id="today-zone" aria-label="Today at Quirky"></section>
+    <section id="jump-zone" class="hidden" aria-label="Jump back in"></section>
+
     <section class="card streak-strip" aria-label="Daily streak">
       <div class="row">
         <span class="badge-streak">🔥 <span id="streak-current">0</span><span data-i18n="streak.unit">-day streak</span></span>
         <span class="faint"><span data-i18n="streak.best">Best:</span> <strong id="streak-best">0</strong></span>
       </div>
-      <div class="streak-dailies" id="streak-dailies" style="margin-top:10px"></div>
       <div id="badge-zone" style="margin-top:12px"></div>
     </section>
 
     <section aria-label="All games and tools">
+      <div class="sec-head"><h2 data-i18n="hb.everything">Everything</h2></div>
       <div class="app-grid">
         <a class="card app-card" href="apps/quiz/index.html" style="--card-accent:#e879f9">
           <span class="icon" aria-hidden="true">✨</span>

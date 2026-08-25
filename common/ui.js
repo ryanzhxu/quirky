@@ -261,9 +261,18 @@
       dots
     ]);
 
-    var remaining = dailyApps.filter(function (a) { return a.id !== currentAppId && done.indexOf(a.id) === -1; });
+    // Suggest at most three, lineup games first. Listing every remaining daily
+    // turned a 14-game catalog into a homework list; three reads as an
+    // invitation. Lineup order keeps the hub and the end screen telling the
+    // same story about what "today" is.
+    var undone = dailyApps.filter(function (a) { return a.id !== currentAppId && done.indexOf(a.id) === -1; });
+    var lineupIds = Quirky.daily.pickDailyN(dailyApps.map(function (a) { return a.id; }), "lineup", 3);
+    var remaining = undone.filter(function (a) { return lineupIds.indexOf(a.id) !== -1; })
+      .concat(undone.filter(function (a) { return lineupIds.indexOf(a.id) === -1; }))
+      .slice(0, 3);
+
     if (remaining.length) {
-      wrap.appendChild(el("div", { class: "nextup-label", text: "Keep the streak going — play the rest:" }));
+      wrap.appendChild(el("div", { class: "nextup-label", text: T("nextup.try") }));
       var row = el("div", { class: "nextup-games" });
       remaining.forEach(function (a) {
         row.appendChild(el("a", {
