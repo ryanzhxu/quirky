@@ -154,6 +154,12 @@ img, canvas, svg, video { max-width: 100%; }
   gap: var(--space-2) var(--space-4);
   margin-bottom: var(--space-2);
 }
+/* Footer links are real tap targets, not prose links, so they must clear the
+   24x24 CSS px minimum of WCAG 2.2 SC 2.5.8. They rendered 21px tall. */
+.site-footer .foot-links > * {
+  display: inline-flex; align-items: center;
+  min-height: 24px;
+}
 .site-footer button.linklike {
   background: none; border: none; padding: 0; font: inherit;
   color: var(--accent-text); cursor: pointer;
@@ -377,7 +383,9 @@ label.lbl { display: block; font-size: 0.85rem; font-weight: 650; color: var(--t
 
 /* ---- Language switcher ---- */
 .lang-switch { display: inline-flex; gap: 2px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.10); border-radius: 999px; padding: 2px; }
-.lang-btn { font: inherit; font-size: 0.72rem; font-weight: 700; padding: 4px 9px; border-radius: 999px; border: 0; background: transparent; color: var(--text-dim); cursor: pointer; line-height: 1.1; }
+.lang-btn { font: inherit; font-size: 0.72rem; font-weight: 700; padding: 4px 9px; border-radius: 999px; border: 0; background: transparent; color: var(--text-dim); cursor: pointer; line-height: 1.1;
+  min-height: 24px;  /* WCAG 2.2 SC 2.5.8 target size */
+}
 .lang-btn[aria-pressed="true"] { background: color-mix(in srgb, var(--accent) 26%, transparent); color: var(--text); }
 .lang-btn:hover { color: var(--text); }
 
