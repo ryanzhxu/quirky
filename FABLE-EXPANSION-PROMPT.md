@@ -2,7 +2,7 @@
 
 **You are Fable.** You built the first version of this site from a single super-prompt; now grow it. This document is your brief. Everything below is designed so what you build drops into the existing repo with **zero friction** and ships the same day. Read §1–§3 first (context + hard rules + the recipe), then execute §4–§8, holding the §9 quality bar.
 
-> Repo: `~/Developer/quirky` · Live: `https://playorbit.pages.dev` (moving to `quirky.gg`) · Brand: **Quirky / 奇趣** · Tagline: *"Something new every day."*
+> Repo: `~/Developer/quirky` · Live: **`https://quirky.gg`** (playorbit.pages.dev 301s to it; new canonicals/sitemap entries MUST use https://quirky.gg) · Brand: **Quirky / 奇趣** · Tagline: *"Something new every day."*
 
 ---
 

@@ -38,7 +38,7 @@ Attach **quirky.gg to the existing playorbit project** (do NOT create a new one)
 1. **developer-7e (domain session):** DNS + attach `quirky.gg` to the playorbit project + redirect from pages.dev.
 2. **APP session (me):** run `scripts/domain-swap.sh` (swaps all 20 `playorbit.pages.dev → quirky.gg` strings — READY), bump SW, redeploy, verify.
 3. **Campaign:** swap post-body links → quirky.gg, then publish (after Ryan's per-post review — never auto).
-4. **Ryan:** apply to **AdSense** with quirky.gg (needs the live domain).
+4. **Ryan:** AdSense = WAIT for more traffic (his call, 2026-08-25). BC/PIPEDA line on legal pages: still awaiting his accuracy confirmation.
 
 ---
 
