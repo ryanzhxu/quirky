@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Takes — the daily tier list, no right answer | Quirky</title>
+  <meta name="description" content="Takes: a free daily tier list game. Rank 8 items into S/A/B/C/💀, no correct answer, then challenge a friend to build their own board blind and see how much you agree.">
+  <link rel="canonical" href="https://quirky.gg/apps/takes/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Takes — rank it, argue about it">
+  <meta property="og:description" content="One prompt, 8 items, five tiers. No correct answer. Lock in, then challenge a friend blind and see your agreement %.">
+  <meta property="og:image" content="og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Takes — the daily tier list game">
+  <meta name="twitter:image" content="og.png">
+  <meta name="theme-color" content="#0b0d14">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../common/theme.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Takes",
+    "url": "https://quirky.gg/apps/takes/",
+    "applicationCategory": "GameApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "A free daily tier-list game with no correct answer: rank 8 items into S/A/B/C/skull, then challenge a friend to a blind head-to-head comparison."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "How do you play Takes?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Every day there is one prompt and 8 items. Tap an item then tap a tier row (S, A, B, C, or the skull tier) to place it — or drag it on desktop. Any distribution is legal, including all 8 in S. Lock in once the tray is empty." } },
+      { "@type": "Question", "name": "Is there a correct answer?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. Takes has no right answer — it's your opinion. Locking your board creates a share card and a challenge link so a friend can rank the same items blind and compare." } },
+      { "@type": "Question", "name": "How does the challenge link work?",
+        "acceptedAnswer": { "@type": "Answer", "text": "After you lock your board, share the link it generates. Whoever opens it ranks the same 8 items with no idea what you picked, locks their own board, and instantly sees an agreement percentage and the item you disagreed on most." } }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <div class="game-head">
+      <div>
+        <h1 style="margin-bottom:2px">💅 <span data-i18n="apps.takes.name">Takes</span></h1>
+        <p class="faint" id="puzzle-no" style="margin:0"></p>
+      </div>
+      <div class="head-btns">
+        <button class="btn btn-ghost icon-btn" id="btn-help" aria-label="How to play">❓</button>
+        <button class="btn btn-ghost icon-btn" id="btn-stats" aria-label="Statistics">📊</button>
+      </div>
+    </div>
+
+    <div id="locale-note" class="tk-locale-note hidden"></div>
+
+    <div class="card tk-prompt-card">
+      <p class="faint" id="tk-kicker" data-i18n="tk.kicker">Today's take</p>
+      <h2 id="tk-prompt" style="margin:0"></h2>
+    </div>
+
+    <div id="tk-board" class="tk-board">
+      <div class="tk-tier" data-tier="0" style="--tier-color:#f87171">
+        <div class="tk-tier-label" data-tier="0">S</div>
+        <div class="tk-tier-chips" data-tier="0"></div>
+      </div>
+      <div class="tk-tier" data-tier="1" style="--tier-color:#fb923c">
+        <div class="tk-tier-label" data-tier="1">A</div>
+        <div class="tk-tier-chips" data-tier="1"></div>
+      </div>
+      <div class="tk-tier" data-tier="2" style="--tier-color:#facc15">
+        <div class="tk-tier-label" data-tier="2">B</div>
+        <div class="tk-tier-chips" data-tier="2"></div>
+      </div>
+      <div class="tk-tier" data-tier="3" style="--tier-color:#38bdf8">
+        <div class="tk-tier-label" data-tier="3">C</div>
+        <div class="tk-tier-chips" data-tier="3"></div>
+      </div>
+      <div class="tk-tier" data-tier="4" style="--tier-color:#94a3b8">
+        <div class="tk-tier-label" data-tier="4">💀</div>
+        <div class="tk-tier-chips" data-tier="4"></div>
+      </div>
+    </div>
+
+    <div class="tk-tray-wrap">
+      <p class="faint" id="tk-tray-hint" data-i18n="tk.trayHint" style="margin:0 0 8px">Tap a chip, then tap a tier.</p>
+      <div id="tk-tray" class="tk-tray">
+        <span class="tk-tray-label" aria-hidden="true">↩</span>
+        <div class="tk-tray-chips" id="tk-tray-chips"></div>
+      </div>
+    </div>
+
+    <button class="btn btn-primary btn-block" id="btn-lock" data-i18n="tk.lock" disabled style="margin-top:var(--space-3)">Lock in 🔒</button>
+
+    <div id="endgame" class="card endgame hidden">
+      <div class="center">
+        <div class="end-emoji" id="end-emoji">💅</div>
+        <h2 id="end-title" data-i18n="tk.locked">Locked in</h2>
+        <p class="dim" id="end-sub"></p>
+      </div>
+      <div id="tk-compare" class="tk-compare hidden"></div>
+      <button class="btn btn-primary btn-block" id="btn-share" data-i18n="tk.share">Share result 📤</button>
+      <button class="btn btn-ghost btn-block" id="btn-card" data-i18n="tk.card" style="margin-top:8px">Make a share card 🖼️</button>
+      <button class="btn btn-ghost btn-block" id="btn-challenge" data-i18n="tk.challenge" style="margin-top:8px">Challenge a friend 🤺</button>
+      <p class="faint center" id="next-in" style="margin-top:10px"></p>
+    </div>
+
+    <section class="card" style="margin-top:var(--space-4)">
+      <h2 data-i18n="tk.tipsTitle" style="font-size:1.05rem">How to play Takes — tips</h2>
+      <ul class="dim" style="margin:8px 0 0; padding-left:1.2em">
+        <li data-i18n="tk.tip1">There is no correct answer — rank by vibes, not facts. All 8 in S is a valid, if chaotic, take.</li>
+        <li data-i18n="tk.tip2">Tap a chip to select it (it glows), then tap any tier row to drop it there. Tap the same chip again to deselect.</li>
+        <li data-i18n="tk.tip3">Once you lock in, your board is final for the day — but the challenge link keeps the argument going.</li>
+      </ul>
+    </section>
+
+    <div class="ad-slot" aria-label="Advertisement"></div>
+  </main>
+  <footer id="site-footer"></footer>
+
+  <script defer src="../../common/config.js"></script>
+  <script defer src="../../common/log.js"></script>
+  <script defer src="../../common/i18n.js"></script>
+  <script defer src="../../data/i18n/en.js"></script>
+  <script defer src="../../data/i18n/zh-hk.js"></script>
+  <script defer src="../../data/i18n/zh-cn.js"></script>
+  <script defer src="../../common/daily.js"></script>
+  <script defer src="../../common/storage.js"></script>
+  <script defer src="../../common/ui.js"></script>
+  <script defer src="../../common/share.js"></script>
+  <script defer src="../../common/ads.js"></script>
+  <script defer src="../../common/analytics.js"></script>
+  <script defer src="../../data/takes.js"></script>
+  <script defer src="link.js"></script>
+  <script defer src="app.js"></script>
+  <!-- i18n.pending.js is a HANDOFF artifact only (see file header) — the
+       integration session merges its tk.* keys into data/i18n/*.js and
+       deletes it; it is intentionally NOT loaded here. -->
+</body>
+</html>

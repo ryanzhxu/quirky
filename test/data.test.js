@@ -198,6 +198,33 @@ for (const map of ["seasons", "hemis"]) for (const k in sg[map]) for (const loc 
 }
 if (failures === beforeSg) ok(`${cons.length} constellations: names/hints ×3, valid hemi/season, stars in box, line indices valid`);
 
+// ---- takes (tier-list boards) ----
+console.log("\n[takes] board integrity");
+load("data/takes.js");
+const beforeTk = failures;
+const boards = Quirky.data.takes || [];
+if (boards.length < 25) fail(`takes: expected >=25 boards, has ${boards.length}`);
+boards.forEach((b, i) => {
+  for (const loc of LOCALES) {
+    const board = b[loc];
+    if (!board) { fail(`takes board ${i + 1}: missing locale ${loc}`); continue; }
+    if (!board.prompt) fail(`takes board ${i + 1} ${loc}: missing prompt`);
+    if (!Array.isArray(board.items) || board.items.length !== 8) {
+      fail(`takes board ${i + 1} ${loc}: needs exactly 8 items (has ${(board.items || []).length})`);
+      continue;
+    }
+    const labels = [];
+    board.items.forEach((it, j) => {
+      if (!it.e) fail(`takes board ${i + 1} ${loc} item ${j + 1}: missing emoji`);
+      if (!it.l) fail(`takes board ${i + 1} ${loc} item ${j + 1}: missing label`);
+      labels.push(it.l);
+    });
+    const dupes = labels.filter((l, li) => labels.indexOf(l) !== li);
+    if (dupes.length) fail(`takes board ${i + 1} ${loc}: duplicate labels: ${[...new Set(dupes)].join(", ")}`);
+  }
+});
+if (failures === beforeTk) ok(`${boards.length} boards x ${LOCALES.length} locales: 8 items each, emoji+label present, no duplicate labels`);
+
 // ---- summary ----
 console.log("\n" + (failures ? `FAILED — ${failures} issue(s)` : "PASSED — all dataset checks green"));
 process.exit(failures ? 1 : 0);

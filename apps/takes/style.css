@@ -1,0 +1,123 @@
+/* Takes — tier-list styles. */
+
+.game-head { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-3); }
+.head-btns { display: flex; gap: 6px; }
+
+.tk-locale-note {
+  font-size: 0.82rem; font-weight: 650; text-align: center;
+  padding: 8px 12px; margin-bottom: var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft); color: var(--accent-text);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+.tk-prompt-card { padding: 14px var(--space-4); margin-bottom: var(--space-3); text-align: center; }
+.tk-prompt-card h2 { font-size: clamp(1.1rem, 4.5vw, 1.4rem); }
+
+/* ---- Tier board ---- */
+.tk-board { display: grid; gap: 8px; margin-bottom: var(--space-3); }
+.tk-tier {
+  display: flex; align-items: stretch; gap: 10px;
+  min-height: 52px;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--tier-color) 8%, var(--bg-elev));
+  border: 1px solid color-mix(in srgb, var(--tier-color) 30%, var(--border));
+  cursor: pointer;
+}
+.tk-tier-label {
+  flex: 0 0 46px;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 1.25rem;
+  border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+  background: var(--tier-color);
+  color: #0b0d14;
+}
+.tk-tier-chips {
+  flex: 1;
+  display: flex; flex-wrap: wrap; align-content: center; gap: 6px;
+  padding: 7px 8px;
+  min-width: 0;
+}
+
+/* ---- Chips (shared by tier rows + tray) ---- */
+.tk-chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 7px 11px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-elev-2);
+  border: 1px solid var(--border);
+  font-size: 0.86rem; font-weight: 650;
+  cursor: pointer; user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 120ms var(--ease), border-color 120ms var(--ease), box-shadow 120ms var(--ease);
+  min-height: 36px;
+}
+.tk-chip:active { transform: scale(0.96); }
+.tk-chip.sel {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 45%, transparent), var(--glow);
+  background: var(--accent-soft);
+}
+.tk-chip-e { font-size: 1.1rem; line-height: 1; }
+.tk-chip-l { white-space: nowrap; }
+
+/* ---- Tray ---- */
+.tk-tray-wrap { margin-top: var(--space-2); }
+.tk-tray {
+  display: flex; align-items: flex-start; gap: 10px;
+  min-height: 60px;
+  padding: 10px;
+  border-radius: var(--radius-sm);
+  border: 1px dashed var(--border);
+  background: var(--surface);
+  cursor: pointer;
+}
+.tk-tray-label {
+  flex: 0 0 auto;
+  display: flex; align-items: center; justify-content: center;
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  background: var(--bg-elev-2);
+  color: var(--text-faint);
+  font-size: 0.95rem;
+}
+.tk-tray-chips { flex: 1; display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
+
+/* ---- Endgame + comparison ---- */
+.endgame { margin-top: var(--space-4); }
+.end-emoji { font-size: 3rem; }
+
+.tk-compare { margin: var(--space-3) 0; text-align: center; }
+.tk-compare-pct { font-size: 2.2rem; font-weight: 800; }
+.tk-compare-verdict { font-weight: 700; color: var(--accent-text); margin-bottom: var(--space-3); }
+.tk-compare-boards {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+  text-align: left; margin-bottom: var(--space-3);
+}
+.tk-mini { background: var(--bg-elev-2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px; }
+.tk-mini-label { font-weight: 800; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-dim); margin-bottom: 6px; }
+.tk-mini-row { display: flex; align-items: center; gap: 6px; min-height: 26px; }
+.tk-mini-tier {
+  flex: 0 0 22px; height: 22px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.72rem; font-weight: 800;
+  border-radius: 6px;
+  background: var(--tier-color);
+  color: #0b0d14;
+}
+.tk-mini-chips { font-size: 0.95rem; line-height: 1.4; word-break: break-all; }
+.tk-compare-beef {
+  font-size: 0.92rem; font-weight: 600;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+/* ---- Small screens: keep everything tap-friendly and compact ---- */
+@media (max-width: 420px) {
+  .tk-tier { min-height: 46px; }
+  .tk-tier-label { flex-basis: 40px; font-size: 1.1rem; }
+  .tk-chip { padding: 6px 9px; font-size: 0.8rem; min-height: 32px; }
+  .tk-chip-e { font-size: 1rem; }
+}
