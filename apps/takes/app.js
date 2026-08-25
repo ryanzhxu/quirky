@@ -39,12 +39,16 @@
   function saveStats() { Quirky.storage.set("tk:stats", stats); }
 
   // ---- board resolution -----------------------------------------------------
-  // day === today -> the normal daily pick (uses "now"). Any other day ->
-  // resolve the same historical board deterministically via its date.
-  function boardForDay(day) {
+  // A v2 link carries the board's index, so resolution never depends on the
+  // pool's length: that is the whole point of v2 (see link.js). Only fall
+  // back to the day-based pick for a v1 link or for our own daily.
+  function boardForDay(day, idx) {
+    if (idx !== null && idx !== undefined && LIST[idx]) return LIST[idx];
     if (day === todayDayNumber) return daily.pickDaily(LIST, "takes");
     return daily.pickDaily(LIST, "takes", tc.dateForDay(day));
   }
+  // Index of today's own board, so a link we build can carry it.
+  var todayIdx = LIST.indexOf(daily.pickDaily(LIST, "takes"));
 
   // ---- process an incoming challenge link, if any ---------------------------
   // Must run before ctx/board are resolved below, since it can change both.
@@ -69,7 +73,7 @@
     }
 
     var sameContext = (priorDay === decoded.day && priorLocale === decoded.locale);
-    state.challenge = { code: raw, day: decoded.day, locale: decoded.locale };
+    state.challenge = { code: raw, day: decoded.day, idx: decoded.idx, locale: decoded.locale };
     state.compared = null;
     if (!sameContext) {
       // Different board than whatever you had — must rank it blind.
@@ -84,10 +88,16 @@
   })();
 
   // ---- effective board context for this session ------------------------------
+  // state.challenge.idx is undefined for a session saved before v2.
   var ctx = state.challenge
-    ? { day: state.challenge.day, locale: state.challenge.locale }
-    : { day: todayDayNumber, locale: curLang() };
-  var board = boardForDay(ctx.day);
+    ? { day: state.challenge.day,
+        idx: state.challenge.idx === undefined ? null : state.challenge.idx,
+        locale: state.challenge.locale }
+    : { day: todayDayNumber, idx: todayIdx, locale: curLang() };
+  var board = boardForDay(ctx.day, ctx.idx);
+  // Normalize: a v1 challenge resolves by day and carries no index, but any
+  // link WE build must carry a real one, never a null.
+  if (ctx.idx === null || !LIST[ctx.idx]) ctx.idx = LIST.indexOf(board);
   var entry = board[ctx.locale] || board.en;
   var ITEMS = entry.items; // canonical order — index is the challenge-link identity
 
@@ -342,7 +352,7 @@
   // ---- share --------------------------------------------------------------------
   function buildChallengeUrl() {
     var base = Quirky.share.siteUrl("apps/takes/index.html");
-    return tc.encodeUrl(base, { day: ctx.day, locale: ctx.locale, tiers: state.tiers });
+    return tc.encodeUrl(base, { day: ctx.day, idx: ctx.idx, locale: ctx.locale, tiers: state.tiers });
   }
 
   function share() {

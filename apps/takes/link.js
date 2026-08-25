@@ -2,10 +2,18 @@
    Deliberately isolated from app.js so a future tier-list style game can
    reuse the same encode/decode logic without depending on Takes itself.
 
-   Format appended to the app URL: ?c=<v>.<day>.<locale>.<code>
-     v      = format version (currently always 1)
+   Format appended to the app URL: ?c=<v>.<day>.<idx>.<locale>.<code>
+     v      = format version (2). v1 links (no <idx>) still decode; see below.
      day    = Quirky.daily.dayNumber() for the board being shared (the day the
-              challenger locked, NOT necessarily "today" for whoever opens it)
+              challenger locked, NOT necessarily "today" for whoever opens it).
+              Display only in v2 — it is NOT how the board is resolved.
+     idx    = the board's canonical index in data/takes.js. v1 carried only
+              <day> and re-derived the board through pickDaily, which shuffles
+              the WHOLE array: appending boards changed every day->board
+              mapping, so an outstanding link silently resolved to a DIFFERENT
+              board while still applying the challenger's tiers positionally —
+              corrupt, not broken. Carrying the index makes resolution
+              independent of the pool's length and of the mapping function.
      locale = the board's locale ("en" / "zh-hk" / "zh-cn") — boards are fully
               transcreated per locale (see data/takes.js), so a link must
               always be read back against the SAME locale's board it was made
@@ -20,18 +28,18 @@
   "use strict";
   window.Quirky = window.Quirky || {};
 
-  var VERSION = 1;
+  var VERSION = 2;
   var LOCALES = ["en", "zh-hk", "zh-cn"];
   var PARAM = "c";
   // Epoch mirrors common/daily.js: puzzle #1 is 2026-01-01 (local time).
   var EPOCH = { y: 2026, m: 0, d: 1 };
 
-  // opts: { day, locale, tiers } where tiers is an array of 8 ints (0-4),
-  // indexed by the item's canonical position. Returns the raw "1.5.en.03421234"
-  // string (without the leading "?c=").
+  // opts: { day, idx, locale, tiers } where tiers is an array of 8 ints (0-4),
+  // indexed by the item's canonical position. Returns the raw
+  // "2.5.12.en.03421234" string (without the leading "?c=").
   function encode(opts) {
     var code = opts.tiers.map(function (t) { return String(t); }).join("");
-    return [VERSION, opts.day, opts.locale, code].join(".");
+    return [VERSION, opts.day, opts.idx, opts.locale, code].join(".");
   }
 
   // Appends "?c=..." (or "&c=...") to baseUrl.
@@ -40,24 +48,38 @@
     return baseUrl + sep + PARAM + "=" + encodeURIComponent(encode(opts));
   }
 
-  // Returns { day, locale, tiers } on success, or null if raw is malformed
-  // in any way: wrong version, day isn't a plain positive integer, locale
-  // isn't one of the three supported locales, code isn't exactly 8 chars
-  // each in 0-4.
+  // Returns { day, idx, locale, tiers } on success, or null if raw is
+  // malformed in any way: unknown version, day isn't a plain positive
+  // integer, locale isn't one of the three supported locales, code isn't
+  // exactly 8 chars each in 0-4.
+  //
+  // idx is null for a v1 link, which carried no index. The caller must then
+  // fall back to resolving by day, accepting that a v1 link made before a
+  // pool change resolves to whatever that day maps to now.
   function decode(raw) {
     if (!raw || typeof raw !== "string") return null;
     var parts = raw.split(".");
-    if (parts.length !== 4) return null;
-    if (parts[0] !== String(VERSION)) return null;
+    var v = parts[0];
+    if (v !== "1" && v !== "2") return null;
+    if (parts.length !== (v === "2" ? 5 : 4)) return null;
+
     if (!/^\d+$/.test(parts[1])) return null;
     var day = parseInt(parts[1], 10);
     if (!isFinite(day) || day < 1) return null;
-    var locale = parts[2];
+
+    var idx = null;
+    if (v === "2") {
+      if (!/^\d+$/.test(parts[2])) return null;
+      idx = parseInt(parts[2], 10);
+      if (!isFinite(idx) || idx < 0) return null;
+    }
+
+    var locale = parts[v === "2" ? 3 : 2];
     if (LOCALES.indexOf(locale) === -1) return null;
-    var code = parts[3];
+    var code = parts[v === "2" ? 4 : 3];
     if (!/^[0-4]{8}$/.test(code)) return null;
     var tiers = code.split("").map(function (c) { return parseInt(c, 10); });
-    return { day: day, locale: locale, tiers: tiers };
+    return { day: day, idx: idx, locale: locale, tiers: tiers };
   }
 
   // Reads ?c= from the current URL. Returns the raw string, or null if the

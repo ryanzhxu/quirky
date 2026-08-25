@@ -1,10 +1,18 @@
 /* Quirky — Telepathy challenge-link codec.
    Mirrors apps/takes/link.js exactly, adapted for 8 answers over 4 options.
 
-   Format appended to the app URL: ?c=<v>.<day>.<locale>.<code>
-     v      = format version (currently always 1)
+   Format appended to the app URL: ?c=<v>.<day>.<idx>.<locale>.<code>
+     v      = format version (2). v1 links (no <idx>) still decode; see below.
      day    = Quirky.daily.dayNumber() for the set the author locked (the day
-              they authored, NOT necessarily "today" for whoever opens it)
+              they authored, NOT necessarily "today" for whoever opens it).
+              Display only in v2 — it is NOT how the set is resolved.
+     idx    = the set's canonical index in data/telepathy.js. v1 carried only
+              <day> and re-derived the set through pickDaily, which shuffles
+              the WHOLE array: appending sets changed every day->set mapping,
+              so an outstanding link silently resolved to a DIFFERENT set while
+              still applying the sender's answers positionally — corrupt, not
+              broken. Carrying the index makes resolution independent of the
+              pool's length and of the mapping function forever.
      locale = the set's locale ("en" / "zh-hk" / "zh-cn") — sets are fully
               transcreated per locale (see data/telepathy.js), so a link must
               always be read back against the SAME locale's set it was made
@@ -19,18 +27,18 @@
   "use strict";
   window.Quirky = window.Quirky || {};
 
-  var VERSION = 1;
+  var VERSION = 2;
   var LOCALES = ["en", "zh-hk", "zh-cn"];
   var PARAM = "c";
   // Epoch mirrors common/daily.js: puzzle #1 is 2026-01-01 (local time).
   var EPOCH = { y: 2026, m: 0, d: 1 };
 
-  // opts: { day, locale, answers } where answers is an array of 8 ints
+  // opts: { day, idx, locale, answers } where answers is an array of 8 ints
   // (0-3), indexed by the question's canonical position. Returns the raw
-  // "1.5.en.03210123" string (without the leading "?c=").
+  // "2.5.12.en.03210123" string (without the leading "?c=").
   function encode(opts) {
     var code = opts.answers.map(function (a) { return String(a); }).join("");
-    return [VERSION, opts.day, opts.locale, code].join(".");
+    return [VERSION, opts.day, opts.idx, opts.locale, code].join(".");
   }
 
   // Appends "?c=..." (or "&c=...") to baseUrl.
@@ -39,24 +47,38 @@
     return baseUrl + sep + PARAM + "=" + encodeURIComponent(encode(opts));
   }
 
-  // Returns { day, locale, answers } on success, or null if raw is
-  // malformed in any way: wrong version, day isn't a plain positive
+  // Returns { day, idx, locale, answers } on success, or null if raw is
+  // malformed in any way: unknown version, day isn't a plain positive
   // integer, locale isn't one of the three supported locales, code isn't
   // exactly 8 chars each in 0-3.
+  //
+  // idx is null for a v1 link, which carried no index. The caller must then
+  // fall back to resolving by day, accepting that a v1 link made before a
+  // pool change resolves to whatever that day maps to now.
   function decode(raw) {
     if (!raw || typeof raw !== "string") return null;
     var parts = raw.split(".");
-    if (parts.length !== 4) return null;
-    if (parts[0] !== String(VERSION)) return null;
+    var v = parts[0];
+    if (v !== "1" && v !== "2") return null;
+    if (parts.length !== (v === "2" ? 5 : 4)) return null;
+
     if (!/^\d+$/.test(parts[1])) return null;
     var day = parseInt(parts[1], 10);
     if (!isFinite(day) || day < 1) return null;
-    var locale = parts[2];
+
+    var idx = null;
+    if (v === "2") {
+      if (!/^\d+$/.test(parts[2])) return null;
+      idx = parseInt(parts[2], 10);
+      if (!isFinite(idx) || idx < 0) return null;
+    }
+
+    var locale = parts[v === "2" ? 3 : 2];
     if (LOCALES.indexOf(locale) === -1) return null;
-    var code = parts[3];
+    var code = parts[v === "2" ? 4 : 3];
     if (!/^[0-3]{8}$/.test(code)) return null;
     var answers = code.split("").map(function (c) { return parseInt(c, 10); });
-    return { day: day, locale: locale, answers: answers };
+    return { day: day, idx: idx, locale: locale, answers: answers };
   }
 
   // Reads ?c= from the current URL. Returns the raw string, or null if the

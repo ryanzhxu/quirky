@@ -48,12 +48,16 @@
   function saveStats() { Quirky.storage.set("tp:stats", stats); }
 
   // ---- set resolution --------------------------------------------------------
-  // day === today -> the normal daily pick (uses "now"). Any other day ->
-  // resolve the same historical set deterministically via its date.
-  function boardForDay(day) {
+  // A v2 link carries the set's index, so resolution never depends on the
+  // pool's length: that is the whole point of v2 (see link.js). Only fall
+  // back to the day-based pick for a v1 link or for our own daily.
+  function boardForDay(day, idx) {
+    if (idx !== null && idx !== undefined && LIST[idx]) return LIST[idx];
     if (day === todayDayNumber) return daily.pickDaily(LIST, "telepathy");
     return daily.pickDaily(LIST, "telepathy", ml.dateForDay(day));
   }
+  // Index of today's own set, so a link we build can carry it.
+  var todayIdx = LIST.indexOf(daily.pickDaily(LIST, "telepathy"));
 
   // ---- process an incoming challenge link, if any ---------------------------
   // Must run before ctx/board are resolved, since it can flip the mode.
@@ -73,7 +77,7 @@
     }
 
     state.mode = "guess";
-    state.incoming = { code: raw, day: decoded.day, locale: decoded.locale };
+    state.incoming = { code: raw, day: decoded.day, idx: decoded.idx, locale: decoded.locale };
     state.guesses = [null, null, null, null, null, null, null, null];
     state.revealed = false;
     state.score = null;
@@ -85,9 +89,11 @@
   // ---- effective context for this session ------------------------------------
   function computeCtx() {
     if (state.mode === "guess" && state.incoming) {
-      return { day: state.incoming.day, locale: state.incoming.locale };
+      // state.incoming.idx is undefined for a session saved before v2.
+      var inIdx = state.incoming.idx === undefined ? null : state.incoming.idx;
+      return { day: state.incoming.day, idx: inIdx, locale: state.incoming.locale };
     }
-    return { day: todayDayNumber, locale: curLang() };
+    return { day: todayDayNumber, idx: todayIdx, locale: curLang() };
   }
 
   function verdictKey(score) {
@@ -100,7 +106,7 @@
   // ---- rendering ---------------------------------------------------------------
   function render() {
     var ctx = computeCtx();
-    var board = boardForDay(ctx.day);
+    var board = boardForDay(ctx.day, ctx.idx);
     var entry = board[ctx.locale] || board.en;
     var QS = entry.qs;
 
@@ -280,7 +286,7 @@
   // ---- share --------------------------------------------------------------------
   function buildOwnChallengeUrl() {
     var base = Quirky.share.siteUrl("apps/telepathy/index.html");
-    return ml.encodeUrl(base, { day: todayDayNumber, locale: curLang(), answers: state.own });
+    return ml.encodeUrl(base, { day: todayDayNumber, idx: todayIdx, locale: curLang(), answers: state.own });
   }
 
   function shareOwn() {
