@@ -534,6 +534,321 @@
         { name: "法庭里面", words: ["法官", "陪审团", "裁决", "反对"] },
         { name: "剧本杀道具", words: ["绳子", "烛台", "匕首", "扳手"] }
       ] }
+    },
+
+    { // 26
+      en: { groups: [
+        { name: "Menswear", words: ["VEST", "BELT", "CUFF", "COLLAR"] },
+        { name: "Farm buildings", words: ["BARN", "SILO", "COOP", "STABLE"] },
+        { name: "Boxing moves", words: ["JAB", "HOOK", "CROSS", "DUCK"] },
+        { name: "Words for a tied score", words: ["TIE", "MATCH", "DRAW", "SQUARE"] }
+      ] },
+      "zh-hk": { groups: [
+        { name: "街市買餸", words: ["排骨", "生菜", "豆腐", "蔥"] },
+        { name: "港鐵報站相關", words: ["月台", "轉車", "閘機", "落車"] },
+        { name: "「開」字組詞", words: ["開心", "開工", "開波", "開飯"] },
+        { name: "廣東話「執」字多義", words: ["執嘢", "執輸", "執生", "執笠"] }
+      ] },
+      "zh-cn": { groups: [
+        { name: "菜市场买菜", words: ["排骨", "生菜", "豆腐", "葱"] },
+        { name: "轨道交通用语", words: ["站台", "换乘", "闸机", "检票"] },
+        { name: "「开」字组词", words: ["开心", "开工", "开会", "开饭"] },
+        { name: "网络热词", words: ["摆烂", "内卷", "躺平", "破防"] }
+      ] }
+    },
+
+    { // 27
+      en: { groups: [
+        { name: "Mountain features", words: ["RIDGE", "SUMMIT", "SLOPE", "CLIFF"] },
+        { name: "Number types", words: ["ODD", "EVEN", "WHOLE", "NEGATIVE"] },
+        { name: "3D shapes", words: ["CUBE", "SPHERE", "CONE", "PYRAMID"] },
+        { name: "Slang for excellent", words: ["SICK", "SOLID", "PRIME", "PEAK"] }
+      ] },
+      "zh-hk": { groups: [
+        { name: "茶記飲品", words: ["鴛鴦", "檸樂", "阿華田", "好立克"] },
+        { name: "「面」字多義", words: ["面善", "面懵", "面斥", "面皮"] },
+        { name: "屋企枱面遊戲", words: ["啤牌", "波子棋", "飛行棋", "麻雀"] },
+        { name: "廣東話「食」字慣用語", words: ["食夾棍", "食死貓", "食白果", "食穀種"] }
+      ] },
+      "zh-cn": { groups: [
+        { name: "奶茶店饮品", words: ["珍珠奶茶", "柠檬茶", "芋圆", "布丁"] },
+        { name: "「脸」字组词", words: ["脸熟", "丢脸", "变脸", "脸皮"] },
+        { name: "家庭桌游", words: ["扑克", "弹珠棋", "飞行棋", "麻将"] },
+        { name: "「吃」字俗语", words: ["吃闭门羹", "吃软饭", "吃瓜", "吃老本"] }
+      ] }
+    },
+
+    { // 28
+      en: { groups: [
+        { name: "Garden flowers", words: ["PETUNIA", "MARIGOLD", "ROSE", "LILY"] },
+        { name: "Skin irritations", words: ["RASH", "BLISTER", "HIVES", "WELT"] },
+        { name: "Times of day", words: ["DAWN", "DUSK", "NOON", "MIDNIGHT"] },
+        { name: "SUN + ___", words: ["FLOWER", "SET", "BURN", "RISE"] }
+      ] },
+      "zh-hk": { groups: [
+        { name: "生日派對嘢", words: ["蛋糕", "汽球", "蠟燭", "禮物"] },
+        { name: "屋邨設施", words: ["遊樂場", "停車場", "街市", "巴士總站"] },
+        { name: "「豬」字俗語", words: ["豬扒", "豬朋狗友", "豬籠入水", "一表豬才"] },
+        { name: "天氣警告用語", words: ["黑雨", "風球", "酷熱", "霜凍"] }
+      ] },
+      "zh-cn": { groups: [
+        { name: "生日派对物品", words: ["蛋糕", "气球", "蜡烛", "礼物"] },
+        { name: "小区设施", words: ["游乐场", "停车场", "菜市场", "公交站"] },
+        { name: "「猪」字俗语", words: ["猪队友", "猪脑子", "懒猪", "馋猪"] },
+        { name: "天气预警用语", words: ["暴雨预警", "台风预警", "高温预警", "寒潮预警"] }
+      ] }
+    },
+
+    { // 29
+      en: { groups: [
+        { name: "Bowling terms", words: ["GUTTER", "SPARE", "PIN", "LANE"] },
+        { name: "Cricket terms", words: ["WICKET", "OVER", "INNINGS", "CREASE"] },
+        { name: "Laundry room items", words: ["HAMPER", "DETERGENT", "DRYER", "LINT"] },
+        { name: "Words with a sporty double meaning", words: ["PITCH", "STRIKE", "BAT", "BOWL"] }
+      ] },
+      "zh-hk": { groups: [
+        { name: "便利店嘢食", words: ["車仔麵", "魚蛋", "蛋治", "熱狗"] },
+        { name: "「靚」字組詞", words: ["靚仔", "靚女", "靚聲", "靚湯"] },
+        { name: "香港節日", words: ["盂蘭節", "重陽節", "天后誕", "太平清醮"] },
+        { name: "賽馬用語", words: ["頭馬", "熱門", "冷馬", "造馬"] }
+      ] },
+      "zh-cn": { groups: [
+        { name: "便利店零食", words: ["关东煮", "鱼丸", "三明治", "热狗"] },
+        { name: "「牛」字组词", words: ["牛逼", "牛肉", "蜗牛", "牛市"] },
+        { name: "中国传统节日", words: ["中元节", "重阳节", "元宵节", "端午节"] },
+        { name: "直播带货黑话", words: ["秒杀", "种草", "拔草", "打赏"] }
+      ] }
+    },
+
+    { // 30
+      en: { groups: [
+        { name: "Tropical fruits", words: ["MANGO", "KIWI", "PAPAYA", "GUAVA"] },
+        { name: "Coral reef life", words: ["ANEMONE", "KELP", "URCHIN", "PLANKTON"] },
+        { name: "Building materials", words: ["MARBLE", "GRANITE", "OAK", "BRASS"] },
+        { name: "Colors with a double life", words: ["RUBY", "OLIVE", "CORAL", "IVORY"] }
+      ] },
+      "zh-hk": { groups: [
+        { name: "涼茶舖", words: ["廿四味", "感冒茶", "竹蔗水", "酸梅湯"] },
+        { name: "香港舊式行業", words: ["補鞋匠", "剃頭佬", "打鐵佬", "收買佬"] },
+        { name: "「頭」字組詞", words: ["頭家", "頭湯", "頭條", "頭痛"] },
+        { name: "一字多義「靈」", words: ["靈堂", "靈感", "靈巧", "靈異"] }
+      ] },
+      "zh-cn": { groups: [
+        { name: "养生茶饮", words: ["王老吉", "菊花茶", "酸梅汤", "罗汉果茶"] },
+        { name: "传统手艺人", words: ["修鞋匠", "剃头匠", "铁匠", "收废品的"] },
+        { name: "「头」字组词", words: ["头条", "头疼", "头绪", "头脑"] },
+        { name: "一字多义「灵」", words: ["灵堂", "灵感", "灵巧", "灵异"] }
+      ] }
+    },
+
+    { // 31
+      en: { groups: [
+        { name: "Ways to say fake", words: ["BOGUS", "PHONY", "SHAM", "COUNTERFEIT"] },
+        { name: "Climbing knots", words: ["BOWLINE", "CLOVE", "GRANNY", "SLIP"] },
+        { name: "Comic book sound effects", words: ["POW", "BAM", "ZAP", "WHACK"] },
+        { name: "Words that mean to hit hard", words: ["SOCK", "CLOCK", "DECK", "CREAM"] }
+      ] },
+      "zh-hk": { groups: [
+        { name: "燒臘店", words: ["叉燒", "燒鵝", "油雞", "化皮乳豬"] },
+        { name: "茶記「餐」", words: ["常餐", "快餐", "午餐", "特餐"] },
+        { name: "「大」字組詞", words: ["大牌檔", "大話精", "大近視", "大癲大肺"] },
+        { name: "一字多義：貼士同冷熱門", words: ["貼士", "冷門", "熱門", "包尾"] }
+      ] },
+      "zh-cn": { groups: [
+        { name: "烧腊卤味", words: ["叉烧", "烧鹅", "卤鸡", "烤乳猪"] },
+        { name: "快餐种类", words: ["套餐", "快餐", "简餐", "工作餐"] },
+        { name: "「大」字组词", words: ["大排档", "大话精", "大近视", "大大咧咧"] },
+        { name: "一字多义：贴士和冷热门", words: ["贴士", "冷门", "热门", "垫底"] }
+      ] }
+    },
+
+    { // 32
+      en: { groups: [
+        { name: "Types of clouds", words: ["CUMULUS", "CIRRUS", "STRATUS", "NIMBUS"] },
+        { name: "Coffee-shop sizes", words: ["TALL", "GRANDE", "VENTI", "SHORT"] },
+        { name: "Basketball terms", words: ["DUNK", "REBOUND", "ALLEYOOP", "BUZZER"] },
+        { name: "Basketball violations, in everyday life", words: ["TRAVEL", "FOUL", "CARRY", "PALM"] }
+      ] },
+      "zh-hk": { groups: [
+        { name: "糖水舖甜品", words: ["芝麻糊", "楊枝甘露", "龜苓膏", "番薯糖水"] },
+        { name: "考試相關", words: ["補習", "貼題", "天書", "操卷"] },
+        { name: "屋邨小食", words: ["咖喱魚蛋", "生炒糯米飯", "煎釀三寶", "缽仔糕"] },
+        { name: "「求其」同義詞", words: ["求其", "求祈", "馬虎", "隨便"] }
+      ] },
+      "zh-cn": { groups: [
+        { name: "甜品店招牌", words: ["芝麻糊", "杨枝甘露", "龟苓膏", "红薯糖水"] },
+        { name: "考试相关", words: ["补习", "押题", "教辅", "刷题"] },
+        { name: "街头小吃", words: ["煎饼果子", "烤冷面", "麻辣烫", "炸串"] },
+        { name: "「随便」近义词", words: ["随便", "随意", "马虎", "将就"] }
+      ] }
+    },
+
+    { // 33
+      en: { groups: [
+        { name: "Ice cream toppings", words: ["SPRINKLES", "FUDGE", "CHERRY", "CARAMEL"] },
+        { name: "Verbs meaning to defeat", words: ["CRUSH", "TROUNCE", "THRASH", "DEMOLISH"] },
+        { name: "Camping gear", words: ["TENT", "COMPASS", "LANTERN", "CANTEEN"] },
+        { name: "Sound like numbers", words: ["WON", "TOO", "FOR", "ATE"] }
+      ] },
+      "zh-hk": { groups: [
+        { name: "街頭小食", words: ["雞蛋仔", "碗仔翅", "砵仔糕", "蔥油餅"] },
+        { name: "「勁」字組詞", words: ["勁揪", "勁歌", "勁敵", "勁爆"] },
+        { name: "娛樂圈用語", words: ["藝人", "收視率", "頒獎禮", "綠葉"] },
+        { name: "一字多義「上」", words: ["上心", "上位", "上鏡", "上莊"] }
+      ] },
+      "zh-cn": { groups: [
+        { name: "街头小吃", words: ["煎饺", "烤红薯", "糖葫芦", "葱油饼"] },
+        { name: "「劲」字组词", words: ["劲爆", "劲敌", "使劲", "起劲"] },
+        { name: "娱乐圈用语", words: ["艺人", "收视率", "颁奖礼", "绿叶"] },
+        { name: "一字多义「上」", words: ["上心", "上位", "上镜", "上头"] }
+      ] }
+    },
+
+    { // 34
+      en: { groups: [
+        { name: "Garden tools", words: ["TROWEL", "RAKE", "HOE", "SHEARS"] },
+        { name: "S'mores ingredients", words: ["GRAHAM", "MARSHMALLOW", "CHOCOLATE", "CRACKER"] },
+        { name: "Family tree terms", words: ["ANCESTOR", "SIBLING", "DESCENDANT", "RELATIVE"] },
+        { name: "___house", words: ["GREEN", "DOG", "TREE", "FIRE"] }
+      ] },
+      "zh-hk": { groups: [
+        { name: "家長群組必備", words: ["WhatsApp", "補習", "面試", "交功課"] },
+        { name: "「爆」字組詞", words: ["爆缸", "爆肚", "爆冷", "爆棚"] },
+        { name: "茶記侍應叫法", words: ["走青", "走冰", "走甜", "少甜"] },
+        { name: "一字多義「花」", words: ["花心", "花名", "花生友", "花王"] }
+      ] },
+      "zh-cn": { groups: [
+        { name: "家长群必备", words: ["微信群", "补习班", "面试", "打卡"] },
+        { name: "「爆」字组词", words: ["爆红", "爆单", "爆冷", "爆满"] },
+        { name: "奶茶店点单用语", words: ["去冰", "半糖", "加料", "正常糖"] },
+        { name: "一字多义「花」", words: ["花心", "花名", "花甲", "花期"] }
+      ] }
+    },
+
+    { // 35
+      en: { groups: [
+        { name: "Buildings of worship", words: ["CHURCH", "MOSQUE", "SYNAGOGUE", "CHAPEL"] },
+        { name: "Types of seafood", words: ["SALMON", "TROUT", "COD", "HALIBUT"] },
+        { name: "Architecture features", words: ["DOME", "PILLAR", "SPIRE", "BUTTRESS"] },
+        { name: "Body parts hiding in plain sight", words: ["TEMPLE", "SOLE", "ARCH", "BRIDGE"] }
+      ] },
+      "zh-hk": { groups: [
+        { name: "快餐店嘢食", words: ["碳燒堡", "薯條", "新地", "大杯可樂"] },
+        { name: "「筍」字組詞", words: ["筍嘢", "筍工", "筍盤", "筍價"] },
+        { name: "醫院部門", words: ["急症室", "骨科", "眼科", "牙科"] },
+        { name: "一字多義「水」", words: ["水吧", "水皮", "水客", "水魚"] }
+      ] },
+      "zh-cn": { groups: [
+        { name: "快餐店食物", words: ["汉堡", "薯条", "圣代", "大杯可乐"] },
+        { name: "「靠谱」类近义词", words: ["靠谱", "划算", "实惠", "地道"] },
+        { name: "医院科室", words: ["急诊室", "骨科", "眼科", "牙科"] },
+        { name: "一字多义「水」", words: ["水军", "水货", "水分", "水灵"] }
+      ] }
+    },
+
+    { // 36
+      en: { groups: [
+        { name: "Winter sports", words: ["SKIING", "LUGE", "BOBSLED", "CURLING"] },
+        { name: "Team sports", words: ["SOCCER", "RUGBY", "HOCKEY", "LACROSSE"] },
+        { name: "Sense organs", words: ["EAR", "NOSE", "TONGUE", "SKIN"] },
+        { name: "___ball", words: ["EYE", "SNOW", "BASE", "FOOT"] }
+      ] },
+      "zh-hk": { groups: [
+        { name: "打邊爐配料", words: ["墨魚滑", "枝竹", "豆腐卜", "娃娃菜"] },
+        { name: "香港天氣現象", words: ["回南天", "打風", "落雹", "打霜"] },
+        { name: "中學生術語", words: ["補習天王", "貼堂", "留班", "記大過"] },
+        { name: "一字多義「精」", words: ["精人", "味精", "妖精", "精讀"] }
+      ] },
+      "zh-cn": { groups: [
+        { name: "火锅配菜", words: ["墨鱼滑", "腐竹", "豆腐泡", "娃娃菜"] },
+        { name: "天气节气现象", words: ["回南天", "沙尘暴", "冰雹", "倒春寒"] },
+        { name: "中学生黑话", words: ["学霸", "划水", "摸鱼", "内卷"] },
+        { name: "一字多义「精」", words: ["精明", "味精", "妖精", "精读"] }
+      ] }
+    },
+
+    { // 37
+      en: { groups: [
+        { name: "Jewelry", words: ["NECKLACE", "BRACELET", "ANKLET", "RING"] },
+        { name: "Journalism terms", words: ["BYLINE", "EDITORIAL", "DEADLINE", "SCOOP"] },
+        { name: "Manicure items", words: ["POLISH", "CUTICLE", "BUFFER", "FILE"] },
+        { name: "Hiding a body part", words: ["EARRING", "ARMCHAIR", "HEADLINE", "TOENAIL"] }
+      ] },
+      "zh-hk": { groups: [
+        { name: "屋企常見昆蟲", words: ["曱甴", "木虱", "蚊", "白蟻"] },
+        { name: "職業俗稱", words: ["差人", "師奶", "走鬼", "判頭"] },
+        { name: "港產片經典角色綽號", words: ["賭聖", "賭俠", "表哥", "古惑仔"] },
+        { name: "香港廟宇", words: ["黃大仙", "車公廟", "文武廟", "天后廟"] }
+      ] },
+      "zh-cn": { groups: [
+        { name: "家里常见虫子", words: ["蟑螂", "臭虫", "蚊子", "白蚁"] },
+        { name: "职业俗称", words: ["片警", "大妈", "小贩", "包工头"] },
+        { name: "网购物流用语", words: ["快递", "包邮", "尾款", "退货"] },
+        { name: "网络谐音梗", words: ["集美", "芭比Q了", "绝绝子", "栓Q"] }
+      ] }
+    },
+
+    { // 38
+      en: { groups: [
+        { name: "Gift wrapping", words: ["RIBBON", "TAPE", "TAG", "PAPER"] },
+        { name: "Card actions", words: ["SHUFFLE", "CUT", "DEAL", "DRAW"] },
+        { name: "Boat vocabulary", words: ["OAR", "SAIL", "ANCHOR", "RUDDER"] },
+        { name: "Ship parts, in disguise", words: ["BOW", "STERN", "DECK", "HULL"] }
+      ] },
+      "zh-hk": { groups: [
+        { name: "便利店飲品", words: ["維他奶", "益力多", "陰陽茶", "檸檬茶"] },
+        { name: "巴士相關", words: ["巴士站", "巴士迷", "尾班車", "特快線"] },
+        { name: "中式婚禮習俗", words: ["過大禮", "撒穀", "上頭", "回門"] },
+        { name: "一字多義「頂」", words: ["頂心杉", "頂癮", "頂唔順", "頂手"] }
+      ] },
+      "zh-cn": { groups: [
+        { name: "便利店饮品", words: ["农夫山泉", "娃哈哈", "冰红茶", "脉动"] },
+        { name: "公交地铁相关", words: ["公交站", "地铁族", "末班车", "快线"] },
+        { name: "中式婚礼习俗", words: ["过大礼", "撒谷豆", "上头", "回门"] },
+        { name: "一字多义「顶」", words: ["顶配", "顶流", "顶不住", "顶包"] }
+      ] }
+    },
+
+    { // 39
+      en: { groups: [
+        { name: "Golf clubs", words: ["DRIVER", "PUTTER", "WEDGE", "IRON"] },
+        { name: "Baseball positions", words: ["SHORTSTOP", "PITCHER", "CATCHER", "OUTFIELD"] },
+        { name: "Card game words", words: ["JOKER", "ACE", "TRUMP", "DECK"] },
+        { name: "Card suits with a double life", words: ["CLUB", "DIAMOND", "SPADE", "HEART"] }
+      ] },
+      "zh-hk": { groups: [
+        { name: "香港行山熱點", words: ["獅子山", "大帽山", "龍脊", "西貢"] },
+        { name: "「炒」字組詞", words: ["炒魷魚", "炒樓", "炒更", "炒冷飯"] },
+        { name: "香港快餐連鎖店", words: ["大家樂", "大快活", "美心", "太興"] },
+        { name: "一字多義「飛」", words: ["飛髮", "戲飛", "飛甩", "飛擒大咬"] }
+      ] },
+      "zh-cn": { groups: [
+        { name: "中国热门徒步地", words: ["崂山", "武功山", "莫干山", "香山"] },
+        { name: "「炒」字组词", words: ["炒鱿鱼", "炒房", "炒更", "炒冷饭"] },
+        { name: "中国快餐连锁店", words: ["华莱士", "老乡鸡", "真功夫", "德克士"] },
+        { name: "一字多义「刷」", words: ["刷题", "刷单", "刷脸", "刷屏"] }
+      ] }
+    },
+
+    { // 40
+      en: { groups: [
+        { name: "Backyard features", words: ["PATIO", "DECK", "FENCE", "GAZEBO"] },
+        { name: "World currencies", words: ["YEN", "EURO", "PESO", "RUPEE"] },
+        { name: "Landscaping materials", words: ["GRAVEL", "MULCH", "PAVER", "SLATE"] },
+        { name: "Units of measurement hiding in plain sight", words: ["FOOT", "YARD", "STONE", "POUND"] }
+      ] },
+      "zh-hk": { groups: [
+        { name: "DSE核心科目", words: ["公民科", "中文", "英文", "數學"] },
+        { name: "香港付款方式", words: ["八達通", "支付寶", "信用卡", "現金"] },
+        { name: "香港電影金像獎獎項", words: ["最佳男主角", "最佳女主角", "最佳導演", "最佳電影"] },
+        { name: "麻雀牌張種類", words: ["筒", "索", "萬", "字牌"] }
+      ] },
+      "zh-cn": { groups: [
+        { name: "高考核心科目", words: ["语文", "数学", "英语", "综合"] },
+        { name: "移动支付方式", words: ["微信支付", "支付宝", "银联", "现金"] },
+        { name: "中国电影金鸡奖奖项", words: ["最佳男主角", "最佳女主角", "最佳导演", "最佳影片"] },
+        { name: "麻将牌张种类", words: ["筒", "索", "万", "字牌"] }
+      ] }
     }
 
   ];

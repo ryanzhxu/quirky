@@ -1,5 +1,5 @@
 /* Quirky dataset — Stargaze (guess the constellation).
-   18 well-known constellations as STYLIZED star maps: positions are
+   30 well-known constellations as STYLIZED star maps: positions are
    hand-placed in a 100×100 box to preserve each figure's classic shape and
    topology (the Dipper's bowl, Orion's belt, Cassiopeia's W), not to be an
    ephemeris. mag 1 = brightest (drawn biggest). lines index into stars.
@@ -94,7 +94,55 @@
       { id: "crb", name: { en: "Corona Borealis", "zh-hk": "北冕座", "zh-cn": "北冕座" }, hemi: "N", season: "summer",
         hint: { en: "A small crown of seven jewels", "zh-hk": "七粒寶石鑲成嘅小皇冠", "zh-cn": "七颗宝石镶成的小王冠" },
         stars: [[14,40,3],[26,56,3],[42,64,2],[58,64,1],[74,56,3],[84,42,3],[88,26,3]],
-        lines: [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6]] }
+        lines: [[0,1],[1,2],[2,3],[3,4],[4,5],[5,6]] },
+      { id: "ari", name: { en: "Aries", "zh-hk": "白羊座", "zh-cn": "白羊座" }, hemi: "Z", season: "autumn",
+        hint: { en: "A ram's horns sketched in one simple curling line", "zh-hk": "一條彎彎嘅線，勾勒出公羊嘅角", "zh-cn": "一条弯弯的线，勾勒出公羊的角" },
+        stars: [[78,22,3],[58,20,2],[38,28,1],[20,44,3],[12,58,4]],
+        lines: [[0,1],[1,2],[2,3],[3,4]] },
+      { id: "cnc", name: { en: "Cancer", "zh-hk": "巨蟹座", "zh-cn": "巨蟹座" }, hemi: "Z", season: "winter",
+        hint: { en: "A faint upside-down Y with a hazy star cluster at its heart", "zh-hk": "淡淡嘅倒 Y 字，中心藏住一舊朦朧星團", "zh-cn": "淡淡的倒 Y 字，中心藏着一团朦胧星团" },
+        stars: [[24,18,2],[76,20,2],[50,42,3],[50,70,2],[45,52,4]],
+        lines: [[0,2],[1,2],[2,3]] },
+      { id: "cap", name: { en: "Capricornus", "zh-hk": "摩羯座", "zh-cn": "摩羯座" }, hemi: "Z", season: "summer",
+        hint: { en: "Half goat, half fish — a sea creature traced as a wide triangle", "zh-hk": "半羊半魚嘅海怪，畫成一個闊闊嘅三角形", "zh-cn": "半羊半鱼的海怪，画成一个宽宽的三角形" },
+        stars: [[10,26,2],[18,32,3],[40,64,3],[62,70,2],[86,38,3],[90,24,2]],
+        lines: [[0,1],[1,2],[2,3],[3,4],[4,5],[5,0]] },
+      { id: "lib", name: { en: "Libra", "zh-hk": "天秤座", "zh-cn": "天秤座" }, hemi: "Z", season: "summer",
+        hint: { en: "The only zodiac sign that isn't an animal — just a simple set of scales", "zh-hk": "十二宮入面唯一唔係動物嘅星座，淨係一個簡單嘅天秤", "zh-cn": "十二宫里唯一不是动物的星座，只是一个简单的天秤" },
+        stars: [[15,50,2],[85,46,2],[50,18,3],[50,52,4],[45,84,3]],
+        lines: [[0,2],[2,1],[0,4],[4,1],[0,3],[3,1]] },
+      { id: "psc", name: { en: "Pisces", "zh-hk": "雙魚座", "zh-cn": "双鱼座" }, hemi: "Z", season: "autumn",
+        hint: { en: "Two fish tied tail-to-tail by a long cord", "zh-hk": "兩條魚尾尾相連，中間一條長長嘅繩", "zh-cn": "两条鱼尾尾相连，中间一根长长的绳子" },
+        stars: [[50,76,2],[16,22,3],[72,34,3],[66,14,4],[82,12,4],[92,22,4],[84,34,4]],
+        lines: [[0,1],[0,2],[2,3],[3,4],[4,5],[5,6],[6,2]] },
+      { id: "vir", name: { en: "Virgo", "zh-hk": "處女座", "zh-cn": "处女座" }, hemi: "Z", season: "spring",
+        hint: { en: "A maiden with wide wings, holding a sheaf of wheat at the brightest tip", "zh-hk": "闊翼嘅少女，最光嗰點手持住一束麥穗", "zh-cn": "宽翼的少女，最亮那点手持一束麦穗" },
+        stars: [[50,88,1],[50,55,3],[50,30,2],[15,15,3],[85,15,3],[25,42,3],[75,42,3]],
+        lines: [[0,1],[1,2],[2,3],[2,4],[1,5],[1,6]] },
+      { id: "aqr", name: { en: "Aquarius", "zh-hk": "水瓶座", "zh-cn": "水瓶座" }, hemi: "Z", season: "autumn",
+        hint: { en: "A little Y-shaped jar pouring out a zigzag stream of water", "zh-hk": "細細個 Y 字水樽，倒出一條之字形嘅水流", "zh-cn": "小小的 Y 字水罐，倒出一条之字形的水流" },
+        stars: [[50,14,2],[30,26,3],[70,26,3],[50,36,3],[68,48,4],[28,56,4],[66,66,4],[26,76,4],[54,88,3]],
+        lines: [[0,1],[0,2],[1,3],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8]] },
+      { id: "aur", name: { en: "Auriga", "zh-hk": "御夫座", "zh-cn": "御夫座" }, hemi: "N", season: "winter",
+        hint: { en: "The charioteer's neat five-sided pentagon, anchored by golden Capella", "zh-hk": "一位駕戰車嘅人，工整嘅五邊形，金色嘅五車二做主星", "zh-cn": "一位驾战车的人，工整的五边形，金色的五车二做主星" },
+        stars: [[50,14,1],[82,38,2],[68,78,3],[32,78,3],[18,38,2]],
+        lines: [[0,1],[1,2],[2,3],[3,4],[4,0]] },
+      { id: "cep", name: { en: "Cepheus", "zh-hk": "仙王座", "zh-cn": "仙王座" }, hemi: "N", season: "autumn",
+        hint: { en: "A king drawn like a child's house — square walls, a pointed roof", "zh-hk": "一位國王，畫成一間屋仔咁，方方嘅牆加尖尖嘅屋頂", "zh-cn": "一位国王，画成一间小房子，方方的墙加尖尖的屋顶" },
+        stars: [[25,72,2],[75,72,2],[75,35,2],[50,10,2],[25,35,3]],
+        lines: [[0,1],[1,2],[2,3],[3,4],[4,0]] },
+      { id: "her", name: { en: "Hercules", "zh-hk": "武仙座", "zh-cn": "武仙座" }, hemi: "N", season: "summer",
+        hint: { en: "A kneeling strongman built around a lopsided 'Keystone' square", "zh-hk": "跪住嘅大力士，中心係個歪歪嘅「拱心石」四邊形", "zh-cn": "跪着的大力士，中心是个歪歪的「拱心石」四边形" },
+        stars: [[40,36,2],[60,34,2],[64,52,2],[38,54,2],[20,20,3],[80,18,3],[22,78,3],[78,80,3],[50,10,3]],
+        lines: [[0,1],[1,2],[2,3],[3,0],[0,4],[1,5],[1,8],[3,6],[2,7]] },
+      { id: "aql", name: { en: "Aquila", "zh-hk": "天鷹座", "zh-cn": "天鹰座" }, hemi: "N", season: "summer",
+        hint: { en: "An eagle spreading its wings around brilliant Altair at the center", "zh-hk": "一隻鷹展開雙翼，中心係好光嘅牛郎星", "zh-cn": "一只鹰展开双翼，中心是很亮的牛郎星" },
+        stars: [[50,20,2],[50,42,1],[20,50,3],[80,50,3],[50,80,3]],
+        lines: [[0,1],[1,2],[1,3],[1,4]] },
+      { id: "del", name: { en: "Delphinus", "zh-hk": "海豚座", "zh-cn": "海豚座" }, hemi: "N", season: "summer",
+        hint: { en: "A tiny diamond with a curling tail, nicknamed Job's Coffin", "zh-hk": "細細粒鑽石形加條尾，綽號「約伯嘅棺材」", "zh-cn": "小小一颗钻石形加条尾巴，绰号「约伯的棺材」" },
+        stars: [[26,26,3],[52,12,3],[78,28,3],[54,42,3],[66,74,4]],
+        lines: [[0,1],[1,2],[2,3],[3,0],[3,4]] }
     ]
   };
 })();
