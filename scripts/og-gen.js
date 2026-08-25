@@ -2,14 +2,14 @@
    dark accent-tinted gradient, 4-shape mark + wordmark, big emoji, accent title,
    dim hook. Reads the app registry from common/config.js.
    Run:  node scripts/og-gen.js <appId> [appId…]     (writes apps/<id>/og.png)
-   Uses the Playwright install in ../orbit-promo (no dependency added here). */
+   Uses the Playwright install in ../quirky-promo (no dependency added here). */
 "use strict";
 const path = require("path");
 const fs = require("fs");
 const { createRequire } = require("module");
 
 const ROOT = path.resolve(__dirname, "..");
-const req = createRequire(path.resolve(ROOT, "..", "orbit-promo", "package.json"));
+const req = createRequire(path.resolve(ROOT, "..", "quirky-promo", "package.json"));
 const { chromium } = req("playwright");
 
 // Load the registry through the same shim the tests use.

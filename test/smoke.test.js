@@ -4,7 +4,7 @@
    Run: node test/smoke.test.js  (also part of `npm test`)
 
    Uses the Playwright install that already lives in the promo workspace
-   (../orbit-promo/node_modules) — no dependency added to this repo. If that
+   (../quirky-promo/node_modules) — no dependency added to this repo. If that
    install is missing, the test SKIPS with exit 0 so `npm test` still works
    anywhere. */
 "use strict";
@@ -13,7 +13,7 @@ const fs = require("fs");
 const { createRequire } = require("module");
 
 const ROOT = path.resolve(__dirname, "..");
-const PROMO = path.resolve(ROOT, "..", "orbit-promo");
+const PROMO = path.resolve(ROOT, "..", "quirky-promo");
 
 let chromium;
 try {
