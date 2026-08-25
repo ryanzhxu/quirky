@@ -32,6 +32,9 @@ Attach **quirky.gg to the existing playorbit project** (do NOT create a new one)
 
 ---
 
+## 📅 DAILY CONTENT DEPTH (days before a daily repeats) — check before adding an app; a short pool churns users faster than a missing game
+`pickDaily` shuffles once with a fixed seed and indexes by day number, so a pool of N repeats on day N+1. Deepened 2026-08-25: stargaze 18→30, telepathy 20→40, connections 25→40. Remaining shallowest: **takes 30**, then rewind 55, babel 63. Rankle's 15 is NOT a cycle (draws 10 of 15 per day over 1502 item pairs) — leave it. Pools are append-only: challenge links encode a day number that resolves into these arrays, so never reorder.
+
 ## ✅ GO-LIVE COMPLETE (2026-08-24): quirky.gg bought, DNS live, atomic deploy verified (5/5) — canonical swap + 301 middleware + counter reset. 23 apps / 15 dailies live — count derived from common/config.js registry, reconcile there not here (SW version: ground truth is sw.js, not this doc):  + Telepathy (link-native), Wrapped (monthly recap, ships Sept 1), hub RESTRUCTURE (Today-at-Quirky fold, first-run state), sitewide accent-color fix; earlier:  + Push (push-your-luck), Takes (daily tier list + challenge links), Freehand (draw-the-country); earlier:  + Stargaze; Skyline 60 cities; GC 386 airports; Babel 63 langs; 6 quizzes; universal share cards; Atlas pipeline in-repo. Earlier:  originals + Connections, Rankle, Plot Twist, Life in Weeks, Fair Split, Babel, Rewind, Atlas, Reflex; +2 quizzes, +10 Connections boards/locale, +4 Rankle categories, hub share-my-day + PWA install prompt + badge case.
 
 ## ⏭️ PHASE B — after quirky.gg is bought + DNS live (APP session does this SOLO, no setup)
