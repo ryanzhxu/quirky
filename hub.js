@@ -142,6 +142,39 @@
     });
   }
 
+  // ---- Wrapped chip ---------------------------------------------------------
+  // Wrapped has no other discovery path, so surface it in the first week of a
+  // month when last month actually has enough history to be worth opening.
+  // Derived only — dismissal is "you viewed it", tracked by the app itself.
+  function lastMonthKey() {
+    var d = new Date();
+    d.setDate(1);
+    d.setMonth(d.getMonth() - 1);
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0");
+  }
+  function renderWrappedChip() {
+    var zone = document.getElementById("wrapped-zone");
+    if (!zone) return;
+    zone.innerHTML = "";
+    zone.classList.add("hidden");
+    if (!returning || new Date().getDate() > 7) return;
+    var month = lastMonthKey();
+    if (Quirky.storage.get("wr:seen:" + month, false)) return;
+    var log = Quirky.storage.getDailyLog();
+    var active = Object.keys(log).filter(function (d) { return d.indexOf(month) === 0; }).length;
+    if (active < 3) return;
+    zone.classList.remove("hidden");
+    zone.appendChild(el("a", {
+      class: "card", href: "apps/wrapped/index.html",
+      style: "display:flex;align-items:center;gap:10px;padding:var(--space-3) var(--space-4);color:var(--text)",
+      onclick: function () { Quirky.analytics.track("hub_wrapped_chip"); }
+    }, [
+      el("span", { style: "font-size:1.5rem", "aria-hidden": "true", text: "🎁" }),
+      el("strong", { style: "flex:1", text: t("wr.readyChip", "Your Wrapped is ready") }),
+      el("span", { class: "faint", text: "→" })
+    ]));
+  }
+
   // ---- First-run line -------------------------------------------------------
   function renderFirstRun() {
     var zone = document.getElementById("firstrun-zone");
@@ -248,6 +281,7 @@
     document.getElementById("streak-current").textContent = s.current;
     document.getElementById("streak-best").textContent = s.best;
     renderFirstRun();
+    renderWrappedChip();
     applyReturningVisibility();
     renderToday();
     renderJumpBack();

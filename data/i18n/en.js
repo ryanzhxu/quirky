@@ -112,7 +112,8 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("en", {
     stargaze: { name: "Stargaze", hook: "One star map, one constellation. Name it in 6." },
     push: { name: "Push", hook: "Flip for more, or bank it. Same deck for everyone." },
     takes: { name: "Takes", hook: "Today's tier list. There is no right answer." },
-    freehand: { name: "Freehand", hook: "Draw two countries and a mystery shape from memory." }
+    freehand: { name: "Freehand", hook: "Draw two countries and a mystery shape from memory." },
+    wrapped: { name: "Wrapped", hook: "Your month at Quirky, recapped in five taps." }
   },
   ph: {
     name: "Push",
@@ -241,6 +242,25 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("en", {
     firstVisit: "New here? Today's lineup is 3 games, about 5 minutes."
   },
   nextup: { try: "Up next today:" },
+  wr: {
+    readyChip: "Your Wrapped is ready 🎁",
+    sub: "Your Quirky recap, mined entirely from your own history.",
+    monthLabel: "Month",
+    allTime: "All time",
+    skip: "Skip to share",
+    prev: "Previous",
+    next: "Next",
+    tapHint: "Tap to advance · Space also works",
+    locked: {"title":"Wrapped isn't ready yet","body":"Play on {n} more days this month and your Wrapped unlocks.","cta":"Back to the hub"},
+    s1: {"headline":"You played on {n} days.","sub":"Best streak: {n} days in a row 🔥"},
+    s2: {"headline":"{n} puzzles solved.","sub":"Across every Quirky game you played.","bigDays":"{n} day(s) you played 10+ in one sitting 🔥"},
+    s3: {"kicker":"Your favorite game","favorite":"You played {game} {n} times","personaLead":"Which makes you a..."},
+    s4: {"kicker":"All-time","headline":"{n} first-try wins.","sub":"All-time, across every daily game you've played.","bestMatch":"Best Takes match: {p}%"},
+    s5: {"kicker":"Share it","headline":"Share your Wrapped","sub":"Certified {persona}. Show it off."},
+    title: "Wrapped",
+    share: {"btnImage":"Save / Share image 📤","btnText":"Share the words 📋","line1":"{n} puzzles","line2":"{n} days played","text":"🎁 My {month} at Quirky: {done} puzzles, {days} days, certified {persona}.","textAll":"🎁 My Quirky journey: {done} puzzles, {days} days, certified {persona}."},
+    persona: {"cartographer":{"name":"Cartographer","desc":"You mapped the world before breakfast."},"decoder":{"name":"Decoder","desc":"Movies, languages, stars, charts — cracked."},"gambler":{"name":"Gambler","desc":"Flip, bank, repeat. Nerves of steel."},"critic":{"name":"Critic","desc":"Today's tier list has your fingerprints on it."},"mindreader":{"name":"Mindreader","desc":"You called it before it happened."},"puzzler":{"name":"Puzzler","desc":"Grids, rankings, groups — solved."},"stargazer":{"name":"Stargazer","desc":"Sun signs and rising signs, memorized."},"regular":{"name":"Regular","desc":"You show up. Every single time."}}
+  },
   sg: {
     instr: "One constellation, drawn star by star. Which is it?",
     guesses: "guesses.", ph: "Constellation… (English or Chinese name)",

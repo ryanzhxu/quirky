@@ -113,7 +113,8 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-cn", {
     stargaze: { name: "观星", hook: "一幅星图，一个星座，6 次机会认出它。" },
     push: { name: "贪一把", hook: "再翻一张还是先存起来？全世界同一副牌。" },
     takes: { name: "锐评榜", hook: "今天的tier list。没有标准答案，只有你的态度。" },
-    freehand: { name: "徒手画", hook: "凭记忆徒手画两个国家和一个神秘图案。" }
+    freehand: { name: "徒手画", hook: "凭记忆徒手画两个国家和一个神秘图案。" },
+    wrapped: { name: "年度总结", hook: "你在Quirky的一个月，五下点开就看完。" }
   },
   ph: {
     name: "贪一把",
@@ -242,6 +243,25 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-cn", {
     firstVisit: "第一次来？今天精选三个，大概五分钟搞定。"
   },
   nextup: { try: "今天还有：" },
+  wr: {
+    readyChip: "你的回顾做好了 🎁",
+    sub: "你的Quirky总结，完全来自你自己的记录。",
+    monthLabel: "月份",
+    allTime: "全部时间",
+    skip: "跳到分享",
+    prev: "上一页",
+    next: "下一页",
+    tapHint: "点一下继续 · 也可以按空格键",
+    locked: {"title":"总结还没解锁","body":"这个月再玩{n}天就能解锁你的Wrapped。","cta":"回到主页"},
+    s1: {"headline":"你玩了{n}天。","sub":"最长连续记录：{n}天 🔥"},
+    s2: {"headline":"解出{n}题。","sub":"所有Quirky游戏加起来的。","bigDays":"有{n}天你一口气玩了10题以上 🔥"},
+    s3: {"kicker":"你最爱玩的游戏","favorite":"你玩了{game} {n}次","personaLead":"这说明你是……"},
+    s4: {"kicker":"历史累计","headline":"{n}次一次就中。","sub":"历史累计，包括你玩过的所有每日游戏。","bestMatch":"Takes最高匹配度：{p}%"},
+    s5: {"kicker":"分享出去","headline":"分享你的Wrapped","sub":"认证{persona}。秀出来吧。"},
+    title: "Wrapped",
+    share: {"btnImage":"保存／分享图片 📤","btnText":"分享文字 📋","line1":"{n}题解出","line2":"{n}天在玩","text":"🎁 我在Quirky的{month}：{done}题、{days}天，认证{persona}。","textAll":"🎁 我在Quirky的记录：{done}题、{days}天，认证{persona}。"},
+    persona: {"cartographer":{"name":"地图控","desc":"早饭都没吃就把世界逛了一圈。"},"decoder":{"name":"解密王","desc":"电影、语言、星图、股票图——都逃不过你。"},"gambler":{"name":"赌徒","desc":"翻牌、收手、再来。心态稳如老狗。"},"critic":{"name":"毒舌怪","desc":"今天的排行榜，你说了算。"},"mindreader":{"name":"读心王","desc":"还没发生你就猜到了。"},"puzzler":{"name":"拼图迷","desc":"格子、排名、分组——没有你搞不定的。"},"stargazer":{"name":"星座控","desc":"太阳星座、上升星座，张口就来。"},"regular":{"name":"老玩家","desc":"天天都来，风雨不改。"}}
+  },
   sg: {
     instr: "一个星座，一颗一颗星画出来。是哪个？",
     guesses: "次机会。", ph: "星座名……（中英文都行）",

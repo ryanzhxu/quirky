@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Quirky Wrapped — your month, recapped | Quirky</title>
+  <meta name="description" content="Quirky Wrapped: a tap-through recap of your month at Quirky, mined entirely from your own play history already saved on this device. Days played, puzzles solved, your favorite game, and your Quirky persona.">
+  <link rel="canonical" href="https://quirky.gg/apps/wrapped/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Quirky Wrapped — your month, recapped">
+  <meta property="og:description" content="A Spotify-Wrapped-style recap built entirely from your own Quirky play history. Nothing uploaded, nothing invented.">
+  <meta property="og:image" content="og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Quirky Wrapped — your month, recapped">
+  <meta name="twitter:image" content="og.png">
+  <meta name="theme-color" content="#0b0d14">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../common/theme.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Quirky Wrapped",
+    "url": "https://quirky.gg/apps/wrapped/",
+    "applicationCategory": "LifestyleApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "A monthly recap of a player's Quirky history, computed entirely on-device from data already saved in the browser. No accounts, no server, nothing invented."
+  }
+  </script>
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <div class="game-head">
+      <div>
+        <h1 style="margin-bottom:2px">🎁 <span data-i18n="apps.wrapped.name">Wrapped</span></h1>
+        <p class="faint" style="margin:0" data-i18n="wr.sub">Your Quirky recap, mined entirely from your own history.</p>
+      </div>
+      <div class="head-btns">
+        <select class="field" id="wr-month" aria-label="Month" data-i18n-attr="aria-label:wr.monthLabel"></select>
+      </div>
+    </div>
+
+    <section id="view-locked" class="card wr-locked hidden">
+      <div class="wr-locked-emoji" aria-hidden="true">🔒</div>
+      <h2 data-i18n="wr.locked.title">Wrapped isn't ready yet</h2>
+      <p class="dim" id="wr-locked-body"></p>
+      <a class="btn btn-primary" id="wr-locked-cta" href="../../index.html" data-i18n="wr.locked.cta">Back to the hub</a>
+    </section>
+
+    <section id="view-ready" class="hidden">
+      <div class="wr-dots" id="wr-dots"></div>
+      <div class="wr-stage" id="wr-stage">
+        <button class="btn btn-ghost btn-sm icon-btn wr-skip-btn" id="wr-skip" aria-label="Skip to share" data-i18n-attr="aria-label:wr.skip">⏭</button>
+        <div class="wr-tap wr-tap-prev" id="wr-tap-prev" aria-label="Previous" data-i18n-attr="aria-label:wr.prev"></div>
+        <div class="wr-tap wr-tap-next" id="wr-tap-next" aria-label="Next" data-i18n-attr="aria-label:wr.next"></div>
+        <div id="wr-slides"></div>
+      </div>
+      <p class="faint center wr-hint" data-i18n="wr.tapHint">Tap to advance · Space also works</p>
+    </section>
+
+    <div class="ad-slot" aria-label="Advertisement"></div>
+  </main>
+  <footer id="site-footer"></footer>
+
+  <script defer src="../../common/config.js"></script>
+  <script defer src="../../common/log.js"></script>
+  <script defer src="../../common/i18n.js"></script>
+  <script defer src="../../data/i18n/en.js"></script>
+  <script defer src="../../data/i18n/zh-hk.js"></script>
+  <script defer src="../../data/i18n/zh-cn.js"></script>
+  <script defer src="../../common/daily.js"></script>
+  <script defer src="../../common/storage.js"></script>
+  <script defer src="../../common/ui.js"></script>
+  <script defer src="../../common/share.js"></script>
+  <script defer src="../../common/ads.js"></script>
+  <script defer src="../../common/analytics.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>

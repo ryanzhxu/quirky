@@ -90,6 +90,18 @@ h1 { font-size: clamp(1.7rem, 6vw, 2.6rem); font-weight: 800; }
 h2 { font-size: clamp(1.2rem, 4vw, 1.6rem); font-weight: 750; }
 h3 { font-size: 1.05rem; font-weight: 700; }
 p { margin: 0 0 var(--space-3); }
+/* --accent is overridden per app on <body> (common/ui.js). Tokens derived from
+   it must therefore be re-declared on <body> too: a custom property declared at
+   :root resolves its var() against :root's value, so deriving them there froze
+   every app's accent text to the default purple. */
+body {
+  --accent-soft: color-mix(in srgb, var(--accent) 18%, transparent);
+  --accent-text: color-mix(in srgb, var(--accent) 70%, white);
+}
+:root[data-theme="light"] body {
+  --accent-text: color-mix(in srgb, var(--accent) 72%, black);
+}
+
 a { color: var(--accent-text); text-decoration: none; }
 a:hover { text-decoration: underline; }
 img, canvas, svg, video { max-width: 100%; }

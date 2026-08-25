@@ -113,7 +113,8 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-hk", {
     stargaze: { name: "觀星", hook: "一幅星圖，一個星座，6 次機會認出佢。" },
     push: { name: "搏一鋪", hook: "再翻一張定係袋咗佢？全世界同一副牌。" },
     takes: { name: "好敢排", hook: "今日嘅tier list。冇話啱唔啱，淨係睇你夠唔夠膽排。" },
-    freehand: { name: "徒手畫", hook: "憑記憶徒手畫兩個國家同一個神秘圖案。" }
+    freehand: { name: "徒手畫", hook: "憑記憶徒手畫兩個國家同一個神秘圖案。" },
+    wrapped: { name: "年度回顧", hook: "你喺Quirky嘅一個月，五下tap睇晒。" }
   },
   ph: {
     name: "搏一鋪",
@@ -242,6 +243,25 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-hk", {
     firstVisit: "第一次嚟？今日精選三隻，大概五分鐘搞掂。"
   },
   nextup: { try: "今日仲有：" },
+  wr: {
+    readyChip: "你嘅回顧整好喇 🎁",
+    sub: "你嘅Quirky回顧，全部由你自己嘅紀錄整合出嚟。",
+    monthLabel: "月份",
+    allTime: "全部時間",
+    skip: "跳去分享",
+    prev: "上一頁",
+    next: "下一頁",
+    tapHint: "㩒一下繼續 · 都可以㩒空白鍵",
+    locked: {"title":"回顧仲未解鎖","body":"呢個月再玩多{n}日就解鎖你嘅Wrapped。","cta":"返去主頁"},
+    s1: {"headline":"你玩咗{n}日。","sub":"最長連續紀錄：{n}日 🔥"},
+    s2: {"headline":"解咗{n}題。","sub":"全部Quirky遊戲加埋計。","bigDays":"有{n}日你一次過玩咗10題以上 🔥"},
+    s3: {"kicker":"你最鍾意嘅遊戲","favorite":"你玩咗{game} {n}次","personaLead":"即係你係……"},
+    s4: {"kicker":"歷來累計","headline":"{n}次一擊即中。","sub":"歷來累計，計晒你玩過嘅所有每日遊戲。","bestMatch":"Takes最高match：{p}%"},
+    s5: {"kicker":"分享出去","headline":"分享你嘅Wrapped","sub":"認證{persona}。show番出嚟啦。"},
+    title: "Wrapped",
+    share: {"btnImage":"儲存／分享圖片 📤","btnText":"分享文字 📋","line1":"{n}題解咗","line2":"{n}日有玩","text":"🎁 我喺Quirky嘅{month}：{done}題、{days}日，認證{persona}。","textAll":"🎁 我喺Quirky嘅紀錄：{done}題、{days}日，認證{persona}。"},
+    persona: {"cartographer":{"name":"地圖控","desc":"未食早餐已經行勻晒個地球。"},"decoder":{"name":"解密王","desc":"戲、語言、星圖、股票圖——冇嘢瞞得到你。"},"gambler":{"name":"賭仔","desc":"揭牌、袋錢、再嚟。夠膽夠淡定。"},"critic":{"name":"毒舌王","desc":"今日個排行榜，你話事。"},"mindreader":{"name":"讀心王","desc":"未發生你已經估到。"},"puzzler":{"name":"砌圖王","desc":"格仔、排名、分組——冇一樣難得到你。"},"stargazer":{"name":"星座控","desc":"太陽星座、上升星座，背晒落腦。"},"regular":{"name":"老玩家","desc":"日日都嚟，雷打不動。"}}
+  },
   sg: {
     instr: "一個星座，一粒一粒星畫出嚟。係邊個？",
     guesses: "次機會。", ph: "星座名……（中英文都得）",
