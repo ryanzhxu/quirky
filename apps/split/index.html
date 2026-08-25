@@ -72,7 +72,7 @@
           <button class="btn btn-sm sp-chip active" data-tip="15">15%</button>
           <button class="btn btn-sm sp-chip" data-tip="18">18%</button>
           <button class="btn btn-sm sp-chip" data-tip="20">20%</button>
-          <input class="field sp-custom" type="number" id="tip-custom" inputmode="numeric" min="0" max="100" data-i18n-attr="placeholder:sp.custom" placeholder="Custom %">
+          <input class="field sp-custom" type="number" id="tip-custom" inputmode="numeric" min="0" max="100" data-i18n-attr="placeholder:sp.custom,aria-label:sp.custom" aria-label="Custom tip percent" placeholder="Custom %">
         </div>
       </div>
 
@@ -80,7 +80,7 @@
         <span class="sp-label"><span data-i18n="sp.peopleLabel">People</span>: <strong id="people-out">2</strong></span>
         <div class="sp-stepper">
           <button class="btn icon-btn" id="p-minus" aria-label="Fewer people">−</button>
-          <input type="range" id="people" min="1" max="30" step="1" value="2">
+          <input type="range" id="people" min="1" max="30" step="1" value="2" data-i18n-attr="aria-label:sp.peopleLabel" aria-label="People">
           <button class="btn icon-btn" id="p-plus" aria-label="More people">+</button>
         </div>
       </div>

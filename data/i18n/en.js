@@ -486,6 +486,7 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("en", {
   },
   gc: {
     instr: "Guess the mystery airport. Distance, bearing and heat guide you.",
+    globeLabel: "3D globe showing your guesses and their direction toward the mystery airport",
     guesses: "guesses.", ph: "Airport, city or IATA code…",
     inputLabel: "Type an airport, city or IATA code", share: "Share result 📤",
     guess: "Guess", sameCountry: "🚩 Same country as the mystery airport",

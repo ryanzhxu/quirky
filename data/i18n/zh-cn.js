@@ -487,6 +487,7 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-cn", {
   },
   gc: {
     instr: "猜出神秘机场——距离、方位与冷热提示助你找到它。",
+    globeLabel: "3D 地球仪，显示你的猜测和指向神秘机场的方向",
     guesses: "次机会。", ph: "机场、城市或 IATA 代码…",
     inputLabel: "输入机场、城市或 IATA 代码", share: "分享结果 📤",
     guess: "猜测", sameCountry: "🚩 与神秘机场同属一国",

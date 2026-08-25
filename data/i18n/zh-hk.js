@@ -487,6 +487,7 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-hk", {
   },
   gc: {
     instr: "估中神秘機場——距離、方位同冷熱提示幫你搵到佢。",
+    globeLabel: "3D 地球儀，顯示你嘅估同指向神秘機場嘅方向",
     guesses: "次機會。", ph: "機場、城市定 IATA 代碼…",
     inputLabel: "輸入機場、城市定 IATA 代碼", share: "分享結果 📤",
     guess: "估", sameCountry: "🚩 同神秘機場同一個國家",
