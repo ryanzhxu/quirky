@@ -60,6 +60,7 @@
     { id: "rewind",      name: "Rewind",           dir: "apps/rewind/",      emoji: "🕰️", accent: "#22d3ee", daily: true,  hook: "3 real events, 1 mystery year. Pin it in 6." },
     { id: "atlas",       name: "Atlas",            dir: "apps/atlas/",       emoji: "🗺️", accent: "#f59e0b", daily: true,  hook: "Guess the country from its outline." },
     { id: "reflex",      name: "Reflex",           dir: "apps/reflex/",      emoji: "🚦", accent: "#84cc16", daily: false, hook: "Wait for green. Tap fast. Rank up." },
-    { id: "stargaze",    name: "Stargaze",         dir: "apps/stargaze/",    emoji: "🔭", accent: "#f0abfc", daily: true,  hook: "One star map, one constellation. Name it in 6." }
+    { id: "stargaze",    name: "Stargaze",         dir: "apps/stargaze/",    emoji: "🔭", accent: "#f0abfc", daily: true,  hook: "One star map, one constellation. Name it in 6." },
+    { id: "push",        name: "Push",             dir: "apps/push/",        emoji: "🃏", accent: "#dc2626", daily: true,  hook: "Flip for more, or bank it. Same deck for everyone." }
   ];
 })();

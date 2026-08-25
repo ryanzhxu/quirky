@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Push — daily push-your-luck card game | Quirky</title>
+  <meta name="description" content="Push: a free daily gambling game. Flip cards for points, bank before the skulls wipe your pot. One run a day — same deck for everyone, worldwide.">
+  <link rel="canonical" href="https://quirky.gg/apps/push/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Push — how far do you push your luck?">
+  <meta property="og:description" content="Flip for more, bank before disaster. Skulls wipe your pot, the table closes after card 15. One run a day.">
+  <meta property="og:image" content="og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Push — the daily push-your-luck game">
+  <meta name="twitter:image" content="og.png">
+  <meta name="theme-color" content="#0b0d14">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../common/theme.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Push",
+    "url": "https://quirky.gg/apps/push/",
+    "applicationCategory": "GameApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "A free daily push-your-luck card game: flip cards to build a pot, bank before the skulls wipe it, and see how much you can lock away before the table closes."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "How do you play Push?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Flip cards one at a time to add their value to your pot, or bank your pot to lock it into your vault. Skulls wipe the pot instantly, but the run continues. Any pot left unbanked once all 15 cards are flipped is lost." } },
+      { "@type": "Question", "name": "How many skulls are in the deck?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Three. They never land on the first two cards and never sit back to back, but they can appear almost anywhere else — the deck is the same for every player, every day." } },
+      { "@type": "Question", "name": "How many times can I bank?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Three banks per run. Each one locks in your current pot and costs one of your three chances, so use them with intent." } }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <div class="game-head">
+      <div>
+        <h1 style="margin-bottom:2px">🃏 <span data-i18n="ph.name">Push</span></h1>
+        <p class="faint" id="puzzle-no" style="margin:0"></p>
+      </div>
+      <div class="head-btns">
+        <button class="btn btn-ghost icon-btn" id="btn-help" aria-label="How to play">❓</button>
+        <button class="btn btn-ghost icon-btn" id="btn-stats" aria-label="Statistics">📊</button>
+      </div>
+    </div>
+
+    <p class="dim" data-i18n="ph.instr">Flip for more. Bank to lock it in. The table closes after card 15 — anything still in the pot is gone.</p>
+
+    <div class="card ph-scoreboard">
+      <div class="stat-row">
+        <span class="stat"><div class="num" id="pot-val">0</div><div class="lab" data-i18n="ph.pot">Pot</div></span>
+        <span class="stat"><div class="num" id="vault-val">0</div><div class="lab" data-i18n="ph.vault">Vault</div></span>
+        <span class="stat"><div class="num" id="banks-val">3</div><div class="lab" data-i18n="ph.banksLeft">Banks left</div></span>
+      </div>
+    </div>
+
+    <div id="deck" class="ph-deck" aria-live="polite"></div>
+
+    <p class="faint center hidden" id="no-banks-msg" data-i18n="ph.noBanksLeft">No banks left — ride it out.</p>
+
+    <div class="ph-controls">
+      <button class="btn btn-primary btn-block ph-bank" id="btn-bank" data-i18n="ph.bank">Bank</button>
+    </div>
+
+    <div id="endgame" class="card endgame hidden">
+      <div class="center">
+        <div class="end-emoji" id="end-emoji">🃏</div>
+        <h2 id="end-title"></h2>
+        <p class="dim" id="end-verdict"></p>
+      </div>
+      <div class="stat-row ph-reveal-stats">
+        <span class="stat"><div class="num" id="reveal-left">0</div><div class="lab" data-i18n="ph.leftOnTable">Left on table</div></span>
+        <span class="stat"><div class="num" id="reveal-lost">0</div><div class="lab" data-i18n="ph.lostToSkulls">Lost to skulls</div></span>
+      </div>
+      <button class="btn btn-primary btn-block" id="btn-share" data-i18n="ph.share">Share result 📤</button>
+      <button class="btn btn-ghost btn-block" id="btn-card" data-i18n="ph.card">Make a share card 🖼️</button>
+      <p class="faint center" id="next-in" style="margin-top:10px"></p>
+    </div>
+
+    <section class="card" style="margin-top:var(--space-4)">
+      <h2 data-i18n="ph.tipsTitle" style="font-size:1.05rem">How to play Push — tips</h2>
+      <ul class="dim" style="margin:8px 0 0; padding-left:1.2em">
+        <li data-i18n="ph.tip1">The table closes after the 15th card — whatever is still in your pot is lost, so bank before you run out of cards.</li>
+        <li data-i18n="ph.tip2">A skull wipes your pot to zero, but the run keeps going. You only lose the game's cards, never your run.</li>
+        <li data-i18n="ph.tip3">You only get three banks. The last few cards pay 50% more — decide early whether you're saving one for the end.</li>
+      </ul>
+    </section>
+
+    <div class="ad-slot" aria-label="Advertisement"></div>
+  </main>
+  <footer id="site-footer"></footer>
+
+  <script defer src="../../common/config.js"></script>
+  <script defer src="../../common/log.js"></script>
+  <script defer src="../../common/i18n.js"></script>
+  <script defer src="../../data/i18n/en.js"></script>
+  <script defer src="../../data/i18n/zh-hk.js"></script>
+  <script defer src="../../data/i18n/zh-cn.js"></script>
+  <script defer src="../../common/daily.js"></script>
+  <script defer src="../../common/storage.js"></script>
+  <script defer src="../../common/ui.js"></script>
+  <script defer src="../../common/share.js"></script>
+  <script defer src="../../common/ads.js"></script>
+  <script defer src="../../common/analytics.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>

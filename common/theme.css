@@ -352,7 +352,7 @@ label.lbl { display: block; font-size: 0.85rem; font-weight: 650; color: var(--t
 .nextup-head { display: flex; justify-content: space-between; align-items: center; }
 .nextup-streak { font-weight: 800; color: #fb923c; }
 .nextup-progress { color: var(--text-dim); font-size: 0.85rem; font-weight: 700; }
-.nextup-dots { display: flex; gap: 8px; margin: 12px 0 4px; font-size: 1.25rem; }
+.nextup-dots { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; font-size: 1.25rem; }
 .nextup-dots .nd { opacity: 0.28; filter: grayscale(1); transition: all .2s; }
 .nextup-dots .nd.on { opacity: 1; filter: none; transform: translateY(-1px); }
 .nextup-label { color: var(--text-dim); font-size: 0.9rem; margin: 12px 0 8px; }
