@@ -134,7 +134,7 @@
       footer.className = "site-footer";
       var links = el("div", { class: "foot-links" });
       links.appendChild(el("button", { class: "linklike", "data-i18n": "chrome.about", text: T("chrome.about"), onclick: function () { showAbout(root); } }));
-      links.appendChild(el("button", { class: "linklike", "data-i18n": "chrome.privacy", text: T("chrome.privacy"), onclick: showPrivacy }));
+      links.appendChild(el("a", { class: "linklike", href: root + "privacy/index.html", "data-i18n": "chrome.privacy", text: T("chrome.privacy") }));
       if (cfg.BUYMEACOFFEE_URL) {
         links.appendChild(el("a", { href: cfg.BUYMEACOFFEE_URL, target: "_blank", rel: "noopener", "data-i18n": "chrome.coffee", text: T("chrome.coffee") }));
       }
@@ -181,19 +181,6 @@
       body: "<p>" + esc(T("about.p1")) + "</p>" +
             "<p class='dim'>" + esc(T("about.p2")) + "</p>" +
             "<p><a href='" + root + "index.html'>" + esc(T("about.browse")) + "</a></p>"
-    });
-  }
-
-  function showPrivacy() {
-    modal({
-      title: T("privacy.title"),
-      body: "<p class='dim'>" + esc(T("privacy.intro")) + "</p>" +
-            "<ul class='dim'>" +
-            "<li>" + esc(T("privacy.li1")) + "</li>" +
-            "<li>" + esc(T("privacy.li2")) + "</li>" +
-            "<li>" + esc(T("privacy.li3")) + "</li>" +
-            "<li>" + esc(T("privacy.li4")) + "</li>" +
-            "</ul>"
     });
   }
 

@@ -38,6 +38,7 @@ const IGNORE = [
 ];
 
 const PAGES = ["index.html"].concat(
+  fs.existsSync(path.join(ROOT, "privacy", "index.html")) ? ["privacy/index.html"] : [],
   fs.readdirSync(path.join(ROOT, "apps")).filter((d) =>
     fs.existsSync(path.join(ROOT, "apps", d, "index.html"))
   ).map((d) => path.join("apps", d, "index.html"))

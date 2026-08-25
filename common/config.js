@@ -20,12 +20,20 @@
     // Optional. Example: "https://buymeacoffee.com/yourname". Empty string hides the link.
     BUYMEACOFFEE_URL: "",
 
-    // Stripe Payment Link for the $1 "remove ads" unlock. TEST link for now —
-    // swap for a live link (and enable server-side verification) before going live.
-    REMOVE_ADS_PAYMENT_LINK: "https://buy.stripe.com/test_dRm5kD9DxfjR2MeegUasg00",
+    // Stripe Payment Link for the paid "remove ads" unlock. Empty string hides
+    // the footer offer. Kept EMPTY on purpose: ADSENSE_ENABLED is false, so
+    // ads.js hides every slot and there are no ads to remove — offering the
+    // purchase would sell nothing. Restore this the same day ads go live, with
+    // a LIVE link (the /unlock Function already verifies payments server-side).
+    // Previous test link: https://buy.stripe.com/test_dRm5kD9DxfjR2MeegUasg00
+    REMOVE_ADS_PAYMENT_LINK: "",
 
     // Optional privacy-friendly analytics ID. Empty string = analytics disabled (no-op).
     ANALYTICS_ID: "",
+
+    // Contact address shown on /privacy/. Empty string hides that section.
+    // AdSense review and GDPR both expect a reachable contact — set one.
+    CONTACT_EMAIL: "",
 
     FLAGS: {
       // Shows a "Remove ads" toggle in the footer. It only sets a localStorage flag.

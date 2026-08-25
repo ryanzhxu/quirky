@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Privacy — Quirky</title>
+  <meta name="description" content="Quirky's privacy policy: what stays on your device, the anonymous usage events we count, the third parties involved, and how to erase everything. No accounts, no personal data.">
+  <link rel="canonical" href="https://quirky.gg/privacy/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Privacy — Quirky">
+  <meta property="og:description" content="What stays on your device, what we count anonymously, and how to erase it all.">
+  <meta property="og:image" content="../og/hub.png">
+  <meta name="theme-color" content="#0b0d14">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" href="../icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../common/theme.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    .doc { max-width: 720px; margin: 0 auto; }
+    .doc h1 { margin-bottom: 4px; }
+    .doc h2 { font-size: 1.1rem; margin: var(--space-5) 0 var(--space-2); }
+    .doc p, .doc li { line-height: 1.65; }
+    .doc ul { padding-left: 1.2em; margin: 8px 0 0; }
+    .doc li { margin-bottom: 6px; }
+    .doc .lead { font-size: 1.05rem; font-weight: 600; }
+    .doc .card { padding: var(--space-3) var(--space-4); margin-top: var(--space-3); }
+    .doc .back { display: inline-block; margin-top: var(--space-5); font-weight: 700; }
+    .svc { display: grid; gap: 8px; margin-top: 10px; }
+    .svc div { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+    .svc .who { font-weight: 700; min-width: 132px; }
+    .svc .what { color: var(--text-dim); font-size: 0.92rem; }
+  </style>
+</head>
+<body>
+  <header id="site-header"></header>
+  <main class="doc">
+    <h1 data-i18n="privacy.title">Privacy</h1>
+    <p class="faint"><span data-i18n="pp.updated">Last updated</span>: 2026-08-25</p>
+
+    <p class="lead" data-i18n="privacy.intro">Your data stays on your device.</p>
+
+    <section class="card">
+      <h2 style="margin-top:0" data-i18n="pp.summaryTitle">The short version</h2>
+      <ul>
+        <li data-i18n="privacy.li1">Scores, streaks and settings live in your browser's local storage only.</li>
+        <li data-i18n="privacy.li2">Photos in Glow-Up Studio are analyzed on your device and never uploaded.</li>
+        <li data-i18n="privacy.li3">No accounts. An anonymous on-device ID lets us count which games get played — aggregate only, no names or personal data.</li>
+        <li data-i18n="privacy.li4">If ads are enabled by the site owner, the ad provider (Google AdSense) applies its own policies.</li>
+      </ul>
+    </section>
+
+    <h2 data-i18n="pp.deviceTitle">What is stored on your device</h2>
+    <p data-i18n="pp.deviceBody">Quirky has no accounts and no server-side profile. Everything about your play lives in your own browser's local storage, and it never leaves your device unless you share a result yourself.</p>
+    <ul>
+      <li data-i18n="pp.deviceLi1">Game progress: today's puzzle state, past results, win streaks and per-game statistics.</li>
+      <li data-i18n="pp.deviceLi2">Settings: your language, light or dark theme, and whether you have hidden ad slots.</li>
+      <li data-i18n="pp.deviceLi3">A random anonymous ID, generated in your browser, used only to avoid counting one player as many.</li>
+      <li data-i18n="pp.deviceLi4">Clearing site data for quirky.gg in your browser erases all of it permanently, including your streaks.</li>
+    </ul>
+
+    <h2 data-i18n="pp.analyticsTitle">Anonymous usage events</h2>
+    <p data-i18n="pp.analyticsBody">To learn which games people actually enjoy, the site sends a small event when you open a game and when you finish one.</p>
+    <ul>
+      <li data-i18n="pp.analyticsLi1">An event contains: the anonymous ID, which app you were in, the event name, the page path, a timestamp, and simple details such as whether you won and how many guesses you used.</li>
+      <li data-i18n="pp.analyticsLi2">Events feed an aggregate visit counter, plus Mixpanel (product analytics) and Grafana Cloud (raw logs) when those are configured.</li>
+      <li data-i18n="pp.analyticsLi3">Events never contain your name, email, photos, or anything you typed into a game.</li>
+      <li data-i18n="pp.analyticsLi4">As with any website, our host receives the normal technical details of the request itself, including your IP address.</li>
+    </ul>
+
+    <h2 data-i18n="pp.photosTitle">Photos in Glow-Up Studio</h2>
+    <p data-i18n="pp.photosBody">Glow-Up Studio analyses your selfie entirely inside your browser. The face model is downloaded from Google's MediaPipe CDN the first time you use it — that download is the only network request involved. Your photo is never uploaded, never stored, and never seen by us or anyone else.</p>
+
+    <h2 data-i18n="pp.thirdTitle">Third parties</h2>
+    <p data-i18n="pp.thirdBody">Quirky is deliberately small. These are all the outside services involved:</p>
+    <div class="svc">
+      <div><span class="who">Cloudflare Pages</span><span class="what" data-i18n="pp.thirdCf">Hosting and the small functions behind the counter and the unlock check.</span></div>
+      <div><span class="who">Google Fonts</span><span class="what" data-i18n="pp.thirdFonts">Serves the fonts used for Chinese text.</span></div>
+      <div><span class="who">Mixpanel</span><span class="what" data-i18n="pp.thirdMp">Receives the anonymous usage events described above.</span></div>
+      <div><span class="who">Grafana Cloud</span><span class="what" data-i18n="pp.thirdGrafana">Stores those same events as raw logs for debugging.</span></div>
+      <div><span class="who">Google MediaPipe</span><span class="what" data-i18n="pp.thirdMediapipe">Supplies the on-device face model for Glow-Up Studio.</span></div>
+      <div><span class="who">Google AdSense</span><span class="what" data-i18n="pp.thirdAds">Not currently enabled. If ads are turned on, Google applies its own privacy policy and may set its own cookies.</span></div>
+      <div><span class="who">Stripe</span><span class="what" data-i18n="pp.thirdStripe">Would process payment only if a paid option is offered. No paid option is currently on sale, and card details never reach this site.</span></div>
+    </div>
+
+    <h2 data-i18n="pp.cookiesTitle">Cookies</h2>
+    <p data-i18n="pp.cookiesBody">The site sets no tracking cookies of its own. A single functional cookie is set only if you ever complete a purchase, so the site can remember the unlock. If ads are enabled in future, the ad provider may set its own cookies under its policy.</p>
+
+    <h2 data-i18n="pp.childrenTitle">Children</h2>
+    <p data-i18n="pp.childrenBody">Quirky is suitable for all ages but is not directed at children under 13. Because there are no accounts and no personal data is collected, nothing identifying a child is ever gathered.</p>
+
+    <h2 data-i18n="pp.choicesTitle">Your choices</h2>
+    <ul>
+      <li data-i18n="pp.choicesLi1">Clear site data in your browser to erase every trace of your play, including the anonymous ID.</li>
+      <li data-i18n="pp.choicesLi2">Ad blockers and tracking blockers are welcome — every game keeps working with them on.</li>
+      <li data-i18n="pp.choicesLi3">You can control ad personalisation for all sites in your Google account's ad settings.</li>
+    </ul>
+
+    <h2 data-i18n="pp.changesTitle">Changes to this policy</h2>
+    <p data-i18n="pp.changesBody">If this policy changes, the date at the top changes with it. Material changes will be described here rather than made quietly.</p>
+
+    <section id="contact-section" hidden>
+      <h2 data-i18n="pp.contactTitle">Contact</h2>
+      <p><span data-i18n="pp.contactBody">Questions about privacy? Get in touch:</span> <a id="contact-link" href="#"></a></p>
+    </section>
+
+    <a class="back" href="../index.html" data-i18n="pp.backHome">← Back to the games</a>
+  </main>
+  <footer id="site-footer"></footer>
+
+  <script defer src="../common/config.js"></script>
+  <script defer src="../common/log.js"></script>
+  <script defer src="../common/i18n.js"></script>
+  <script defer src="../data/i18n/en.js"></script>
+  <script defer src="../data/i18n/zh-hk.js"></script>
+  <script defer src="../data/i18n/zh-cn.js"></script>
+  <script defer src="../common/daily.js"></script>
+  <script defer src="../common/storage.js"></script>
+  <script defer src="../common/ui.js"></script>
+  <script defer src="../common/analytics.js"></script>
+  <script defer src="privacy.js"></script>
+</body>
+</html>
