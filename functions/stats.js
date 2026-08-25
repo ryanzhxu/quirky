@@ -46,6 +46,35 @@ function table(title, blob) {
     <tbody>${body}</tbody></table></section>`;
 }
 
+
+function esc(x) {
+  return String(x == null ? "" : x).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+}
+function statusBadge(status) {
+  const color = { posted: "#7fd3c4", pending: "#9aa0b5", held: "#e8b04b",
+                  processing: "#e8b04b", failed: "#e0714f", removed: "#e0714f" }[status] || "#9aa0b5";
+  return `<span style="color:${color};font-weight:700">${esc(status)}</span>`;
+}
+async function scheduleRows(key) {
+  try {
+    const r = await fetch(`https://threads-autoposter.rxlab.workers.dev/api/schedule-feed?key=${encodeURIComponent(key)}`);
+    const data = await r.json();
+    return data.ok ? data.items : null;
+  } catch (e) { return null; }
+}
+function scheduleTable(items) {
+  if (!items) return `<section><h2>Threads posting plan</h2><p class="dim">Feed unavailable.</p></section>`;
+  if (!items.length) return `<section><h2>Threads posting plan</h2><p class="dim">Nothing scheduled.</p></section>`;
+  const rows = items.map(i => `<tr>
+    <td>${esc(i.atPacific)}</td>
+    <td>${i.publishedUrl ? `<a href="${esc(i.publishedUrl)}" style="color:inherit"><b>${esc(i.title)}</b></a>` : `<b>${esc(i.title)}</b>`}<br><span class="dim" style="font-size:.85em">${esc(i.excerpt)}</span></td>
+    <td>${statusBadge(i.status)}</td>
+  </tr>`).join("");
+  return `<section><h2>Threads posting plan</h2><table>
+    <thead><tr><th>When (Pacific)</th><th>Post</th><th>Status</th></tr></thead>
+    <tbody>${rows}</tbody></table></section>`;
+}
+
 export async function onRequestGet({ request, env }) {
   const url = new URL(request.url);
   if (env.STATS_KEY && url.searchParams.get("key") !== env.STATS_KEY) {
@@ -64,6 +93,7 @@ export async function onRequestGet({ request, env }) {
   const total = all ? all.t : parseInt(legacyTotal, 10) || 0;
   const todayTotal = today ? today.t : 0;
   const topToday = top(today), topAll = top(all);
+  const scheduleItems = env.STATS_KEY ? await scheduleRows(env.STATS_KEY) : null;
   const note = bound ? "" : `<p class="note">Counter not wired — bind a KV namespace named COUNTER.</p>`;
 
   const html = `<!doctype html><html><head><meta charset="utf-8">
@@ -102,6 +132,7 @@ export async function onRequestGet({ request, env }) {
  </div>
  ${table("Today by game", today)}
  ${table("All-time by game", all)}
+ ${scheduleTable(scheduleItems)}
  ${note}
  <footer>Opens = page views · Plays = puzzles finished / tools used · deep analytics in Mixpanel</footer>
  <script>setTimeout(function(){location.reload()},30000)</script>
