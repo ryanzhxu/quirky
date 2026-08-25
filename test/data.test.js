@@ -275,6 +275,36 @@ sets.forEach((set, i) => {
 });
 if (failures === beforeTp) ok(`${sets.length} sets x ${LOCALES.length} locales: 8 questions x 4 distinct options each`);
 
+// ---- CJK typography (all datasets + dictionaries) ----
+// Chinese text uses full-width punctuation. A half-width comma sitting directly
+// after a CJK character reads as machine-generated to a native reader, and it
+// shipped once already (148 of them in telepathy). Cheap to check, so check it.
+console.log("\n[typography] full-width punctuation in CJK text");
+const beforeCjk = failures;
+const CJK_FILES = [
+  "data/telepathy.js", "data/takes.js", "data/connections.js", "data/rankle.js",
+  "data/movies.js", "data/rewind.js", "data/languages.js", "data/countries.js",
+  "data/constellations.js", "data/freehand.js",
+  "data/i18n/zh-hk.js", "data/i18n/zh-cn.js"
+];
+const HALF = { ",": "，", "?": "？", "!": "！", ";": "；" };
+CJK_FILES.forEach((rel) => {
+  if (!fs.existsSync(path.join(ROOT, rel))) return;
+  const txt = rd(rel);
+  Object.keys(HALF).forEach((h) => {
+    // Check BOTH sides. Mark-then-CJK catches a Chinese sentence punctuating
+    // after a Latin word ("Pong,開啟"), which the after-CJK rule alone misses.
+    // A JS separator is always ", " so it can never match mark-immediately-CJK.
+    const after = txt.match(new RegExp("[\u4e00-\u9fff]\\" + h, "g")) || [];
+    const before = txt.match(new RegExp("\\" + h + "[\u4e00-\u9fff]", "g")) || [];
+    const hits = after.concat(before);
+    if (hits.length) {
+      fail(`${rel}: ${hits.length} half-width "${h}" adjoining CJK — use "${HALF[h]}" (e.g. ${JSON.stringify(hits[0])})`);
+    }
+  });
+});
+if (failures === beforeCjk) ok(`${CJK_FILES.length} data/dictionary files: full-width punctuation throughout CJK text`);
+
 // ---- summary ----
 console.log("\n" + (failures ? `FAILED — ${failures} issue(s)` : "PASSED — all dataset checks green"));
 process.exit(failures ? 1 : 0);

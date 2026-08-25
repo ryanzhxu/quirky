@@ -15,7 +15,7 @@
    en / zh-hk / zh-cn are three INDEPENDENT boards sharing a loose theme, not
    translations of each other. zh-hk ranks genuinely Hong Kong things
    (茶餐廳 orders, MTR gripes, 打工人 daily annoyances, 街市 life). zh-cn ranks
-   genuinely mainland things (奶茶 toppings, 外卖 habits, 打工人文化, 食堂菜,
+   genuinely mainland things (奶茶 toppings, 外卖 habits, 打工人文化， 食堂菜，
    短视频/网购 culture). These are OPINIONS ONLY — zero factual claims, nothing
    that could be true or false. Every board packs at least two items built to
    split a group chat down the middle.

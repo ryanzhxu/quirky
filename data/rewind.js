@@ -30,12 +30,12 @@
       { en: "The comic hero Tintin first appears", "zh-hk": "漫畫主角丁丁首次亮相", "zh-cn": "漫画主角丁丁首次亮相" }
     ] },
     { y: 1936, e: [
-      { en: "Berlin hosts the Summer Olympics; Jesse Owens wins 4 golds", "zh-hk": "柏林奧運舉行,Jesse Owens 狂掃四金", "zh-cn": "柏林奥运会举行,杰西·欧文斯狂揽四金" },
+      { en: "Berlin hosts the Summer Olympics; Jesse Owens wins 4 golds", "zh-hk": "柏林奧運舉行，Jesse Owens 狂掃四金", "zh-cn": "柏林奥运会举行，杰西·欧文斯狂揽四金" },
       { en: "The BBC launches the world's first regular TV service", "zh-hk": "BBC 開始全球第一個定期電視廣播", "zh-cn": "BBC 开播全球第一个定期电视服务" },
       { en: "King Edward VIII abdicates for love", "zh-hk": "英王愛德華八世為愛情退位", "zh-cn": "英王爱德华八世为爱情退位" }
     ] },
     { y: 1939, e: [
-      { en: "World War II begins with the invasion of Poland", "zh-hk": "德國入侵波蘭,二戰爆發", "zh-cn": "德国入侵波兰,二战爆发" },
+      { en: "World War II begins with the invasion of Poland", "zh-hk": "德國入侵波蘭，二戰爆發", "zh-cn": "德国入侵波兰，二战爆发" },
       { en: "The Wizard of Oz and Gone with the Wind both premiere", "zh-hk": "《綠野仙蹤》同《亂世佳人》同年上映", "zh-cn": "《绿野仙踪》和《乱世佳人》同年上映" },
       { en: "Batman first appears in comics", "zh-hk": "蝙蝠俠喺漫畫首次登場", "zh-cn": "蝙蝠侠在漫画中首次登场" }
     ] },
@@ -91,7 +91,7 @@
     ] },
     { y: 1972, e: [
       { en: "The Watergate break-in is discovered", "zh-hk": "水門事件竊聽案被揭發", "zh-cn": "水门事件窃听案被揭发" },
-      { en: "Atari releases Pong, kicking off video games", "zh-hk": "Atari 推出 Pong,開啟電子遊戲時代", "zh-cn": "雅达利推出 Pong,开启电子游戏时代" },
+      { en: "Atari releases Pong, kicking off video games", "zh-hk": "Atari 推出 Pong，開啟電子遊戲時代", "zh-cn": "雅达利推出 Pong，开启电子游戏时代" },
       { en: "The Godfather premieres", "zh-hk": "《教父》上映", "zh-cn": "《教父》上映" }
     ] },
     { y: 1973, e: [
@@ -100,7 +100,7 @@
       { en: "An oil crisis shocks the world economy", "zh-hk": "石油危機震撼全球經濟", "zh-cn": "石油危机震撼全球经济" }
     ] },
     { y: 1975, e: [
-      { en: "The Vietnam War ends with the fall of Saigon", "zh-hk": "西貢陷落,越戰結束", "zh-cn": "西贡陷落,越战结束" },
+      { en: "The Vietnam War ends with the fall of Saigon", "zh-hk": "西貢陷落，越戰結束", "zh-cn": "西贡陷落，越战结束" },
       { en: "Bill Gates and Paul Allen found Microsoft", "zh-hk": "蓋茨同艾倫創辦微軟", "zh-cn": "盖茨和艾伦创办微软" },
       { en: "Jaws invents the summer blockbuster", "zh-hk": "《大白鯊》開創暑期大片時代", "zh-cn": "《大白鲨》开创暑期大片时代" }
     ] },
@@ -215,7 +215,7 @@
       { en: "Avengers: Endgame becomes the highest-grossing film", "zh-hk": "《復仇者聯盟4》登上影史票房冠軍", "zh-cn": "《复联4》登顶影史票房冠军" }
     ] },
     { y: 2020, e: [
-      { en: "A global pandemic locks down much of the world", "zh-hk": "全球疫情大流行,多地封城", "zh-cn": "全球疫情大流行,多地封城" },
+      { en: "A global pandemic locks down much of the world", "zh-hk": "全球疫情大流行，多地封城", "zh-cn": "全球疫情大流行，多地封城" },
       { en: "SpaceX flies astronauts for the first time", "zh-hk": "SpaceX 首次載人上太空", "zh-cn": "SpaceX 首次载人上太空" },
       { en: "Parasite wins Best Picture at the Oscars", "zh-hk": "《上流寄生族》攞奧斯卡最佳電影", "zh-cn": "《寄生虫》拿下奥斯卡最佳影片" }
     ] },
@@ -227,7 +227,7 @@
     { y: 2022, e: [
       { en: "The Webb telescope releases its first stunning images", "zh-hk": "韋伯望遠鏡公開首批震撼照片", "zh-cn": "韦伯望远镜公布首批震撼照片" },
       { en: "Queen Elizabeth II dies after 70 years on the throne", "zh-hk": "英女王伊利沙伯二世在位 70 年後駕崩", "zh-cn": "英女王伊丽莎白二世在位 70 年后去世" },
-      { en: "ChatGPT launches and reaches a million users in five days", "zh-hk": "ChatGPT 推出,五日破百萬用戶", "zh-cn": "ChatGPT 上线,五天破百万用户" }
+      { en: "ChatGPT launches and reaches a million users in five days", "zh-hk": "ChatGPT 推出，五日破百萬用戶", "zh-cn": "ChatGPT 上线，五天破百万用户" }
     ] },
     { y: 2023, e: [
       { en: "King Charles III is crowned", "zh-hk": "英王查理斯三世加冕", "zh-cn": "英王查尔斯三世加冕" },
