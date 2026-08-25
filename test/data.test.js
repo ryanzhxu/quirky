@@ -305,6 +305,63 @@ CJK_FILES.forEach((rel) => {
 });
 if (failures === beforeCjk) ok(`${CJK_FILES.length} data/dictionary files: full-width punctuation throughout CJK text`);
 
+// ---- Simplified characters leaking into Traditional (zh-hk) text ----
+// A deliberately NARROW pair list: only characters whose Traditional form is
+// unambiguously different. Excludes 面里角表晒谷干只后台, which are all valid in
+// Traditional and/or essential Cantonese — a noisy check gets ignored.
+console.log("\n[locale purity] no Simplified characters in zh-hk strings");
+const beforePurity = failures;
+const SIMP_PAIRS = {
+  "\u672f": "\u8853", "\u8bed": "\u8a9e", "\u9759": "\u975c", "\u5b66": "\u5b78",
+  "\u56fd": "\u570b", "\u4f1a": "\u6703", "\u65f6": "\u6642", "\u4e1c": "\u6771",
+  "\u8f66": "\u8eca", "\u95e8": "\u9580", "\u89c1": "\u898b", "\u957f": "\u9577",
+  "\u9a6c": "\u99ac", "\u9f99": "\u9f8d", "\u4e0e": "\u8207", "\u4e3a": "\u70ba",
+  "\u53d1": "\u767c", "\u5b9e": "\u5be6", "\u8bf4": "\u8aaa", "\u4e66": "\u66f8",
+  "\u95ee": "\u554f", "\u9898": "\u984c", "\u8fd9": "\u9019", "\u6837": "\u6a23",
+  "\u70b9": "\u9ede", "\u7535": "\u96fb", "\u8111": "\u8166", "\u673a": "\u6a5f",
+  "\u5bf9": "\u5c0d", "\u65e0": "\u7121", "\u4e48": "\u9ebc", "\u5f53": "\u7576",
+  "\u4ece": "\u5f9e", "\u6765": "\u4f86", "\u4eec": "\u5011", "\u4e2a": "\u500b",
+  "\u4e60": "\u7fd2", "\u8282": "\u7bc0", "\u4ef7": "\u50f9", "\u4f18": "\u512a",
+  "\u4f20": "\u50b3", "\u52a8": "\u52d5", "\u533a": "\u5340", "\u53d8": "\u8b8a",
+  "\u53f7": "\u865f", "\u5417": "\u55ce", "\u542c": "\u807d", "\u5458": "\u54e1",
+  "\u5355": "\u55ae", "\u4e70": "\u8cb7", "\u4e71": "\u4e82", "\u8fc7": "\u904e",
+  "\u8fd8": "\u9084", "\u8fdb": "\u9032", "\u8fde": "\u9023", "\u9009": "\u9078",
+  "\u8fbe": "\u9054", "\u94f6": "\u9280", "\u94c1": "\u9435", "\u95f4": "\u9593",
+  "\u9634": "\u9670", "\u9633": "\u967d", "\u96be": "\u96e3", "\u9875": "\u9801",
+  "\u98ce": "\u98a8", "\u98de": "\u98db", "\u9c7c": "\u9b5a", "\u9f50": "\u9f4a"
+};
+function purityWalk(node, where, hits) {
+  if (typeof node === "string") {
+    const bad = [...new Set([...node].filter((c) => SIMP_PAIRS[c]))];
+    if (bad.length) hits.push(`${where}: "${node.slice(0, 40)}" uses ${bad.map((c) => c + "->" + SIMP_PAIRS[c]).join(" ")}`);
+    return;
+  }
+  if (Array.isArray(node)) return node.forEach((v, i) => purityWalk(v, where, hits));
+  if (node && typeof node === "object") Object.keys(node).forEach((k) => purityWalk(node[k], where, hits));
+}
+function purityDescend(node, where, hits) {
+  if (Array.isArray(node)) return node.forEach((v) => purityDescend(v, where, hits));
+  if (node && typeof node === "object") {
+    Object.keys(node).forEach((k) => {
+      if (k === "zh-hk") purityWalk(node[k], where, hits);
+      else purityDescend(node[k], where, hits);
+    });
+  }
+}
+["data/takes.js", "data/telepathy.js", "data/connections.js", "data/rankle.js",
+ "data/movies.js", "data/rewind.js", "data/languages.js", "data/constellations.js",
+ "data/freehand.js", "data/countries.js"].forEach((rel) => {
+  if (!fs.existsSync(path.join(ROOT, rel))) return;
+  Quirky.data = {};
+  load(rel);
+  const key = Object.keys(Quirky.data)[0];
+  if (!key) return;
+  const hits = [];
+  purityDescend(Quirky.data[key], rel, hits);
+  hits.forEach((h) => fail(h));
+});
+if (failures === beforePurity) ok("zh-hk content is Traditional throughout (narrow unambiguous pair list)");
+
 // ---- summary ----
 console.log("\n" + (failures ? `FAILED — ${failures} issue(s)` : "PASSED — all dataset checks green"));
 process.exit(failures ? 1 : 0);

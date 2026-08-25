@@ -162,7 +162,7 @@
         { e: "🐟", l: "Anchovies" }, { e: "🧈", l: "Just plain cheese" }, { e: "🍄", l: "Everything (kitchen sink)" },
         { e: "🥫", l: "Ranch drizzle" }, { e: "🍗", l: "BBQ chicken" }
       ] },
-      "zh-hk": { prompt: "排一排：茶記落單术语", items: [
+      "zh-hk": { prompt: "排一排：茶記落單術語", items: [
         { e: "🍵", l: "飛沙走奶" }, { e: "☕", l: "鴛鴦" }, { e: "🍞", l: "走青" },
         { e: "🥤", l: "檸樂走冰" }, { e: "🍚", l: "常餐走蛋" }, { e: "🍜", l: "淨麵少少辣" },
         { e: "🥣", l: "例湯任揀" }, { e: "🧊", l: "加冰另上" }
@@ -462,7 +462,7 @@
         { e: "🐱", l: "The pet walks across the screen" }, { e: "🥶", l: "Frozen mid-sentence, again" }
       ] },
       "zh-hk": { prompt: "排一排：網上會議衰嘢", items: [
-        { e: "🎙️", l: "熄咗camera開住咪" }, { e: "🔇", l: "你静咗音" }, { e: "🍽️", l: "開會食嘢好大聲" },
+        { e: "🎙️", l: "熄咗camera開住咪" }, { e: "🔇", l: "你靜咗音" }, { e: "🍽️", l: "開會食嘢好大聲" },
         { e: "🖥️", l: "虛擬背景成日甩色" }, { e: "⏰", l: "次次遲十分鐘" }, { e: "👀", l: "明顯做緊第二樣嘢" },
         { e: "🐱", l: "隻貓行過鏡頭" }, { e: "🥶", l: "講到一半斷咗線" }
       ] },
