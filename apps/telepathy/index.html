@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Telepathy — how well do your friends know you? | Quirky</title>
+  <meta name="description" content="Telepathy: a free daily game. Answer 8 personal questions about yourself, then challenge a friend to predict your answers and find out how well they really know you.">
+  <link rel="canonical" href="https://quirky.gg/apps/telepathy/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Telepathy — prove you know your friend">
+  <meta property="og:description" content="8 personal questions, no right or wrong. Answer for yourself, then challenge a friend to predict you — and send it right back.">
+  <meta property="og:image" content="og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Telepathy — the daily friendship game">
+  <meta name="twitter:image" content="og.png">
+  <meta name="theme-color" content="#0b0d14">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../common/theme.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Telepathy",
+    "url": "https://quirky.gg/apps/telepathy/",
+    "applicationCategory": "GameApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "A free daily friendship game: answer 8 personal questions about yourself, then challenge a friend to predict your answers and see how well they really know you."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "How do you play Telepathy?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Answer 8 quick this-or-that questions about yourself, then lock in. You get a link — send it to a friend, and they try to predict every answer you gave. When they lock in their guesses, they see their score and exactly where they were right or wrong." } },
+      { "@type": "Question", "name": "Is there a correct answer?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No — the questions are about you, so whatever you pick is correct by definition. The game is whether your friend can predict it." } },
+      { "@type": "Question", "name": "What happens after I guess someone's answers?",
+        "acceptedAnswer": { "@type": "Answer", "text": "You see your score out of 8 and a verdict. Then it's your turn: answer the same day's questions about yourself and send your own link back, so the game bounces between friends." } }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <div class="game-head">
+      <div>
+        <h1 style="margin-bottom:2px">🧠 <span data-i18n="apps.telepathy.name">Telepathy</span></h1>
+        <p class="faint" id="puzzle-no" style="margin:0"></p>
+      </div>
+      <div class="head-btns">
+        <button class="btn btn-ghost icon-btn" id="btn-help" aria-label="How to play">❓</button>
+        <button class="btn btn-ghost icon-btn" id="btn-stats" aria-label="Statistics">📊</button>
+      </div>
+    </div>
+
+    <div id="tp-banner" class="tp-banner hidden">
+      <span class="tp-banner-emoji" aria-hidden="true">🔮</span>
+      <span data-i18n="tp.banner">Someone thinks you know them.</span>
+    </div>
+
+    <div id="locale-note" class="tp-locale-note hidden"></div>
+
+    <p class="dim" id="tp-instr" style="margin:0 0 var(--space-2)"></p>
+    <div class="tp-progress-wrap">
+      <div class="progress"><div class="bar" id="tp-progress-bar"></div></div>
+      <p class="faint" id="tp-progress-label" style="margin:6px 0 0"></p>
+    </div>
+
+    <div id="tp-questions" class="tp-questions"></div>
+
+    <button class="btn btn-primary btn-block" id="btn-primary" disabled style="margin-top:var(--space-3)"></button>
+
+    <div id="endgame" class="card endgame hidden">
+      <div class="center">
+        <div class="end-emoji" id="end-emoji">🧠</div>
+        <h2 id="end-title"></h2>
+        <p class="dim" id="end-sub"></p>
+      </div>
+      <div id="tp-results" class="tp-results hidden"></div>
+      <button class="btn btn-primary btn-block" id="btn-flip"></button>
+      <button class="btn btn-ghost btn-block" id="btn-share" style="margin-top:8px"></button>
+      <button class="btn btn-ghost btn-block" id="btn-card" data-i18n="tp.card" style="margin-top:8px">Make a share card 🖼️</button>
+      <p class="faint center" id="next-in" style="margin-top:10px"></p>
+    </div>
+
+    <section class="card" style="margin-top:var(--space-4)">
+      <h2 data-i18n="tp.tipsTitle" style="font-size:1.05rem">How to play Telepathy — tips</h2>
+      <ul class="dim" style="margin:8px 0 0; padding-left:1.2em">
+        <li data-i18n="tp.tip1">Answer honestly about yourself — there's no right answer, only your answer.</li>
+        <li data-i18n="tp.tip2">Predicting a friend? Think about how THEY'D answer, not how you would.</li>
+        <li data-i18n="tp.tip3">After you reveal your score, it's your turn — answer for yourself and send the link back.</li>
+      </ul>
+    </section>
+
+    <div class="ad-slot" aria-label="Advertisement"></div>
+  </main>
+  <footer id="site-footer"></footer>
+
+  <script defer src="../../common/config.js"></script>
+  <script defer src="../../common/log.js"></script>
+  <script defer src="../../common/i18n.js"></script>
+  <script defer src="../../data/i18n/en.js"></script>
+  <script defer src="../../data/i18n/zh-hk.js"></script>
+  <script defer src="../../data/i18n/zh-cn.js"></script>
+  <script defer src="../../common/daily.js"></script>
+  <script defer src="../../common/storage.js"></script>
+  <script defer src="../../common/ui.js"></script>
+  <script defer src="../../common/share.js"></script>
+  <script defer src="../../common/ads.js"></script>
+  <script defer src="../../common/analytics.js"></script>
+  <script defer src="../../data/telepathy.js"></script>
+  <script defer src="link.js"></script>
+  <script defer src="app.js"></script>
+  <!-- i18n.pending.js is a HANDOFF artifact only (see file header) — the
+       integration session merges its tp.* keys into data/i18n/*.js and
+       deletes it; it is intentionally NOT loaded here. -->
+</body>
+</html>

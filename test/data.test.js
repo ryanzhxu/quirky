@@ -250,6 +250,31 @@ shapes.forEach((sh) => {
 });
 if (failures === beforeFh) ok(`${shapes.length} wildcard shapes: unique ids, 3-locale names, closed outlines in the 100-box`);
 
+// ---- telepathy (question sets) ----
+console.log("\n[telepathy] question-set integrity");
+load("data/telepathy.js");
+const beforeTp = failures;
+const sets = Quirky.data.telepathy || [];
+if (sets.length < 14) fail(`telepathy: expected >=14 sets, has ${sets.length}`);
+sets.forEach((set, i) => {
+  for (const loc of LOCALES) {
+    const block = set[loc];
+    if (!block || !Array.isArray(block.qs)) { fail(`telepathy set ${i + 1}: missing locale ${loc}`); continue; }
+    if (block.qs.length !== 8) { fail(`telepathy set ${i + 1} ${loc}: needs exactly 8 questions (has ${block.qs.length})`); continue; }
+    block.qs.forEach((q, j) => {
+      if (!q.q) fail(`telepathy set ${i + 1} ${loc} q${j + 1}: missing question text`);
+      if (!Array.isArray(q.opts) || q.opts.length !== 4) {
+        fail(`telepathy set ${i + 1} ${loc} q${j + 1}: needs exactly 4 options`);
+        return;
+      }
+      if (q.opts.some(function (o) { return !o; })) fail(`telepathy set ${i + 1} ${loc} q${j + 1}: empty option`);
+      const uniq = new Set(q.opts);
+      if (uniq.size !== 4) fail(`telepathy set ${i + 1} ${loc} q${j + 1}: duplicate options`);
+    });
+  }
+});
+if (failures === beforeTp) ok(`${sets.length} sets x ${LOCALES.length} locales: 8 questions x 4 distinct options each`);
+
 // ---- summary ----
 console.log("\n" + (failures ? `FAILED — ${failures} issue(s)` : "PASSED — all dataset checks green"));
 process.exit(failures ? 1 : 0);
