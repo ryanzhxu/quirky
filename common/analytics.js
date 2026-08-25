@@ -6,6 +6,13 @@
   "use strict";
   window.Quirky = window.Quirky || {};
 
+  // QA / testing traffic exclusion: visit ?qa=1 once on a device to flag it
+  // (persists in storage); ?qa=0 clears it. Capture scripts set the same flag.
+  try {
+    var qp = new URLSearchParams(location.search);
+    if (qp.has("qa") && Quirky.storage) Quirky.storage.set("qa", qp.get("qa") !== "0");
+  } catch (e) {}
+
   function uid() {
     var v = null;
     try { v = Quirky.storage ? Quirky.storage.get("uid", null) : null; } catch (e) {}
@@ -26,6 +33,7 @@
 
   function send(payload) {
     try {
+      if (Quirky.storage && Quirky.storage.get("qa", false)) return; // testing traffic, never counted
       var body = JSON.stringify(payload);
       if (navigator.sendBeacon) { navigator.sendBeacon(ENDPOINT, new Blob([body], { type: "application/json" })); return; }
       fetch(ENDPOINT, { method: "POST", body: body, keepalive: true, headers: { "Content-Type": "application/json" } });
