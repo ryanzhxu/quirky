@@ -42,9 +42,11 @@ Attach **quirky.gg to the existing playorbit project** (do NOT create a new one)
 
 ---
 
+## 📧 hello@quirky.gg LIVE (CF Email Routing → Gmail; verified + rule active 2026-08-25)
+
 ## ⏸️ PARKED (Ryan will return to it)
 - **Fable expansion:** `FABLE-EXPANSION-PROMPT.md` is written (self-contained: 5 tasks + ~12 new games + ~12 tools + growth ideas + the "how to add an app" recipe). **Not yet pushed to GitHub.** Decision pending: run Fable *here* (personal account, against local repo — no push needed) vs push to a **private GitHub repo** for another machine. Note: running Fable on a *corporate* Claude account exposes the work to that org (opsec).
-- Local git repo initialized + rename committed; **no remote yet**.
+- GitHub backup LIVE: private github.com/ryanzhxu/quirky (all history; backup only — deploys stay wrangler direct-upload). RULE: `git push` after every deploy.
 
 ## Owner cheat-sheet
 | Lane | Session | Now |
