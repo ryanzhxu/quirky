@@ -55,6 +55,14 @@ Optional, NOT done, worth it only if (2) starts mattering: index pool-cycling ga
 
 ## 📧 hello@quirky.gg LIVE (CF Email Routing → Gmail; verified + rule active 2026-08-25)
 
+## 🆕 2026-08-26 — catalogue trim + popularity ranking
+- **Retired the three utility tools** (FIRE Lab, Life in Weeks, Fair Split): single-purpose calculators with no daily hook. Removed everywhere incl. `data/currencies.js`; their URLs **301 to the hub**. **20 apps / 15 dailies.** Reflex, Wrapped, Glow-Up, Vibe Check, Pulse deliberately kept.
+- **Hub lineup is popularity-weighted**: 2 of 3 slots from a PROVEN pool, 1 discovery slot. Proven is seeded editorially (`tier: 1` in the registry — connections, rankle, plottwist, takes, atlas, rewind) and **auto-upgrades to live traffic** once `/api/popular` reports `sampled:true` (needs 5+ apps at ≥25 opens). The catalogue grid reorders by traffic under the same gate.
+- `/api/popular` returns **order only, never counts** — traffic figures stay behind key-gated `/stats`.
+- ⚠️ **Cache rule corrected — the old one was wrong.** Assets are served `max-age=14400`, and `cache.add()` fetches *through* the HTTP cache, so a `VERSION` bump could repopulate the new SW cache with 4-hour-old files. SW install now uses `Request(url, {cache:"reload"})`. **A VERSION bump alone was never sufficient.**
+- Docs fixed: `CLAUDE.md` (pointed `cd` at the long-renamed `~/Developer/orbit`, claimed playorbit.pages.dev), `vendor/README.md` (claimed the folder was empty while holding globe.gl).
+- **Known stale:** `README.md` is still Orbit-era (title, 8-app table, `window.Orbit`, describes shipped features as unbuilt). Untouched pending a decision on whether it's worth maintaining.
+
 ## 📜 Handoff addenda (quirky-ac closed 2026-08-25; APP session inherits)
 - **STATS_KEY: CLOSED by Ryan** — he's the only accessor; do not reopen unless he does.
 - **Threads queue: one invented detail** — a queued Great Circle post says "i fly a lot"; Ryan must confirm or strike before it fires.
