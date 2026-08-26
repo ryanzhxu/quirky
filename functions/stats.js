@@ -118,11 +118,14 @@ function historyChart(series, days) {
   const y = (v) => padT + innerH - (v / max) * innerH;
   const pts = series.map((s, i) => [x(i), y(s.t)]);
   const line = pts.map((p, i) => `${i === 0 ? "M" : "L"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ");
-  const base = (padT + innerH).toFixed(1);
-  const area = `${line} L${x(n - 1).toFixed(1)},${base} L${x(0).toFixed(1)},${base} Z`;
+  const base = padT + innerH;
+  const area = `${line} L${x(n - 1).toFixed(1)},${base.toFixed(1)} L${x(0).toFixed(1)},${base.toFixed(1)} Z`;
+  // Native <title> per dot: a no-JS / accessible fallback. The pointer-driven
+  // crosshair + tooltip below is the "hover like a stock chart" experience;
+  // this is what still works if JS fails to run.
   const dots = pts.map(([px, py], i) => {
     const s = series[i];
-    return `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="3" fill="#f4f5fb"><title>${esc(s.date)}: ${s.t.toLocaleString()} visit${s.t === 1 ? "" : "s"}</title></circle>`;
+    return `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="3" fill="#f4f5fb" opacity=".9"><title>${esc(s.date)}: ${s.t.toLocaleString()} visit${s.t === 1 ? "" : "s"}</title></circle>`;
   }).join("");
   const labelCount = Math.min(6, n);
   const labelIdx = new Set();
@@ -131,10 +134,14 @@ function historyChart(series, days) {
     `<text x="${x(i).toFixed(1)}" y="${H - 8}" font-size="11" fill="#9aa0b5" text-anchor="middle">${series[i].date.slice(5)}</text>`
   ).join("");
   const peak = series.reduce((m, s) => (s.t > m.t ? s : m), series[0]);
+  // Trusted data only (our own ISO dates + integers), but escape "</" defensively
+  // before embedding as a JSON data-island script.
+  const seriesJson = JSON.stringify(series).replace(/</g, "\\u003c");
+
   return `<section>
     <h2>Daily traffic (last ${days} days)</h2>
     <div style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:14px 10px 6px">
-      <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block" role="img" aria-label="Daily visits over the last ${days} days, peak ${peak.t.toLocaleString()} on ${peak.date}">
+      <svg id="hist-svg" viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block" role="img" aria-label="Daily visits over the last ${days} days, peak ${peak.t.toLocaleString()} on ${peak.date}. Hover or tap a point to see its exact count.">
         <defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stop-color="#a78bfa" stop-opacity=".35"/>
           <stop offset="1" stop-color="#a78bfa" stop-opacity="0"/>
@@ -143,9 +150,64 @@ function historyChart(series, days) {
         <path d="${line}" fill="none" stroke="#7fd3c4" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
         ${dots}
         ${labels}
+        <line id="hist-cross" x1="0" y1="${padT}" x2="0" y2="${base.toFixed(1)}" stroke="#c7cbda" stroke-width="1" stroke-dasharray="3,3" opacity="0" pointer-events="none"/>
+        <circle id="hist-hot" r="5" fill="#f4f5fb" stroke="#a78bfa" stroke-width="2.5" opacity="0" pointer-events="none"/>
+        <g id="hist-tip" opacity="0" pointer-events="none">
+          <rect id="hist-tip-bg" width="104" height="40" rx="7" fill="#12151fee" stroke="rgba(255,255,255,.18)"/>
+          <text id="hist-tip-date" x="8" y="16" font-size="10.5" fill="#9aa0b5"></text>
+          <text id="hist-tip-val" x="8" y="31" font-size="14" font-weight="800" fill="#f4f5fb"></text>
+        </g>
+        <rect id="hist-capture" x="0" y="0" width="${W}" height="${H}" fill="transparent" pointer-events="all" style="cursor:crosshair"/>
       </svg>
     </div>
     <p class="dim" style="font-size:.78rem;margin:8px 2px 0">Peak: ${peak.t.toLocaleString()} on ${esc(peak.date)}</p>
+    <script type="application/json" id="hist-data">${seriesJson}</script>
+    <script>(function(){
+      var svg=document.getElementById("hist-svg"); if(!svg) return;
+      var series=JSON.parse(document.getElementById("hist-data").textContent);
+      var W=${W}, H=${H}, padT=${padT}, padX=${padX}, innerW=${innerW}, innerH=${innerH}, max=${max};
+      var n=series.length;
+      var cross=document.getElementById("hist-cross"), hot=document.getElementById("hist-hot"),
+          tip=document.getElementById("hist-tip"), tipBg=document.getElementById("hist-tip-bg"),
+          tipDate=document.getElementById("hist-tip-date"), tipVal=document.getElementById("hist-tip-val"),
+          capture=document.getElementById("hist-capture");
+      var pt=svg.createSVGPoint();
+      function xFor(i){ return n===1 ? padX+innerW/2 : padX+(i/(n-1))*innerW; }
+      function yFor(v){ return padT+innerH-(v/max)*innerH; }
+      function toSvgX(clientX,clientY){
+        var ctm=svg.getScreenCTM(); if(!ctm) return null;
+        pt.x=clientX; pt.y=clientY;
+        return pt.matrixTransform(ctm.inverse()).x;
+      }
+      function nearest(svgX){
+        var idx=Math.round(((svgX-padX)/innerW)*(n-1));
+        return Math.max(0,Math.min(n-1,idx));
+      }
+      function show(i){
+        var s=series[i], px=xFor(i), py=yFor(s.t);
+        cross.setAttribute("x1",px); cross.setAttribute("x2",px); cross.setAttribute("opacity",1);
+        hot.setAttribute("cx",px); hot.setAttribute("cy",py); hot.setAttribute("opacity",1);
+        tipDate.textContent=s.date;
+        tipVal.textContent=s.t.toLocaleString()+(s.t===1?" visit":" visits");
+        var tw=104, th=40;
+        var tx=px+10; if (tx+tw>W-2) tx=px-tw-10; if (tx<2) tx=2;
+        var ty=py-th-8; if (ty<2) ty=py+12; if (ty+th>H-2) ty=H-2-th;
+        tipBg.setAttribute("width",tw); tipBg.setAttribute("height",th);
+        tip.setAttribute("transform","translate("+tx+","+ty+")");
+        tip.setAttribute("opacity",1);
+      }
+      function hide(){ cross.setAttribute("opacity",0); hot.setAttribute("opacity",0); tip.setAttribute("opacity",0); }
+      function onMove(e){
+        var cx = e.touches ? e.touches[0].clientX : e.clientX;
+        var cy = e.touches ? e.touches[0].clientY : e.clientY;
+        var x=toSvgX(cx,cy); if(x==null) return;
+        show(nearest(x));
+      }
+      capture.addEventListener("pointermove", onMove);
+      capture.addEventListener("pointerdown", onMove);
+      capture.addEventListener("pointerleave", hide);
+      capture.addEventListener("touchmove", onMove, {passive:true});
+    })();</script>
   </section>`;
 }
 
