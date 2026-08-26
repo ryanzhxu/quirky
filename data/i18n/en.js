@@ -99,9 +99,6 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("en", {
     greatcircle: { name: "Great Circle", hook: "Guess the mystery airport in 6 tries." },
     tickertape: { name: "Ticker Tape", hook: "Guess the company from its chart." },
     skyline: { name: "Skyline", hook: "Guess the city from its silhouette." },
-    fire: { name: "FIRE Lab", hook: "When can you retire? Compound it out." },
-    weeks: { name: "Life in Weeks", hook: "Your whole life as ~4,000 little squares." },
-    split: { name: "Fair Split", hook: "Bill, tip, people — the per-person share in one second." },
     connections: { name: "Connections", hook: "16 words hide 4 secret groups. Find them." },
     rankle: { name: "Rankle", hook: "Higher or lower? 10 rounds of real stats." },
     plottwist: { name: "Plot Twist", hook: "A famous movie, told in emoji. Guess it in 6." },
@@ -599,26 +596,6 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("en", {
     toastBadImage: "Could not read that image",
     shareCardScore: "Glow Score: ", shareCardTopStrengths: "Top strengths:"
   },
-  fl: {
-    subtitle: "When can you stop working? Run the numbers — instantly, privately, in your currency.",
-    currency: "Currency", age: "Your age", savings: "Current savings", monthly: "Monthly contribution",
-    returnRate: "Expected return %/yr", inflation: "Inflation %/yr", spend: "Annual spending (retired)", swr: "Withdrawal rate %",
-    fireNumber: "FIRE number", fireIn: "FIRE in", atAge: "At age",
-    chartLabel: "Projected savings growth chart",
-    shareBtn: "Share my FIRE plan 📤",
-    howTitle: "How this works",
-    explain1a: "All amounts are in ", todaysMoney: "today's money",
-    explain1b: ": growth uses your expected return minus inflation (real return), compounded monthly with your contributions (dollar-cost averaging). Your FIRE number is annual spending ÷ withdrawal rate — the classic 4% rule when the rate is 4%.",
-    coastFi: "🌱 Coast FI", coastFiDesc: ": the pot that reaches your FIRE number by age 65 with zero further contributions. ",
-    leanFi: "🥬 Lean FI", leanFiDesc: ": 70% of your spending. ",
-    fatFi: "👑 Fat FI", fatFiDesc: ": 150% of it.",
-    fireLabel: "🎯 FIRE",
-    disclaimer: "Estimates for planning fun only — not financial advice. Nothing you type leaves this page.",
-    now: "Now 🎉", mo: " mo", yr: " yrs", beyondYears: "70+ yrs", yAbbrev: "y",
-    alreadyThere: "already there 🎉", inYearsAge: "in {y} years (age {a})", beyondHorizon: "beyond the horizon (for now)",
-    myPlan: "My FIRE plan", loadingTitle: "FIRE loading…", targetLabel: "Target: ",
-    savingLine: "Saving {amt}/month at {pct}% expected return."
-  },
   pu: {
     instr: "Tap as the dot crosses the arc.",
     modeEndlessLabel: "Endless", modeEndlessDesc: ": 3 lives, hit the bullseye. ",
@@ -632,31 +609,6 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("en", {
     runOver: "RUN OVER", dailyKicker: "DAILY 🎯",
     newBest: "🏆 New best! ", longestChain: "Longest chain: {n}",
     accuracyOver: "Accuracy over {n} rounds", bestSuffix: " · 🏆 best!"
-  },
-  wk: {
-    sub: "One square per week. ~4,000 in a life.",
-    instr: "Enter your birthday. See your whole life on one screen — the squares you've coloured in, and the ones still waiting.",
-    birthLabel: "Your birthday", spanLabel: "Grid length", years: "years",
-    emptyHint: "\ud83d\udc46 Pick your birthday to draw your grid.",
-    gentle: "Not a countdown — a reminder that this week is one of the squares. Make it a good one. \ud83d\udc9b",
-    shareBtn: "Share my grid \ud83d\udce4",
-    weekTitle: "Week {n} of {t}", pctUsed: "{p}% used", lived: "{n} weeks lived",
-    left: "{n} weeks to go", daysOld: "{n} days on Earth", summers: "~{n} more summers",
-    futureBirth: "That birthday is in the future \ud83e\udd14",
-    kicker: "Life in Weeks", cardTitle: "{p}% of my grid, coloured in.",
-    helpTitle: "About this grid",
-    help1: "Each square is one week. A row is a year; the whole grid is a life of the length you choose.",
-    help2: "The idea comes from the famous 'Your Life in Weeks' essay — seeing every week at once changes how this one feels.",
-    help3: "Your birthday never leaves this device — the grid is drawn right here in your browser."
-  },
-  sp: {
-    sub: "Bill \u2192 tip \u2192 people. Done.",
-    billLabel: "Bill amount", tipLabel: "Tip", custom: "Custom %",
-    peopleLabel: "People", roundLabel: "Round each share up to a whole number",
-    each: "each", tipOut: "Tip {p}%: {v}", totalOut: "Total: {v}",
-    over: "+{v} extra from rounding", copyBtn: "Copy the breakdown \ud83d\udccb",
-    noBill: "Type the bill first \ud83d\ude05",
-    copyText: "Bill {bill} + {p}% tip = {total} \u00b7 split by {n} \u2192 {each} each"
   },
   tm: {
     s1t: "Play as-is",

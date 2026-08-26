@@ -1,18 +1,23 @@
 # vendor/
 
-This folder is reserved for locally saved third-party libraries.
+Locally saved third-party code and assets. **Never find/replace or sweep this folder** —
+its contents are minified upstream builds, not our source.
 
-It is empty on purpose. Orbit needs no third-party runtime code:
+Currently here:
 
-- Share-card PNGs are drawn directly on `<canvas>` (see `common/share.js`),
-  so `html2canvas` is not required.
-- Charts, silhouettes, and the arcade all use the native canvas API.
-- Sound in Pulse is synthesized with the Web Audio API (no audio files).
+- **`globe.gl.min.js`** — the 3D globe on Great Circle. Bundles three.js, whose
+  `OrbitControls` internals contain the literal string `orbit` as *functional*
+  control-type keys and warning text. A brand-rename sweep that touches them breaks the
+  globe **silently** (it only fails when someone drags it).
+- **`earth-dark.jpg`, `earth-topology.png`** — that globe's textures.
 
-The single external dependency in the whole network is the MediaPipe
-FaceLandmarker model for Glow-Up Studio. It loads from its official CDN at
-run time because the model archive is large and updates on Google's side.
-That one feature needs internet. Everything else works fully offline.
+Everything else in the network still needs no runtime dependency: share-card PNGs are
+drawn directly on `<canvas>` (`common/share.js`), silhouettes and charts use the native
+canvas API, and Pulse's sound is synthesized with Web Audio.
 
-If you add a library later, save its minified file here and reference it with
-a relative path so the site keeps working offline and on `file://`.
+The one *remote* dependency is Glow-Up Studio's MediaPipe FaceLandmarker model, which
+loads from its official CDN at run time because the archive is large and Google updates
+it. Everything else works fully offline.
+
+If you add a library, save its minified file here and reference it with a relative path,
+so the site keeps working offline and on `file://`.

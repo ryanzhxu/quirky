@@ -100,9 +100,6 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-hk", {
     greatcircle: { name: "大圓航線", hook: "得六次機會，估中神秘機場。" },
     tickertape: { name: "圖表估股", hook: "睇走勢圖，估間公司。" },
     skyline: { name: "都市天際線", hook: "睇城市天際線剪影，估出邊個城市。" },
-    fire: { name: "FIRE 實驗室", hook: "幾時可以唔使打工？用複利幫你計出嚟。" },
-    weeks: { name: "人生格仔", hook: "成世人原來係 4,000 個格仔——睇吓你填咗幾多。" },
-    split: { name: "夾錢神器", hook: "食完飯夾錢唔使嗌交——一秒計好每人幾多。" },
     connections: { name: "連連睇", hook: "16 個詞收埋 4 組秘密關聯，睇你搵唔搵到。" },
     rankle: { name: "高定低", hook: "邊個大啲？10 round 真實數據任你估。" },
     plottwist: { name: "戲名估估吓", hook: "一套名片用 emoji 講晒俾你聽，6 次機會估中佢。" },
@@ -600,26 +597,6 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-hk", {
     toastBadImage: "讀唔到嗰張相",
     shareCardScore: "光采分數：", shareCardTopStrengths: "主要優點："
   },
-  fl: {
-    subtitle: "你幾時可以唔使做？即刻幫你計——私密又安全，用返你嘅貨幣顯示。",
-    currency: "貨幣", age: "你嘅年齡", savings: "現有儲蓄", monthly: "每月供款",
-    returnRate: "預期回報率 %/年", inflation: "通脹率 %/年", spend: "退休後年度支出", swr: "提取率 %",
-    fireNumber: "FIRE 金額", fireIn: "距離 FIRE", atAge: "嗰時年齡",
-    chartLabel: "預測儲蓄增長圖表",
-    shareBtn: "分享我嘅 FIRE 計劃 📤",
-    howTitle: "運作原理",
-    explain1a: "啲金額全部以", todaysMoney: "現值",
-    explain1b: "嚟計：增長會用你嘅預期回報率減通脹（實質回報率）嚟計，仲會每個月連同供款一齊複息（定額供款法）。你嘅FIRE金額 = 年度支出 ÷ 提取率——提取率係4%嘅時候，就係經典嘅4%法則。",
-    coastFi: "🌱 滑行 FI", coastFiDesc: "：即係65歲之前唔使再供款，淨係靠複息增長就夠達到FIRE金額嘅結餘。",
-    leanFi: "🥬 精簡 FI", leanFiDesc: "：即係你支出嘅70%。",
-    fatFi: "👑 豐厚 FI", fatFiDesc: "：即係你支出嘅150%。",
-    fireLabel: "🎯 FIRE",
-    disclaimer: "以上估算純粹得意吓，唔係財務建議。你打嘅任何資料都唔會走出呢個頁面。",
-    now: "而家 🎉", mo: "個月", yr: "年", beyondYears: "70+ 年", yAbbrev: "年",
-    alreadyThere: "已經做到喇 🎉", inYearsAge: "{y} 年後（{a} 歲）", beyondHorizon: "暫時計唔到（太遠喇）",
-    myPlan: "我嘅 FIRE 計劃", loadingTitle: "計緊 FIRE…", targetLabel: "目標：",
-    savingLine: "每個月供 {amt}，預期回報率 {pct}%。"
-  },
   pu: {
     instr: "個圓點飛過條弧線嗰陣撳落去。",
     modeEndlessLabel: "無限", modeEndlessDesc: "：3 條命，撳中靶心。",
@@ -633,31 +610,6 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-hk", {
     runOver: "遊戲玩完", dailyKicker: "每日 🎯",
     newBest: "🏆 破咗個人最勁紀錄！", longestChain: "最長連擊：{n}",
     accuracyOver: "{n} 回合嘅準確度", bestSuffix: " · 🏆 最勁！"
-  },
-  wk: {
-    sub: "一個格仔＝一個禮拜，成世人大約 4,000 個。",
-    instr: "入你個生日，成世人一眼睇晒——填咗色嘅格仔，同埋仲等緊你嘅格仔。",
-    birthLabel: "你嘅生日", spanLabel: "格仔畫到", years: "歲",
-    emptyHint: "\ud83d\udc46 揀咗生日，就幫你畫格仔。",
-    gentle: "唔係倒數——只係提你，今個禮拜都係其中一個格仔。填靚佢。\ud83d\udc9b",
-    shareBtn: "Share 我嘅格仔 \ud83d\udce4",
-    weekTitle: "第 {n} 個禮拜（總共 {t} 個）", pctUsed: "用咗 {p}%", lived: "活咗 {n} 個禮拜",
-    left: "仲有 {n} 個禮拜", daysOld: "嚟咗地球 {n} 日", summers: "仲有大約 {n} 個夏天",
-    futureBirth: "你重未出世喎 \ud83e\udd14",
-    kicker: "人生格仔", cardTitle: "我嘅人生格仔，填咗 {p}%。",
-    helpTitle: "呢啲格仔係乜？",
-    help1: "一個格仔＝一個禮拜。一行＝一年，成幅圖＝你揀嘅人生長度。",
-    help2: "概念嚟自出名嘅《Your Life in Weeks》文章——一次過見晒所有禮拜，你會對今個禮拜另眼相看。",
-    help3: "你嘅生日唔會離開部機——啲格仔全部喺你個瀏覽器度畫。"
-  },
-  sp: {
-    sub: "張單 \u2192 貼士 \u2192 幾多人。搞掂。",
-    billLabel: "張單幾多錢", tipLabel: "貼士（小費）", custom: "自訂 %",
-    peopleLabel: "幾多人夾", roundLabel: "每人夾整數（進一位）",
-    each: "每人", tipOut: "貼士 {p}%：{v}", totalOut: "總共：{v}",
-    over: "進位多夾咗 +{v}", copyBtn: "Copy 條數 \ud83d\udccb",
-    noBill: "先入咗張單幾錢先啦 \ud83d\ude05",
-    copyText: "張單 {bill} + {p}% 貼士 = {total}，{n} 個人夾 \u2192 每人 {each}"
   },
   tm: {
     title: "服務條款",

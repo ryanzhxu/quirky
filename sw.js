@@ -7,7 +7,7 @@
    shows an error page). So we refetch and rebuild a clean 200 for navigations,
    and fall back to cache only when offline. Assets stay cache-first.
    Bump VERSION to invalidate. */
-var VERSION = "quirky-v67";
+var VERSION = "quirky-v68";
 
 var CORE = [
   "./",
@@ -34,7 +34,6 @@ var CORE = [
   "./common/analytics.js",
   "./data/airports.js",
   "./data/cities.js",
-  "./data/currencies.js",
   "./data/horoscope.js",
   "./data/tickers.js",
   "./data/quizzes/aesthetic.js",
@@ -51,15 +50,12 @@ var CORE = [
   "./apps/tickertape/index.html", "./apps/tickertape/style.css", "./apps/tickertape/app.js",
   "./apps/skyline/index.html", "./apps/skyline/style.css", "./apps/skyline/app.js",
   "./apps/skyline/silhouette.js", "./apps/skyline/landmarks.js",
-  "./apps/fire/index.html", "./apps/fire/style.css", "./apps/fire/app.js",
   "./data/connections.js",
   "./apps/connections/index.html", "./apps/connections/style.css", "./apps/connections/app.js",
   "./data/rankle.js",
   "./apps/rankle/index.html", "./apps/rankle/style.css", "./apps/rankle/app.js",
   "./data/movies.js",
   "./apps/plottwist/index.html", "./apps/plottwist/style.css", "./apps/plottwist/app.js",
-  "./apps/weeks/index.html", "./apps/weeks/style.css", "./apps/weeks/app.js",
-  "./apps/split/index.html", "./apps/split/style.css", "./apps/split/app.js",
   "./data/languages.js",
   "./apps/babel/index.html", "./apps/babel/style.css", "./apps/babel/app.js",
   "./data/rewind.js",

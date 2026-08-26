@@ -10,6 +10,9 @@
       Branch-preview hosts (<hash>.playorbit.pages.dev) are an exact-match
       miss and stay browsable. */
 
+// Retired apps: 301 to the hub so old links and indexed URLs don't 404.
+const RETIRED = /^\/apps\/(fire|weeks|split)\//;
+
 const INTERNAL = [
   /^\/[^/]+\.md$/i,        // all root-level markdown (PROJECT-STATUS, CLAUDE, README, …)
   /^\/(test|scripts)\//,   // regression tests, maintenance scripts
@@ -22,6 +25,10 @@ export async function onRequest(context) {
 
   if (INTERNAL.some((re) => re.test(url.pathname))) {
     return new Response("Not found", { status: 404 });
+  }
+
+  if (RETIRED.test(url.pathname)) {
+    return Response.redirect(new URL("/", url).toString(), 301);
   }
 
   const canonical = context.env.CANONICAL_HOST; // "quirky.gg" at go-live
