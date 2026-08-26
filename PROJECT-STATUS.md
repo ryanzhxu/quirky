@@ -12,7 +12,7 @@ Brand: **Quirky / 奇趣** · tagline "Something new every day." (繁 日日都�
 - 8 apps + hub; full i18n **EN + HK Cantonese 口語 + mainland 簡**; all content transcreated
 - Rebrand **Orbit → QuickRound → Quirky** complete, incl. **internal namespace rename** `window.Orbit → window.Quirky`, storage `orbit: → quirky:`, event `quirky:languagechange`, cookie `quirky_ads`, SW `quirky-v32`, folder `~/Developer/quirky`. Verified live, no console errors, i18n regression test green. **No "Orbit"/"QuickRound" anywhere** except the astronomy word (kept) and the string `playorbit.pages.dev` (Phase B).
 - 4-shape mark on favicon, header, hero, share cards, PWA icons, 9 OG images
-- Tracking LIVE: anonymous uid + event beacons → `/track` → **Mixpanel** (product analytics) AND **Grafana Cloud Loki** (raw logs, `{source="quirky"}`) — both verified receiving; `/track` + `/stats` (KV counter) deployed
+- Tracking LIVE: anonymous uid + event beacons → `/track` → **Mixpanel** (product analytics) AND **Grafana Cloud Loki** (raw logs, `{source="quirky"}`) — both verified receiving; `/track` + `/stats` deployed. `/stats` shows all-time + today, per-game tables, top-game chips, the Threads posting-plan feed, and a **7/30/90-day daily-traffic history chart** (SVG line+area, edge-cached at Cache API for closed days so auto-refresh does not blow the KV read budget).
 - Regression test (`node test/i18n.test.js`) + logging (`Quirky.log`, global error catch)
 - Campaign (threads-autoposter-39): 21 clips re-rendered Quirky/4-shape, 18 posts audited clean, **26 promo clips hosted** at `playorbit.pages.dev/promo/…`
 
