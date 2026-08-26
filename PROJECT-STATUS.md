@@ -55,6 +55,14 @@ Optional, NOT done, worth it only if (2) starts mattering: index pool-cycling ga
 
 ## 📧 hello@quirky.gg LIVE (CF Email Routing → Gmail; verified + rule active 2026-08-25)
 
+## 📜 Handoff addenda (quirky-ac closed 2026-08-25; APP session inherits)
+- **STATS_KEY: CLOSED by Ryan** — he's the only accessor; do not reopen unless he does.
+- **Threads queue: one invented detail** — a queued Great Circle post says "i fly a lot"; Ryan must confirm or strike before it fires.
+- **Rankle's pool of 15 is NOT a cycle** (10-of-15 categories/day over 1502 pairs) — do not "deepen" it. Shallowest real cycles: takes 30, rewind 55, babel 63.
+- **Chinese content needs a human-equivalent READ on every wave** — the suites verify script/punctuation/parity, never fairness, factual currency, or register. Tonight's read caught: zh hints naming their own constellation (free answers), 馭者座/御夫座 self-disagreement, a phased-out DSE subject (通識→公民科), Cantonese leaking into a Mandarin line. None was machine-catchable.
+- **Supply is not the constraint.** The strategy pass measured zero game cards above the fold pre-Front-Door (first card 4.3 screens deep). Before adding a 16th daily, check hub routing metrics instead.
+- e2e rule: truthiness-guard every comparison — undefined===undefined passes vacuously.
+
 ## ⏸️ PARKED (Ryan will return to it)
 - **Fable expansion:** `FABLE-EXPANSION-PROMPT.md` is written (self-contained: 5 tasks + ~12 new games + ~12 tools + growth ideas + the "how to add an app" recipe). **Not yet pushed to GitHub.** Decision pending: run Fable *here* (personal account, against local repo — no push needed) vs push to a **private GitHub repo** for another machine. Note: running Fable on a *corporate* Claude account exposes the work to that org (opsec).
 - GitHub backup LIVE: private github.com/ryanzhxu/quirky (all history; backup only — deploys stay wrangler direct-upload). RULE: `git push` after every deploy.
