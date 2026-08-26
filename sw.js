@@ -7,7 +7,7 @@
    shows an error page). So we refetch and rebuild a clean 200 for navigations,
    and fall back to cache only when offline. Assets stay cache-first.
    Bump VERSION to invalidate. */
-var VERSION = "quirky-v69";
+var VERSION = "quirky-v70";
 
 var CORE = [
   "./",
@@ -82,7 +82,14 @@ self.addEventListener("install", function (e) {
   e.waitUntil(
     caches.open(VERSION).then(function (cache) {
       // Best effort: one missing file must not break the whole install.
-      return Promise.allSettled(CORE.map(function (url) { return cache.add(url); }));
+      //
+      // cache: "reload" is load-bearing. A plain cache.add() fetches THROUGH the
+      // browser's HTTP cache, and the host serves assets with max-age=14400 — so
+      // a VERSION bump could faithfully repopulate the new cache with four-hour
+      // old files, making the bump look applied while shipping stale code.
+      return Promise.allSettled(CORE.map(function (url) {
+        return cache.add(new Request(url, { cache: "reload" }));
+      }));
     }).then(function () { return self.skipWaiting(); })
   );
 });
