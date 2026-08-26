@@ -1,8 +1,14 @@
 /* /stats — Quirky's own analytics page: site traffic + per-game popularity,
-   today and all-time, readable on any device. Reads the KV blobs written by
-   /track (agg:all, agg:d:<date>). Optional privacy: set env STATS_KEY and
+   today/all-time/history, readable on any device. Reads the KV blobs written
+   by /track (agg:all, agg:d:<date>). Optional privacy: set env STATS_KEY and
    visit /stats?key=YOUR_KEY. Auto-refreshes every 30 s.
-   (Per-user journeys and funnels live in Mixpanel; this page is aggregates.) */
+   (Per-user journeys and funnels live in Mixpanel; this page is aggregates.)
+
+   History chart: reads one KV key per day in the selected range. Closed days
+   (yesterday and earlier) never change, so their series is cached at the edge
+   for an hour via the Cache API — otherwise a 30 s auto-refresh left open all
+   day would approach the Workers KV free-tier read budget on its own. Only
+   today's KV read still happens on every load, same as before this feature. */
 
 const APPS = {
   hub:         ["🎨", "Hub"],
@@ -23,7 +29,12 @@ const APPS = {
   rewind:      ["🕰️", "Rewind"],
   atlas:       ["🗺️", "Atlas"],
   stargaze:    ["🔭", "Stargaze"],
-  reflex:      ["🚦", "Reflex"]
+  reflex:      ["🚦", "Reflex"],
+  push:        ["🎲", "Push"],
+  takes:       ["🏆", "Takes"],
+  freehand:    ["✏️", "Freehand"],
+  telepathy:   ["🔮", "Telepathy"],
+  wrapped:     ["🎁", "Wrapped"]
 };
 function label(id) { const m = APPS[id]; return m ? m[0] + " " + m[1] : "❔ " + id; }
 
@@ -46,10 +57,100 @@ function table(title, blob) {
     <tbody>${body}</tbody></table></section>`;
 }
 
-
 function esc(x) {
   return String(x == null ? "" : x).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 }
+
+// ---- Daily-traffic history chart -------------------------------------------
+
+function historyDates(n) {
+  // Oldest -> newest, UTC calendar days, same date format track.js writes with.
+  const out = [];
+  const now = new Date();
+  for (let i = n - 1; i >= 0; i--) {
+    const dt = new Date(now);
+    dt.setUTCDate(dt.getUTCDate() - i);
+    out.push(dt.toISOString().slice(0, 10));
+  }
+  return out;
+}
+
+async function closedDaySeries(env, context, dates) {
+  // dates excludes today (today is fetched live by the caller, same as before).
+  if (!dates.length) return [];
+  const cache = caches.default;
+  const cacheKey = new Request(`https://quirky-stats-cache.internal/history?n=${dates.length}&thru=${dates[dates.length - 1]}`);
+  const cached = await cache.match(cacheKey);
+  if (cached) { try { return await cached.json(); } catch (e) {} }
+
+  const blobs = await Promise.all(dates.map((dt) => env.COUNTER.get("agg:d:" + dt)));
+  const series = dates.map((dt, i) => {
+    let t = 0;
+    try { const b = blobs[i] ? JSON.parse(blobs[i]) : null; t = b ? (b.t || 0) : 0; } catch (e) {}
+    return { date: dt, t };
+  });
+  const resp = new Response(JSON.stringify(series), {
+    headers: { "Content-Type": "application/json", "Cache-Control": "max-age=3600" }
+  });
+  if (context && context.waitUntil) context.waitUntil(cache.put(cacheKey, resp));
+  else await cache.put(cacheKey, resp);
+  return series;
+}
+
+function rangeLinks(currentDays, key) {
+  const qs = (n) => `?days=${n}${key ? `&key=${encodeURIComponent(key)}` : ""}`;
+  return `<div style="display:flex;gap:8px;justify-content:center;margin-bottom:10px">${[7, 30, 90].map((n) => {
+    const active = n === currentDays;
+    const style = active
+      ? "background:rgba(167,139,250,.2);color:#f4f5fb;border:1px solid rgba(167,139,250,.4)"
+      : "color:#9aa0b5;border:1px solid rgba(255,255,255,.08)";
+    return `<a href="${qs(n)}" style="font-size:.78rem;font-weight:700;padding:5px 12px;border-radius:999px;text-decoration:none;${style}">${n}d</a>`;
+  }).join("")}</div>`;
+}
+
+function historyChart(series, days) {
+  if (!series.length) return "";
+  const max = Math.max(1, ...series.map((s) => s.t));
+  const W = 600, H = 170, padT = 14, padB = 26, padX = 4;
+  const innerW = W - padX * 2, innerH = H - padT - padB;
+  const n = series.length;
+  const x = (i) => padX + (n === 1 ? innerW / 2 : (i / (n - 1)) * innerW);
+  const y = (v) => padT + innerH - (v / max) * innerH;
+  const pts = series.map((s, i) => [x(i), y(s.t)]);
+  const line = pts.map((p, i) => `${i === 0 ? "M" : "L"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ");
+  const base = (padT + innerH).toFixed(1);
+  const area = `${line} L${x(n - 1).toFixed(1)},${base} L${x(0).toFixed(1)},${base} Z`;
+  const dots = pts.map(([px, py], i) => {
+    const s = series[i];
+    return `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="3" fill="#f4f5fb"><title>${esc(s.date)}: ${s.t.toLocaleString()} visit${s.t === 1 ? "" : "s"}</title></circle>`;
+  }).join("");
+  const labelCount = Math.min(6, n);
+  const labelIdx = new Set();
+  for (let k = 0; k < labelCount; k++) labelIdx.add(Math.round((k / (labelCount - 1 || 1)) * (n - 1)));
+  const labels = [...labelIdx].sort((a, b) => a - b).map((i) =>
+    `<text x="${x(i).toFixed(1)}" y="${H - 8}" font-size="11" fill="#9aa0b5" text-anchor="middle">${series[i].date.slice(5)}</text>`
+  ).join("");
+  const peak = series.reduce((m, s) => (s.t > m.t ? s : m), series[0]);
+  return `<section>
+    <h2>Daily traffic (last ${days} days)</h2>
+    <div style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:14px 10px 6px">
+      <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block" role="img" aria-label="Daily visits over the last ${days} days, peak ${peak.t.toLocaleString()} on ${peak.date}">
+        <defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#a78bfa" stop-opacity=".35"/>
+          <stop offset="1" stop-color="#a78bfa" stop-opacity="0"/>
+        </linearGradient></defs>
+        <path d="${area}" fill="url(#hg)"/>
+        <path d="${line}" fill="none" stroke="#7fd3c4" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+        ${dots}
+        ${labels}
+      </svg>
+    </div>
+    <p class="dim" style="font-size:.78rem;margin:8px 2px 0">Peak: ${peak.t.toLocaleString()} on ${esc(peak.date)}</p>
+  </section>`;
+}
+
+// ---- Threads posting-plan feed (from threads-autoposter) ------------------
+
 function statusBadge(status) {
   const color = { posted: "#7fd3c4", pending: "#9aa0b5", held: "#e8b04b",
                   processing: "#e8b04b", failed: "#e0714f", removed: "#e0714f" }[status] || "#9aa0b5";
@@ -75,11 +176,14 @@ function scheduleTable(items) {
     <tbody>${rows}</tbody></table></section>`;
 }
 
-export async function onRequestGet({ request, env }) {
+export async function onRequestGet(context) {
+  const { request, env } = context;
   const url = new URL(request.url);
-  if (env.STATS_KEY && url.searchParams.get("key") !== env.STATS_KEY) {
+  const keyParam = url.searchParams.get("key");
+  if (env.STATS_KEY && keyParam !== env.STATS_KEY) {
     return new Response("Not found", { status: 404 });
   }
+  const days = Math.min(90, Math.max(7, parseInt(url.searchParams.get("days"), 10) || 30));
   const day = new Date().toISOString().slice(0, 10);
   let all = null, today = null, legacyTotal = "0", bound = !!env.COUNTER;
   if (env.COUNTER) {
@@ -95,6 +199,15 @@ export async function onRequestGet({ request, env }) {
   const topToday = top(today), topAll = top(all);
   const scheduleItems = env.STATS_KEY ? await scheduleRows(env.STATS_KEY) : null;
   const note = bound ? "" : `<p class="note">Counter not wired — bind a KV namespace named COUNTER.</p>`;
+
+  let historySection = "";
+  if (bound) {
+    const dates = historyDates(days);
+    const closedDates = dates.slice(0, -1); // exclude today; use the live value already fetched above
+    const closed = await closedDaySeries(env, context, closedDates);
+    const series = [...closed, { date: day, t: todayTotal }];
+    historySection = rangeLinks(days, keyParam) + historyChart(series, days);
+  }
 
   const html = `<!doctype html><html><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -130,6 +243,7 @@ export async function onRequestGet({ request, env }) {
    ${topToday ? `<span class="chip"><small>Top today</small>${label(topToday.id)} · ${topToday.o.toLocaleString()}</span>` : ""}
    ${topAll ? `<span class="chip"><small>Top all-time</small>${label(topAll.id)} · ${topAll.o.toLocaleString()}</span>` : ""}
  </div>
+ ${historySection}
  ${table("Today by game", today)}
  ${table("All-time by game", all)}
  ${scheduleTable(scheduleItems)}
