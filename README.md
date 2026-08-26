@@ -1,125 +1,186 @@
-# 🪐 Orbit
+# Quirky 奇趣
 
-A network of viral, mobile-first, pure-client-side web apps and games, plus a
-hub that ties them together. No build step. No backend. No API keys. Open
-`index.html` and it runs.
+A network of small daily games and identity toys under one hub, live at
+**[quirky.gg](https://quirky.gg)**. Pure client-side: no build step, no backend, no
+accounts. Open `index.html` and it runs.
+
+**20 apps — 15 of them daily.** Every daily puzzle derives from the calendar date, so
+everyone in the world plays the same one, with no server involved.
+
+---
 
 ## The apps
 
-| App | Folder | What it is | Daily? |
-| --- | --- | --- | --- |
-| **Hub** | `index.html` | Landing page, app grid, cross-game streak tracker | — |
-| **Vibe Check** | `apps/quiz` | Personality-quiz engine + 3 launch quizzes with shareable result cards | No |
-| **Glow-Up Studio** | `apps/glowup` | Kind, on-device selfie analysis with softmaxxing tips and a Glow-Up Card | No |
-| **Cosmic** | `apps/cosmic` | Daily horoscope, Sun/Moon/Rising big three, compatibility | Yes |
-| **Pulse** | `apps/pulse` | One-tap timing arcade with synth sound and combos | No |
-| **Great Circle** | `apps/greatcircle` | Guess the mystery airport (distance + bearing hints) | Yes |
-| **Ticker Tape** | `apps/tickertape` | Guess the company from its chart, with clue drip | Yes |
-| **Skyline** | `apps/skyline` | Guess the city from its landmark silhouette | Yes |
-| **FIRE Lab** | `apps/fire` | FIRE / compound-interest / DCA calculator in ~130 currencies | No |
+### Dailies (15)
+★ marks the *proven* pool the hub's front page leads with (see **Front page** below).
 
-Daily games pick the same puzzle for every player from the calendar date
-(seeded PRNG in `common/daily.js`). No server is involved.
+| App | Folder | What it is |
+| --- | --- | --- |
+| 🧩 **Connections** ★ | `apps/connections` | 16 words hide 4 secret groups |
+| ⚖️ **Rankle** ★ | `apps/rankle` | Higher or lower, 10 rounds of real stats |
+| 🎬 **Plot Twist** ★ | `apps/plottwist` | A famous film told in emoji, guess in 6 |
+| 🕰️ **Rewind** ★ | `apps/rewind` | Three real events, one mystery year |
+| 🗺️ **Atlas** ★ | `apps/atlas` | Guess the country from its outline |
+| 💅 **Takes** ★ | `apps/takes` | A daily tier list with no right answer |
+| ✈️ **Great Circle** | `apps/greatcircle` | Guess the airport from distance + bearing, on a 3D globe |
+| 🌆 **Skyline** | `apps/skyline` | Guess the city from its landmark silhouette |
+| 📈 **Ticker Tape** | `apps/tickertape` | Guess the company from its price chart |
+| 🗣️ **Babel** | `apps/babel` | One phrase, one mystery language |
+| 🔭 **Stargaze** | `apps/stargaze` | One star map, one constellation |
+| 🃏 **Push** | `apps/push` | Push your luck, or bank it — same deck for everyone |
+| ✏️ **Freehand** | `apps/freehand` | Draw countries from memory and get graded |
+| 🧠 **Telepathy** | `apps/telepathy` | 8 questions about you; a friend guesses your answers |
+| 🌙 **Cosmic** | `apps/cosmic` | Daily horoscope, natal big three, compatibility |
 
-## Run locally
+### Everything else (5)
+| App | Folder | What it is |
+| --- | --- | --- |
+| ✨ **Vibe Check** | `apps/quiz` | Six data-driven personality quizzes with share cards |
+| 🪞 **Glow-Up Studio** | `apps/glowup` | Kind on-device selfie read (photo never leaves the device) |
+| ⚡ **Pulse** | `apps/pulse` | One-tap timing arcade with synth sound |
+| 🚦 **Reflex** | `apps/reflex` | Reaction-time test with tiers |
+| 🎁 **Wrapped** | `apps/wrapped` | Your month at Quirky, mined from your own local history |
+
+---
+
+## Three languages, written not translated
+
+English, **Hong Kong Cantonese (繁, real 口語)**, and **mainland Simplified (簡)**.
+Content is *transcreated* — the zh boards are their own puzzles with their own cultural
+references, not translations of the English ones. Key sets must match across all three
+locales; a test enforces it.
+
+Automated checks can verify script, punctuation and key parity. They cannot judge
+fairness, factual currency or register, so **Chinese content needs a human-equivalent
+read every wave**. Past misses that only reading caught: a hint that named its own
+answer, a school subject phased out in 2021, Cantonese leaking into a Mandarin line.
+
+---
+
+## Run it
 
 - **Simplest:** double-click `index.html`. Everything works from `file://`.
-- **Nicer:** serve the folder — `python3 -m http.server` (or `npx serve`) —
-  then open `http://localhost:8000`. On `http(s)` you also get the service
-  worker (offline cache) and PWA install.
+- **Nicer:** `python3 -m http.server`, then <http://localhost:8000> — on http(s) you also
+  get the service worker (offline cache) and PWA install.
 
-The one online feature is Glow-Up Studio's face model, which loads once from
-the MediaPipe CDN. Every other page works fully offline.
+The one online-only feature is Glow-Up Studio's face model, which loads once from the
+MediaPipe CDN. Everything else works fully offline.
 
-## Deploy (Mac-friendly, pick one)
+## Test
 
-The folder deploys unchanged to any static host.
+```
+npm test
+```
 
-**Netlify (fastest):**
-1. Go to <https://app.netlify.com/drop>.
-2. Drag the `Orbit` folder onto the page. Done — you get a live URL.
+Five suites, all expected green: **i18n** (key parity, placeholders, no stale-brand
+strings) · **data** (dataset integrity, CJK full-width punctuation, zh-hk locale purity)
+· **link** (challenge links survive pool growth) · **smoke** (every page loads clean on
+`file://`) · **a11y** (accessible names, labels, alt text, h1, 24×24 tap targets).
 
-**Cloudflare Pages:**
-1. Dashboard → Workers & Pages → Create → Pages → Upload assets.
-2. Upload the `Orbit` folder. No build settings needed.
+`smoke` and `a11y` borrow Playwright from `../quirky-promo` and skip cleanly if it's
+absent, so no dependency is added here.
 
-**GitHub Pages:**
-1. Create a repo and push the folder contents to the root of `main`.
-2. Repo Settings → Pages → deploy from branch `main`, folder `/ (root)`.
+## Deploy
 
-**After deploy — 3 small find/replace steps:**
-1. In `common/config.js`, set `BASE_URL` to your live URL (no trailing slash).
-   This powers the links in share texts.
-2. Replace `https://YOUR-DOMAIN` with your live URL in: `sitemap.xml`,
-   `robots.txt`, and the `<link rel="canonical">` tags in each `index.html`
-   (one search-and-replace across the folder does it).
-3. Optional: bump `VERSION` in `sw.js` whenever you redeploy, so returning
-   visitors get the new files.
+```
+npx -y wrangler@latest pages deploy . --project-name=playorbit --branch=main
+```
+
+Direct upload from this machine. The Cloudflare Pages project is still named `playorbit`
+on purpose — the secrets live there, and `playorbit.pages.dev` 301s to the apex.
+**GitHub is backup only, never a deploy path.** Push after deploying.
+
+**Bump `VERSION` in `sw.js`** for any change under `data/`, `common/`, `apps/` or a root
+HTML file — those are cache-first. Only `test/` and `scripts/` changes are deploy-free.
+The bump alone is not enough on its own: assets ship `max-age=14400`, so the SW installs
+its cache with `Request(url, {cache: "reload"})` to avoid faithfully caching stale files.
+
+---
+
+## How it fits together
+
+```
+index.html          Hub. Front-page logic in hub.js
+common/             config.js (brand, flags, and Quirky.apps — the app REGISTRY),
+                    ui.js, storage.js, daily.js, share.js, geo.js, i18n.js,
+                    analytics.js, log.js, ads.js, theme.css
+apps/<id>/          index.html + style.css + app.js (+ extra modules)
+data/               Datasets on window.Quirky.data.*, plus data/i18n/{en,zh-hk,zh-cn}.js
+functions/          Cloudflare Pages Functions (see below)
+privacy|terms|refunds|contact/    Legal pages, linked from every footer
+test/               The five suites
+scripts/            og-gen.js (OG images), geodata/ (Atlas country shapes), domain-swap.sh
+vendor/             Third-party only — globe.gl for Great Circle. NEVER find/replace here:
+                    three.js OrbitControls uses "orbit" as functional keys, and sweeping
+                    them breaks the globe silently.
+```
+
+**`Quirky.apps` in `common/config.js` is the registry and the single source of truth for
+what exists.** Reconcile counts there, never in prose — this file has drifted before.
+
+### Architecture rules
+- **Classic scripts, not ES modules.** Chrome blocks module scripts and `fetch()` on
+  `file://`, and "double-click and it works" wins. Shared code hangs off `window.Quirky`;
+  datasets are plain `.js` files that register onto `Quirky.data.*`.
+- **Anything that fetches must degrade.** Network features are progressive enhancement;
+  every failure path has to leave a working page behind.
+- **Deterministic dailies.** Seeded from the date in `common/daily.js`.
+  ⚠️ `pickDaily` shuffles the *whole* pool, so **adding entries reshuffles which day gets
+  which puzzle**. Batch pool changes. Challenge links are immune — they carry the board
+  index, not just the day (see `test/link.test.js`).
+
+### Server pieces (`functions/`)
+| File | Job |
+| --- | --- |
+| `_middleware.js` | Canonical-host 301, internal-file guard, retired-app redirects |
+| `track.js` | Anonymous event ingest → KV counters, Mixpanel, Grafana Loki |
+| `stats.js` | Key-gated dashboard: traffic, per-game tables, history chart, posting plan |
+| `api/popular.js` | Popularity *ordering* for the hub — never the raw counts |
+| `unlock.js` | Stripe remove-ads verification |
+
+---
+
+## Front page
+
+The hub's job is to express **today**, not to dump the registry. A stranger sees three
+games to play; a returning player sees their own games first; streaks and badges stay
+hidden until there's history to show (otherwise the first screen is a wall of zeros).
+
+Today's lineup fills **2 of 3 slots from the proven pool** and keeps **1 as a discovery
+slot**, so the strongest games get the first screen while the whole catalogue still
+rotates through.
+
+"Proven" is seeded editorially via `tier: 1` in the registry and **hands over to real
+traffic automatically** once `/api/popular` reports `sampled: true` — which it withholds
+until enough apps clear a minimum sample, because ranking a set whose top scorer has five
+opens is ranking noise.
+
+## Analytics
+
+An anonymous per-device id → `/track` → KV counters, Mixpanel (journeys), Grafana Loki
+(raw logs). The dashboard lives at `/stats` behind `STATS_KEY`.
+
+**Exclude your own testing:** visit `/?qa=1` once per device. It sets a local flag that
+drops every event client-side; `/?qa=0` clears it.
 
 ## Monetization
 
-**Google AdSense (2 edits):**
-1. Get a publisher ID from AdSense (looks like `ca-pub-1234567890123456`).
-2. In `common/config.js`, paste it into `ADSENSE_PUBLISHER_ID` and set
-   `ADSENSE_ENABLED: true`.
+Ad slots are wired through `common/ads.js` + `common/config.js`; with no publisher ID
+they're hidden entirely rather than rendering empty boxes. The Stripe remove-ads link is
+currently blanked — `/unlock` and its server-side verification remain intact for when it
+returns.
 
-Every page already has a labeled `ad-slot`. With no ID configured, slots
-render a clean placeholder so layouts never break.
+## Adding a quiz (no code)
 
-**Buy Me a Coffee:** set `BUYMEACOFFEE_URL` in `common/config.js`; a footer
-link appears on every page.
+1. Copy `data/quizzes/aesthetic.js`, edit `id`, `title`, `questions[]`, `results[]`.
+2. Add one `<script defer>` line in `apps/quiz/index.html`.
+3. Add the file to `CORE` in `sw.js` and bump `VERSION`.
 
-**"Remove ads" stub:** the footer has a Remove ads toggle. Today it only sets
-a `localStorage` flag that hides ad slots on that device. To sell it, wire a
-Stripe Payment Link or Gumroad license check that sets the same flag
-(`orbit:adsRemoved`).
+The landing grid, flow, reveal and share card all pick it up automatically.
 
-**HTML5 game portals:** `apps/pulse/game.js` is intentionally free of Orbit
-dependencies. To submit Pulse to Poki / CrazyGames: copy `apps/pulse`, replace
-the `../../common/*` scripts with a minimal wrapper (start button + best-score
-storage), and zip it. The whole game loop, sound, and feel live in `game.js`.
+## Data honesty
 
-## Add a new quiz (no code)
-
-1. Copy `data/quizzes/aesthetic.js` to `data/quizzes/yourquiz.js`.
-2. Edit the object: `id`, `title`, `questions[]` (each option maps emoji +
-   label to result weights), and `results[]` (name, description, palette,
-   vibe chips, stats).
-3. Add one line in `apps/quiz/index.html` next to the other quiz scripts:
-   `<script defer src="../../data/quizzes/yourquiz.js"></script>`
-4. Add the file to the `CORE` list in `sw.js` (for offline) — optional.
-
-The landing grid, flow, reveal, and share card all pick it up automatically.
-
-## Architecture notes
-
-- **Classic scripts, not ES modules.** Chrome blocks module scripts and
-  `fetch()` on `file://` pages, and "double-click `index.html` and it works"
-  wins. All shared code lives on a `window.Orbit` namespace; datasets are
-  plain `.js` files that register data. On a web server this works
-  identically.
-- **Shared code** is in `common/`: design tokens (`theme.css`), UI chrome +
-  modals + autocomplete (`ui.js`), storage + streaks (`storage.js`),
-  deterministic dailies (`daily.js`), share grids + canvas PNG cards
-  (`share.js`), great-circle math (`geo.js`), ad slots (`ads.js`), and a
-  no-op analytics hook (`analytics.js`).
-- **No third-party runtime code.** `vendor/` is empty by design; share cards
-  are drawn natively on canvas, so `html2canvas` is unnecessary.
-- **Privacy:** all state lives in `localStorage`. Glow-Up photos are
-  processed on-device and never uploaded.
-
-## Data disclaimers (already labeled in-app)
-
-- `data/tickers.js` contains **approximate** split-adjusted quarterly closes
-  reconstructed from public knowledge for the game — not live market data.
-- Cosmic's Moon and Rising signs use compact astronomy (good to about a
-  degree for the Moon); the copy says so.
-- Airport and city coordinates are accurate to ~0.05° (verified: JFK→LHR
-  computes 5,541 km).
-
-## Ideas for later
-
-- "Higher or Lower" market-cap endless mode on the Ticker Tape dataset.
-- "Guess the aircraft" silhouette mode for Great Circle.
-- Real payments behind the Remove-ads toggle.
-- Localized quiz packs (the engine is fully data-driven).
+- `data/tickers.js` holds **approximate** split-adjusted quarterly closes rebuilt for the
+  game — not live market data, and labelled as such in-app.
+- Cosmic's Moon and Rising use compact astronomy and say so.
+- Airport and city coordinates are good to ~0.05° (JFK→LHR computes 5,541 km).
