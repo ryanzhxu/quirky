@@ -40,10 +40,37 @@
 
   // ---- Today's lineup -------------------------------------------------------
   // Three dailies, same three for everyone on the same local date, reshuffled
-  // daily so all 14 rotate through the front page over roughly five days.
+  // daily. Two slots come from the PROVEN pool and one is a DISCOVERY slot, so
+  // a stranger's first screen leads with games that land while the catalogue
+  // still rotates through in full.
+  //
+  // "Proven" is seeded editorially (registry tier: 1) and is replaced by real
+  // traffic once /api/popular reports sampled:true — see applyPopularity().
+  // Selection stays synchronous and date-seeded so every visitor sees the same
+  // lineup and nothing reshuffles under them after a fetch resolves.
+  var provenIds = null;   // set by applyPopularity() when traffic is trustworthy
+
+  function pools() {
+    var proven = [], rest = [];
+    DAILIES.forEach(function (a) {
+      var isProven = provenIds ? provenIds.indexOf(a.id) !== -1 : a.tier === 1;
+      (isProven ? proven : rest).push(a.id);
+    });
+    // Degrade to a single uniform pool if the split cannot fill the lineup.
+    if (proven.length < 2 || rest.length < 1) {
+      return { proven: DAILIES.map(function (a) { return a.id; }), rest: [] };
+    }
+    return { proven: proven, rest: rest };
+  }
+
   function lineup() {
-    var ids = DAILIES.map(function (a) { return a.id; });
-    return Quirky.daily.pickDailyN(ids, "lineup", 3).map(function (id) { return byId[id]; });
+    var p = pools();
+    if (!p.rest.length) {
+      return Quirky.daily.pickDailyN(p.proven, "lineup", 3).map(function (id) { return byId[id]; });
+    }
+    var picks = Quirky.daily.pickDailyN(p.proven, "lineup-proven", 2)
+      .concat(Quirky.daily.pickDailyN(p.rest, "lineup-discovery", 1));
+    return picks.map(function (id) { return byId[id]; });
   }
 
   function appCard(a, opts) {
@@ -338,4 +365,50 @@
   });
 
   document.addEventListener("quirky:languagechange", renderAll);
+
+  // ---- Popularity (progressive enhancement) ---------------------------------
+  // Orders the catalogue by what people actually play. Deliberately additive:
+  // fetch() does not exist usefully on file:// and the endpoint can fail, so
+  // every failure path simply leaves the editorial order in place.
+  //
+  // Nothing here runs until /api/popular says its sample is big enough — with a
+  // handful of visits a "most played" ordering is just noise wearing a badge.
+  function reorderCatalog(ids) {
+    var grid = document.querySelector('section[aria-label="All games and tools"] .app-grid');
+    if (!grid) return;
+    var rank = {};
+    ids.forEach(function (id, i) { rank[id] = i; });
+    var cards = Array.prototype.slice.call(grid.querySelectorAll("a.app-card"));
+    cards
+      .map(function (card) {
+        var m = /apps\/([a-z]+)\//.exec(card.getAttribute("href") || "");
+        var id = m ? m[1] : "";
+        // Unranked apps (brand new, no traffic yet) keep their editorial slot
+        // at the end rather than being flung to the top by a missing score.
+        return { card: card, r: id in rank ? rank[id] : Number.MAX_SAFE_INTEGER };
+      })
+      .sort(function (a, b) { return a.r - b.r; })
+      .forEach(function (x) { grid.appendChild(x.card); });
+  }
+
+  function applyPopularity() {
+    if (!window.fetch || location.protocol === "file:") return;
+    fetch("/api/popular", { cache: "force-cache" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) {
+        if (!data || !data.ok || !data.sampled || !data.ids.length) return;
+        reorderCatalog(data.ids);
+        // Promote the top dailies into the proven pool, then re-render the
+        // lineup so tomorrow's picks follow real behaviour, not my guess.
+        var topDailies = data.ids.filter(function (id) {
+          return byId[id] && byId[id].daily;
+        }).slice(0, 6);
+        if (topDailies.length >= 2) {
+          provenIds = topDailies;
+          renderToday();
+        }
+      })
+      .catch(function () { /* editorial order stands */ });
+  }
+  applyPopularity();
 })();
