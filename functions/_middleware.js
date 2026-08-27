@@ -17,7 +17,11 @@ const INTERNAL = [
   /^\/[^/]+\.md$/i,        // all root-level markdown (PROJECT-STATUS, CLAUDE, README, …)
   /^\/(test|scripts)\//,   // regression tests, maintenance scripts
   /^\/package\.json$/,
-  /^\/\.[^/]+$/            // dotfiles (.gitignore, …)
+  /^\/\.[^/]+(\/|$)/       // dotfiles AND dot-directories (.gitignore, .claude/…)
+                           // The trailing (\/|$) is load-bearing: anchored to $
+                           // alone this matched "/.gitignore" but NOT
+                           // "/.claude/worktrees/…", so an agent worktree left
+                           // in the tree would have been uploaded and served.
 ];
 
 export async function onRequest(context) {
