@@ -65,7 +65,7 @@
 
   // ---- Rendering ------------------------------------------------------------
   function render() {
-    document.getElementById("puzzle-no").textContent = t("pt.puzzleNo").replace("{n}", daily.dayNumber());
+    document.getElementById("puzzle-no").textContent = t("pt.puzzleNo").replace("{n}", resolved.day);
 
     // Emoji reel: 2 shown at start, +1 per miss.
     var shown = state.done ? target.e.length : Math.min(2 + misses(), target.e.length);
@@ -145,7 +145,7 @@
       emoji: "🎬",
       kicker: "Plot Twist",
       title: document.getElementById("end-title").textContent,
-      subtitle: t("pt.puzzleNo").replace("{n}", daily.dayNumber()),
+      subtitle: t("pt.puzzleNo").replace("{n}", resolved.day),
       grid: shareGrid(),
       file: "quirky-plottwist"
     });
@@ -153,7 +153,7 @@
   }
 
   function share() {
-    var head = "🎬 " + Quirky.config.BRAND + " Plot Twist #" + daily.dayNumber() + " " +
+    var head = "🎬 " + Quirky.config.BRAND + " Plot Twist #" + resolved.day + " " +
       (state.won ? state.guesses.length : "X") + "/" + MAX_GUESSES;
     var base = Quirky.share.siteUrl("apps/plottwist/index.html");
     var url = resolved.idx === -1 ? base :

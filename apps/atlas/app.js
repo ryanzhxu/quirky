@@ -103,7 +103,7 @@
 
   // ---- Rendering ------------------------------------------------------------
   function render() {
-    document.getElementById("puzzle-no").textContent = t("at.puzzleNo").replace("{n}", daily.dayNumber());
+    document.getElementById("puzzle-no").textContent = t("at.puzzleNo").replace("{n}", link.day);
 
     var list = document.getElementById("guess-list");
     list.innerHTML = "";
@@ -154,7 +154,7 @@
       emoji: "🗺️",
       kicker: "Atlas",
       title: document.getElementById("end-title").textContent,
-      subtitle: t("at.puzzleNo").replace("{n}", daily.dayNumber()),
+      subtitle: t("at.puzzleNo").replace("{n}", link.day),
       grid: shareGrid(),
       file: "quirky-atlas"
     });
@@ -162,7 +162,7 @@
   }
 
   function share() {
-    var head = "🗺️ " + Quirky.config.BRAND + " Atlas #" + daily.dayNumber() + " " +
+    var head = "🗺️ " + Quirky.config.BRAND + " Atlas #" + link.day + " " +
       (state.won ? state.guesses.length : "X") + "/" + MAX_GUESSES;
     var url = Quirky.share.siteUrl("apps/atlas/index.html");
     if (link.idx !== -1) url = Quirky.link.encodeUrl(url, { day: link.day, idx: link.idx, locale: curLang() });

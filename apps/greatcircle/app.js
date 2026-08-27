@@ -268,7 +268,7 @@
 
   // ---- Rendering -------------------------------------------------------------------
   function render() {
-    document.getElementById("puzzle-no").textContent = t("gc.puzzleNo").replace("{n}", daily.dayNumber());
+    document.getElementById("puzzle-no").textContent = t("gc.puzzleNo").replace("{n}", link.day);
     var list = document.getElementById("guess-list");
     list.innerHTML = "";
     state.guesses.forEach(function (iata) {
@@ -320,7 +320,7 @@
   }
 
   function share() {
-    var head = "✈️ Great Circle #" + daily.dayNumber() + " " +
+    var head = "✈️ Great Circle #" + link.day + " " +
       (state.won ? state.guesses.length : "X") + "/" + MAX_GUESSES;
     var url = Quirky.share.siteUrl("apps/greatcircle/index.html");
     if (link.idx !== -1) url = Quirky.link.encodeUrl(url, { day: link.day, idx: link.idx, locale: curLang() });

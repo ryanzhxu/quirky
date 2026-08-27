@@ -117,7 +117,7 @@
 
   // ---- Rendering ------------------------------------------------------------
   function render() {
-    document.getElementById("puzzle-no").textContent = t("sg.puzzleNo").replace("{n}", daily.dayNumber());
+    document.getElementById("puzzle-no").textContent = t("sg.puzzleNo").replace("{n}", link.day);
 
     var hints = document.getElementById("hints");
     hints.innerHTML = "";
@@ -182,7 +182,7 @@
       emoji: "🔭",
       kicker: "Stargaze",
       title: document.getElementById("end-title").textContent,
-      subtitle: t("sg.puzzleNo").replace("{n}", daily.dayNumber()),
+      subtitle: t("sg.puzzleNo").replace("{n}", link.day),
       grid: shareGrid(),
       file: "quirky-stargaze"
     });
@@ -190,7 +190,7 @@
   }
 
   function share() {
-    var head = "🔭 " + Quirky.config.BRAND + " Stargaze #" + daily.dayNumber() + " " +
+    var head = "🔭 " + Quirky.config.BRAND + " Stargaze #" + link.day + " " +
       (state.won ? state.guesses.length : "X") + "/" + MAX_GUESSES;
     var shareUrl = Quirky.share.siteUrl("apps/stargaze/index.html");
     if (link.idx !== -1) {

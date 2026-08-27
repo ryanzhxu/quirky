@@ -92,7 +92,7 @@
   }
 
   function render() {
-    document.getElementById("puzzle-no").textContent = t("sk.cityNo").replace("{n}", daily.dayNumber());
+    document.getElementById("puzzle-no").textContent = t("sk.cityNo").replace("{n}", link.day);
     var list = document.getElementById("guess-list");
     list.innerHTML = "";
     state.guesses.forEach(function (name) {
@@ -133,7 +133,7 @@
       var g = guessInfo(byName[name]);
       return g.hit ? "🎯✅" : geo.heatSquare(g.km) + geo.bearingToArrow(g.bearing);
     }).join("\n");
-    var head = "🌆 Skyline #" + daily.dayNumber() + " " +
+    var head = "🌆 Skyline #" + link.day + " " +
       (state.won ? state.guesses.length : "X") + "/" + MAX_GUESSES;
     var shareUrl = Quirky.share.siteUrl("apps/skyline/index.html");
     if (link.idx !== -1) {

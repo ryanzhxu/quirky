@@ -83,7 +83,7 @@
 
   // ---- Rendering ------------------------------------------------------------
   function render() {
-    document.getElementById("puzzle-no").textContent = t("cx.puzzleNo").replace("{n}", daily.dayNumber());
+    document.getElementById("puzzle-no").textContent = t("cx.puzzleNo").replace("{n}", resolved.day);
 
     // Solved banners, in solve order.
     var solvedZone = document.getElementById("solved-zone");
@@ -156,7 +156,7 @@
       emoji: "🧩",
       kicker: "Connections",
       title: document.getElementById("end-title").textContent,
-      subtitle: t("cx.puzzleNo").replace("{n}", daily.dayNumber()),
+      subtitle: t("cx.puzzleNo").replace("{n}", resolved.day),
       grid: shareGrid(),
       file: "quirky-connections"
     });
@@ -164,7 +164,7 @@
   }
 
   function share() {
-    var head = "🧩 " + Quirky.config.BRAND + " Connections #" + daily.dayNumber() + " " +
+    var head = "🧩 " + Quirky.config.BRAND + " Connections #" + resolved.day + " " +
       (state.won ? (state.mistakes === 0 ? "🏆" : state.mistakes + "❌") : "💥");
     var base = Quirky.share.siteUrl("apps/connections/index.html");
     var url = resolved.idx === -1 ? base :
