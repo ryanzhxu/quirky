@@ -21,11 +21,17 @@
     .map(function (name) { return byName[name]; })
     .filter(Boolean);
 
-  var target = daily.pickDaily(POOL, "skyline");
+  var link = Quirky.link.resolve(POOL, "skyline");
+  var target = link.item;
+  if (link.shared) Quirky.link.strip();
   var todayKey = daily.todayKey();
   var state = Quirky.storage.get("sk:state", null);
-  if (!state || state.date !== todayKey) {
-    state = { date: todayKey, guesses: [], done: false, won: false };
+  // Saved state is keyed on the date, but a shared link can hand you a
+  // DIFFERENT puzzle on a day you have already played your own. Without the
+  // index in the key you inherit that game's guesses, or land straight on a
+  // finished screen for a puzzle you never saw.
+  if (!state || state.date !== todayKey || state.idx !== link.idx) {
+    state = { date: todayKey, idx: link.idx, guesses: [], done: false, won: false };
   }
 
 
@@ -129,10 +135,14 @@
     }).join("\n");
     var head = "🌆 Skyline #" + daily.dayNumber() + " " +
       (state.won ? state.guesses.length : "X") + "/" + MAX_GUESSES;
+    var shareUrl = Quirky.share.siteUrl("apps/skyline/index.html");
+    if (link.idx !== -1) {
+      shareUrl = Quirky.link.encodeUrl(shareUrl, { day: link.day, idx: link.idx, locale: Quirky.i18n.current });
+    }
     Quirky.share.shareResult({
       title: "Skyline",
       text: head + "\n" + grid,
-      url: Quirky.share.siteUrl("apps/skyline/index.html")
+      url: shareUrl
     });
   }
 

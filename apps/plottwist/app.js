@@ -13,7 +13,9 @@
 
   var MOVIES = Quirky.data.movies.list;
   var GENRES = Quirky.data.movies.genres;
-  var target = daily.pickDaily(MOVIES, "plottwist");
+  var resolved = Quirky.link.resolve(MOVIES, "plottwist");
+  Quirky.link.strip();
+  var target = resolved.item;
 
   function curLang() { return document.documentElement.getAttribute("data-lang") || "en"; }
   function titleOf(m) {
@@ -153,10 +155,13 @@
   function share() {
     var head = "🎬 " + Quirky.config.BRAND + " Plot Twist #" + daily.dayNumber() + " " +
       (state.won ? state.guesses.length : "X") + "/" + MAX_GUESSES;
+    var base = Quirky.share.siteUrl("apps/plottwist/index.html");
+    var url = resolved.idx === -1 ? base :
+      Quirky.link.encodeUrl(base, { day: resolved.day, idx: resolved.idx, locale: curLang() });
     Quirky.share.shareResult({
       title: "Plot Twist",
       text: head + "\n" + shareGrid() + "\n" + target.e.slice(0, 2).join("") + "…",
-      url: Quirky.share.siteUrl("apps/plottwist/index.html")
+      url: url
     });
     Quirky.analytics.track("pt_share");
   }

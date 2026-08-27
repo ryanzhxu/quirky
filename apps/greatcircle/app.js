@@ -203,11 +203,17 @@
   };
 
   // ---- Daily target + state ------------------------------------------------
-  var target = daily.pickDaily(POOL, "greatcircle");
+  var link = Quirky.link.resolve(POOL, "greatcircle");
+  var target = link.item;
+  if (link.shared) Quirky.link.strip();
   var todayKey = daily.todayKey();
   var state = Quirky.storage.get("gc:state", null);
-  if (!state || state.date !== todayKey) {
-    state = { date: todayKey, guesses: [], done: false, won: false };
+  // Saved state is keyed on the date, but a shared link can hand you a
+  // DIFFERENT puzzle on a day you have already played your own. Without the
+  // index in the key you inherit that game's guesses, or land straight on a
+  // finished screen for a puzzle you never saw.
+  if (!state || state.date !== todayKey || state.idx !== link.idx) {
+    state = { date: todayKey, idx: link.idx, guesses: [], done: false, won: false };
   }
 
 
@@ -316,10 +322,12 @@
   function share() {
     var head = "✈️ Great Circle #" + daily.dayNumber() + " " +
       (state.won ? state.guesses.length : "X") + "/" + MAX_GUESSES;
+    var url = Quirky.share.siteUrl("apps/greatcircle/index.html");
+    if (link.idx !== -1) url = Quirky.link.encodeUrl(url, { day: link.day, idx: link.idx, locale: curLang() });
     Quirky.share.shareResult({
       title: "Great Circle",
       text: head + "\n" + shareGrid(),
-      url: Quirky.share.siteUrl("apps/greatcircle/index.html")
+      url: url
     });
   }
 

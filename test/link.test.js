@@ -129,6 +129,78 @@ for (const c of CASES) {
     resolve(pool, c.salt, far) !== undefined);
 }
 
+// ---------------------------------------------------------------------------
+// common/link.js — the "play my exact puzzle" codec used by the GUESS dailies.
+//
+// Different contract from the two codecs above: it carries NO answer payload,
+// because every app that uses it HAS a right answer and an answer-carrying
+// link would spoil the puzzle. The index property is the same one, and matters
+// for the same reason, so it is guarded the same way.
+console.log("\n[common] shared puzzle-link codec");
+{
+  const sandbox = {};
+  sandbox.window = sandbox;
+  sandbox.location = { search: "", href: "https://quirky.gg/", pathname: "/", hash: "" };
+  sandbox.history = { replaceState() {} };
+  sandbox.URLSearchParams = URLSearchParams;
+  sandbox.URL = URL;
+  vm.createContext(sandbox);
+  vm.runInContext(fs.readFileSync(path.join(ROOT, "common", "daily.js"), "utf8"), sandbox);
+  vm.runInContext(fs.readFileSync(path.join(ROOT, "common", "link.js"), "utf8"), sandbox);
+  const link = sandbox.window.Quirky.link;
+
+  const pool = Array.from({ length: 25 }, (_, i) => "puzzle" + i);
+  const grown = pool.concat(Array.from({ length: 15 }, (_, i) => "new" + i));
+  const day = 40;
+  const idx = 7;
+
+  const raw = link.encode({ day: day, idx: idx, locale: "en" });
+  ok("encode emits a v1 FOUR-field code", /^1\.\d+\.\d+\.en$/.test(raw), "got: " + raw);
+
+  // Structural guarantee, not a style check: a fourth dot would mean the
+  // format had gained a payload slot, i.e. room to leak the answer.
+  ok("format has no slot for an answer payload", raw.split(".").length === 4, raw);
+
+  const back = link.decode(raw);
+  ok("round-trips day, idx and locale",
+    back && back.day === day && back.idx === idx && back.locale === "en",
+    JSON.stringify(back));
+
+  // Resolve reads the live URL, so drive it the way a browser would.
+  function resolveWith(search, list) {
+    sandbox.location.search = search;
+    return link.resolve(list, "guess");
+  }
+
+  // THE regression, same as above: a link must survive its pool growing.
+  const before = resolveWith("?p=" + raw, pool);
+  const after = resolveWith("?p=" + raw, grown);
+  ok("resolves to the SAME puzzle after the pool grows 25 -> 40",
+    before.item === after.item && before.item === pool[idx],
+    "before=" + before.item + " after=" + after.item);
+
+  ok("marks a link arrival as shared", before.shared === true);
+
+  const plain = resolveWith("", pool);
+  ok("no link falls through to today's daily",
+    plain.shared === false && pool.indexOf(plain.item) !== -1,
+    JSON.stringify(plain));
+
+  ok("an out-of-range index falls back to the daily instead of undefined",
+    resolveWith("?p=1.40.9999.en", pool).item !== undefined);
+
+  const bad = ["", "1.40.7", "1.40.7.en.0123", "2.40.7.en", "1.40.7.xx",
+    "1.x.7.en", "1.40.-1.en", "1.40.7.EN", "garbage"];
+  ok("rejects every malformed shape", bad.every((b) => link.decode(b) === null),
+    "accepted: " + bad.filter((b) => link.decode(b) !== null).join(" | "));
+
+  ok("encodeUrl appends with the right separator",
+    link.encodeUrl("https://quirky.gg/apps/atlas/", { day: 1, idx: 2, locale: "en" })
+      .endsWith("/?p=1.1.2.en") &&
+    link.encodeUrl("https://quirky.gg/apps/atlas/?x=1", { day: 1, idx: 2, locale: "en" })
+      .endsWith("&p=1.1.2.en"));
+}
+
 console.log("\n" + (failures
   ? "FAILED — " + failures + " link-codec check(s)"
   : "PASSED — challenge links survive pool growth (v2 carries the board index)"));

@@ -13,7 +13,14 @@
 
   var DATA = Quirky.data.languages;
   var LANGS = DATA.list;
-  var target = daily.pickDaily(LANGS, "babel");
+  // LANGS is one canonical list shared by every locale — only the display
+  // strings (name/family/script/region) are locale-keyed, looked up below by
+  // the VIEWER's own language. So a ?p= link's idx resolves the same puzzle
+  // no matter who opens it or in which locale; resolve() just also tells us
+  // whether this load came from a shared link, and strips ?p= once read.
+  var resolved = Quirky.link.resolve(LANGS, "babel");
+  var target = resolved.item;
+  if (resolved.shared) Quirky.link.strip();
   var byId = {};
   LANGS.forEach(function (l) { byId[l.id] = l; });
 
@@ -22,8 +29,11 @@
 
   var todayKey = daily.todayKey();
   var state = Quirky.storage.get("bb:state", null);
-  if (!state || state.date !== todayKey) {
-    state = { date: todayKey, guesses: [], done: false, won: false }; // guesses: language ids
+  // A shared link can land on a puzzle that is not today's — key on the
+  // target too, or reopening today's own state would show the wrong target's
+  // guesses (or a stale "done" screen) instead of the shared puzzle.
+  if (!state || state.date !== todayKey || state.target !== target.id) {
+    state = { date: todayKey, target: target.id, guesses: [], done: false, won: false }; // guesses: language ids
   }
 
   function misses() { return state.guesses.length; }
@@ -64,7 +74,7 @@
 
   // ---- Rendering ------------------------------------------------------------
   function render() {
-    document.getElementById("puzzle-no").textContent = t("bb.puzzleNo").replace("{n}", daily.dayNumber());
+    document.getElementById("puzzle-no").textContent = t("bb.puzzleNo").replace("{n}", resolved.day);
 
     document.getElementById("phrase-1").textContent = target.p[0];
     document.getElementById("phrase-1-meaning").textContent = L(DATA.meanings.greet);
@@ -156,7 +166,7 @@
       emoji: "🗣️",
       kicker: "Babel",
       title: document.getElementById("end-title").textContent,
-      subtitle: t("bb.puzzleNo").replace("{n}", daily.dayNumber()),
+      subtitle: t("bb.puzzleNo").replace("{n}", resolved.day),
       grid: shareGrid(),
       file: "quirky-babel"
     });
@@ -164,12 +174,19 @@
   }
 
   function share() {
-    var head = "🗣️ " + Quirky.config.BRAND + " Babel #" + daily.dayNumber() + " " +
+    var head = "🗣️ " + Quirky.config.BRAND + " Babel #" + resolved.day + " " +
       (state.won ? state.guesses.length : "X") + "/" + MAX_GUESSES;
+    // Carry the exact puzzle so whoever opens this plays the SAME language,
+    // not their own day's daily. Skip the link if the puzzle's index could
+    // not be resolved (leave the plain site URL rather than emit a broken one).
+    var url = Quirky.share.siteUrl("apps/babel/index.html");
+    if (resolved.idx !== -1) {
+      url = Quirky.link.encodeUrl(url, { day: resolved.day, idx: resolved.idx, locale: curLang() });
+    }
     Quirky.share.shareResult({
       title: "Babel",
       text: head + "\n" + shareGrid(),
-      url: Quirky.share.siteUrl("apps/babel/index.html")
+      url: url
     });
     Quirky.analytics.track("bb_share");
   }

@@ -15,7 +15,9 @@
 
   function curLang() { return document.documentElement.getAttribute("data-lang") || "en"; }
 
-  var puzzle = daily.pickDaily(Quirky.data.connections, "connections");
+  var resolved = Quirky.link.resolve(Quirky.data.connections, "connections");
+  Quirky.link.strip();
+  var puzzle = resolved.item;
   function board() { return puzzle[curLang()] || puzzle.en; }
 
   // Tile order: seeded shuffle of the 16 (group, word) pairs — same for everyone today.
@@ -164,10 +166,13 @@
   function share() {
     var head = "🧩 " + Quirky.config.BRAND + " Connections #" + daily.dayNumber() + " " +
       (state.won ? (state.mistakes === 0 ? "🏆" : state.mistakes + "❌") : "💥");
+    var base = Quirky.share.siteUrl("apps/connections/index.html");
+    var url = resolved.idx === -1 ? base :
+      Quirky.link.encodeUrl(base, { day: resolved.day, idx: resolved.idx, locale: curLang() });
     Quirky.share.shareResult({
       title: "Quirky Connections",
       text: head + "\n" + shareGrid(),
-      url: Quirky.share.siteUrl("apps/connections/index.html")
+      url: url
     });
     Quirky.analytics.track("cx_share");
   }

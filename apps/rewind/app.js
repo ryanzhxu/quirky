@@ -11,15 +11,25 @@
   var MAX_GUESSES = 6;
   var MIN_Y = 1900, MAX_Y = 2025;
 
-  var target = daily.pickDaily(Quirky.data.rewind, "rewind");
+  // Quirky.data.rewind is one canonical list shared by every locale — only
+  // each event's text is locale-keyed, looked up below by the VIEWER's own
+  // language. So a ?p= link's idx resolves the same year no matter who opens
+  // it or in which locale; resolve() just also tells us whether this load
+  // came from a shared link, and strips ?p= once read.
+  var resolved = Quirky.link.resolve(Quirky.data.rewind, "rewind");
+  var target = resolved.item;
+  if (resolved.shared) Quirky.link.strip();
 
   function curLang() { return document.documentElement.getAttribute("data-lang") || "en"; }
   function L(obj) { return (obj && (obj[curLang()] || obj.en)) || ""; }
 
   var todayKey = daily.todayKey();
   var state = Quirky.storage.get("rw:state", null);
-  if (!state || state.date !== todayKey) {
-    state = { date: todayKey, guesses: [], done: false, won: false }; // guesses: years (numbers)
+  // A shared link can land on a year that is not today's — key on the target
+  // too, or reopening today's own state would show the wrong year's guesses
+  // (or a stale "done" screen) instead of the shared puzzle.
+  if (!state || state.date !== todayKey || state.target !== target.y) {
+    state = { date: todayKey, target: target.y, guesses: [], done: false, won: false }; // guesses: years (numbers)
   }
 
   function heat(diff) {
@@ -64,7 +74,7 @@
   }
 
   function render() {
-    document.getElementById("puzzle-no").textContent = t("rw.puzzleNo").replace("{n}", daily.dayNumber());
+    document.getElementById("puzzle-no").textContent = t("rw.puzzleNo").replace("{n}", resolved.day);
 
     var evZone = document.getElementById("events");
     evZone.innerHTML = "";
@@ -133,7 +143,7 @@
       emoji: "🕰️",
       kicker: "Rewind",
       title: document.getElementById("end-title").textContent,
-      subtitle: t("rw.puzzleNo").replace("{n}", daily.dayNumber()),
+      subtitle: t("rw.puzzleNo").replace("{n}", resolved.day),
       grid: shareGrid(),
       file: "quirky-rewind"
     });
@@ -141,12 +151,19 @@
   }
 
   function share() {
-    var head = "🕰️ " + Quirky.config.BRAND + " Rewind #" + daily.dayNumber() + " " +
+    var head = "🕰️ " + Quirky.config.BRAND + " Rewind #" + resolved.day + " " +
       (state.won ? state.guesses.length : "X") + "/" + MAX_GUESSES;
+    // Carry the exact puzzle so whoever opens this plays the SAME year, not
+    // their own day's daily. Skip the link if the puzzle's index could not
+    // be resolved (leave the plain site URL rather than emit a broken one).
+    var url = Quirky.share.siteUrl("apps/rewind/index.html");
+    if (resolved.idx !== -1) {
+      url = Quirky.link.encodeUrl(url, { day: resolved.day, idx: resolved.idx, locale: curLang() });
+    }
     Quirky.share.shareResult({
       title: "Rewind",
       text: head + "\n" + shareGrid(),
-      url: Quirky.share.siteUrl("apps/rewind/index.html")
+      url: url
     });
     Quirky.analytics.track("rw_share");
   }

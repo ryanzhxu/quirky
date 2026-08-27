@@ -45,7 +45,18 @@
     if (Quirky.config && Quirky.config.DEBUG && window.console && console.debug) console.debug("[quirky event]", ev);
     send(ev);
   }
-  function pageview() { track("open"); }
+  // A visit carrying a puzzle link is provably a share arrival. Without this
+  // those visits land in analytics as "direct" — which is exactly where
+  // private shares (DMs, group chats) have always been invisible to us.
+  // The param name mirrors common/link.js PARAM; it is duplicated as a literal
+  // rather than read from Quirky.link because analytics.js loads on every page
+  // including the hub, which does not load the link codec at all.
+  function arrival() {
+    try {
+      return new URLSearchParams(location.search).has("p") ? { via: "share" } : {};
+    } catch (e) { return {}; }
+  }
+  function pageview() { track("open", arrival()); }
 
   Quirky.analytics = { track: track, pageview: pageview, uid: uid };
 

@@ -20,11 +20,20 @@
   var byTicker = {};
   companies.forEach(function (c) { byTicker[c.ticker] = c; });
 
-  var target = daily.pickDaily(companies, "tickertape");
+  // Resolve either an incoming ?p= link (someone else's exact chart) or
+  // today's normal daily. idx/day travel with a share so the link keeps
+  // pointing at THIS chart even after the dataset grows (see common/link.js).
+  var linkResult = Quirky.link.resolve(companies, "tickertape");
+  var target = linkResult.item;
+  if (linkResult.shared) Quirky.link.strip();
   var todayKey = daily.todayKey();
   var state = Quirky.storage.get("tt:state", null);
-  if (!state || state.date !== todayKey) {
-    state = { date: todayKey, guesses: [], done: false, won: false };
+  // Saved state is keyed on the date, but a shared link can hand you a
+  // DIFFERENT puzzle on a day you have already played your own. Without the
+  // index in the key you inherit that game's guesses, or land straight on a
+  // finished screen for a puzzle you never saw.
+  if (!state || state.date !== todayKey || state.idx !== linkResult.idx) {
+    state = { date: todayKey, idx: linkResult.idx, guesses: [], done: false, won: false };
   }
 
 
@@ -152,7 +161,7 @@
   }
 
   function render() {
-    document.getElementById("puzzle-no").textContent = t("tt.chartNo").replace("{n}", daily.dayNumber());
+    document.getElementById("puzzle-no").textContent = t("tt.chartNo").replace("{n}", linkResult.day);
     document.getElementById("chart-period").textContent = target.period + t("tt.chartNote");
     renderClues();
     var list = document.getElementById("guess-list");
@@ -198,12 +207,16 @@
       if (t === target.ticker) return "🟩";
       return byTicker[t].sector === target.sector ? "🟨" : "⬛";
     }).join("");
-    var head = "📈 Ticker Tape #" + daily.dayNumber() + " " +
+    var head = "📈 Ticker Tape #" + linkResult.day + " " +
       (state.won ? state.guesses.length : "X") + "/" + MAX_GUESSES;
+    var url = Quirky.share.siteUrl("apps/tickertape/index.html");
+    if (linkResult.idx !== -1) {
+      url = Quirky.link.encodeUrl(url, { day: linkResult.day, idx: linkResult.idx, locale: Quirky.i18n.current });
+    }
     Quirky.share.shareResult({
       title: "Ticker Tape",
       text: head + "\n" + grid,
-      url: Quirky.share.siteUrl("apps/tickertape/index.html")
+      url: url
     });
   }
 

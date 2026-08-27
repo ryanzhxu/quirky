@@ -12,7 +12,9 @@
 
   var DATA = Quirky.data.constellations;
   var LIST = DATA.list;
-  var target = daily.pickDaily(LIST, "stargaze");
+  var link = Quirky.link.resolve(LIST, "stargaze");
+  var target = link.item;
+  if (link.shared) Quirky.link.strip();
   var byId = {};
   LIST.forEach(function (c) { byId[c.id] = c; });
 
@@ -21,8 +23,12 @@
 
   var todayKey = daily.todayKey();
   var state = Quirky.storage.get("sg:state", null);
-  if (!state || state.date !== todayKey) {
-    state = { date: todayKey, guesses: [], done: false, won: false }; // guesses: constellation ids
+  // Saved state is keyed on the date, but a shared link can hand you a
+  // DIFFERENT puzzle on a day you have already played your own. Without the
+  // index in the key you inherit that game's guesses, or land straight on a
+  // finished screen for a puzzle you never saw.
+  if (!state || state.date !== todayKey || state.idx !== link.idx) {
+    state = { date: todayKey, idx: link.idx, guesses: [], done: false, won: false }; // guesses: constellation ids
   }
   function misses() { return state.guesses.length; }
 
@@ -186,10 +192,14 @@
   function share() {
     var head = "🔭 " + Quirky.config.BRAND + " Stargaze #" + daily.dayNumber() + " " +
       (state.won ? state.guesses.length : "X") + "/" + MAX_GUESSES;
+    var shareUrl = Quirky.share.siteUrl("apps/stargaze/index.html");
+    if (link.idx !== -1) {
+      shareUrl = Quirky.link.encodeUrl(shareUrl, { day: link.day, idx: link.idx, locale: curLang() });
+    }
     Quirky.share.shareResult({
       title: "Stargaze",
       text: head + "\n" + shareGrid(),
-      url: Quirky.share.siteUrl("apps/stargaze/index.html")
+      url: shareUrl
     });
     Quirky.analytics.track("sg_share");
   }
