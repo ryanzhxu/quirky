@@ -27,8 +27,12 @@
 
   var todayKey = daily.todayKey();
   var state = Quirky.storage.get("cx:state", null);
-  if (!state || state.date !== todayKey) {
-    state = { date: todayKey, guesses: [], solved: [], mistakes: 0, done: false, won: false };
+  // Saved state is keyed on the date, but a shared link can hand you a
+  // DIFFERENT puzzle on a day you have already played your own. Without the
+  // index in the key you inherit that game's guesses, or land straight on a
+  // finished screen for a puzzle you never saw.
+  if (!state || state.date !== todayKey || state.idx !== resolved.idx) {
+    state = { date: todayKey, idx: resolved.idx, guesses: [], solved: [], mistakes: 0, done: false, won: false };
   }
   var selected = []; // array of "g,w" keys
 
