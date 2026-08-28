@@ -182,6 +182,18 @@ cons.forEach((c) => {
     if (!c.name || !c.name[loc]) fail(`constellations ${c.id}: name missing ${loc}`);
     if (!c.hint || !c.hint[loc]) fail(`constellations ${c.id}: hint missing ${loc}`);
   }
+  // A hint must not contain its own answer. This bites in Chinese and not in
+  // English: "Cygnus" and "a swan" share nothing, but 天鵝座's hint saying 天鵝
+  // hands the answer over. Four constellations shipped that way (Cygnus, Leo,
+  // Pegasus, Libra) in both Chinese locales. Compare against the name with any
+  // trailing 座 removed, which is the form that actually leaks.
+  for (const loc of Object.keys(c.name || {})) {
+    const stem = String(c.name[loc]).replace(/座$/, "").trim();
+    const hint = String((c.hint || {})[loc] || "");
+    if (stem.length >= 2 && hint.includes(stem)) {
+      fail(`constellations ${c.id} [${loc}]: hint names its own answer ("${stem}")`);
+    }
+  }
   if (!sg.hemis[c.hemi]) fail(`constellations ${c.id}: unknown hemi "${c.hemi}"`);
   if (!sg.seasons[c.season]) fail(`constellations ${c.id}: unknown season "${c.season}"`);
   if (!Array.isArray(c.stars) || c.stars.length < 4) fail(`constellations ${c.id}: needs ≥4 stars`);
