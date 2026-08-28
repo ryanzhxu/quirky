@@ -106,6 +106,7 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-hk", {
     babel: { name: "估語言", hook: "一句真嘢，一種神秘語言，6 次機會估中佢。" },
     rewind: { name: "邊一年", hook: "三件真人真事，一個神秘年份，6 次機會鎖定佢。" },
     atlas: { name: "估國家", hook: "淨係睇個輪廓，估吓係邊個國家。" },
+    chroma: { name: "睇色", hook: "有一格色唔同，睇你搵唔搵到。" },
     reflex: { name: "反應力", hook: "等綠燈，快手㩒，睇吓你級數去到邊。" },
     stargaze: { name: "觀星", hook: "一幅星圖，一個星座，6 次機會認出佢。" },
     push: { name: "搏一鋪", hook: "再翻一張定係袋咗佢？全世界同一副牌。" },
@@ -323,6 +324,22 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-hk", {
     tip2: "估錯嗰啲嘅 🧭 badge 會話你知至少有冇搵啱天區——北天、南天定黃道帶。",
     tip3: "黃道星座全部喺同一條帶度，跟季節升起——個 🗓️ 提示好快幫你收窄範圍。",
     statsTitle: "你嘅統計", played: "玩過", winRate: "勝率", streak: "連勝", best: "最佳"
+  },
+  ch: {
+    tagline: "有一格同其他唔一樣。",
+    round: "第 {r} 關", cell: "色塊 {i}", miss: "唔係嗰格 👀",
+    reached: "第 {n} 關", maxed: "20 關全過，你對眼真係勁 🏆",
+    nextIn: "每晚十二點換新色（你嘅時區）🎨",
+    share: "分享結果 📤",
+    helpTitle: "點玩",
+    help1: "格仔入面每一塊色都一樣，得一塊唔同。",
+    help2: "撳嗰塊。每過一關，格仔多啲、色差細啲。",
+    help3: "三條命。最後幾關嘅色差唔夠一度，信你第一眼。",
+    helpFoot: "每日大家睇到嘅色都一樣。",
+    tipsTitle: "點先睇到更細嘅色差",
+    tip1: "睇色塊之間嘅交界，唔好望正中間。隻眼認邊界快過認顏色好多。",
+    tip2: "熄咗夜間模式同濾藍光，佢哋壓縮嘅正正就係呢個遊戲要測嘅嘢。",
+    tip3: "唔好死盯。盯耐咗嗰度嘅視錐細胞會攰，異色反而更難分。掃過去、眨吓眼、再睇。"
   },
   rx: {
     tagline: "你反應究竟有幾快？",

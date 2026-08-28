@@ -105,6 +105,7 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("en", {
     babel: { name: "Babel", hook: "One phrase, one mystery language. Name it in 6." },
     rewind: { name: "Rewind", hook: "3 real events, 1 mystery year. Pin it in 6." },
     atlas: { name: "Atlas", hook: "Guess the country from its outline." },
+    chroma: { name: "Chroma", hook: "One swatch is a different colour. Find it." },
     reflex: { name: "Reflex", hook: "Wait for green. Tap fast. Rank up." },
     stargaze: { name: "Stargaze", hook: "One star map, one constellation. Name it in 6." },
     push: { name: "Push", hook: "Flip for more, or bank it. Same deck for everyone." },
@@ -322,6 +323,22 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("en", {
     tip2: "The 🧭 badge on wrong guesses tells you if you at least had the right sky — northern, southern or the zodiac band.",
     tip3: "Zodiac constellations sit in one band and rise with their season — the 🗓️ hint narrows them fast.",
     statsTitle: "Your stats", played: "Played", winRate: "Win rate", streak: "Streak", best: "Best"
+  },
+  ch: {
+    tagline: "One of these is not like the others.",
+    round: "Round {r}", cell: "Swatch {i}", miss: "Not that one 👀",
+    reached: "Round {n}", maxed: "All 20 rounds. Remarkable eyes 🏆",
+    nextIn: "New colours at midnight (your time) 🎨",
+    share: "Share result 📤",
+    helpTitle: "How to play",
+    help1: "Every swatch in the grid is the same colour — except one.",
+    help2: "Tap the odd one. Each round the grid grows and the difference shrinks.",
+    help3: "Three lives. The last rounds are under a degree apart, so trust your first instinct.",
+    helpFoot: "Same colours for everyone, every day.",
+    tipsTitle: "Seeing smaller differences",
+    tip1: "Look at the edges between swatches, not the middles. Your eye finds a boundary long before it names a colour.",
+    tip2: "Turn night mode and blue-light filters off. They compress exactly the differences this game measures.",
+    tip3: "Do not stare. Fixing on one patch tires the cones there and the odd one blends in. Sweep, blink, look again."
   },
   rx: {
     tagline: "How fast are you, really?",
