@@ -363,6 +363,34 @@ label.lbl { display: block; font-size: 0.85rem; font-weight: 650; color: var(--t
 @media (max-width: 420px) {
   main { padding: var(--space-3); }
   .btn { padding: 13px 18px; }
+
+  /* The header was pushing every page sideways on a phone: brand + app name +
+     four language buttons + the theme toggle do not fit 375px at desktop
+     sizing, so .header-actions overhung the viewport by up to 66px and the
+     WHOLE PAGE scrolled horizontally. Measured on 25 of 26 pages.
+
+     The switcher is what grew — it went from three locales to four when
+     Taiwan was added, which turned a tight header into a broken one. Rather
+     than drop a locale, tighten the chrome where space is scarce: the brand
+     and app-name shrink and truncate, the switcher loses its padding, and
+     nothing is allowed to force the row wider than its share.
+
+     min-width:0 on the flex children is load-bearing — without it a flex item
+     refuses to shrink below its content width and the row overflows anyway. */
+  .site-header { padding: var(--space-3) var(--space-2); gap: var(--space-2); }
+  .site-header > * { min-width: 0; }
+  .header-app { display: none; }
+  .header-actions { gap: 6px; flex: none; }
+  .lang-switch { gap: 0; padding: 1px; }
+  .lang-btn { padding: 4px 6px; font-size: 0.68rem; }
+}
+
+/* At 320px the Chinese brand suffix (奇趣) still collided with the switcher and
+   wrapped mid-word. The wordmark alone identifies the site, and the suffix is
+   decorative, so it is the right thing to drop on the narrowest phones. */
+@media (max-width: 360px) {
+  .brand .brand-cn { display: none; }
+  .site-header { padding-left: var(--space-2); padding-right: var(--space-2); }
 }
 
 /* ---- Cross-app "play the rest" panel (nextUp) ---- */
