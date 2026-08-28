@@ -42,7 +42,12 @@ Proof from our own data. `data/countries.js`, four of five sampled names differ:
 | Italy | 意大利 | **義大利** |
 | Australia | 澳洲 | 澳洲 (same) |
 
-## Decisions already taken
+## Decisions taken
+
+**Switcher labels: option A** — `EN · 台灣 · 香港 · 简体`.
+**Stage 1 games: Connections + Rankle** (see below).
+**Auto-detect: yes** — and it needs the mapping fix above regardless.
+
 
 **No fallback chain.** Ryan's call, and it is the right one: these are separate languages and stay
 separate. A zh-tw → zh-cn fallback would show Simplified characters with mainland vocabulary; a
@@ -64,9 +69,26 @@ the UI dictionary exists.
 |---|---|
 | quiz (6 files), cosmic, connections, rankle, plottwist, babel, rewind, atlas, stargaze, takes, freehand, telepathy | glowup, pulse, greatcircle, tickertape, skyline, reflex, push, wrapped |
 
-Rough per-locale entry counts: rankle ~248, rewind ~165, languages ~126, constellations ~67,
-quizzes ~445 across six files, connections 40, freehand 40, telepathy 40, horoscope 35, takes 30,
-movies 13, countries 167 names.
+**Corrected entry counts.** The first version of this table used grep hit-counts as a proxy and was
+wrong in both directions — rankle read as 248 but is 15; movies read as 13 but is 162. Measured by
+loading each dataset and counting entries:
+
+| Dataset (app) | Entries |
+|---|---|
+| horoscope (Cosmic) | 7 |
+| rankle (Rankle) | 15 |
+| takes (Takes) | 30 |
+| constellations (Stargaze) | 30 |
+| connections (Connections) | 40 |
+| telepathy (Telepathy) | 40 |
+| freehand (Freehand) | 40 |
+| quizzes (Vibe Check) | 42 (6 files x 7 questions) |
+| rewind (Rewind) | 55 |
+| languages (Babel) | 63 |
+| movies (Plot Twist) | 162 |
+| countries (Atlas) | 167 |
+
+Total ~691 entries plus the 665-line UI dictionary.
 
 **Code** (small, but every item is load-bearing):
 
@@ -91,6 +113,29 @@ guard:
 
 This is the analogue of the guard that already caught Cantonese leaking into Mandarin once. It is
 worth writing before the content, not after.
+
+## Auto-detection already exists — and it currently sends Taiwan to Cantonese
+
+`common/i18n.js` already detects the browser language. The mapping has a live defect:
+
+```js
+if (/-(hk|mo|tw)\b/.test(tag)) return "zh-hk";
+```
+
+**A `zh-TW` browser is served zh-hk today** — traditional characters, but Cantonese 口語. So Taiwanese
+visitors are already landing on the wrong language, before any campaign. Bare `zh-Hant` maps there
+too.
+
+Corrected mapping once zh-tw exists:
+
+| Browser tag | Locale |
+|---|---|
+| `zh-TW`, `zh-Hant-TW` | **zh-tw** |
+| `zh-HK`, `zh-MO`, `zh-Hant-HK` | zh-hk |
+| bare `zh-Hant` | **zh-tw** — ambiguous, and Taiwan is ~4x the audience |
+| `zh-Hans`, `zh-CN`, other `zh` | zh-cn |
+
+This makes decision 3 (auto-detect) nearly free: the machinery exists, the mapping needs fixing.
 
 ## Switcher UX — an open question
 
