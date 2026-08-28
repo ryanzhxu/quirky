@@ -61,6 +61,30 @@ console.log("\n[0] every page loads every locale dictionary");
   if (!bad) ok(`all localised pages load every one of ${LOCALES.length} dictionaries`);
 }
 
+// ---- 0b. every app page ships its own OG image ----
+// Lives in this file because the page walker above is already here. Two apps
+// shipped pointing og:image at the hub's generic card, which is what a link
+// preview shows — and link previews are this project's main channel.
+console.log("\n[0b] every app page has its own og image");
+{
+  const cfgSrc = fs.readFileSync(path.join(ROOT, "common/config.js"), "utf8");
+  const ids = [...cfgSrc.matchAll(/\{ id: "([a-z0-9]+)"/g)].map((m) => m[1]);
+  let bad = 0;
+  for (const id of ids) {
+    const page = path.join(ROOT, "apps", id, "index.html");
+    if (!fs.existsSync(page)) continue;
+    if (!fs.existsSync(path.join(ROOT, "apps", id, "og.png"))) {
+      bad++; fail(`apps/${id}/og.png is missing (run: node scripts/og-gen.js ${id})`);
+      continue;
+    }
+    const src = fs.readFileSync(page, "utf8");
+    if (!/property="og:image" content="og\.png"/.test(src)) {
+      bad++; fail(`apps/${id}/index.html does not point og:image at its own og.png`);
+    }
+  }
+  if (!bad) ok(`all ${ids.length} registered apps ship and reference their own og image`);
+}
+
 // ---- 1. locale key parity ----
 console.log("\n[1] locale key parity");
 const en = leaves(store.en, "", {});
