@@ -16,7 +16,7 @@ function ok(msg) { console.log("  ✓ " + msg); }
 const store = {};
 const Quirky = { i18n: { register: (loc, dict) => { store[loc] = dict; } } };
 global.window = { Quirky }; global.Quirky = Quirky;
-const LOCALES = ["en", "zh-hk", "zh-cn"];
+const LOCALES = ["en", "zh-tw", "zh-hk", "zh-cn"];
 for (const loc of LOCALES) {
   // eslint-disable-next-line no-eval
   eval(rd(`data/i18n/${loc}.js`));

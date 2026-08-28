@@ -11,11 +11,16 @@
   window.Quirky = window.Quirky || {};
 
   var STORAGE_KEY = "lang";
-  var SUPPORTED = ["en", "zh-hk", "zh-cn"];
+  // Order here is switcher order. zh-tw and zh-hk are BOTH Traditional but are
+  // different languages in practice: zh-hk is Cantonese 口語, zh-tw is Taiwan
+  // Mandarin. They are never fallbacks for each other.
+  var SUPPORTED = ["en", "zh-tw", "zh-hk", "zh-cn"];
   var DEFAULT = "en";
   // BCP-47 tag for <html lang> and Intl. Keep correct even though codes are short.
-  var HTML_LANG = { "en": "en", "zh-hk": "zh-Hant-HK", "zh-cn": "zh-Hans" };
-  var NATIVE = { "en": "EN", "zh-hk": "繁體", "zh-cn": "简体" };
+  var HTML_LANG = { "en": "en", "zh-tw": "zh-Hant-TW", "zh-hk": "zh-Hant-HK", "zh-cn": "zh-Hans" };
+  // Labelled by place, not script: with two Traditional locales "繁體" stopped
+  // being a unique label.
+  var NATIVE = { "en": "EN", "zh-tw": "台灣", "zh-hk": "香港", "zh-cn": "简体" };
 
   var dicts = {};
   var current = DEFAULT;
@@ -74,9 +79,15 @@
     for (var i = 0; i < langs.length; i++) {
       var tag = (langs[i] || "").toLowerCase();
       if (tag.indexOf("zh") !== 0) continue;
-      if (tag.indexOf("hant") !== -1) return "zh-hk";
+      // REGION BEFORE SCRIPT. The previous order tested "hant" first and sent
+      // every Traditional tag to zh-hk, so a zh-TW browser was served Cantonese
+      // — traditional characters, but not the reader's language.
+      if (/-tw\b/.test(tag)) return "zh-tw";
+      if (/-(hk|mo)\b/.test(tag)) return "zh-hk";
       if (tag.indexOf("hans") !== -1) return "zh-cn";
-      if (/-(hk|mo|tw)\b/.test(tag)) return "zh-hk";
+      // Bare "zh-Hant" carries no region. Taiwan is roughly four times the
+      // Hong Kong audience, so it is the better default for the ambiguous case.
+      if (tag.indexOf("hant") !== -1) return "zh-tw";
       return "zh-cn";
     }
     return DEFAULT;

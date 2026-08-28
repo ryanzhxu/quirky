@@ -16,10 +16,12 @@
               a link that carried only <day> would silently resolve to a
               DIFFERENT puzzle after any dataset growth. Carrying the index
               makes resolution independent of pool length and of the mapping.
-     locale = the dataset locale the puzzle was drawn from ("en"/"zh-hk"/
-              "zh-cn"). Datasets are transcreated per locale, so a link must
-              be read back against the SAME locale it was made from, never the
-              visitor's UI language.
+     locale = the dataset locale the puzzle was drawn from ("en"/"zh-tw"/
+              "zh-hk"/"zh-cn"). Datasets are transcreated per locale, so a link
+              must be read back against the SAME locale it was made from, never
+              the visitor's UI language. zh-tw and zh-hk are both Traditional
+              but are NOT interchangeable: zh-hk is Cantonese, zh-tw is Taiwan
+              Mandarin.
 
    The param doubles as traffic instrumentation: an arrival carrying ?p= is
    provably a share arrival, not "direct". See functions/track.js.
@@ -31,7 +33,7 @@
   window.Quirky = window.Quirky || {};
 
   var VERSION = 1;
-  var LOCALES = ["en", "zh-hk", "zh-cn"];
+  var LOCALES = ["en", "zh-tw", "zh-hk", "zh-cn"];
   var PARAM = "p";
 
   // opts: { day, idx, locale }. Returns the raw "1.5.12.en" string
@@ -48,7 +50,7 @@
 
   // Returns { day, idx, locale } on success, or null if raw is malformed in
   // any way: unknown version, day or idx not a plain non-negative integer,
-  // locale not one of the three supported locales.
+  // locale not one of the supported locales.
   function decode(raw) {
     if (!raw || typeof raw !== "string") return null;
     var parts = raw.split(".");

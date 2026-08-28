@@ -38,7 +38,12 @@
   var puzzle = resolved.item;
   if (!puzzle) return;
 
-  function board() { return puzzle[curLang()] || puzzle.en; }
+  // No cross-locale fallback, deliberately. Falling back to puzzle.en would put
+  // an English board in front of a Taiwanese reader; falling back to another
+  // Chinese locale would show the wrong language entirely (see the i18nGaps
+  // note in common/config.js). If this locale has no board, the hub simply does
+  // not offer one.
+  function board() { return puzzle[curLang()] || null; }
 
   // Tile order must match the app exactly — same pairs, same salt.
   var pairs = [];
@@ -115,6 +120,16 @@
     var zone = document.getElementById("hub-play");
     if (!zone) return;
     zone.innerHTML = "";
+    // Locale with no board for this puzzle: leave the slot empty rather than
+    // show the wrong language. The hub falls back to being a menu, which is
+    // the honest degraded state.
+    if (!board()) {
+      var sub = document.querySelector(".hub-play-sub");
+      if (sub) sub.hidden = true;
+      return;
+    }
+    var subShow = document.querySelector(".hub-play-sub");
+    if (subShow) subShow.hidden = false;
 
     zone.appendChild(el("div", { class: "hp-head" }, [
       // Same key the hub's cards use, so the board is not the one place on the

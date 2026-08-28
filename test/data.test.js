@@ -362,6 +362,82 @@ function purityDescend(node, where, hits) {
 });
 if (failures === beforePurity) ok("zh-hk content is Traditional throughout (narrow unambiguous pair list)");
 
+// ---- zh-tw purity ----
+// zh-tw and zh-hk are both Traditional, so the Simplified check above applies
+// to zh-tw unchanged. The risk that is specific to zh-tw is DIFFERENT: text
+// copied or adapted from the zh-hk board, which is Cantonese 口語 and reads as
+// a foreign language to a Taiwanese reader. This guard catches that leak, plus
+// the handful of vocabulary splits that are unambiguous enough to assert.
+console.log("\n[locale purity] zh-tw is Taiwan Mandarin, not Cantonese or HK vocabulary");
+const beforeTw = failures;
+
+// Particles that only occur in written Cantonese. Any of these in a zh-tw
+// string means zh-hk content leaked across.
+// NOTE: 係 is deliberately NOT in this list. It is the Cantonese copula, but
+// it is also a perfectly ordinary Mandarin character in 關係 / 係數, so
+// blacklisting it produces false positives on correct Taiwan Mandarin.
+// Genuine Cantonese text effectively always carries one of the others too.
+const CANTO = [..."嘅咗唔喺嘢啲咁乜嚟嗰睇諗撳冇"];
+// HK -> TW vocabulary. Deliberately narrow: only pairs where the HK form would
+// never be the natural Taiwan choice.
+const HK_TW = {
+  "軟件": "軟體", "網絡": "網路", "視頻": "影片", "屏幕": "螢幕",
+  "新西蘭": "紐西蘭", "老撾": "寮國", "沙地阿拉伯": "沙烏地阿拉伯",
+  "意大利": "義大利"
+};
+
+function twWalk(node, where, hits) {
+  if (typeof node === "string") {
+    const canto = [...new Set([...node].filter((c) => CANTO.includes(c)))];
+    if (canto.length) {
+      hits.push(`${where}: "${node.slice(0, 40)}" has Cantonese ${canto.join(" ")} — zh-hk leaked into zh-tw`);
+    }
+    Object.keys(HK_TW).forEach((hk) => {
+      if (node.includes(hk)) hits.push(`${where}: "${node.slice(0, 40)}" uses HK ${hk} -> should be ${HK_TW[hk]}`);
+    });
+    const simp = [...new Set([...node].filter((c) => SIMP_PAIRS[c]))];
+    if (simp.length) {
+      hits.push(`${where}: "${node.slice(0, 40)}" uses Simplified ${simp.map((c) => c + "->" + SIMP_PAIRS[c]).join(" ")}`);
+    }
+    return;
+  }
+  if (Array.isArray(node)) return node.forEach((v) => twWalk(v, where, hits));
+  if (node && typeof node === "object") Object.keys(node).forEach((k) => twWalk(node[k], where, hits));
+}
+function twDescend(node, where, hits) {
+  if (Array.isArray(node)) return node.forEach((v) => twDescend(v, where, hits));
+  if (node && typeof node === "object") {
+    Object.keys(node).forEach((k) => {
+      if (k === "zh-tw") twWalk(node[k], where, hits);
+      else twDescend(node[k], where, hits);
+    });
+  }
+}
+["data/takes.js", "data/telepathy.js", "data/connections.js", "data/rankle.js",
+ "data/movies.js", "data/rewind.js", "data/languages.js", "data/constellations.js",
+ "data/freehand.js", "data/countries.js", "data/horoscope.js"].forEach((rel) => {
+  if (!fs.existsSync(path.join(ROOT, rel))) return;
+  Quirky.data = {};
+  load(rel);
+  const key = Object.keys(Quirky.data)[0];
+  if (!key) return;
+  const hits = [];
+  twDescend(Quirky.data[key], rel, hits);
+  hits.forEach((h) => fail(h));
+});
+// The UI dictionary is the largest single surface and the easiest place for a
+// translator to drift into the wrong variety, so it is checked too.
+if (fs.existsSync(path.join(ROOT, "data/i18n/zh-tw.js"))) {
+  const dictHits = [];
+  let twDict = null;
+  Quirky.i18n = { register(loc, d) { if (loc === "zh-tw") twDict = d; } };
+  load("data/i18n/zh-tw.js");
+  delete Quirky.i18n;
+  if (twDict) twWalk(twDict, "data/i18n/zh-tw.js", dictHits);
+  dictHits.forEach((h) => fail(h));
+}
+if (failures === beforeTw) ok("zh-tw carries no Cantonese particles, HK vocabulary or Simplified characters");
+
 // ---- summary ----
 console.log("\n" + (failures ? `FAILED — ${failures} issue(s)` : "PASSED — all dataset checks green"));
 process.exit(failures ? 1 : 0);

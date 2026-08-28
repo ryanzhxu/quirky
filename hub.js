@@ -10,10 +10,44 @@
   var el = Quirky.ui.el;
   var t = function (k, fb) { return (window.Quirky && Quirky.i18n) ? Quirky.i18n.t(k) : fb; };
 
-  var APPS = Quirky.apps || [];
-  var DAILIES = APPS.filter(function (a) { return a.daily; });
+  // An app is only offered in a locale it has actually been transcreated into.
+  // See the i18nGaps note in common/config.js: every possible fallback shows the
+  // wrong language, so the catalogue shrinks instead.
+  function availableIn(a, loc) {
+    return !a.i18nGaps || a.i18nGaps.indexOf(loc) === -1;
+  }
+  function locale() {
+    return (window.Quirky && Quirky.i18n) ? Quirky.i18n.current : "en";
+  }
+
+  var ALL_APPS = Quirky.apps || [];
+  var APPS = ALL_APPS;
+  var DAILIES = [];
   var byId = {};
-  APPS.forEach(function (a) { byId[a.id] = a; });
+  function recomputeCatalogue() {
+    var loc = locale();
+    APPS = ALL_APPS.filter(function (a) { return availableIn(a, loc); });
+    DAILIES = APPS.filter(function (a) { return a.daily; });
+    byId = {};
+    APPS.forEach(function (a) { byId[a.id] = a; });
+  }
+  recomputeCatalogue();
+
+  // The "Everything" grid is hardcoded cards in index.html, so it cannot be
+  // filtered at build time. Each card is identified by its own data-i18n key
+  // ("apps.<id>.name"), which means no markup change is needed here.
+  function applyCatalogueVisibility() {
+    var loc = locale();
+    document.querySelectorAll(".app-card").forEach(function (card) {
+      var keyed = card.querySelector('[data-i18n^="apps."]');
+      if (!keyed) return;
+      var id = (keyed.getAttribute("data-i18n") || "").split(".")[1];
+      var app = null;
+      ALL_APPS.forEach(function (a) { if (a.id === id) app = a; });
+      if (!app) return;
+      card.hidden = !availableIn(app, loc);
+    });
+  }
 
   function nameOf(a) { return t("apps." + a.id + ".name", a.name); }
   function hookOf(a) { return t("apps." + a.id + ".hook", a.hook); }
@@ -305,6 +339,9 @@
   }
 
   function renderAll() {
+    // Locale can change under us, and it decides which apps exist at all.
+    recomputeCatalogue();
+    applyCatalogueVisibility();
     document.getElementById("streak-current").textContent = s.current;
     document.getElementById("streak-best").textContent = s.best;
     renderFirstRun();
