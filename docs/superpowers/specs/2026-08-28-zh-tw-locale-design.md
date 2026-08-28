@@ -153,15 +153,30 @@ Recommend A. Deliberately avoiding 大陸 for the third; 简体 is the neutral c
 **Stage 1 — a Taiwanese visitor gets a complete, native, small site.**
 
 - `data/i18n/zh-tw.js` in full (unlocks all chrome, hub, legal pages)
-- zh-tw datasets for **connections** (it is the hub's playable board, the first thing anyone sees)
-  and **takes** (the game research says to bet on — opinion format, debate-driven sharing, already
-  has challenge links)
+- The auto-detect mapping fix — this ships in Stage 1 regardless, because it is a live defect
+- zh-tw datasets for **Connections (40)** and **Rankle (15)**
 - The 8 dataset-free apps come along automatically
-- **Result: ~10 of 20 apps fully native.** The other 10 are hidden in this locale.
+- **Result: 10 of 20 apps fully native for 55 entries of dataset work.** The other 10 are hidden in
+  this locale.
 
-**Stage 2 — fill in by campaign order**, cheapest-first within that: movies (13), horoscope (35),
-freehand (40), telepathy (40), constellations (67), languages (126), countries (167), rewind (165),
-rankle (248), quizzes (~445).
+**Why Rankle rather than Takes** (revised after measuring):
+
+- **15 entries — the cheapest real game on the board.** Takes is twice that; Cosmic is cheaper at 7
+  but is a daily reading, not a puzzle, so it pairs badly with Connections.
+- **Second-highest observed opens (7)** — the nearest thing to a demand signal we have, thin as it is.
+- **Contrast.** Connections is words and logic; Rankle is numbers and intuition. Two word games would
+  make the small catalogue feel smaller.
+- **Language-light.** The content is real-world statistics — the numbers are universal, only category
+  and item labels need transcreating. Highest native-feel per unit of work.
+- **Zero instructions.** "Higher or lower?" is understood instantly by a cold audience, which is what
+  a first Taiwan campaign delivers.
+
+The honest cost of dropping Takes: it is the game with the best sharing mechanic (opinion format, no
+spoiler risk, already carries challenge links). It should be first into Stage 2.
+
+**Stage 2 — fill in by campaign order**, cheapest-first within that: takes (30), constellations (30),
+telepathy (40), freehand (40), quizzes (42), rewind (55), languages (63), movies (162),
+countries (167). Cosmic (7) is nearly free and can ride along with any wave.
 
 **Hard sequencing rule: no Taiwan posts fire until Stage 1 is live.** Otherwise the traffic lands on
 Cantonese or Simplified, which is exactly the failure this design exists to prevent. The peer session
