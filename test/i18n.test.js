@@ -31,6 +31,36 @@ function leaves(obj, prefix, acc) {
   return acc;
 }
 
+// ---- 0. every page loads every dictionary ----
+// A locale can be fully written, key-perfect and registered in SUPPORTED, and
+// still be dead on the site because no page has a <script> tag for it. That
+// shipped once: zh-tw was complete and in the service worker's CORE list, but
+// absent from all 25 pages, so the UI silently stayed English.
+console.log("\n[0] every page loads every locale dictionary");
+{
+  const pages = [];
+  (function walk(dir) {
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (e.name === "node_modules" || e.name === ".git" || e.name === ".claude" || e.name === "docs") continue;
+      const full = path.join(dir, e.name);
+      if (e.isDirectory()) walk(full);
+      else if (e.name.endsWith(".html")) pages.push(full);
+    }
+  })(ROOT);
+  let bad = 0;
+  for (const page of pages) {
+    const src = fs.readFileSync(page, "utf8");
+    if (!src.includes("data/i18n/en.js")) continue; // not a localised page
+    for (const loc of LOCALES) {
+      if (!src.includes(`data/i18n/${loc}.js`)) {
+        bad++;
+        fail(`${path.relative(ROOT, page)} does not load data/i18n/${loc}.js`);
+      }
+    }
+  }
+  if (!bad) ok(`all localised pages load every one of ${LOCALES.length} dictionaries`);
+}
+
 // ---- 1. locale key parity ----
 console.log("\n[1] locale key parity");
 const en = leaves(store.en, "", {});
