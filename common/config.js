@@ -52,7 +52,7 @@
   Quirky.apps = [
     { id: "quiz",        name: "Vibe Check",       dir: "apps/quiz/",        emoji: "✨", accent: "#e879f9", daily: false, i18nGaps: ["zh-tw"], hook: "Which aesthetic, era or archetype are you?" },
     { id: "glowup",      name: "Glow-Up Studio",   dir: "apps/glowup/",      emoji: "🪞", accent: "#fb7185", daily: false, hook: "A kind, on-device glow-up read of your selfie." },
-    { id: "cosmic",      name: "Cosmic",           dir: "apps/cosmic/",      emoji: "🌙", accent: "#a78bfa", daily: true,  i18nGaps: ["zh-tw"], hook: "Your chart, your daily stars, your matches." },
+    { id: "cosmic",      name: "Cosmic",           dir: "apps/cosmic/",      emoji: "🌙", accent: "#a78bfa", daily: true,  hook: "Your chart, your daily stars, your matches." },
     { id: "pulse",       name: "Pulse",            dir: "apps/pulse/",       emoji: "⚡", accent: "#facc15", daily: false, hook: "One tap. Perfect timing. Infinite combo." },
     { id: "greatcircle", name: "Great Circle",     dir: "apps/greatcircle/", emoji: "✈️", accent: "#38bdf8", daily: true,  hook: "Guess the mystery airport in 6 tries." },
     { id: "tickertape",  name: "Ticker Tape",      dir: "apps/tickertape/",  emoji: "📈", accent: "#34d399", daily: true,  hook: "Guess the company from its chart." },

@@ -11,54 +11,66 @@
 
   // Tropical zodiac. `start` = [month, day] the sign begins (sun-sign date ranges).
   Quirky.data.signs = [
-    { id: "aries", name: { en: "Aries", "zh-hk": "牡羊座", "zh-cn": "白羊座" }, emoji: "♈", start: [3, 21], dates: "Mar 21 – Apr 19", element: "fire", modality: "cardinal",
+    { id: "aries", name: { en: "Aries", "zh-hk": "牡羊座", "zh-cn": "白羊座", "zh-tw": "牡羊座" }, emoji: "♈", start: [3, 21], dates: "Mar 21 – Apr 19", element: "fire", modality: "cardinal",
       blurb: { en: "First in line, first to leap. Aries runs on courage and momentum.",
         "zh-hk": "牡羊座永遠企喺最前面，諗都未諗完就已經衝咗出去，靠嘅就係一股勇氣同衝勁。",
-        "zh-cn": "永远排头位，永远最先出发。白羊座靠一股冲劲和勇气往前冲。" } },
-    { id: "taurus", name: { en: "Taurus", "zh-hk": "金牛座", "zh-cn": "金牛座" }, emoji: "♉", start: [4, 20], dates: "Apr 20 – May 20", element: "earth", modality: "fixed",
+        "zh-cn": "永远排头位，永远最先出发。白羊座靠一股冲劲和勇气往前冲。",
+        "zh-tw": "永遠排在第一個，也永遠第一個衝出去。牡羊座靠的是膽量和衝勁。" } },
+    { id: "taurus", name: { en: "Taurus", "zh-hk": "金牛座", "zh-cn": "金牛座", "zh-tw": "金牛座" }, emoji: "♉", start: [4, 20], dates: "Apr 20 – May 20", element: "earth", modality: "fixed",
       blurb: { en: "Steady, sensual, immovable when it matters. Taurus builds things that last.",
         "zh-hk": "為人穩陣、識享受生活，去到關鍵時刻企得好穩。金牛座起嘅嘢，樣樣都夠耐用。",
-        "zh-cn": "沉稳、感官细腻，关键时刻绝不动摇。金牛座造的东西都经得起时间。" } },
-    { id: "gemini", name: { en: "Gemini", "zh-hk": "雙子座", "zh-cn": "双子座" }, emoji: "♊", start: [5, 21], dates: "May 21 – Jun 20", element: "air", modality: "mutable",
+        "zh-cn": "沉稳、感官细腻，关键时刻绝不动摇。金牛座造的东西都经得起时间。",
+        "zh-tw": "穩、感官敏銳，該不動搖的時候絕不動搖。金牛座做出來的東西都撐得住時間。" } },
+    { id: "gemini", name: { en: "Gemini", "zh-hk": "雙子座", "zh-cn": "双子座", "zh-tw": "雙子座" }, emoji: "♊", start: [5, 21], dates: "May 21 – Jun 20", element: "air", modality: "mutable",
       blurb: { en: "Quick-witted and curious — Gemini has three tabs open in every conversation.",
         "zh-hk": "反應快又八卦——雙子座傾偈嗰陣，個腦成日開緊三個 tab 㗎。",
-        "zh-cn": "脑子转得快又好奇心爆棚——双子座聊天的时候脑内永远开着三个分页。" } },
-    { id: "cancer", name: { en: "Cancer", "zh-hk": "巨蟹座", "zh-cn": "巨蟹座" }, emoji: "♋", start: [6, 21], dates: "Jun 21 – Jul 22", element: "water", modality: "cardinal",
+        "zh-cn": "脑子转得快又好奇心爆棚——双子座聊天的时候脑内永远开着三个分页。",
+        "zh-tw": "反應快又好奇——雙子座聊天的時候，腦內永遠開著三個分頁。" } },
+    { id: "cancer", name: { en: "Cancer", "zh-hk": "巨蟹座", "zh-cn": "巨蟹座", "zh-tw": "巨蟹座" }, emoji: "♋", start: [6, 21], dates: "Jun 21 – Jul 22", element: "water", modality: "cardinal",
       blurb: { en: "Soft shell talk — Cancer feels everything and protects everyone.",
         "zh-hk": "外表雖然軟綿綿，但巨蟹座乜都感受到晒，仲想保護埋身邊嘅人。",
-        "zh-cn": "外壳软软的——巨蟹座什么都感受得到，也想护住身边每一个人。" } },
-    { id: "leo", name: { en: "Leo", "zh-hk": "獅子座", "zh-cn": "狮子座" }, emoji: "♌", start: [7, 23], dates: "Jul 23 – Aug 22", element: "fire", modality: "fixed",
+        "zh-cn": "外壳软软的——巨蟹座什么都感受得到，也想护住身边每一个人。",
+        "zh-tw": "殼很硬，裡面很軟。巨蟹座感覺得到一切，也想保護所有人。" } },
+    { id: "leo", name: { en: "Leo", "zh-hk": "獅子座", "zh-cn": "狮子座", "zh-tw": "獅子座" }, emoji: "♌", start: [7, 23], dates: "Jul 23 – Aug 22", element: "fire", modality: "fixed",
       blurb: { en: "Warm, radiant, born for the spotlight. Leo doesn't enter rooms — Leo arrives.",
         "zh-hk": "為人溫暖又閃閃發光，天生就係要企喺鎂光燈下面。獅子座唔係「行入」房間㗎，係「駕到」。",
-        "zh-cn": "温暖又自带光芒，天生就该站在聚光灯下。狮子座从不是「走进」一个房间，而是「登场」。" } },
-    { id: "virgo", name: { en: "Virgo", "zh-hk": "處女座", "zh-cn": "处女座" }, emoji: "♍", start: [8, 23], dates: "Aug 23 – Sep 22", element: "earth", modality: "mutable",
+        "zh-cn": "温暖又自带光芒，天生就该站在聚光灯下。狮子座从不是「走进」一个房间，而是「登场」。",
+        "zh-tw": "溫暖、發光，天生屬於舞台。獅子座不是走進房間，是登場。" } },
+    { id: "virgo", name: { en: "Virgo", "zh-hk": "處女座", "zh-cn": "处女座", "zh-tw": "處女座" }, emoji: "♍", start: [8, 23], dates: "Aug 23 – Sep 22", element: "earth", modality: "mutable",
       blurb: { en: "Precise, thoughtful, quietly holding the whole operation together.",
         "zh-hk": "做嘢一絲不苟又細心，默默哋撐起成件事嘅就係處女座。",
-        "zh-cn": "做事精准又细心，默默把整件事撑起来的那个人。" } },
-    { id: "libra", name: { en: "Libra", "zh-hk": "天秤座", "zh-cn": "天秤座" }, emoji: "♎", start: [9, 23], dates: "Sep 23 – Oct 22", element: "air", modality: "cardinal",
+        "zh-cn": "做事精准又细心，默默把整件事撑起来的那个人。",
+        "zh-tw": "精準、細心，安安靜靜把整件事撐起來。" } },
+    { id: "libra", name: { en: "Libra", "zh-hk": "天秤座", "zh-cn": "天秤座", "zh-tw": "天秤座" }, emoji: "♎", start: [9, 23], dates: "Sep 23 – Oct 22", element: "air", modality: "cardinal",
       blurb: { en: "Charm with a sense of justice. Libra makes balance look beautiful.",
         "zh-hk": "有魅力又講公道，天秤座連「平衡」呢件事都做到好靚。",
-        "zh-cn": "有魅力又讲公道，天秤座能把「平衡」这件事变得很美。" } },
-    { id: "scorpio", name: { en: "Scorpio", "zh-hk": "天蠍座", "zh-cn": "天蝎座" }, emoji: "♏", start: [10, 23], dates: "Oct 23 – Nov 21", element: "water", modality: "fixed",
+        "zh-cn": "有魅力又讲公道，天秤座能把「平衡」这件事变得很美。",
+        "zh-tw": "有魅力，也有正義感。天秤座讓「平衡」這件事看起來很好看。" } },
+    { id: "scorpio", name: { en: "Scorpio", "zh-hk": "天蠍座", "zh-cn": "天蝎座", "zh-tw": "天蠍座" }, emoji: "♏", start: [10, 23], dates: "Oct 23 – Nov 21", element: "water", modality: "fixed",
       blurb: { en: "Intense, magnetic, allergic to small talk. Scorpio sees through everything.",
         "zh-hk": "個性濃烈又有磁場，最怕嘅就係得個講字嘅寒暄。天蠍座乜嘢都睇得通透。",
-        "zh-cn": "浓烈又有磁场，最怕的就是尬聊。天蝎座什么都看得透。" } },
-    { id: "sagittarius", name: { en: "Sagittarius", "zh-hk": "射手座", "zh-cn": "射手座" }, emoji: "♐", start: [11, 22], dates: "Nov 22 – Dec 21", element: "fire", modality: "mutable",
+        "zh-cn": "浓烈又有磁场，最怕的就是尬聊。天蝎座什么都看得透。",
+        "zh-tw": "濃烈、有磁性，對客套話過敏。天蠍座什麼都看得穿。" } },
+    { id: "sagittarius", name: { en: "Sagittarius", "zh-hk": "射手座", "zh-cn": "射手座", "zh-tw": "射手座" }, emoji: "♐", start: [11, 22], dates: "Nov 22 – Dec 21", element: "fire", modality: "mutable",
       blurb: { en: "Wild optimism with a passport. Sagittarius aims far and laughs loudly.",
         "zh-hk": "帶埋本護照嘅野生樂觀派，射手座目標睇得好遠，笑聲又夠爽朗。",
-        "zh-cn": "带着护照的野生乐观派，射手座目标定得远，笑声也放得开。" } },
-    { id: "capricorn", name: { en: "Capricorn", "zh-hk": "摩羯座", "zh-cn": "摩羯座" }, emoji: "♑", start: [12, 22], dates: "Dec 22 – Jan 19", element: "earth", modality: "cardinal",
+        "zh-cn": "带着护照的野生乐观派，射手座目标定得远，笑声也放得开。",
+        "zh-tw": "帶著護照的樂觀主義。射手座瞄得很遠，笑得很大聲。" } },
+    { id: "capricorn", name: { en: "Capricorn", "zh-hk": "摩羯座", "zh-cn": "摩羯座", "zh-tw": "摩羯座" }, emoji: "♑", start: [12, 22], dates: "Dec 22 – Jan 19", element: "earth", modality: "cardinal",
       blurb: { en: "The mountain goat: patient, ambitious, always climbing something.",
         "zh-hk": "山羊本羊：有耐性又有野心，成日都喺度向上爬緊。",
-        "zh-cn": "山羊本羊：有耐性、有野心，永远在往上爬。" } },
-    { id: "aquarius", name: { en: "Aquarius", "zh-hk": "水瓶座", "zh-cn": "水瓶座" }, emoji: "♒", start: [1, 20], dates: "Jan 20 – Feb 18", element: "air", modality: "fixed",
+        "zh-cn": "山羊本羊：有耐性、有野心，永远在往上爬。",
+        "zh-tw": "山羊：有耐性、有企圖心，永遠在爬某一座山。" } },
+    { id: "aquarius", name: { en: "Aquarius", "zh-hk": "水瓶座", "zh-cn": "水瓶座", "zh-tw": "水瓶座" }, emoji: "♒", start: [1, 20], dates: "Jan 20 – Feb 18", element: "air", modality: "fixed",
       blurb: { en: "Ten years ahead of the trend and fine being misunderstood about it.",
         "zh-hk": "成日走喺潮流前面十年，就算俾人唔明都照樣淡定。",
-        "zh-cn": "永远走在潮流前十年，被人误解都无所谓。" } },
-    { id: "pisces", name: { en: "Pisces", "zh-hk": "雙魚座", "zh-cn": "双鱼座" }, emoji: "♓", start: [2, 19], dates: "Feb 19 – Mar 20", element: "water", modality: "mutable",
+        "zh-cn": "永远走在潮流前十年，被人误解都无所谓。",
+        "zh-tw": "走在趨勢前面十年，而且不介意因此被誤會。" } },
+    { id: "pisces", name: { en: "Pisces", "zh-hk": "雙魚座", "zh-cn": "双鱼座", "zh-tw": "雙魚座" }, emoji: "♓", start: [2, 19], dates: "Feb 19 – Mar 20", element: "water", modality: "mutable",
       blurb: { en: "Half dream, half ocean. Pisces feels the room before entering it.",
         "zh-hk": "一半係夢，一半係海。雙魚座未行入房間都已經感受晒個氣氛。",
-        "zh-cn": "一半是梦，一半是海。双鱼座还没走进房间，就已经先感受到氛围。" } }
+        "zh-cn": "一半是梦，一半是海。双鱼座还没走进房间，就已经先感受到氛围。",
+        "zh-tw": "一半是夢，一半是海。雙魚座還沒進門，就先感覺到整個場的氣氛。" } }
   ];
 
   // ---- Daily horoscope pools ------------------------------------------------
@@ -80,7 +92,21 @@
         "An ordinary-looking day with an unusually open door in it.",
         "Your intuition is running hot today. Trust the first read."
       ],
-      "zh-hk": [
+      "zh-tw": [
+        "今天整片天空都在默默幫你。",
+        "今天的打光完全是主角待遇。",
+        "能量悄悄轉了個向，風開始從背後吹。",
+        "今天的星星不吵不鬧，只是在暗中幫你安排。",
+        "你之前推動的某件事，今天終於開始動了。",
+        "今天獎勵的是「在場」，不是「表現」。",
+        "你的星盤上亮了綠燈，別浪費。",
+        "宇宙天氣：晴，偶爾飄一點小確幸。",
+        "宇宙欠你一次，今天連利息一起還。",
+        "今天站在大膽的人這邊，而你一起床就有資格。",
+        "看起來很普通的一天，裡面藏著一扇開得特別大的門。",
+        "今天你的直覺特別準，相信第一個念頭。"
+      ],
+"zh-hk": [
         "今日個天默默哋幫緊你㗎。",
         "今日成日都自帶主角光環咁款。",
         "股能量靜靜哋轉咗個方向，風開始吹返順你嘅方向。",
@@ -120,7 +146,17 @@
         "Listen twice as much as you talk tonight and watch what unlocks.",
         "The right people feel like rest, not effort. Notice who does."
       ],
-      "zh-hk": [
+      "zh-tw": [
+        "感情上，真心話早點說出口——沒有你想像中那麼難接住。",
+        "有個人注意你的程度，比你以為的還要多。",
+        "當你不再表演、開始放鬆，關係才真的靠近。",
+        "一個小動作——一則訊息、一張迷因、一杯咖啡——今天的份量都不小。",
+        "舊的火花，新的情境。別因為習慣就直接跳過。",
+        "你的魅力今天滿格，記得用得溫柔一點。",
+        "今晚聽的時間是說的兩倍，看看會鬆開什麼。",
+        "對的人讓你覺得是休息，不是費力。注意一下是誰。"
+      ],
+"zh-hk": [
         "感情呢方面，早啲講出真心話啦——其實冇你諗得咁難接受㗎。",
         "有人偷偷哋留意緊你，比你以為嘅仲要多。",
         "唔使再扮嘢喇，你放鬆返嗰刻，段關係先至真正拉埋近啲。",
@@ -152,7 +188,17 @@
         "Double-check the details today — future you sends thanks.",
         "The bold ask has better odds than usual. Make it politely."
       ],
-      "zh-hk": [
+      "zh-tw": [
+        "工作上先把小事做完——後面的動能會自己接手。",
+        "你的想法比你給它的信心好，開口講一次吧。",
+        "今天有件麻煩事裡面藏著捷徑，先找一下再埋頭做。",
+        "有位資深的人注意到你的穩定，別讓這個紀錄斷掉。",
+        "今天拒絕一件事，會讓你答應的每一件都更有份量。",
+        "中午前合作勝過單打獨鬥，中午後專心做自己的。",
+        "今天把細節再看一遍，未來的你會謝謝現在的你。",
+        "今天開口要的成功率比平常高，記得禮貌一點。"
+      ],
+"zh-hk": [
         "返工先搞掂啲小事——之後啲勢頭自然帶埋你手尾嘢一齊搞掂。",
         "你嘅諗法其實好過你自己畀嘅信心，膽粗粗講一次出嚟啦。",
         "有件煩瑣嘢入面暗藏捷徑，今日先搵下，唔好死做爛做。",
@@ -184,7 +230,17 @@
         "Sunlight before screens, if you can manage it.",
         "Your body already knows the answer. Ask it before deciding."
       ],
-      "zh-hk": [
+      "zh-tw": [
+        "你的精力高峰在早上——難搞的事排在中午前。",
+        "把喝水當成工作看待，下午的專注力全靠它。",
+        "走十分鐘，比滑一小時手機更能把人重開機。",
+        "今天守住一小時的安靜。那不是懶，那是保養。",
+        "伸展一下。對，就是現在。星星說的。",
+        "今晚真正的變美關鍵是睡眠，把它顧好。",
+        "可以的話，先曬到太陽，再看螢幕。",
+        "你的身體其實已經知道答案了，決定之前先問問它。"
+      ],
+"zh-hk": [
         "今日精力集中喺朝早——難搞嘅嘢就排晏晝之前做晒佢。",
         "飲水當正經事嚟做，下晝能唔能夠專心全靠佢。",
         "行十分鐘街，好過刷一個鐘手機咁重啟返個人。",
@@ -216,7 +272,17 @@
         "Let it be easy. Some days simply are.",
         "End the day proud of one specific thing."
       ],
-      "zh-hk": [
+      "zh-tw": [
+        "今天的小勝利，都算兩倍。",
+        "今天澆的水，會長一整個禮拜。",
+        "比舒服的程度再勇敢一點點，那個劑量剛剛好。",
+        "好點子記得留下證據。",
+        "今天繞的路，是下週的故事。",
+        "你比時間軸看起來的還要接近了。",
+        "讓它簡單就好。有些日子本來就這樣。",
+        "今天結束前，為一件具體的事感到驕傲。"
+      ],
+"zh-hk": [
         "今日啲小成就，全部當雙倍計。",
         "今日你灌溉嘅嘢，會生長足足一個星期。",
         "比舒適區再勇敢少少就啱㗎喇。",
@@ -239,7 +305,21 @@
     },
     luckyColors: {
       en: ["crimson", "gold", "emerald", "violet", "sky blue", "rose", "silver", "amber", "teal", "indigo", "coral", "moss green"],
-      "zh-hk": ["緋紅", "金色", "祖母綠", "紫羅蘭", "天藍色", "玫瑰粉", "銀色", "琥珀色", "湖水藍", "靛藍", "珊瑚橙", "苔蘚綠"],
+      "zh-tw": [
+        "緋紅",
+        "金",
+        "翠綠",
+        "紫羅蘭",
+        "天藍",
+        "玫瑰紅",
+        "銀",
+        "琥珀",
+        "藍綠",
+        "靛藍",
+        "珊瑚紅",
+        "苔綠"
+      ],
+"zh-hk": ["緋紅", "金色", "祖母綠", "紫羅蘭", "天藍色", "玫瑰粉", "銀色", "琥珀色", "湖水藍", "靛藍", "珊瑚橙", "苔蘚綠"],
       "zh-cn": ["绯红", "金色", "祖母绿", "紫罗兰", "天蓝色", "玫瑰粉", "银色", "琥珀色", "湖蓝色", "靛蓝", "珊瑚橙", "苔藓绿"]
     },
     luckyEmoji: ["🌟", "🍀", "🌊", "🔥", "🌙", "☀️", "💫", "🦋", "🐚", "🗝️", "🎈", "🌸"]
@@ -253,7 +333,12 @@
         "You two speak fluent each-other. The connection is instant and the inside jokes are inevitable.",
         "A natural alliance: same fuel, same fire. Just remember someone has to hold the map."
       ],
-      "zh-hk": [
+      "zh-tw": [
+        "這組是同一個頻率——理解幾乎不用花力氣，偶爾有點亂，但絕不無聊。",
+        "你們講的是彼此的母語。一接上就通，內哏也一定會有。",
+        "天生的同盟：同一種燃料，同一把火。只是記得要有一個人負責看地圖。"
+      ],
+"zh-hk": [
         "呢對組合天生同一個頻道——唔使解釋都明白，偶爾有啲亂但絕對唔悶。",
         "你哋兩個講嘅根本係對方嘅「母語」，一拍即合，遲早會有埋自己嘅 inside joke。",
         "天生一對：同一種燃料，同一團火。不過記住，總要有一個人負責睇地圖。"
@@ -270,7 +355,12 @@
         "This works like a good duet — different voices, better harmony. Give it room to breathe.",
         "Opposite instincts, complementary strengths. The friction is a feature: it polishes."
       ],
-      "zh-hk": [
+      "zh-tw": [
+        "風格不同，方向一樣。你們把對方的稜角磨得剛剛好。",
+        "像一首好聽的對唱——聲音不同，和聲更好。給它一點呼吸的空間。",
+        "直覺相反，優點互補。這種摩擦不是問題，是拋光。"
+      ],
+"zh-hk": [
         "風格唔同，終點就一樣。你哋會慢慢磨走返對方啲棱角，磨得幾靚㗎。",
         "呢段關係好似一場靚嘅二重唱——聲音唔同，夾埋一齊仲好聽。畀啲空間佢慢慢發酵。",
         "本能相反，優勢互補。有啲磨擦唔係壞事，係打磨緊嗻。"
@@ -287,7 +377,12 @@
         "You orbit at different speeds. If you sync the calendars (and the expectations), sparks fly.",
         "Not the easy road, but easy was never the interesting one. Curiosity keeps this alive."
       ],
-      "zh-hk": [
+      "zh-tw": [
+        "這組是挑戰題——而最好的故事都是從挑戰開始的。有耐心就解得開。",
+        "你們運行的速度不一樣。行事曆（還有期待值）對上了，火花就出來了。",
+        "不是好走的路，但好走的路從來都不有趣。好奇心會讓這段一直活著。"
+      ],
+"zh-hk": [
         "呢對係有挑戰性嘅組合——不過最正嘅故仔，通常都係由挑戰開始㗎。有耐性就解鎖到。",
         "你哋兩個運行嘅速度唔同。如果對得埋時間表（同埋期望），火花就會出現㗎喇。",
         "唔係一條易行嘅路，不過易行嘅路從來都唔係最好玩嗰條。好奇心會令呢段關係一直生生猛猛。"
