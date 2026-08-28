@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Nonogram — the daily 5x5 picross | Quirky</title>
+  <meta name="description" content="Nonogram: a free daily 5x5 picross. The numbers give the runs of filled squares in each row and column — deduce the hidden picture. One new puzzle every day, always with exactly one solution.">
+  <link rel="canonical" href="https://quirky.gg/apps/nonogram/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Nonogram — the daily 5x5 picross">
+  <meta property="og:description" content="Numbers give the runs. Deduce the picture. A fresh 5x5 every day, always exactly one solution.">
+  <meta property="og:image" content="../../og/hub.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Nonogram — the daily 5x5 picross">
+  <meta name="twitter:image" content="../../og/hub.png">
+  <meta name="theme-color" content="#0b0d14">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../common/theme.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Nonogram",
+    "url": "https://quirky.gg/apps/nonogram/",
+    "applicationCategory": "GameApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "A free daily 5x5 nonogram (picross): use the row and column run-length clues to deduce the hidden picture. Every puzzle has exactly one solution."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "How do you solve a nonogram?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Each number is a run of consecutive filled squares in that row or column, in order. Start with the lines whose runs barely fit — a 5 in a row of 5 fills it completely — then use those certainties to constrain the crossing lines." } },
+      { "@type": "Question", "name": "Does every nonogram have one answer?",
+        "acceptedAnswer": { "@type": "Answer", "text": "A well-formed one does, and every puzzle here was checked by exhaustive search before shipping. If a nonogram admits two solutions it cannot be solved by reasoning alone, only by guessing." } },
+      { "@type": "Question", "name": "What is the X mark for?",
+        "acceptedAnswer": { "@type": "Answer", "text": "It is your own note that a square is definitely blank. Tapping cycles empty, filled, marked. Marks never count as filled — they exist to stop you re-checking the same square." } }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <div class="game-head">
+      <div>
+        <h1 style="margin-bottom:2px">🔲 <span data-i18n="apps.nonogram.name">Nonogram</span></h1>
+        <p class="faint" style="margin:0" data-i18n="ng.tagline">The numbers give the runs. Deduce the picture.</p>
+      </div>
+      <div class="head-btns">
+        <button class="btn btn-ghost icon-btn" id="btn-help" aria-label="How to play">❓</button>
+      </div>
+    </div>
+
+    <p id="puzzle-no" class="dim" style="margin:0 0 2px"></p>
+    <p class="dim" style="margin:0" data-i18n="ng.instr">Each number is a run of filled squares, in order. Tap to fill, tap again to mark.</p>
+
+    <div id="board" role="group" aria-label="Nonogram board"></div>
+
+    <div class="ng-bar">
+      <button class="btn btn-ghost btn-sm" id="btn-clear" data-i18n="ng.clear">Clear</button>
+    </div>
+
+    <div id="endgame" class="card" hidden style="margin-top:var(--space-3)">
+      <p id="end-title"></p>
+      <p id="end-stats"></p>
+      <p class="dim" id="end-sub"></p>
+      <button class="btn btn-primary btn-block" id="btn-share" data-i18n="ng.share">Share result 📤</button>
+    </div>
+
+    <section class="card" style="margin-top:var(--space-4)">
+      <h2 data-i18n="ng.tipsTitle" style="font-size:1.05rem">How to get unstuck</h2>
+      <ul class="dim" style="margin:8px 0 0; padding-left:1.2em">
+        <li data-i18n="ng.tip1">Start with the fullest lines. A run that only just fits leaves squares that must be filled no matter where it sits.</li>
+        <li data-i18n="ng.tip2">Mark the blanks. Knowing where a run cannot go is worth as much as knowing where it can, and it stops you re-checking.</li>
+        <li data-i18n="ng.tip3">Work the crossings. Every square you settle in a row constrains its column too — that is where the puzzle actually unlocks.</li>
+      </ul>
+    </section>
+
+    <div class="ad-slot" aria-label="Advertisement"></div>
+  </main>
+  <footer id="site-footer"></footer>
+
+  <script defer src="../../common/config.js"></script>
+  <script defer src="../../common/log.js"></script>
+  <script defer src="../../common/i18n.js"></script>
+  <script defer src="../../data/i18n/en.js"></script>
+  <script defer src="../../data/i18n/zh-tw.js"></script>
+  <script defer src="../../data/i18n/zh-hk.js"></script>
+  <script defer src="../../data/i18n/zh-cn.js"></script>
+  <script defer src="../../common/daily.js"></script>
+  <script defer src="../../common/storage.js"></script>
+  <script defer src="../../common/ui.js"></script>
+  <script defer src="../../common/share.js"></script>
+  <script defer src="../../common/ads.js"></script>
+  <script defer src="../../common/analytics.js"></script>
+  <script defer src="../../common/link.js"></script>
+  <script defer src="../../data/nonogram.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>

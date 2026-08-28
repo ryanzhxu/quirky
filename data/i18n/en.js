@@ -106,6 +106,7 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("en", {
     rewind: { name: "Rewind", hook: "3 real events, 1 mystery year. Pin it in 6." },
     atlas: { name: "Atlas", hook: "Guess the country from its outline." },
     chroma: { name: "Chroma", hook: "One swatch is a different colour. Find it." },
+    nonogram: { name: "Nonogram", hook: "The numbers give the runs. Deduce the picture." },
     reflex: { name: "Reflex", hook: "Wait for green. Tap fast. Rank up." },
     stargaze: { name: "Stargaze", hook: "One star map, one constellation. Name it in 6." },
     push: { name: "Push", hook: "Flip for more, or bank it. Same deck for everyone." },
@@ -339,6 +340,23 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("en", {
     tip1: "Look at the edges between swatches, not the middles. Your eye finds a boundary long before it names a colour.",
     tip2: "Turn night mode and blue-light filters off. They compress exactly the differences this game measures.",
     tip3: "Do not stare. Fixing on one patch tires the cones there and the odd one blends in. Sweep, blink, look again."
+  },
+  ng: {
+    tagline: "The numbers give the runs. Deduce the picture.",
+    instr: "Each number is a run of filled squares, in order. Tap to fill, tap again to mark.",
+    puzzleNo: "Puzzle #{n}", cell: "Row {r}, column {c}", clear: "Clear",
+    solved: "Solved 🔲", stats: "{n} taps",
+    nextIn: "A new grid at midnight (your time) 🔲",
+    share: "Share result 📤",
+    helpTitle: "How to play",
+    help1: "The numbers beside each row and above each column are the runs of filled squares in that line, in order.",
+    help2: "Tap a square to fill it, again to mark it as definitely blank, again to clear.",
+    help3: "Every puzzle has exactly one solution, so you never have to guess.",
+    helpFoot: "Same grid for everyone, every day.",
+    tipsTitle: "How to get unstuck",
+    tip1: "Start with the fullest lines. A run that only just fits leaves squares that must be filled no matter where it sits.",
+    tip2: "Mark the blanks. Knowing where a run cannot go is worth as much as knowing where it can, and it stops you re-checking.",
+    tip3: "Work the crossings. Every square you settle in a row constrains its column too — that is where the puzzle actually unlocks."
   },
   rx: {
     tagline: "How fast are you, really?",
