@@ -62,14 +62,14 @@
     { id: "plottwist",   name: "Plot Twist",       dir: "apps/plottwist/",   emoji: "🎬", accent: "#f87171", daily: true, tier: 1,  i18nGaps: ["zh-tw"], hook: "A famous movie, told in emoji. Guess it in 6." },
     { id: "babel",       name: "Babel",            dir: "apps/babel/",       emoji: "🗣️", accent: "#4ade80", daily: true,  i18nGaps: ["zh-tw"], hook: "One phrase, one mystery language. Name it in 6." },
     { id: "rewind",      name: "Rewind",           dir: "apps/rewind/",      emoji: "🕰️", accent: "#22d3ee", daily: true, tier: 1,  i18nGaps: ["zh-tw"], hook: "3 real events, 1 mystery year. Pin it in 6." },
-    { id: "atlas",       name: "Atlas",            dir: "apps/atlas/",       emoji: "🗺️", accent: "#f59e0b", daily: true, tier: 1,  i18nGaps: ["zh-tw"], hook: "Guess the country from its outline." },
+    { id: "atlas",       name: "Atlas",            dir: "apps/atlas/",       emoji: "🗺️", accent: "#f59e0b", daily: true, tier: 1,  hook: "Guess the country from its outline." },
     { id: "chroma",      name: "Chroma",           dir: "apps/chroma/",      emoji: "🎨", accent: "#f43f5e", daily: true,  added: "2026-08-28", hook: "One swatch is a different colour. Find it." },
     { id: "nonogram",    name: "Nonogram",         dir: "apps/nonogram/",    emoji: "🔲", accent: "#0ea5e9", daily: true,  added: "2026-08-28", hook: "The numbers give the runs. Deduce the picture." },
     { id: "reflex",      name: "Reflex",           dir: "apps/reflex/",      emoji: "🚦", accent: "#84cc16", daily: false, hook: "Wait for green. Tap fast. Rank up." },
     { id: "stargaze",    name: "Stargaze",         dir: "apps/stargaze/",    emoji: "🔭", accent: "#f0abfc", daily: true,  hook: "One star map, one constellation. Name it in 6." },
     { id: "push",        name: "Push",             dir: "apps/push/",        emoji: "🃏", accent: "#dc2626", daily: true,  added: "2026-08-25", hook: "Flip for more, or bank it. Same deck for everyone." },
     { id: "takes",       name: "Takes",            dir: "apps/takes/",       emoji: "💅", accent: "#ec4899", daily: true, tier: 1,  added: "2026-08-25", i18nGaps: ["zh-tw"], hook: "Today's tier list. There is no right answer." },
-    { id: "freehand",    name: "Freehand",         dir: "apps/freehand/",    emoji: "✏️", accent: "#14b8a6", daily: true,  added: "2026-08-25", i18nGaps: ["zh-tw"], hook: "Draw two countries and a mystery shape from memory." },
+    { id: "freehand",    name: "Freehand",         dir: "apps/freehand/",    emoji: "✏️", accent: "#14b8a6", daily: true,  added: "2026-08-25", hook: "Draw two countries and a mystery shape from memory." },
     { id: "wrapped",     name: "Wrapped",          dir: "apps/wrapped/",     emoji: "🎁", accent: "#fbbf24", daily: false, added: "2026-08-25", hook: "Your month at Quirky, wrapped into one card." },
     { id: "telepathy",   name: "Telepathy",        dir: "apps/telepathy/",   emoji: "🧠", accent: "#c084fc", daily: true,  added: "2026-08-25", i18nGaps: ["zh-tw"], hook: "8 questions about you. Can your friend read your mind?" }
   ];
