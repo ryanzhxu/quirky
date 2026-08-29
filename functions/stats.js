@@ -54,6 +54,63 @@ function table(title, blob) {
     <tbody>${body}</tbody></table></section>`;
 }
 
+/* ---- Region views ---------------------------------------------------------
+   Both tables read the `g` map that track.js folds into the same blob as the
+   per-app counters, so region reporting costs no extra KV reads or writes.
+
+   The region is an estimate Cloudflare derives at the edge; we never see or
+   store an IP. Rows are aggregate counts only — there is no per-visitor
+   location anywhere in this system. */
+function geoRows(blob) {
+  return Object.entries((blob && blob.g) || {})
+    .map(([key, v]) => {
+      const games = Object.entries(v.a || {})
+        .filter(([id]) => id !== "hub")
+        .map(([id, x]) => ({ id, o: x.o || 0, d: x.d || 0 }))
+        .sort((m, n) => n.o - m.o || n.d - m.d);
+      const plays = Object.values(v.a || {}).reduce((sum, x) => sum + (x.d || 0), 0);
+      return { key, t: v.t || 0, plays, games };
+    })
+    .sort((x, y) => y.t - x.t || y.plays - x.plays);
+}
+
+function geoTable(title, blob) {
+  const r = geoRows(blob);
+  if (!r.length) {
+    return `<section><h2>${title}</h2><p class="dim">No data yet. Regions start recording from the next visit.</p></section>`;
+  }
+  const body = r.map((x) => {
+    const t = x.games[0];
+    const topGame = t && (t.o || t.d) ? `${label(t.id)} <span class="dim">(${t.o})</span>` : '<span class="dim">—</span>';
+    return `<tr><td>${esc(x.key)}</td><td>${x.t.toLocaleString()}</td><td>${x.plays.toLocaleString()}</td><td>${topGame}</td></tr>`;
+  }).join("");
+  return `<section><h2>${title}</h2><table>
+    <thead><tr><th>Region</th><th>Opens</th><th>Plays</th><th>Most played there</th></tr></thead>
+    <tbody>${body}</tbody></table></section>`;
+}
+
+// The inverse view: for each game, where it is played most. Answers "who is
+// actually playing this one" rather than "what is this region into".
+function gameByRegionTable(title, blob) {
+  const r = geoRows(blob);
+  if (!r.length) return "";
+  const best = {};
+  for (const row of r) {
+    for (const g of row.games) {
+      const score = g.d || g.o;
+      if (!score) continue;
+      if (!best[g.id] || score > best[g.id].score) best[g.id] = { region: row.key, score, o: g.o, d: g.d };
+    }
+  }
+  const entries = Object.entries(best).sort((a, b) => b[1].score - a[1].score);
+  if (!entries.length) return "";
+  const body = entries.map(([id, v]) =>
+    `<tr><td>${label(id)}</td><td>${esc(v.region)}</td><td>${v.o.toLocaleString()}</td><td>${v.d.toLocaleString()}</td></tr>`).join("");
+  return `<section><h2>${title}</h2><table>
+    <thead><tr><th>Game</th><th>Biggest region</th><th>Opens there</th><th>Plays there</th></tr></thead>
+    <tbody>${body}</tbody></table></section>`;
+}
+
 function esc(x) {
   return String(x == null ? "" : x).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 }
@@ -305,6 +362,9 @@ export async function onRequestGet(context) {
  ${historySection}
  ${table("Today by game", today)}
  ${table("All-time by game", all)}
+ ${geoTable("Where the traffic comes from (all-time)", all)}
+ ${geoTable("Regions today", today)}
+ ${gameByRegionTable("Each game's biggest region (all-time)", all)}
  ${scheduleTable(scheduleItems)}
  ${note}
  <footer>Opens = page views · Plays = puzzles finished / tools used · deep analytics in Mixpanel</footer>

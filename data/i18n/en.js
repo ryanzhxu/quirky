@@ -19,7 +19,8 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("en", {
     li1: "Scores, streaks and settings live in your browser's local storage only.",
     li2: "Photos in Glow-Up Studio are analyzed on your device and never uploaded.",
     li3: "No accounts. An anonymous on-device ID lets us count which games get played — aggregate only, no names or personal data.",
-    li4: "If ads are enabled by the site owner, the ad provider (Google AdSense) applies its own policies."
+    li4: "If ads are enabled by the site owner, the ad provider (Google AdSense) applies its own policies.",
+    li5: "Cloudflare tells us the approximate region a visit came from, for example “TW · Taipei City”. We never see or store your IP address, and the region is only ever counted in aggregate — it is never attached to your device ID."
   },
   pp: {
     updated: "Last updated",

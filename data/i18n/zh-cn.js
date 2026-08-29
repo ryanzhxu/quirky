@@ -20,7 +20,8 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-cn", {
     li1: "分数、连续记录与设置，只保存在你浏览器的本地存储中。",
     li2: "Glow-Up Studio 的照片只在你的设备上分析，绝不上传。",
     li3: "没有账户。我们只用一个匿名的设备 ID，看看哪些游戏更受欢迎——只是整体数据，没有名字或个人资料。",
-    li4: "若网站所有者启用广告，广告服务商（Google AdSense）会应用其自身政策。"
+    li4: "若网站所有者启用广告，广告服务商（Google AdSense）会应用其自身政策。",
+    li5: "Cloudflare 会告诉我们一次访问大概来自哪个地区，比如「TW · Taipei City」。我们看不到也不会存储你的 IP 地址，地区只用于整体统计，不会和你的设备编号关联。"
   },
   pp: {
     updated: "最后更新",

@@ -13,6 +13,41 @@ const DONE = new Set(["quiz_finish", "pulse_over", "pulse_daily", "cosmic_checki
   "glowup_result", "weeks_render", "split_calc"]);
 function isDone(ev) { return DONE.has(ev) || /_done$/.test(ev); }
 
+/* ---- Region ---------------------------------------------------------------
+   Cloudflare resolves the visitor's location at the edge and hands it to us on
+   request.cf, so THE IP ADDRESS IS NEVER READ OR STORED — we only ever see a
+   label like "TW · Taipei City". That is deliberately more private than doing
+   our own IP lookup, not less.
+
+   cf.region is the ISO 3166-2 first-level subdivision name and can be null
+   (city-states, and anywhere Cloudflare cannot resolve it), so the key falls
+   back to the country alone, then to "unknown". Cloudflare documents this as
+   an estimate, not a fact.
+
+   Counts are aggregate ONLY. The region is never written next to the anonymous
+   uid — a per-visitor location trail would be profiling, which this site does
+   not do. */
+const GEO_CAP = 300; // distinct regions per blob before overflow buckets to "other"
+
+function regionKey(request) {
+  const cf = (request && request.cf) || {};
+  const country = cf.country || null;
+  const region = cf.region || null;
+  if (!country) return "unknown";
+  return region ? country + "·" + region : country;
+}
+
+function bumpGeo(blob, key, app, isOpen) {
+  blob.g = blob.g || {};
+  // Bound the blob: it is read AND rewritten on every event, so unbounded
+  // region growth (crawlers arrive from everywhere) would make each write
+  // progressively more expensive.
+  if (!blob.g[key] && Object.keys(blob.g).length >= GEO_CAP) key = "other";
+  const g = blob.g[key] || (blob.g[key] = { t: 0, a: {} });
+  const slot = g.a[app] || (g.a[app] = { o: 0, d: 0 });
+  if (isOpen) { g.t++; slot.o++; } else slot.d++;
+}
+
 export async function onRequestPost({ request, env }) {
   let ev;
   try { ev = await request.json(); } catch (e) { return new Response(null, { status: 204 }); }
@@ -28,10 +63,12 @@ export async function onRequestPost({ request, env }) {
       ]);
       const all = allRaw ? JSON.parse(allRaw) : { t: parseInt(legacy || "0", 10) || 0, a: {} };
       const d = dayRaw ? JSON.parse(dayRaw) : { t: 0, a: {} };
+      const geo = regionKey(request);
       for (const blob of [all, d]) {
         blob.a[app] = blob.a[app] || { o: 0, d: 0 };
         if (name === "open") { blob.t++; blob.a[app].o++; }
         else blob.a[app].d++;
+        bumpGeo(blob, geo, app, name === "open");
       }
       await Promise.all([
         env.COUNTER.put("agg:all", JSON.stringify(all)),
