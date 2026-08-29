@@ -61,7 +61,7 @@
     { id: "rankle",      name: "Rankle",           dir: "apps/rankle/",      emoji: "⚖️", accent: "#f472b6", daily: true, tier: 1,  hook: "Higher or lower? 10 rounds of real stats." },
     { id: "plottwist",   name: "Plot Twist",       dir: "apps/plottwist/",   emoji: "🎬", accent: "#f87171", daily: true, tier: 1,  i18nGaps: ["zh-tw"], hook: "A famous movie, told in emoji. Guess it in 6." },
     { id: "babel",       name: "Babel",            dir: "apps/babel/",       emoji: "🗣️", accent: "#4ade80", daily: true,  hook: "One phrase, one mystery language. Name it in 6." },
-    { id: "rewind",      name: "Rewind",           dir: "apps/rewind/",      emoji: "🕰️", accent: "#22d3ee", daily: true, tier: 1,  i18nGaps: ["zh-tw"], hook: "3 real events, 1 mystery year. Pin it in 6." },
+    { id: "rewind",      name: "Rewind",           dir: "apps/rewind/",      emoji: "🕰️", accent: "#22d3ee", daily: true, tier: 1,  hook: "3 real events, 1 mystery year. Pin it in 6." },
     { id: "atlas",       name: "Atlas",            dir: "apps/atlas/",       emoji: "🗺️", accent: "#f59e0b", daily: true, tier: 1,  hook: "Guess the country from its outline." },
     { id: "chroma",      name: "Chroma",           dir: "apps/chroma/",      emoji: "🎨", accent: "#f43f5e", daily: true,  added: "2026-08-28", hook: "One swatch is a different colour. Find it." },
     { id: "nonogram",    name: "Nonogram",         dir: "apps/nonogram/",    emoji: "🔲", accent: "#0ea5e9", daily: true,  added: "2026-08-28", hook: "The numbers give the runs. Deduce the picture." },
