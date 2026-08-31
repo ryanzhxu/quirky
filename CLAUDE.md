@@ -10,7 +10,8 @@ purpose — secrets live there; `playorbit.pages.dev` 301s to the apex).
 - **Classic scripts, NOT ES modules.** Chrome blocks `<script type=module>` and `fetch()` on `file://`. All shared code attaches to the global `window.Quirky` namespace and loads via `<script defer src=…>`. Datasets are `.js` files that push onto `Quirky.data.*` (never `.json` fetched at runtime). Anything that fetches must degrade gracefully when the fetch fails.
 - **No backend, no accounts.** State lives in `localStorage`. The only server pieces are Cloudflare Pages Functions in `/functions`: `_middleware.js` (canonical-host 301 + internal-file guard), `track.js` (analytics ingest), `stats.js` (dashboard), `unlock.js` (Stripe).
 - **Deterministic "daily."** Daily puzzles derive from the calendar date via `common/daily.js` (seeded PRNG). Same puzzle for everyone, no server.
-- **i18n is mandatory, three locales.** EN + **zh-hk (native HK Cantonese 口語)** + **zh-cn (mainland casual)**. Content is *transcreated*, never translated. Keys must be identical across locales (enforced by test).
+- **i18n is mandatory, FOUR locales.** EN + **zh-tw (Taiwan Mandarin)** + **zh-hk (native HK Cantonese 口語)** + **zh-cn (mainland casual)**. Content is *transcreated*, never translated. Keys must be identical across locales, and **every localised page must carry a `<script>` tag for every dictionary** (both enforced by test).
+  - **zh-tw and zh-hk are different languages, not variants.** Ours is Cantonese 口語, which a Taiwanese reader cannot read. **There is no fallback chain, by decision.** An app with no dataset for a locale is **hidden** in it via `i18nGaps` in the registry — a short native catalogue beats a long half-wrong one. Delete the entry when the dataset lands. Currently 18 of 22 apps are visible in zh-tw; quiz, plottwist, takes and telepathy are not.
 - **`vendor/` is third-party — never sweep or find/replace it.** It holds `globe.gl.min.js` (Great Circle's 3D globe), whose minified three.js `OrbitControls` tokens contain the string "orbit" *functionally*, not as branding.
 
 ## Layout
@@ -18,18 +19,28 @@ purpose — secrets live there; `playorbit.pages.dev` 301s to the apex).
 ```
 index.html            Hub; logic in hub.js (Today lineup + first-run states derive from
                       Quirky.apps, but the "Everything" grid is still hardcoded cards)
+hubplay.js            Today's Connections board, playable ON the hub; shares "cx:state"
+                      with the full app so progress carries both ways
 common/               config.js (brand, BASE_URL, flags, Quirky.apps REGISTRY), ui.js,
                       storage.js (streaks, DAILY_APPS), daily.js, share.js, geo.js,
-                      i18n.js, analytics.js, log.js, ads.js, theme.css
+                      i18n.js, analytics.js, log.js, ads.js, link.js, theme.css
 apps/<id>/            index.html + style.css + app.js (+ extra modules)
-data/                 Datasets on window.Quirky.data.*; data/i18n/{en,zh-hk,zh-cn}.js
+data/                 Datasets on window.Quirky.data.*; data/i18n/{en,zh-tw,zh-hk,zh-cn}.js
 functions/            Cloudflare Pages Functions (see above)
 privacy|terms|refunds|contact/   Legal pages (linked from every footer)
+scripts/              Generators + tooling: og-gen.js (per-app OG cards),
+                      gen-nonogram.js (pre-solved puzzles)
 test/                 Six suites, run by `npm test`
 ```
 
 **`common/config.js` → `Quirky.apps` is the app registry and the ground truth for what
 exists.** Reconcile counts there, never in prose.
+
+## CSS gotcha
+
+**Responsive overrides live at the END of `common/theme.css` and must stay there.** A media
+query adds no specificity, so a base rule declared *later* in the file beats an override
+inside one. A `.lang-btn` override sat mid-file and silently did nothing until it was moved.
 
 ## Service worker gotcha (IMPORTANT)
 
@@ -41,9 +52,15 @@ visitors. Only `test/` and `scripts/` changes are deploy-free.
 
 ## Tests — `npm test` (six suites, keep green)
 
-i18n (key parity + placeholders + no stale-brand strings) · data (integrity, CJK full-width
-punctuation, zh-hk locale purity) · link (challenge links survive pool growth) · smoke (every
-page loads clean on `file://`) · a11y (accessible names, labels, alt, h1, 24×24 targets).
+i18n (key parity + placeholders + no stale-brand strings + **every page loads every
+dictionary** + **every app ships and references its own `og.png`**) · data (integrity, CJK
+full-width punctuation, zh-hk purity, **zh-tw purity**, **no hint contains its own answer**) ·
+link (challenge links survive pool growth, both codecs) · smoke (every page loads clean on
+`file://`) · a11y (accessible names, labels, alt, h1, 24×24 targets).
+
+The **zh-tw purity guard** rejects Cantonese particles, HK vocabulary (軟件/網絡/視頻/新西蘭/
+老撾/意大利) and Simplified characters. `係` is deliberately NOT blacklisted — it is ordinary
+Mandarin in 關係.
 `smoke` and `a11y` borrow Playwright from `../quirky-promo` and skip cleanly if absent.
 
 **Automated checks cannot judge fairness, factual currency, or register — Chinese content
@@ -57,13 +74,28 @@ cd /Users/ryan.xu/Developer/quirky
 npx -y wrangler@latest pages deploy . --project-name=playorbit --branch=main
 ```
 Direct upload from this machine — **GitHub (`ryanzhxu/quirky`, private) is backup only, not a
-deploy path.** Push after deploying. Verify in a real browser; the SW redirect bug is
-invisible to headless checks.
+deploy path.** Push after deploying.
+
+**Verifying a deploy — the trap that costs an hour:** `cache: "reload"` bypasses the HTTP
+cache but **NOT the service worker**. A page controlled by an old SW hands back its own stale
+copy, which looks exactly like a failed deploy. Verify on the **deploy-preview origin** (no SW
+registered there) or with `curl`. Never trust a fetch made from a page the old SW controls.
+
+**`promo/` is gitignored and wrangler honours it**, so campaign clips are NOT uploaded by a
+normal deploy. To publish them: temporarily unignore `promo/`, deploy, restore `.gitignore`.
+A missing clip returns **200 with the hub's HTML**, not a 404 — check `content-type`, not the
+status code.
 
 ## Analytics
 
 Anonymous per-device uid → `/track` → KV counters (`/stats?key=…`, incl. a daily-traffic
-chart), Mixpanel (journeys), Grafana Loki (raw logs). **Testing traffic is excluded
+chart and **region tables**), Mixpanel (journeys), Grafana Loki (raw logs).
+
+**Region:** Cloudflare resolves it at the edge and hands it to the Function on `request.cf`,
+so **the IP is never read or stored** — only a label like `TW·Taipei City`. It is folded into
+the existing `agg:*` blobs, costing **zero extra KV writes** (the free-tier budget already
+caps throughput near 250–450 visits/day). Aggregate only: never joined to the uid, never sent
+to Mixpanel or Loki. **Testing traffic is excluded
 client-side by a `quirky:qa` flag — visit `/?qa=1` once per device before manual QA.**
 
 ## Monetization
