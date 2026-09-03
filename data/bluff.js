@@ -417,7 +417,87 @@
         { en: "An ulcer is an open sore in the lining of the stomach or gut.", "zh-tw": "潰瘍是胃或腸道內壁上的一個開放性傷口。", "zh-hk": "潰瘍係胃或者腸道內壁上面嘅一個開放性傷口。", "zh-cn": "溃疡是胃或肠道内壁上的一个开放性伤口。" },
         { en: "The real cause of most ulcers was only worked out in the 1980s.", "zh-tw": "大多數潰瘍的真正成因，直到 1980 年代才被查明。", "zh-hk": "大多數潰瘍嘅真正成因，去到 1980 年代先至查得出。", "zh-cn": "大多数溃疡的真正成因，直到 1980 年代才被查明。" }
       ], lie: 0,
-      why: { en: "Most ulcers come from the bacterium Helicobacter pylori, or from long use of painkillers like aspirin — not stress. To prove it, one of the two doctors drank a dose of the bacteria himself, and they later won a Nobel Prize.", "zh-tw": "大多數潰瘍來自幽門螺旋桿菌，或是長期服用阿斯匹靈這類止痛藥，而不是壓力。為了證明這一點，兩位醫生中的一位還親自喝下一劑細菌，他們後來因此得了諾貝爾獎。", "zh-hk": "大多數潰瘍係嚟自幽門螺旋菌，又或者長期食阿士匹靈呢類止痛藥，而唔係壓力。為咗證明呢一點，兩位醫生入面有一位仲親自飲咗一劑細菌，佢哋後嚟仲因為噉攞咗諾貝爾獎。", "zh-cn": "大多数溃疡来自幽门螺杆菌，或是长期服用阿司匹林这类止痛药，而不是压力。为了证明这一点，两位医生中的一位还亲自喝下一剂细菌，他们后来因此得了诺贝尔奖。" } }
+      why: { en: "Most ulcers come from the bacterium Helicobacter pylori, or from long use of painkillers like aspirin — not stress. To prove it, one of the two doctors drank a dose of the bacteria himself, and they later won a Nobel Prize.", "zh-tw": "大多數潰瘍來自幽門螺旋桿菌，或是長期服用阿斯匹靈這類止痛藥，而不是壓力。為了證明這一點，兩位醫生中的一位還親自喝下一劑細菌，他們後來因此得了諾貝爾獎。", "zh-hk": "大多數潰瘍係嚟自幽門螺旋菌，又或者長期食阿士匹靈呢類止痛藥，而唔係壓力。為咗證明呢一點，兩位醫生入面有一位仲親自飲咗一劑細菌，佢哋後嚟仲因為噉攞咗諾貝爾獎。", "zh-cn": "大多数溃疡来自幽门螺杆菌，或是长期服用阿司匹林这类止痛药，而不是压力。为了证明这一点，两位医生中的一位还亲自喝下一剂细菌，他们后来因此得了诺贝尔奖。" } },
+
+    { topic: { en: "Dinosaurs", "zh-tw": "恐龍", "zh-hk": "恐龍", "zh-cn": "恐龙" },
+      s: [
+        { en: "The birds alive today are living dinosaurs.", "zh-tw": "今天還活著的鳥類，其實就是活生生的恐龍。", "zh-hk": "今日仲生存嘅雀仔，其實就係生勾勾嘅恐龍。", "zh-cn": "今天还活着的鸟类，其实就是活生生的恐龙。" },
+        { en: "Early humans lived alongside the dinosaurs and hunted them.", "zh-tw": "早期人類曾經和恐龍生活在同一個時代，還會獵捕牠們。", "zh-hk": "早期人類曾經同恐龍喺同一個年代生活，仲會捉佢哋嚟食。", "zh-cn": "早期人类曾经和恐龙生活在同一个时代，还会猎捕它们。" },
+        { en: "Tyrannosaurus rex lived closer in time to us than to Stegosaurus.", "zh-tw": "暴龍生活的年代，離我們比離劍龍還要近。", "zh-hk": "暴龍個年代，距離我哋仲近過距離劍龍。", "zh-cn": "霸王龙生活的年代，离我们比离剑龙还要近。" }
+      ], lie: 1,
+      why: { en: "The last dinosaurs died out about 66 million years ago. The first humans appeared only a few million years ago — tens of millions of years too late to meet one.", "zh-tw": "最後的恐龍大約在六千六百萬年前就滅絕了。最早的人類幾百萬年前才出現，晚了幾千萬年，根本碰不上。", "zh-hk": "最後嘅恐龍大概喺六千六百萬年前就已經絕種。最早嘅人類幾百萬年前先出現，遲咗幾千萬年，根本碰唔到。", "zh-cn": "最后的恐龙大约在六千六百万年前就灭绝了。最早的人类几百万年前才出现，晚了几千万年，根本碰不上。" } },
+
+    { topic: { en: "The Sun", "zh-tw": "太陽", "zh-hk": "太陽", "zh-cn": "太阳" },
+      s: [
+        { en: "Sunlight takes about eight minutes to reach the Earth.", "zh-tw": "陽光大約要八分鐘才能抵達地球。", "zh-hk": "陽光大概要八分鐘先到得到地球。", "zh-cn": "阳光大约要八分钟才能到达地球。" },
+        { en: "The Sun holds more than 99% of all the mass in the Solar System.", "zh-tw": "太陽佔了整個太陽系超過百分之九十九的質量。", "zh-hk": "太陽佔咗成個太陽系超過百分之九十九嘅質量。", "zh-cn": "太阳占了整个太阳系超过百分之九十九的质量。" },
+        { en: "The Sun is a giant ball of fire, burning the way a bonfire does.", "zh-tw": "太陽是一顆巨大的火球，燃燒的方式就跟營火一樣。", "zh-hk": "太陽係一個好大嘅火球，燒起上嚟同營火一模一樣。", "zh-cn": "太阳是一颗巨大的火球，燃烧的方式就跟篝火一样。" }
+      ], lie: 2,
+      why: { en: "The Sun does not burn by fire, which needs oxygen. It shines by nuclear fusion, squeezing hydrogen into helium at its core.", "zh-tw": "太陽並不是靠火在燒，火需要氧氣。它發光靠的是核融合，在核心把氫擠壓成氦。", "zh-hk": "太陽唔係靠火嚟燒，火要有氧氣先得。佢發光係靠核融合，喺核心度將氫擠成氦。", "zh-cn": "太阳并不是靠火在烧，火需要氧气。它发光靠的是核聚变，在核心把氢挤压成氦。" } },
+
+    { topic: { en: "Einstein", "zh-tw": "愛因斯坦", "zh-hk": "愛因斯坦", "zh-cn": "爱因斯坦" },
+      s: [
+        { en: "Einstein failed mathematics as a schoolboy.", "zh-tw": "愛因斯坦小時候數學不及格。", "zh-hk": "愛因斯坦細個嗰陣數學肥佬。", "zh-cn": "爱因斯坦小时候数学不及格。" },
+        { en: "Einstein won his Nobel Prize for the photoelectric effect, not for relativity.", "zh-tw": "愛因斯坦得諾貝爾獎，是因為光電效應，而不是相對論。", "zh-hk": "愛因斯坦攞諾貝爾獎，係因為光電效應，唔係相對論。", "zh-cn": "爱因斯坦得诺贝尔奖，是因为光电效应，而不是相对论。" },
+        { en: "Einstein was offered the presidency of Israel, and turned it down.", "zh-tw": "以色列曾邀請愛因斯坦出任總統，被他婉拒了。", "zh-hk": "以色列曾經請愛因斯坦做總統，俾佢推咗。", "zh-cn": "以色列曾邀请爱因斯坦出任总统，被他婉拒了。" }
+      ], lie: 0,
+      why: { en: "He was strong at maths from an early age. The story likely grew from a misread grading scale, where his top marks looked like low ones.", "zh-tw": "他從小數學就很好。這個說法大概是因為有人看錯了評分制度，把他的高分當成了低分。", "zh-hk": "佢細個數學已經好叻。呢個講法大概係因為有人睇錯咗評分制度，將佢嘅高分當咗做低分。", "zh-cn": "他从小数学就很好。这个说法大概是因为有人看错了评分制度，把他的高分当成了低分。" } },
+
+    { topic: { en: "Water", "zh-tw": "水", "zh-hk": "水", "zh-cn": "水" },
+      s: [
+        { en: "Water expands when it freezes, which is why ice floats.", "zh-tw": "水結冰時會膨脹，所以冰會浮在水面上。", "zh-hk": "水結冰嗰陣會脹大，所以冰會浮喺水面。", "zh-cn": "水结冰时会膨胀，所以冰会浮在水面上。" },
+        { en: "Water is at its densest at about 4°C, not at its freezing point.", "zh-tw": "水在大約攝氏四度時密度最大，而不是在結冰點。", "zh-hk": "水喺大概攝氏四度嗰陣密度最大，唔係喺結冰嗰點。", "zh-cn": "水在大约摄氏四度时密度最大，而不是在结冰点。" },
+        { en: "Pure, distilled water is an excellent conductor of electricity.", "zh-tw": "純淨的蒸餾水是很好的導電體。", "zh-hk": "純淨嘅蒸餾水係好好嘅導電體。", "zh-cn": "纯净的蒸馏水是很好的导电体。" }
+      ], lie: 2,
+      why: { en: "Pure water barely conducts at all. What carries the current in tap or sea water is the dissolved salts, not the water itself.", "zh-tw": "純水幾乎不導電。自來水或海水會導電，靠的是溶在裡面的鹽類，而不是水本身。", "zh-hk": "純水幾乎唔導電。自來水或者海水會導電，係靠溶咗喺入面嘅鹽，唔係水本身。", "zh-cn": "纯水几乎不导电。自来水或海水会导电，靠的是溶在里面的盐类，而不是水本身。" } },
+
+    { topic: { en: "Frogs", "zh-tw": "青蛙", "zh-hk": "青蛙", "zh-cn": "青蛙" },
+      s: [
+        { en: "A frog can take in oxygen straight through its skin.", "zh-tw": "青蛙可以直接透過皮膚吸收氧氣。", "zh-hk": "青蛙可以直接透過皮膚吸氧氣。", "zh-cn": "青蛙可以直接透过皮肤吸收氧气。" },
+        { en: "A frog put in slowly heating water will sit still until it boils.", "zh-tw": "把青蛙放進慢慢加熱的水裡，牠會一動也不動，直到被煮熟。", "zh-hk": "將青蛙放入慢慢加熱嘅水入面，佢會一動都唔動，直到俾人煮熟。", "zh-cn": "把青蛙放进慢慢加热的水里，它会一动也不动，直到被煮熟。" },
+        { en: "Frogs' eggs have no shell, so they must be laid in water or damp places.", "zh-tw": "青蛙的卵沒有殼，所以必須產在水裡或潮濕的地方。", "zh-hk": "青蛙嘅卵冇殼，所以要生喺水入面或者潮濕嘅地方。", "zh-cn": "青蛙的卵没有壳，所以必须产在水里或潮湿的地方。" }
+      ], lie: 1,
+      why: { en: "A real frog notices the heat and jumps out. The 'boiling frog' is a story about people, not a fact about frogs.", "zh-tw": "真正的青蛙一感覺到熱就會跳出來。「溫水煮青蛙」是講人的比喻，不是青蛙的實情。", "zh-hk": "真正嘅青蛙一感覺到熱就會跳返出嚟。「溫水煮青蛙」係講人嘅比喻，唔係青蛙嘅真實情況。", "zh-cn": "真正的青蛙一感觉到热就会跳出来。「温水煮青蛙」是讲人的比喻，不是青蛙的实情。" } },
+
+    { topic: { en: "Carrots", "zh-tw": "紅蘿蔔", "zh-hk": "紅蘿蔔", "zh-cn": "胡萝卜" },
+      s: [
+        { en: "Eating lots of carrots gives you the power to see in the dark.", "zh-tw": "多吃紅蘿蔔就能擁有在黑暗中看東西的能力。", "zh-hk": "食多啲紅蘿蔔就會識喺黑暗入面睇到嘢。", "zh-cn": "多吃胡萝卜就能拥有在黑暗中看东西的能力。" },
+        { en: "Carrots were once mostly purple or yellow, long before the orange kind.", "zh-tw": "在橙色品種出現以前，紅蘿蔔大多是紫色或黃色的。", "zh-hk": "喺橙色品種出現之前，紅蘿蔔大多數係紫色或者黃色。", "zh-cn": "在橙色品种出现以前，胡萝卜大多是紫色或黄色的。" },
+        { en: "The body turns the orange pigment in carrots into vitamin A.", "zh-tw": "人體會把紅蘿蔔裡的橙色色素轉化成維生素 A。", "zh-hk": "人體會將紅蘿蔔入面嘅橙色色素轉化做維生素 A。", "zh-cn": "人体会把胡萝卜里的橙色色素转化成维生素 A。" }
+      ], lie: 0,
+      why: { en: "Carrots support normal eyesight, but they do not grant night vision. The claim was British wartime propaganda to hide the use of radar.", "zh-tw": "紅蘿蔔有助於維持正常視力，但不會讓你有夜視能力。這個說法是英國戰時的宣傳，用來掩飾雷達的使用。", "zh-hk": "紅蘿蔔有助維持正常視力，但唔會俾到你夜視能力。呢個講法係英國打仗嗰陣嘅宣傳，用嚟掩飾佢哋用緊雷達。", "zh-cn": "胡萝卜有助于维持正常视力，但不会让你有夜视能力。这个说法是英国战时的宣传，用来掩饰雷达的使用。" } },
+
+    { topic: { en: "Draining water", "zh-tw": "排水的方向", "zh-hk": "去水嘅方向", "zh-cn": "排水的方向" },
+      s: [
+        { en: "Large storms really do spin opposite ways in the two hemispheres.", "zh-tw": "大型風暴在南北兩個半球，確實會朝相反的方向旋轉。", "zh-hk": "大型風暴喺南北兩個半球，真係會朝相反嘅方向轉。", "zh-cn": "大型风暴在南北两个半球，确实会朝相反的方向旋转。" },
+        { en: "That spin comes from the Coriolis effect, caused by the Earth's turning.", "zh-tw": "這種旋轉來自科氏力，也就是地球自轉造成的效應。", "zh-hk": "呢種轉動係嚟自科氏力，即係地球自轉造成嘅效應。", "zh-cn": "这种旋转来自科氏力，也就是地球自转造成的效应。" },
+        { en: "The same effect decides which way the water spins down your sink.", "zh-tw": "同樣的效應也決定了水在你家水槽裡是往哪個方向轉著流下去的。", "zh-hk": "同一個效應都決定咗水喺你屋企個星盆度係向邊個方向轉住流落去。", "zh-cn": "同样的效应也决定了水在你家水槽里是往哪个方向转着流下去的。" }
+      ], lie: 2,
+      why: { en: "A sink is far too small and too brief for the Earth's spin to matter. The direction depends on the basin's shape and how the water was already moving.", "zh-tw": "水槽太小、放水的時間又太短，地球自轉根本影響不了。方向其實取決於水槽的形狀，以及水原本流動的方式。", "zh-hk": "個星盆太細、放水嘅時間又太短，地球自轉根本影響唔到。方向其實係睇個盆嘅形狀，同埋啲水本來點樣流。", "zh-cn": "水槽太小、放水的时间又太短，地球自转根本影响不了。方向其实取决于水槽的形状，以及水原本流动的方式。" } },
+
+    { topic: { en: "Sugar", "zh-tw": "糖", "zh-hk": "糖", "zh-cn": "糖" },
+      s: [
+        { en: "Blood sugar that drops too low can leave you shaky and irritable.", "zh-tw": "血糖降得太低，會讓人發抖、容易煩躁。", "zh-hk": "血糖跌得太低，會令人手震、又易躁。", "zh-cn": "血糖降得太低，会让人发抖、容易烦躁。" },
+        { en: "Eating sugar makes children hyperactive.", "zh-tw": "吃糖會讓小孩變得過動。", "zh-hk": "食糖會令細路變得過度活躍。", "zh-cn": "吃糖会让小孩变得多动。" },
+        { en: "Table sugar is broken down in the body into glucose and fructose.", "zh-tw": "食用糖在體內會被分解成葡萄糖和果糖。", "zh-hk": "食用糖喺體內會被分解成葡萄糖同果糖。", "zh-cn": "食用糖在体内会被分解成葡萄糖和果糖。" }
+      ], lie: 1,
+      why: { en: "Careful trials find no link between sugar and hyperactivity. Parents who expect it simply rate the same behaviour as more wound up.", "zh-tw": "嚴謹的實驗找不到糖和過動之間的關聯。是那些預期會這樣的家長，把同樣的行為看得更浮躁而已。", "zh-hk": "認真做嘅實驗搵唔到糖同過度活躍之間有關聯。只係嗰啲預咗會噉樣嘅家長，將同樣嘅行為睇到更加坐唔定咋。", "zh-cn": "严谨的实验找不到糖和多动之间的关联。是那些预期会这样的家长，把同样的行为看得更浮躁而已。" } },
+
+    { topic: { en: "Body heat", "zh-tw": "體溫", "zh-hk": "體溫", "zh-cn": "体温" },
+      s: [
+        { en: "Shivering warms you up, because fast-twitching muscles give off heat.", "zh-tw": "發抖能讓身體變暖，因為快速抖動的肌肉會產生熱量。", "zh-hk": "打冷震會令身體暖返，因為肌肉快速郁動會生熱。", "zh-cn": "发抖能让身体变暖，因为快速抖动的肌肉会产生热量。" },
+        { en: "Most of your body heat escapes through your head.", "zh-tw": "身體大部分的熱量都是從頭部散失的。", "zh-hk": "身體大部分嘅熱量都係由個頭散走嘅。", "zh-cn": "身体大部分的热量都是从头部散失的。" },
+        { en: "In the cold, blood vessels in the skin narrow to keep heat in the core.", "zh-tw": "天冷時，皮膚的血管會收縮，把熱量留在身體核心。", "zh-hk": "天氣凍嗰陣，皮膚嘅血管會收窄，將熱量留喺身體核心。", "zh-cn": "天冷时，皮肤的血管会收缩，把热量留在身体核心。" }
+      ], lie: 1,
+      why: { en: "The head loses heat in step with its share of skin — about a tenth. The myth came from an army test where only the head was left uncovered.", "zh-tw": "頭部散熱的比例，跟它佔的皮膚面積差不多，大約十分之一。這個迷思源自一場軍方實驗，當時只有頭部沒有包起來。", "zh-hk": "個頭散熱嘅比例，同佢佔嘅皮膚面積差唔多，大概十分之一。呢個講法係嚟自一場軍方實驗，當時淨係得個頭冇包住。", "zh-cn": "头部散热的比例，跟它占的皮肤面积差不多，大约十分之一。这个说法源自一场军方实验，当时只有头部没有包起来。" } },
+
+    { topic: { en: "Pluto", "zh-tw": "冥王星", "zh-hk": "冥王星", "zh-cn": "冥王星" },
+      s: [
+        { en: "Pluto is the ninth and outermost planet of the Solar System.", "zh-tw": "冥王星是太陽系的第九顆、也是最外側的行星。", "zh-hk": "冥王星係太陽系第九粒、亦係最外面嗰粒行星。", "zh-cn": "冥王星是太阳系的第九颗、也是最外侧的行星。" },
+        { en: "Pluto is smaller than the Earth's Moon.", "zh-tw": "冥王星比地球的月球還要小。", "zh-hk": "冥王星仲細過地球嘅月球。", "zh-cn": "冥王星比地球的月球还要小。" },
+        { en: "One year on Pluto lasts about 248 Earth years.", "zh-tw": "冥王星上的一年，大約等於地球的兩百四十八年。", "zh-hk": "冥王星上面嘅一年，大概等於地球嘅二百四十八年。", "zh-cn": "冥王星上的一年，大约等于地球的两百四十八年。" }
+      ], lie: 0,
+      why: { en: "Astronomers reclassified Pluto as a 'dwarf planet' in 2006, when many similar worlds were found out beyond it.", "zh-tw": "天文學家在 2006 年把冥王星重新歸類為「矮行星」，因為在它之外又發現了許多類似的天體。", "zh-hk": "天文學家喺 2006 年將冥王星重新歸類做「矮行星」，因為喺佢之外又發現咗好多類似嘅天體。", "zh-cn": "天文学家在 2006 年把冥王星重新归类为「矮行星」，因为在它之外又发现了许多类似的天体。" } }
 
 
   ];
