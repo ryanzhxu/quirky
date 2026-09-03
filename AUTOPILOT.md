@@ -20,9 +20,12 @@ more players than a missing game does.
      missing, so they never count toward the daily streak. Verify before fixing.
 2. **Deepen a dataset that is thin enough to repeat.** Rounds-per-day divided
    into pool size is the measure.
-   - `data/bluff.js` is the thinnest: 5 rounds are consumed per day. It wants
-     100+. Add ~10 rounds per pass, all four locales, following the content
-     rules in that file's header comment.
+   - `data/bluff.js` is the thinnest: 5 rounds are consumed per day, so a round
+     recurs roughly every pool-size/5 days. **Target ~100 rounds, then STOP and
+     move to item 3.** At 100 a round comes back about every 20 days, which is
+     enough; grinding past that buys little while four apps stay invisible to
+     an entire locale. Add ~10 rounds per pass, all four locales, following the
+     content rules in that file's header comment.
    - **Before adding rounds, list the topics and lies already in the pool and
      avoid them.** A pass that skipped this re-added five myths that were
      already there, one of them byte-identical. The data test now fails on a
