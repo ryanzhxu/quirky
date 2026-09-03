@@ -741,6 +741,86 @@
       ], lie: 1,
       why: { en: "Honeybees die because their barbed sting stays stuck in skin. Bumblebees and most other bees have smooth stings and can sting again and again.", "zh-tw": "蜜蜂會死，是因為牠帶倒鉤的螫針會卡在皮膚裡。大黃蜂和大多數其他蜂類的螫針很光滑，可以一再螫人。", "zh-hk": "蜜蜂會死，係因為佢帶倒鉤嘅針會卡喺皮膚度。大黃蜂同大多數其他蜂嘅針好滑，可以針完又針。", "zh-cn": "蜜蜂会死，是因为它带倒钩的蜇针会卡在皮肤里。大黄蜂和大多数其他蜂类的蜇针很光滑，可以一再蜇人。" } },
 
+    { topic: { en: "Lobsters", "zh-tw": "龍蝦", "zh-hk": "龍蝦", "zh-cn": "龙虾" },
+      s: [
+        { en: "A lobster can regrow a claw it has lost, over several molts.", "zh-tw": "龍蝦失去的螯可以在幾次脫殼後長回來。", "zh-hk": "龍蝦甩咗嘅螯，可以喺甩幾次殼之後生返。", "zh-cn": "龙虾失去的螯可以在几次蜕壳后长回来。" },
+        { en: "To grow bigger, a lobster must shed its shell and build a new one.", "zh-tw": "龍蝦要長大，就得脫掉舊殼再長出新的一層。", "zh-hk": "龍蝦想大隻啲，就要甩咗個舊殼再生個新嘅。", "zh-cn": "龙虾要长大，就得蜕掉旧壳再长出新的一层。" },
+        { en: "Lobsters are biologically immortal and never die of old age.", "zh-tw": "龍蝦是生物學上不死的，永遠不會老死。", "zh-hk": "龍蝦喺生物學上係唔死嘅，永遠都唔會老死。", "zh-cn": "龙虾在生物学上是不死的，永远不会老死。" }
+      ], lie: 2,
+      why: { en: "Lobsters keep growing for life, but they do age. Molting gets harder as they get bigger, and in the end it kills them.", "zh-tw": "龍蝦一輩子都在長大，但牠們確實會老。體型越大，脫殼越吃力，最後脫殼會要了牠們的命。", "zh-hk": "龍蝦一世都喺度大，但佢哋真係會老。越大隻，甩殼越辛苦，最後甩殼會攞咗佢哋條命。", "zh-cn": "龙虾一辈子都在长大，但它们确实会老。体型越大，蜕壳越吃力，最后蜕壳会要了它们的命。" } },
+
+    { topic: { en: "Mercury", "zh-tw": "水星", "zh-hk": "水星", "zh-cn": "水星" },
+      s: [
+        { en: "Mercury is the hottest planet, because it orbits closest to the Sun.", "zh-tw": "水星是最熱的行星，因為它繞太陽繞得最近。", "zh-hk": "水星係最熱嘅行星，因為佢繞太陽繞得最近。", "zh-cn": "水星是最热的行星，因为它绕太阳绕得最近。" },
+        { en: "Mercury is the smallest planet in the Solar System.", "zh-tw": "水星是太陽系裡最小的行星。", "zh-hk": "水星係太陽系入面最細嘅行星。", "zh-cn": "水星是太阳系里最小的行星。" },
+        { en: "A year on Mercury lasts only 88 Earth days.", "zh-tw": "水星上的一年只有 88 個地球日。", "zh-hk": "水星上嘅一年只係得 88 個地球日。", "zh-cn": "水星上的一年只有 88 个地球日。" }
+      ], lie: 0,
+      why: { en: "Venus is hotter. Its thick atmosphere traps heat like a blanket, holding it near 460°C — hotter than Mercury, even though Venus is farther from the Sun.", "zh-tw": "金星更熱。它厚厚的大氣層像棉被一樣把熱鎖住，讓表面維持在攝氏 460 度左右，即使離太陽比較遠，還是比水星熱。", "zh-hk": "金星仲熱。佢厚厚嘅大氣層好似張棉胎咁把熱鎖住，令表面維持喺攝氏 460 度左右，就算離太陽遠啲，都仲熱過水星。", "zh-cn": "金星更热。它厚厚的大气层像棉被一样把热锁住，让表面维持在摄氏 460 度左右，即使离太阳比较远，还是比水星热。" } },
+
+    { topic: { en: "Snakes", "zh-tw": "蛇", "zh-hk": "蛇", "zh-cn": "蛇" },
+      s: [
+        { en: "A snake 'smells' its surroundings by flicking its tongue to catch scent particles.", "zh-tw": "蛇會吐信，用舌頭去捕捉氣味分子，藉此「聞」周遭的環境。", "zh-hk": "蛇會伸條脷出嚟捉住啲氣味分子，用嚟「聞」周圍嘅環境。", "zh-cn": "蛇会吐信，用舌头去捕捉气味分子，借此「闻」周围的环境。" },
+        { en: "Snakes have no eyelids, so they never blink.", "zh-tw": "蛇沒有眼皮，所以牠們不會眨眼。", "zh-hk": "蛇冇眼皮，所以佢哋唔會眨眼。", "zh-cn": "蛇没有眼皮，所以它们不会眨眼。" },
+        { en: "A snake dislocates its jaw to swallow prey wider than its own head.", "zh-tw": "蛇會把下顎脫臼，才能吞下比自己頭還寬的獵物。", "zh-hk": "蛇會將下顎甩骹，先至吞得落比自己個頭仲闊嘅獵物。", "zh-cn": "蛇会把下颚脱臼，才能吞下比自己头还宽的猎物。" }
+      ], lie: 2,
+      why: { en: "The jaw never dislocates. The two halves of the lower jaw are joined by a stretchy ligament that lets them spread apart and then close up again.", "zh-tw": "下顎根本不會脫臼。下顎的左右兩半是由一條有彈性的韌帶連著，可以撐開再合回去。", "zh-hk": "個下顎根本唔會甩骹。下顎左右兩邊係由一條有彈性嘅韌帶連住，可以撐開咗再合返埋。", "zh-cn": "下颚根本不会脱臼。下颚的左右两半是由一条有弹性的韧带连着，可以撑开再合回去。" } },
+
+    { topic: { en: "Quicksand", "zh-tw": "流沙", "zh-hk": "流沙", "zh-cn": "流沙" },
+      s: [
+        { en: "Quicksand is ordinary sand so full of water that it can no longer hold up weight.", "zh-tw": "流沙其實是被水浸透的普通沙子，飽含水分後就撐不住重量了。", "zh-hk": "流沙其實係俾水浸透咗嘅普通沙，吸滿水之後就撐唔起重量。", "zh-cn": "流沙其实是被水浸透的普通沙子，饱含水分后就撑不住重量了。" },
+        { en: "Quicksand can look completely solid until you step onto it.", "zh-tw": "流沙在你踩上去之前，看起來可以像堅實的地面一樣。", "zh-hk": "流沙喺你踩落去之前，睇落去可以好似實淨嘅地面咁。", "zh-cn": "流沙在你踩上去之前，看起来可以像坚实的地面一样。" },
+        { en: "Quicksand drags a person all the way under and drowns them.", "zh-tw": "流沙會把人整個往下拉，把人淹死。", "zh-hk": "流沙會將人成個扯落去，浸死佢。", "zh-cn": "流沙会把人整个往下拉，把人淹死。" }
+      ], lie: 2,
+      why: { en: "A human body is less dense than quicksand, so you float and cannot sink past your waist. The real danger is being stuck there when the tide or weather turns — not going under.", "zh-tw": "人體的密度比流沙低，所以人會浮起來，頂多陷到腰部，不會整個沉下去。真正的危險是被困住後遇上漲潮或變天，而不是沉下去。", "zh-hk": "人體嘅密度比流沙低，所以人會浮起，最多陷到腰度，唔會成個沉落去。真正嘅危險係俾困住之後撞正漲潮或者變天，而唔係沉落去。", "zh-cn": "人体的密度比流沙低，所以人会浮起来，顶多陷到腰部，不会整个沉下去。真正的危险是被困住后遇上涨潮或变天，而不是沉下去。" } },
+
+    { topic: { en: "Thomas Edison", "zh-tw": "愛迪生", "zh-hk": "愛迪生", "zh-cn": "爱迪生" },
+      s: [
+        { en: "Thomas Edison invented the very first electric light bulb.", "zh-tw": "愛迪生發明了世界上第一顆電燈泡。", "zh-hk": "愛迪生發明咗全世界第一個電燈膽。", "zh-cn": "爱迪生发明了世界上第一颗电灯泡。" },
+        { en: "Edison held more than a thousand US patents in his name.", "zh-tw": "愛迪生名下擁有超過一千項美國專利。", "zh-hk": "愛迪生名下有超過一千項美國專利。", "zh-cn": "爱迪生名下拥有超过一千项美国专利。" },
+        { en: "Edison built one of the world's first industrial research labs, at Menlo Park.", "zh-tw": "愛迪生在門洛帕克建立了世界上最早的工業研究實驗室之一。", "zh-hk": "愛迪生喺門洛帕克起咗全世界最早嘅工業研究實驗室之一。", "zh-cn": "爱迪生在门洛帕克建立了世界上最早的工业研究实验室之一。" }
+      ], lie: 0,
+      why: { en: "Working bulbs existed decades before him. Edison's team made one that lasted long enough to sell — an improvement, not the invention.", "zh-tw": "在他之前幾十年就已經有能用的燈泡。愛迪生的團隊做出的是一顆夠耐用、能拿來賣的燈泡，那是改良，不是最早的發明。", "zh-hk": "喺佢之前幾十年就已經有得用嘅燈膽。愛迪生嘅團隊整出嚟嘅，係一個夠耐用、賣得出嘅燈膽，嗰個係改良，唔係最早嘅發明。", "zh-cn": "在他之前几十年就已经有能用的灯泡。爱迪生的团队做出的是一颗够耐用、能拿来卖的灯泡，那是改良，不是最早的发明。" } },
+
+    { topic: { en: "Mosquitoes", "zh-tw": "蚊子", "zh-hk": "蚊", "zh-cn": "蚊子" },
+      s: [
+        { en: "Only female mosquitoes bite, because they need blood to make their eggs.", "zh-tw": "只有母蚊會叮人，因為牠們需要血液才能產卵。", "zh-hk": "只有乸蚊先會叮人，因為佢哋要有血先生到卵。", "zh-cn": "只有母蚊会叮人，因为它们需要血液才能产卵。" },
+        { en: "Mosquitoes go for people whose blood is 'sweeter'.", "zh-tw": "蚊子專挑血比較「甜」的人叮。", "zh-hk": "蚊專揀啲血比較「甜」嘅人嚟叮。", "zh-cn": "蚊子专挑血比较「甜」的人叮。" },
+        { en: "Mosquitoes kill more people each year than any other animal.", "zh-tw": "蚊子每年害死的人，比任何其他動物都多。", "zh-hk": "蚊每年整死嘅人，多過任何其他動物。", "zh-cn": "蚊子每年害死的人，比任何其他动物都多。" }
+      ], lie: 1,
+      why: { en: "There is no such thing as 'sweet blood'. Mosquitoes track carbon dioxide, body heat and skin chemistry — not sugar in your blood.", "zh-tw": "根本沒有「血比較甜」這回事。蚊子是靠二氧化碳、體溫和皮膚上的氣味找人，不是靠血裡的糖分。", "zh-hk": "根本冇「血甜啲」呢回事。蚊係靠二氧化碳、體溫同皮膚上面嘅氣味搵人，唔係靠血入面嘅糖。", "zh-cn": "根本没有「血比较甜」这回事。蚊子是靠二氧化碳、体温和皮肤上的气味找人，不是靠血里的糖分。" } },
+
+    { topic: { en: "The Nobel Prize", "zh-tw": "諾貝爾獎", "zh-hk": "諾貝爾獎", "zh-cn": "诺贝尔奖" },
+      s: [
+        { en: "Alfred Nobel made his fortune inventing dynamite.", "zh-tw": "諾貝爾是靠發明炸藥致富的。", "zh-hk": "諾貝爾係靠發明炸藥發達嘅。", "zh-cn": "诺贝尔是靠发明炸药致富的。" },
+        { en: "There is no Nobel Prize in mathematics because a mathematician once had an affair with Nobel's wife.", "zh-tw": "諾貝爾獎沒有數學獎，是因為當年有個數學家和諾貝爾的太太有染。", "zh-hk": "諾貝爾獎冇數學獎，係因為當年有個數學家同諾貝爾個老婆有路。", "zh-cn": "诺贝尔奖没有数学奖，是因为当年有个数学家和诺贝尔的太太有染。" },
+        { en: "The first Nobel Prizes were handed out in 1901.", "zh-tw": "第一屆諾貝爾獎是在 1901 年頒發的。", "zh-hk": "第一屆諾貝爾獎係喺 1901 年頒嘅。", "zh-cn": "第一届诺贝尔奖是在 1901 年颁发的。" }
+      ], lie: 1,
+      why: { en: "Nobel never married, so there was no wife and no affair. He simply picked the fields he cared about, and mathematics was not one of them.", "zh-tw": "諾貝爾一生從未結婚，根本沒有太太，也就沒有什麼外遇。他只是選了自己看重的幾個領域，而數學不在其中。", "zh-hk": "諾貝爾一世都冇結過婚，根本冇老婆，亦都冇咩外遇。佢只係揀咗自己睇重嘅幾個範疇，而數學唔喺入面。", "zh-cn": "诺贝尔一生从未结婚，根本没有太太，也就没有什么外遇。他只是选了自己看重的几个领域，而数学不在其中。" } },
+
+    { topic: { en: "Roman feasts", "zh-tw": "羅馬人的宴會", "zh-hk": "羅馬人嘅宴會", "zh-cn": "罗马人的宴会" },
+      s: [
+        { en: "Rich Romans built special rooms called 'vomitoria', where they threw up so they could go back and keep eating.", "zh-tw": "有錢的羅馬人蓋了叫「嘔吐室」（vomitorium）的專用房間，讓他們吐完可以再回去繼續吃。", "zh-hk": "有錢嘅羅馬人起咗啲叫「嘔吐室」（vomitorium）嘅專用房，等佢哋嘔完可以返去繼續食。", "zh-cn": "有钱的罗马人盖了叫「呕吐室」（vomitorium）的专用房间，让他们吐完可以再回去继续吃。" },
+        { en: "At a formal Roman dinner, guests ate lying down on couches, propped up on one elbow.", "zh-tw": "在正式的羅馬晚宴上，賓客是躺在臥榻上、用一隻手肘撐著身子進食的。", "zh-hk": "喺正式嘅羅馬晚宴，賓客係瞓喺臥榻上面、用一隻手踭撐住身體嚟食嘢嘅。", "zh-cn": "在正式的罗马晚宴上，宾客是躺在卧榻上、用一只手肘撑着身子进食的。" },
+        { en: "A lavish Roman banquet might serve dishes such as dormice and flamingo.", "zh-tw": "奢華的羅馬宴席上，可能會端出睡鼠和紅鶴之類的菜色。", "zh-hk": "豪華嘅羅馬宴席，可能會上到睡鼠同紅鶴之類嘅菜。", "zh-cn": "奢华的罗马宴席上，可能会端出睡鼠和火烈鸟之类的菜色。" }
+      ], lie: 0,
+      why: { en: "A 'vomitorium' was actually a passage that let a crowd spew out of an amphitheatre — from the Latin for 'to spew out'. It never meant a room for being sick.", "zh-tw": "vomitorium 其實是圓形劇場裡讓人群「湧出」的通道，字源是拉丁文的「噴出」，從來不是嘔吐用的房間。", "zh-hk": "vomitorium 其實係圓形劇場入面畀人群「湧出」嘅通道，個字源自拉丁文嘅「噴出」，從來都唔係嘔吐用嘅房。", "zh-cn": "vomitorium 其实是圆形剧场里让人群「涌出」的通道，字源是拉丁文的「喷出」，从来不是呕吐用的房间。" } },
+
+    { topic: { en: "Reading in dim light", "zh-tw": "在昏暗光線下看書", "zh-hk": "喺暗燈下睇書", "zh-cn": "在昏暗光线下看书" },
+      s: [
+        { en: "Reading in dim light can tire your eyes and bring on a headache.", "zh-tw": "在昏暗的光線下看書，可能會讓眼睛疲勞，甚至引發頭痛。", "zh-hk": "喺暗燈下睇書，可能會令眼攰，甚至頭痛。", "zh-cn": "在昏暗的光线下看书，可能会让眼睛疲劳，甚至引发头痛。" },
+        { en: "Reading in dim light does permanent harm to your eyesight.", "zh-tw": "在昏暗光線下看書，會對視力造成永久的傷害。", "zh-hk": "喺暗燈下睇書，會對視力造成永久嘅傷害。", "zh-cn": "在昏暗光线下看书，会对视力造成永久的伤害。" },
+        { en: "In low light, your pupils grow wider to let more light in.", "zh-tw": "光線不足時，瞳孔會放大，好讓更多光線進入。", "zh-hk": "光線唔夠嗰陣，瞳孔會擴大，等多啲光射入嚟。", "zh-cn": "光线不足时，瞳孔会放大，好让更多光线进入。" }
+      ], lie: 1,
+      why: { en: "Dim light strains and tires the eyes, but the effect wears off. It leaves no lasting damage to your vision.", "zh-tw": "昏暗的光線會讓眼睛吃力、疲勞，但這種感覺會過去，並不會對視力留下長久的傷害。", "zh-hk": "暗燈會令眼睛辛苦、攰，但呢種感覺會過去，唔會對視力留低長久嘅傷害。", "zh-cn": "昏暗的光线会让眼睛吃力、疲劳，但这种感觉会过去，并不会对视力留下长久的伤害。" } },
+
+    { topic: { en: "Watermelon", "zh-tw": "西瓜", "zh-hk": "西瓜", "zh-cn": "西瓜" },
+      s: [
+        { en: "A watermelon is more than nine-tenths water.", "zh-tw": "西瓜有超過九成是水分。", "zh-hk": "西瓜有超過九成都係水。", "zh-cn": "西瓜有超过九成是水分。" },
+        { en: "Watermelon is a cousin of the cucumber and the pumpkin.", "zh-tw": "西瓜和小黃瓜、南瓜是親戚。", "zh-hk": "西瓜同青瓜、南瓜係親戚。", "zh-cn": "西瓜和黄瓜、南瓜是亲戚。" },
+        { en: "If you swallow a watermelon seed, a watermelon can grow inside your stomach.", "zh-tw": "如果吞下西瓜籽，肚子裡就會長出一顆西瓜。", "zh-hk": "如果吞咗粒西瓜籽落肚，個胃裡面就會生出一個西瓜。", "zh-cn": "如果吞下西瓜籽，肚子里就会长出一颗西瓜。" }
+      ], lie: 2,
+      why: { en: "A seed needs soil, light and time to grow. Your stomach offers none of these, and its acid breaks the seed down instead.", "zh-tw": "種子要發芽，需要泥土、光線和時間。胃裡這些一樣都沒有，胃酸反而會把種子分解掉。", "zh-hk": "種子要發芽，需要泥土、光同時間。個胃裡面呢啲一樣都冇，胃酸反而會將粒籽分解咗。", "zh-cn": "种子要发芽，需要泥土、光线和时间。胃里这些一样都没有，胃酸反而会把种子分解掉。" } },
+
 
   ];
 })();
