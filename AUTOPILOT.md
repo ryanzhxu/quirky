@@ -20,9 +20,14 @@ more players than a missing game does.
      missing, so they never count toward the daily streak. Verify before fixing.
 2. **Deepen a dataset that is thin enough to repeat.** Rounds-per-day divided
    into pool size is the measure.
-   - `data/bluff.js` is the thinnest: 24 rounds consumed 5 per day. It wants
+   - `data/bluff.js` is the thinnest: 5 rounds are consumed per day. It wants
      100+. Add ~10 rounds per pass, all four locales, following the content
      rules in that file's header comment.
+   - **Before adding rounds, list the topics and lies already in the pool and
+     avoid them.** A pass that skipped this re-added five myths that were
+     already there, one of them byte-identical. The data test now fails on a
+     repeated topic or a repeated lie, so a pass that skips the check will not
+     land — but reading first is faster than being rejected.
 3. **Close an `i18nGaps` entry.** `quiz`, `plottwist`, `takes` and `telepathy`
    are hidden in zh-tw for want of a dataset. Transcreating one makes a whole
    app appear for an entire locale. Do it in tranches; only delete the

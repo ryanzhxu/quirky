@@ -299,30 +299,6 @@
       why: { en: "About 6,000 years ago the Sahara was green — grassland and lakes, with hippos and human settlements. Rock art there still shows people swimming.", "zh-tw": "大約六千年前，撒哈拉還是一片綠地，有草原和湖泊，還有河馬和人的聚落。當地的岩畫到現在還畫著人在游泳。", "zh-hk": "大概六千年前，撒哈拉係一片綠地，有草原同湖泊，仲有河馬同人嘅聚落。當地嘅岩畫到而家仲畫住人喺度游水。", "zh-cn": "大约六千年前，撒哈拉还是一片绿地，有草原和湖泊，还有河马和人的聚落。当地的岩画到现在还画着人在游泳。" } }
 ,
 
-    { topic: { en: "The Great Wall of China", "zh-tw": "萬里長城", "zh-hk": "萬里長城", "zh-cn": "万里长城" },
-      s: [
-        { en: "The Wall was built and rebuilt over many centuries by different dynasties.", "zh-tw": "長城是由不同朝代花了好幾百年一段一段修築、重建而成的。", "zh-hk": "長城係由唔同朝代花咗好幾百年一段一段噉起同重建出嚟嘅。", "zh-cn": "长城是由不同朝代花了好几百年一段一段修筑、重建而成的。" },
-        { en: "It is not one single wall, but many separate sections that do not all join up.", "zh-tw": "它不是一道連續的牆，而是許多互不相連的獨立段落。", "zh-hk": "佢唔係一道連住嘅牆，而係好多互相唔連埋嘅獨立段落。", "zh-cn": "它不是一道连续的墙，而是许多互不相连的独立段落。" },
-        { en: "The Wall is the only human-made object you can see from space with the naked eye.", "zh-tw": "長城是唯一能用肉眼從太空看到的人造物。", "zh-hk": "長城係唯一可以用肉眼喺太空睇到嘅人造物。", "zh-cn": "长城是唯一能用肉眼从太空看到的人造物。" }
-      ], lie: 2,
-      why: { en: "You cannot pick the Wall out with the naked eye from orbit — it is long but very narrow, and astronauts confirm it just blends in.", "zh-tw": "從軌道上用肉眼根本認不出長城，它雖然長，卻非常窄，太空人也證實它就是融進了地表。", "zh-hk": "喺軌道上用肉眼根本認唔到長城，佢雖然長，但係好窄，太空人都證實佢就係融咗入地表。", "zh-cn": "从轨道上用肉眼根本认不出长城，它虽然长，却非常窄，宇航员也证实它就是融进了地表。" } },
-
-    { topic: { en: "Lightning", "zh-tw": "閃電", "zh-hk": "閃電", "zh-cn": "闪电" },
-      s: [
-        { en: "Lightning never strikes the same place twice.", "zh-tw": "閃電從不會打中同一個地方兩次。", "zh-hk": "閃電從來唔會打中同一個地方兩次。", "zh-cn": "闪电从不会击中同一个地方两次。" },
-        { en: "A lightning bolt is several times hotter than the surface of the Sun.", "zh-tw": "一道閃電比太陽表面還要熱上好幾倍。", "zh-hk": "一道閃電比太陽表面仲要熱幾倍。", "zh-cn": "一道闪电比太阳表面还要热上好几倍。" },
-        { en: "Tall buildings like the Empire State Building are hit many times every year.", "zh-tw": "帝國大廈之類的高樓，每年都會被打中很多次。", "zh-hk": "好似帝國大廈噉嘅高樓，每年都會俾閃電打中好多次。", "zh-cn": "像帝国大厦这样的高楼，每年都会被击中很多次。" }
-      ], lie: 0,
-      why: { en: "Tall, pointed things get struck again and again — the Empire State Building alone is hit around 20 to 25 times a year.", "zh-tw": "又高又尖的東西會一再被打中，光是帝國大廈每年就被打中大約 20 到 25 次。", "zh-hk": "又高又尖嘅嘢會一次又一次俾閃電打中，單係帝國大廈每年就俾打中大約 20 到 25 次。", "zh-cn": "又高又尖的东西会一再被击中，光是帝国大厦每年就被击中大约 20 到 25 次。" } },
-
-    { topic: { en: "Sharks", "zh-tw": "鯊魚", "zh-hk": "鯊魚", "zh-cn": "鲨鱼" },
-      s: [
-        { en: "Sharks have skeletons made of cartilage, not bone.", "zh-tw": "鯊魚的骨骼是軟骨，不是硬骨。", "zh-hk": "鯊魚嘅骨骼係軟骨，唔係硬骨。", "zh-cn": "鲨鱼的骨骼是软骨，不是硬骨。" },
-        { en: "Sharks are the one animal that cannot get cancer.", "zh-tw": "鯊魚是唯一不會得癌症的動物。", "zh-hk": "鯊魚係唯一唔會生癌嘅動物。", "zh-cn": "鲨鱼是唯一不会得癌症的动物。" },
-        { en: "Sharks have been around longer than trees have.", "zh-tw": "鯊魚存在的時間比樹木還要久。", "zh-hk": "鯊魚存在嘅時間比樹仲要耐。", "zh-cn": "鲨鱼存在的时间比树木还要久。" }
-      ], lie: 1,
-      why: { en: "Sharks do get cancer, tumours included. The myth helped sell shark-cartilage pills that never worked.", "zh-tw": "鯊魚會得癌症，也會長腫瘤。這個迷思曾被用來推銷根本沒效的鯊魚軟骨保健品。", "zh-hk": "鯊魚會生癌，一樣會生腫瘤。呢個傳言曾經俾人攞嚟賣啲根本冇用嘅鯊魚軟骨補充丸。", "zh-cn": "鲨鱼会得癌症，也会长肿瘤。这个说法曾被用来推销根本没效的鲨鱼软骨保健品。" } },
-
     { topic: { en: "Napoleon", "zh-tw": "拿破崙", "zh-hk": "拿破崙", "zh-cn": "拿破仑" },
       s: [
         { en: "Napoleon was remarkably short, even for his own time.", "zh-tw": "拿破崙個子非常矮，就算以當時的標準來看也是。", "zh-hk": "拿破崙個子好矮，就算以當時嘅標準嚟睇都係。", "zh-cn": "拿破仑个子非常矮，就算以当时的标准来看也是。" },
@@ -346,22 +322,6 @@
         { en: "Head hair grows roughly one centimetre a month.", "zh-tw": "頭髮大約每個月長一公分。", "zh-hk": "頭髮大約每個月長一厘米。", "zh-cn": "头发大约每个月长一厘米。" }
       ], lie: 0,
       why: { en: "Growth needs living cells, which stop after death. The skin simply dries and pulls back, so hair and nails only look longer.", "zh-tw": "生長需要活細胞，人一死細胞就停止運作。皮膚只是變乾、往後縮，頭髮和指甲才顯得比較長。", "zh-hk": "生長需要活細胞，人一死細胞就停止運作。皮膚只係變乾、向後縮，頭髮同指甲先顯得長咗。", "zh-cn": "生长需要活细胞，人一死细胞就停止运作。皮肤只是变干、往后缩，头发和指甲才显得比较长。" } },
-
-    { topic: { en: "Bananas", "zh-tw": "香蕉", "zh-hk": "香蕉", "zh-cn": "香蕉" },
-      s: [
-        { en: "Most export bananas are clones, grown from cuttings rather than seeds.", "zh-tw": "大部分外銷香蕉都是複製品，用分株而不是種子種出來的。", "zh-hk": "大部分出口香蕉都係複製品，用分株而唔係種子種出嚟嘅。", "zh-cn": "大部分出口香蕉都是克隆的，用分株而不是种子种出来的。" },
-        { en: "Bananas grow on tall banana trees.", "zh-tw": "香蕉長在高大的香蕉樹上。", "zh-hk": "香蕉係長喺高大嘅香蕉樹上面。", "zh-cn": "香蕉长在高大的香蕉树上。" },
-        { en: "Bananas are faintly radioactive, because of the potassium in them.", "zh-tw": "香蕉帶有微弱的放射性，因為裡面含有鉀。", "zh-hk": "香蕉帶有微弱嘅放射性，因為裡面含有鉀。", "zh-cn": "香蕉带有微弱的放射性，因为里面含有钾。" }
-      ], lie: 1,
-      why: { en: "The banana plant is a giant herb, not a tree. Its 'trunk' is a tightly packed bundle of leaf bases with no wood in it.", "zh-tw": "香蕉其實是一種巨大的草本植物，不是樹。它的「樹幹」是一束緊緊包在一起的葉柄，裡面沒有木質。", "zh-hk": "香蕉其實係一種巨大嘅草本植物，唔係樹。佢個「樹幹」係一紮緊緊包埋一齊嘅葉柄，裡面冇木質。", "zh-cn": "香蕉其实是一种巨大的草本植物，不是树。它的“树干”是一束紧紧包在一起的叶柄，里面没有木质。" } },
-
-    { topic: { en: "Blood", "zh-tw": "血液", "zh-hk": "血", "zh-cn": "血液" },
-      s: [
-        { en: "Blood that is rich in oxygen is a brighter red than blood that is low on it.", "zh-tw": "含氧多的血，顏色比含氧少的血更鮮紅。", "zh-hk": "含氧多嘅血，顏色比含氧少嘅血更加鮮紅。", "zh-cn": "含氧多的血，颜色比含氧少的血更鲜红。" },
-        { en: "Veins look blue through the skin because of the way light passes through it.", "zh-tw": "靜脈透過皮膚看起來是藍色的，是因為光線穿過皮膚的方式。", "zh-hk": "靜脈透過皮膚睇落係藍色，係因為光線穿過皮膚嘅方式。", "zh-cn": "静脉透过皮肤看起来是蓝色的，是因为光线穿过皮肤的方式。" },
-        { en: "Blood is blue inside your body and only turns red when it meets the air.", "zh-tw": "血液在身體裡是藍色的，碰到空氣才變紅。", "zh-hk": "血喺身體裡面係藍色，掂到空氣先變紅。", "zh-cn": "血液在身体里是蓝色的，碰到空气才变红。" }
-      ], lie: 2,
-      why: { en: "Human blood is always some shade of red, even inside a vein. It is never blue at any point.", "zh-tw": "人的血液永遠都是某種紅色，就算在靜脈裡也一樣，任何時候都不會是藍色。", "zh-hk": "人嘅血永遠都係某種紅色，就算喺靜脈裡面都一樣，任何時候都唔會係藍色。", "zh-cn": "人的血液永远都是某种红色，就算在静脉里也一样，任何时候都不会是蓝色。" } },
 
     { topic: { en: "Chewing gum", "zh-tw": "口香糖", "zh-hk": "香口膠", "zh-cn": "口香糖" },
       s: [

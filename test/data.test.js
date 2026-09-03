@@ -492,7 +492,19 @@ console.log("\n[bluff] no round states as true what another calls a lie");
       fail(`bluff round ${i + 1} states as true what round ${owner + 1} calls its lie: "${st.en.slice(0, 50)}"`);
     }
   }));
-  if (failures === beforeBluff) ok(`${rounds.length} bluff rounds: no round contradicts another`);
+  // One round per topic, and one myth per pool. A content pass that does not
+  // read the existing pool first will happily re-add a myth that is already in
+  // it: ten rounds were appended once and five of them repeated topics already
+  // present, one of them with a byte-identical lie.
+  const seenTopic = new Map(), seenLie = new Map();
+  rounds.forEach((r, i) => {
+    const tk = norm(r.topic.en), lk = norm(r.s[r.lie].en);
+    if (seenTopic.has(tk)) fail(`bluff round ${i + 1} repeats the topic of round ${seenTopic.get(tk) + 1}: "${r.topic.en}"`);
+    else seenTopic.set(tk, i);
+    if (seenLie.has(lk)) fail(`bluff round ${i + 1} repeats the lie of round ${seenLie.get(lk) + 1}: "${r.s[r.lie].en.slice(0, 50)}"`);
+    else seenLie.set(lk, i);
+  });
+  if (failures === beforeBluff) ok(`${rounds.length} bluff rounds: distinct topics and lies, no round contradicts another`);
 }
 
 // ---- summary ----
