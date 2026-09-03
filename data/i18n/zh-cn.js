@@ -115,7 +115,8 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-cn", {
     takes: { name: "锐评榜", hook: "今天的tier list。没有标准答案，只有你的态度。" },
     freehand: { name: "徒手画", hook: "凭记忆徒手画两个国家和一个神秘图案。" },
     wrapped: { name: "年度总结", hook: "你在Quirky的一个月，五下点开就看完。" },
-    telepathy: { name: "心灵感应", hook: "8个关于你的问题，朋友能全猜中吗？" }
+    telepathy: { name: "心灵感应", hook: "8个关于你的问题，朋友能全猜中吗？" },
+    bluff: { name: "吹牛", hook: "两真一假，一天五回合。你看得出来吗？" }
   },
   ph: {
     name: "贪一把",
@@ -401,6 +402,30 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-cn", {
     tip2: "先用大国下锚——猜一次巴西或中国，箭头立刻变藏宝图。",
     tip3: "箭头从你猜的国家指向答案，% 是接近程度——100% 就是猜中了。",
     statsTitle: "你的统计", played: "玩过", winRate: "胜率", streak: "连胜", best: "最佳"
+  },
+  bf: {
+    instr: "这三句里有两句是真的，一句不是。哪一句在唬你？",
+    round: "第 {r} 回合／共 {n} 回",
+    next: "下一题 →", results: "看结果 →",
+    right: "答对了，那句就是假的 ✅",
+    wrong: "不对，假的是第 {n} 句 ❌",
+    share: "分享成绩 📤", card: "做一张成绩卡 🖼️",
+    puzzleNo: "吹牛第 {n} 期",
+    endPerfect: "5/5，什么都骗不了你 🏆",
+    endGreat: "{s}/5，眼力真毒 🎉",
+    endGood: "{s}/5，被谣言骗到了几次 🤥",
+    endMeh: "{s}/5，明天什么都别信 🫠",
+    nextIn: "每天午夜（你的时间）换五题 🤥",
+    helpTitle: "怎么玩",
+    help1: "五个回合。每回一个主题、三句话，两真一假，点一下你觉得是假的那句。",
+    help2: "答案马上揭晓，还会告诉你那句为什么是假的。",
+    help3: "抓到一句假话得一分。每天大家玩的都是同样五题。",
+    helpFoot: "真的句子都查得到，假的句子都是真实流传的谣言或者干脆说反，绝不玩文字陷阱。",
+    tipsTitle: "吹牛怎么玩 — 小技巧",
+    tip1: "听过一百遍的那句最可疑，传得最广的“常识”经常就是谣言。",
+    tip2: "话说得太绝的容易露馅：“只有”、“绝不”、“一定”在现实里比在传说里少得多。",
+    tip3: "怪到编都编不出来的句子，通常真的没人编。又怪又具体，往往是真的。",
+    statsTitle: "你的记录", played: "玩过", avg: "平均", best: "最佳", perfect: "全对"
   },
   rw: {
     instr: "三件事发生在同一个神秘年份。是哪一年？",

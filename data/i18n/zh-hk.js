@@ -115,7 +115,8 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-hk", {
     takes: { name: "好敢排", hook: "今日嘅tier list。冇話啱唔啱，淨係睇你夠唔夠膽排。" },
     freehand: { name: "徒手畫", hook: "憑記憶徒手畫兩個國家同一個神秘圖案。" },
     wrapped: { name: "年度回顧", hook: "你喺Quirky嘅一個月，五下tap睇晒。" },
-    telepathy: { name: "心靈感應", hook: "8條關於你嘅問題。朋友估唔估到晒？" }
+    telepathy: { name: "心靈感應", hook: "8條關於你嘅問題。朋友估唔估到晒？" },
+    bluff: { name: "吹水", hook: "兩真一假，一日五回合。你睇唔睇得出？" }
   },
   ph: {
     name: "搏一鋪",
@@ -401,6 +402,30 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-hk", {
     tip2: "先用大國落錨——估一次巴西或者中國，個箭嘴即刻變藏寶圖。",
     tip3: "箭嘴由你估嘅國家指向答案，% 係接近程度——100% 即係中咗。",
     statsTitle: "你嘅統計", played: "玩過", winRate: "勝率", streak: "連勝", best: "最佳"
+  },
+  bf: {
+    instr: "呢三句入面有兩句係真，一句唔係。邊句喺度吹水？",
+    round: "第 {r} 回合／共 {n} 回",
+    next: "下一題 →", results: "睇結果 →",
+    right: "啱晒，嗰句就係假嘅 ✅",
+    wrong: "唔係喎，假嘅係第 {n} 句 ❌",
+    share: "分享成績 📤", card: "整張成績卡 🖼️",
+    puzzleNo: "吹水第 {n} 期",
+    endPerfect: "5/5，乜都呃你唔到 🏆",
+    endGreat: "{s}/5，眼好利 🎉",
+    endGood: "{s}/5，俾啲流言呃咗幾次 🤥",
+    endMeh: "{s}/5，聽日乜都唔好信 🫠",
+    nextIn: "每晚午夜（你嘅時間）換五題 🤥",
+    helpTitle: "點樣玩",
+    help1: "五個回合。每回一個主題、三句嘢，兩真一假，撳你覺得係假嗰句。",
+    help2: "答案即刻出，仲會話你知嗰句點解係假。",
+    help3: "捉到一句流言就一分。每日大家玩嘅都係同樣五題。",
+    helpFoot: "真嘅句子全部查得到，假嘅句子都係真係有人信嘅流言，或者直接講反，唔會玩文字陷阱。",
+    tipsTitle: "吹水點樣玩 — 貼士",
+    tip1: "聽過一百次嗰句最有問題，傳得最廣嘅「常識」好多時就係流言。",
+    tip2: "講到好絕嗰啲最易穿煲：「只有」、「永遠唔會」、「一定」喺現實入面遠遠冇傳說入面咁多。",
+    tip3: "古怪到冇人編得出嘅句子，多數真係冇人編。又怪又具體，通常係真。",
+    statsTitle: "你嘅紀錄", played: "玩過", avg: "平均", best: "最好", perfect: "全對"
   },
   rw: {
     instr: "三件事發生喺同一個神秘年份。係邊一年？",

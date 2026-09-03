@@ -115,7 +115,8 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-tw", {
     takes: { name: "排行大亂鬥", hook: "今天的排行榜，沒有標準答案，你說了算。" },
     freehand: { name: "徒手畫", hook: "憑記憶畫出兩個國家和一個神秘圖案。" },
     wrapped: { name: "年度回顧", hook: "你在 Quirky 這個月的紀錄，點五下就看完。" },
-    telepathy: { name: "心靈感應", hook: "8 個關於你的問題，朋友猜不猜得中？" }
+    telepathy: { name: "心靈感應", hook: "8 個關於你的問題，朋友猜不猜得中？" },
+    bluff: { name: "詐唬", hook: "兩真一假，一天五回合。你看得出來嗎？" }
   },
   ph: {
     name: "賭一把",
@@ -401,6 +402,30 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-tw", {
     tip2: "先從大國下手——猜一次巴西或中國，箭頭馬上變藏寶圖。",
     tip3: "箭頭從你猜的地方指向答案，% 是接近程度——100% 就是猜中了。",
     statsTitle: "你的統計", played: "玩過", winRate: "勝率", streak: "連勝", best: "最佳"
+  },
+  bf: {
+    instr: "這三句裡有兩句是真的，一句不是。哪一句在詐你？",
+    round: "第 {r} 回合／共 {n} 回",
+    next: "下一題 →", results: "看結果 →",
+    right: "答對了，那句就是假的 ✅",
+    wrong: "不對，假的是第 {n} 句 ❌",
+    share: "分享成績 📤", card: "做一張成績卡 🖼️",
+    puzzleNo: "詐唬第 {n} 期",
+    endPerfect: "5/5，什麼都騙不了你 🏆",
+    endGreat: "{s}/5，眼力很好 🎉",
+    endGood: "{s}/5，被謠言騙到幾次 🤥",
+    endMeh: "{s}/5，明天什麼都別信 🫠",
+    nextIn: "每天午夜（你的時間）換五題 🤥",
+    helpTitle: "怎麼玩",
+    help1: "五個回合。每回一個主題、三句話，兩真一假，點下你認為是假的那一句。",
+    help2: "答案馬上揭曉，還會告訴你那句為什麼是假的。",
+    help3: "抓到一句假話得一分。每天大家玩的都是同樣五題。",
+    helpFoot: "真的句子都查得到，假的句子都是真實流傳的迷思或直接說反，絕不玩文字陷阱。",
+    tipsTitle: "詐唬怎麼玩 — 小技巧",
+    tip1: "聽過一百次的那一句最可疑，傳得最廣的「常識」通常就是謠言。",
+    tip2: "話說得太絕的容易露餡：「只有」、「絕不」、「一定」在現實裡比在傳說裡少得多。",
+    tip3: "怪到編不出來的句子，通常真的沒人編。又怪又具體，往往是真的。",
+    statsTitle: "你的紀錄", played: "玩過", avg: "平均", best: "最佳", perfect: "全對"
   },
   rw: {
     instr: "三件事發生在同一個神秘年份，是哪一年？",

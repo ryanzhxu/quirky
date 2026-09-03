@@ -296,7 +296,7 @@ const beforeCjk = failures;
 const CJK_FILES = [
   "data/telepathy.js", "data/takes.js", "data/connections.js", "data/rankle.js",
   "data/movies.js", "data/rewind.js", "data/languages.js", "data/countries.js",
-  "data/constellations.js", "data/freehand.js",
+  "data/constellations.js", "data/freehand.js", "data/bluff.js",
   "data/i18n/zh-hk.js", "data/i18n/zh-cn.js"
 ];
 const HALF = { ",": "，", "?": "？", "!": "！", ";": "；" };
@@ -362,7 +362,7 @@ function purityDescend(node, where, hits) {
 }
 ["data/takes.js", "data/telepathy.js", "data/connections.js", "data/rankle.js",
  "data/movies.js", "data/rewind.js", "data/languages.js", "data/constellations.js",
- "data/freehand.js", "data/countries.js"].forEach((rel) => {
+ "data/freehand.js", "data/countries.js", "data/bluff.js"].forEach((rel) => {
   if (!fs.existsSync(path.join(ROOT, rel))) return;
   Quirky.data = {};
   load(rel);
@@ -427,7 +427,7 @@ function twDescend(node, where, hits) {
 }
 ["data/takes.js", "data/telepathy.js", "data/connections.js", "data/rankle.js",
  "data/movies.js", "data/rewind.js", "data/languages.js", "data/constellations.js",
- "data/freehand.js", "data/countries.js", "data/horoscope.js"].forEach((rel) => {
+ "data/freehand.js", "data/countries.js", "data/horoscope.js", "data/bluff.js"].forEach((rel) => {
   if (!fs.existsSync(path.join(ROOT, rel))) return;
   Quirky.data = {};
   load(rel);

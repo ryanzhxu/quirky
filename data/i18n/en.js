@@ -114,7 +114,8 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("en", {
     takes: { name: "Takes", hook: "Today's tier list. There is no right answer." },
     freehand: { name: "Freehand", hook: "Draw two countries and a mystery shape from memory." },
     wrapped: { name: "Wrapped", hook: "Your month at Quirky, recapped in five taps." },
-    telepathy: { name: "Telepathy", hook: "8 questions about you. Can your friend predict every answer?" }
+    telepathy: { name: "Telepathy", hook: "8 questions about you. Can your friend predict every answer?" },
+    bluff: { name: "Bluff", hook: "Two truths and a lie, five times over. Spot the fake." }
   },
   ph: {
     name: "Push",
@@ -400,6 +401,30 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("en", {
     tip2: "Use big anchor countries first — one guess on Brazil or China turns the arrow into a treasure map.",
     tip3: "The arrow points from your guess toward the answer, and the % is proximity — 100% means you found it.",
     statsTitle: "Your stats", played: "Played", winRate: "Win rate", streak: "Streak", best: "Best"
+  },
+  bf: {
+    instr: "Two of these are true. One is not. Which one is the lie?",
+    round: "Round {r} of {n}",
+    next: "Next \u2192", results: "See results \u2192",
+    right: "Correct \u2014 that was the lie \u2705",
+    wrong: "Nope \u2014 the lie was #{n} \u274c",
+    share: "Share score \ud83d\udce4", card: "Make a share card \ud83d\uddbc\ufe0f",
+    puzzleNo: "Bluff #{n}",
+    endPerfect: "5/5 \u2014 nothing gets past you \ud83c\udfc6",
+    endGreat: "{s}/5 \u2014 sharp eye \ud83c\udf89",
+    endGood: "{s}/5 \u2014 the myths got a few in \ud83e\udd25",
+    endMeh: "{s}/5 \u2014 believe nothing tomorrow \ud83e\udee0",
+    nextIn: "Five new rounds at midnight (your time) \ud83e\udd25",
+    helpTitle: "How to play",
+    help1: "Five rounds. Each gives you a topic and three statements \u2014 two true, one false. Tap the lie.",
+    help2: "The answer appears straight away, with a short note on why the false one is false.",
+    help3: "One point per lie caught. Everyone plays the same five rounds each day.",
+    helpFoot: "Every true statement is checkable, and every lie is a real myth or a plain reversal \u2014 never a trick of wording.",
+    tipsTitle: "How to play Bluff \u2014 tips",
+    tip1: "A statement you have heard a hundred times is the prime suspect \u2014 the best-travelled \u201cfacts\u201d are usually the myths.",
+    tip2: "Absolutes give the lie away: \u201conly\u201d, \u201cnever\u201d and \u201calways\u201d are far rarer in real life than in folklore.",
+    tip3: "A statement that sounds too odd to invent usually was not invented. Weird and specific tends to be true.",
+    statsTitle: "Your stats", played: "Played", avg: "Average", best: "Best", perfect: "Perfect"
   },
   rw: {
     instr: "Three things happened in one mystery year. Which year?",

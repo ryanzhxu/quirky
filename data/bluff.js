@@ -1,0 +1,213 @@
+/* Quirky dataset — Bluff (spot the lie).
+   Each round is one topic with three statements: two true, one false. `lie` is
+   the index of the false one, and `why` explains WHY it is false — the reveal
+   has to teach something, or the round is just a coin flip with extra steps.
+
+   Facts are chosen to be DURABLE: no current officeholders, no "tallest
+   building", no records that turn over. A dataset that needs re-checking every
+   year is a dataset that will quietly go stale. Lies are plausible and mostly
+   well-known myths, never trick wording — the player should lose to the myth,
+   not to a comma.
+
+   All four locales are TRANSCREATED, not translated. zh-hk is spoken Cantonese
+   (口語). zh-tw is Taiwan Mandarin. zh-cn is mainland casual. Local names differ
+   on purpose — 朱古力 vs 巧克力 · 珠穆朗瑪峰 vs 聖母峰 · 國際象棋 vs 西洋棋. */
+(function () {
+  "use strict";
+  window.Quirky = window.Quirky || {};
+  Quirky.data = Quirky.data || {};
+
+  Quirky.data.bluff = [
+    { topic: { en: "Octopuses", "zh-tw": "章魚", "zh-hk": "八爪魚", "zh-cn": "章鱼" },
+      s: [
+        { en: "An octopus has three hearts.", "zh-tw": "章魚有三顆心臟。", "zh-hk": "八爪魚有三個心臟。", "zh-cn": "章鱼有三颗心脏。" },
+        { en: "Octopus blood is blue, because it carries oxygen with copper instead of iron.", "zh-tw": "章魚的血是藍色的，因為牠用銅而不是鐵來運送氧氣。", "zh-hk": "八爪魚嘅血係藍色，因為佢用銅而唔係鐵嚟運氧氣。", "zh-cn": "章鱼的血是蓝色的，因为它用铜而不是铁来运送氧气。" },
+        { en: "An octopus can regrow a lost arm only once in its life.", "zh-tw": "章魚一生只能長回一次失去的觸腕。", "zh-hk": "八爪魚一世人只可以生返一次斷咗嘅腕。", "zh-cn": "章鱼一生只能长回一次失去的腕足。" }
+      ], lie: 2,
+      why: { en: "There is no one-time limit — an octopus regrows lost arms as often as it needs to.", "zh-tw": "並沒有一次的限制，章魚需要幾次就能長回幾次。", "zh-hk": "根本冇一次嘅限制，八爪魚要生幾多次都得。", "zh-cn": "根本没有一次的限制，章鱼需要几次就能长回几次。" } },
+
+    { topic: { en: "The Moon", "zh-tw": "月球", "zh-hk": "月球", "zh-cn": "月球" },
+      s: [
+        { en: "The Moon has no gravity, which is why the astronauts floated across its surface.", "zh-tw": "月球沒有重力，所以太空人是飄過月面的。", "zh-hk": "月球冇重力，所以太空人係飄過月面嘅。", "zh-cn": "月球没有重力，所以宇航员是飘过月面的。" },
+        { en: "The Moon drifts about 3.8 cm farther from Earth every year.", "zh-tw": "月球每年大約離地球遠 3.8 公分。", "zh-hk": "月球每年大概離地球遠 3.8 厘米。", "zh-cn": "月球每年大约离地球远 3.8 厘米。" },
+        { en: "Apollo footprints could last millions of years, because there is no wind or rain.", "zh-tw": "阿波羅任務留下的腳印可以保存數百萬年，因為月球上沒有風也沒有雨。", "zh-hk": "阿波羅任務留低嘅腳印可以保存幾百萬年，因為月球上冇風亦冇雨。", "zh-cn": "阿波罗任务留下的脚印可以保存数百万年，因为月球上没有风也没有雨。" }
+      ], lie: 0,
+      why: { en: "The Moon's gravity is about one sixth of Earth's. The astronauts bounced — they did not float.", "zh-tw": "月球重力大約是地球的六分之一，太空人是用跳的，不是飄的。", "zh-hk": "月球重力大概係地球嘅六分一，太空人係跳，唔係飄。", "zh-cn": "月球重力大约是地球的六分之一，宇航员是跳的，不是飘的。" } },
+
+    { topic: { en: "Honey", "zh-tw": "蜂蜜", "zh-hk": "蜂蜜", "zh-cn": "蜂蜜" },
+      s: [
+        { en: "Honey found in Egyptian tombs was still edible after 3,000 years.", "zh-tw": "埃及古墓裡找到的蜂蜜，過了三千年還能吃。", "zh-hk": "喺埃及古墓搵到嘅蜂蜜，過咗三千年都仲食得。", "zh-cn": "埃及古墓里找到的蜂蜜，过了三千年还能吃。" },
+        { en: "Honey is the only food that contains no water at all.", "zh-tw": "蜂蜜是唯一完全不含水的食物。", "zh-hk": "蜂蜜係唯一完全冇水份嘅食物。", "zh-cn": "蜂蜜是唯一完全不含水的食物。" },
+        { en: "A worker bee makes about one twelfth of a teaspoon of honey in her whole life.", "zh-tw": "一隻工蜂一生大約只能釀出十二分之一茶匙的蜂蜜。", "zh-hk": "一隻工蜂一世人大概只可以釀到十二分之一茶匙蜂蜜。", "zh-cn": "一只工蜂一生大约只能酿出十二分之一茶匙的蜂蜜。" }
+      ], lie: 1,
+      why: { en: "Honey is about 17% water. It keeps because that water is locked up, not because there is none.", "zh-tw": "蜂蜜大約有 17% 是水。它不會壞，是因為水被鎖住了，不是因為沒有水。", "zh-hk": "蜂蜜大概有 17% 係水。佢唔壞係因為啲水俾鎖住咗，唔係因為冇水。", "zh-cn": "蜂蜜大约有 17% 是水。它不会坏，是因为水被锁住了，不是因为没有水。" } },
+
+    { topic: { en: "The human body", "zh-tw": "人體", "zh-hk": "人體", "zh-cn": "人体" },
+      s: [
+        { en: "You are born with about 300 bones, but end up with 206.", "zh-tw": "人出生時大約有 300 塊骨頭，長大後只剩 206 塊。", "zh-hk": "人出世嗰陣大概有 300 塊骨，大個咗就淨返 206 塊。", "zh-cn": "人出生时大约有 300 块骨头，长大后只剩 206 块。" },
+        { en: "Your small intestine is around six metres long, about three times your height.", "zh-tw": "小腸大約有六公尺長，差不多是身高的三倍。", "zh-hk": "小腸大概有六米長，差唔多係身高嘅三倍。", "zh-cn": "小肠大约有六米长，差不多是身高的三倍。" },
+        { en: "Humans only ever use ten per cent of their brains.", "zh-tw": "人類一輩子只用到大腦的百分之十。", "zh-hk": "人一世人只係用到個腦嘅百分之十。", "zh-cn": "人类一辈子只用到大脑的百分之十。" }
+      ], lie: 2,
+      why: { en: "A myth with no basis. Scans show nearly all of the brain is active over the course of a day.", "zh-tw": "這是毫無根據的迷思。掃描顯示，一天下來幾乎整個大腦都會活動。", "zh-hk": "呢個係完全冇根據嘅講法。掃描顯示，一日落嚟成個腦差唔多都會郁。", "zh-cn": "这是毫无根据的说法。扫描显示，一天下来几乎整个大脑都会活动。" } },
+
+    { topic: { en: "Ancient Egypt", "zh-tw": "古埃及", "zh-hk": "古埃及", "zh-cn": "古埃及" },
+      s: [
+        { en: "Cleopatra lived closer in time to the Moon landing than to the building of the Great Pyramid.", "zh-tw": "克麗奧佩脫拉活著的年代，離人類登月比離大金字塔落成還要近。", "zh-hk": "克麗奧佩脫拉個年代，距離人類登月仲近過距離大金字塔起好。", "zh-cn": "克娄巴特拉生活的年代，离人类登月比离大金字塔落成还要近。" },
+        { en: "Hieroglyphs stayed unreadable until a computer finally cracked them in the 1980s.", "zh-tw": "象形文字一直沒人看得懂，直到 1980 年代才被電腦破解。", "zh-hk": "象形文字一直冇人睇得明，直到 1980 年代先俾電腦破解。", "zh-cn": "象形文字一直没人看得懂，直到 1980 年代才被电脑破解。" },
+        { en: "The pyramids were built by paid workers, housed and fed beside the site.", "zh-tw": "金字塔是由領薪水的工人蓋的，他們就住在工地旁邊，也由官方供餐。", "zh-hk": "金字塔係由出糧嘅工人起嘅，佢哋就住喺工地隔籬，仲有飯食。", "zh-cn": "金字塔是由领工钱的工人盖的，他们就住在工地旁边，也由官方供饭。" }
+      ], lie: 1,
+      why: { en: "Champollion read them in 1822, using the Rosetta Stone.", "zh-tw": "商博良在 1822 年就靠羅塞塔石碑讀懂了它們。", "zh-hk": "商博良喺 1822 年就靠羅塞塔石碑睇得明佢哋。", "zh-cn": "商博良在 1822 年就靠罗塞塔石碑读懂了它们。" } },
+
+    { topic: { en: "Coffee", "zh-tw": "咖啡", "zh-hk": "咖啡", "zh-cn": "咖啡" },
+      s: [
+        { en: "A shot of espresso holds more caffeine than a mug of filter coffee.", "zh-tw": "一杯濃縮咖啡的咖啡因，比一馬克杯手沖咖啡還多。", "zh-hk": "一杯濃縮咖啡嘅咖啡因，仲多過一大杯手沖咖啡。", "zh-cn": "一杯浓缩咖啡的咖啡因，比一马克杯手冲咖啡还多。" },
+        { en: "A coffee bean is the seed of a fruit called a coffee cherry.", "zh-tw": "咖啡豆其實是一種叫咖啡櫻桃的果實的種子。", "zh-hk": "咖啡豆其實係一種叫咖啡櫻桃嘅果實嘅種子。", "zh-cn": "咖啡豆其实是一种叫咖啡樱桃的果实的种子。" },
+        { en: "Finland drinks more coffee per person than any other country.", "zh-tw": "芬蘭的人均咖啡消耗量是全世界第一。", "zh-hk": "芬蘭嘅人均咖啡消耗量係全世界第一。", "zh-cn": "芬兰的人均咖啡消耗量是全世界第一。" }
+      ], lie: 0,
+      why: { en: "Espresso is stronger per millilitre, but the mug is far bigger — so filter coffee wins on total caffeine.", "zh-tw": "濃縮咖啡每毫升比較濃，但手沖的份量大得多，總咖啡因反而更高。", "zh-hk": "濃縮咖啡每毫升係濃啲，但手沖嘅份量大好多，總咖啡因反而高過佢。", "zh-cn": "浓缩咖啡每毫升比较浓，但手冲的份量大得多，总咖啡因反而更高。" } },
+
+    { topic: { en: "Antarctica", "zh-tw": "南極洲", "zh-hk": "南極洲", "zh-cn": "南极洲" },
+      s: [
+        { en: "Antarctica has no time zone of its own, so every station there runs on UTC.", "zh-tw": "南極洲沒有自己的時區，所以所有研究站都用世界協調時間。", "zh-hk": "南極洲冇自己嘅時區，所以所有研究站都用世界協調時間。", "zh-cn": "南极洲没有自己的时区，所以所有研究站都用世界协调时间。" },
+        { en: "Antarctica is the largest desert on Earth.", "zh-tw": "南極洲是地球上最大的沙漠。", "zh-hk": "南極洲係地球上最大嘅沙漠。", "zh-cn": "南极洲是地球上最大的沙漠。" },
+        { en: "No land mammal is native to Antarctica.", "zh-tw": "南極洲沒有任何原生的陸生哺乳動物。", "zh-hk": "南極洲冇任何原生嘅陸上哺乳類動物。", "zh-cn": "南极洲没有任何原生的陆生哺乳动物。" }
+      ], lie: 0,
+      why: { en: "Stations follow the clock of whichever country supplies them, so several different times run side by side.", "zh-tw": "各研究站是跟著補給國的時間走，所以站與站之間的時鐘並不一樣。", "zh-hk": "各研究站係跟住補給國嘅時間行，所以站同站之間嘅時鐘唔一樣。", "zh-cn": "各研究站是跟着补给国的时间走，所以站与站之间的时钟并不一样。" } },
+
+    { topic: { en: "Sharks", "zh-tw": "鯊魚", "zh-hk": "鯊魚", "zh-cn": "鲨鱼" },
+      s: [
+        { en: "Sharks were swimming the oceans before the first trees grew on land.", "zh-tw": "地球上還沒有樹的時候，鯊魚就已經在海裡游了。", "zh-hk": "地球上仲未有樹嘅時候，鯊魚已經喺海裡面游緊。", "zh-cn": "地球上还没有树的时候，鲨鱼就已经在海里游了。" },
+        { en: "Some sharks must keep swimming to breathe, while others can rest on the seabed.", "zh-tw": "有些鯊魚必須一直游才能呼吸，有些卻可以停在海床上休息。", "zh-hk": "有啲鯊魚一定要一路游先呼吸到，有啲就可以停喺海床度抖。", "zh-cn": "有些鲨鱼必须一直游才能呼吸，有些却可以停在海床上休息。" },
+        { en: "Sharks cannot get cancer.", "zh-tw": "鯊魚不會得癌症。", "zh-hk": "鯊魚唔會有癌症。", "zh-cn": "鲨鱼不会得癌症。" }
+      ], lie: 2,
+      why: { en: "They do get cancer. The claim was pushed hard to sell shark-cartilage pills.", "zh-tw": "牠們會。這個說法是為了推銷鯊魚軟骨保健品才傳開的。", "zh-hk": "佢哋會。呢個講法係為咗賣鯊魚軟骨保健品先傳開。", "zh-cn": "它们会。这个说法是为了推销鲨鱼软骨保健品才传开的。" } },
+
+    { topic: { en: "The Eiffel Tower", "zh-tw": "艾菲爾鐵塔", "zh-hk": "艾菲爾鐵塔", "zh-cn": "埃菲尔铁塔" },
+      s: [
+        { en: "The tower grows about 15 cm taller in summer, as the iron expands.", "zh-tw": "夏天鐵塔會因為鐵受熱膨脹而長高大約 15 公分。", "zh-hk": "夏天鐵塔會因為鐵受熱膨脹而高咗大概 15 厘米。", "zh-cn": "夏天铁塔会因为铁受热膨胀而长高大约 15 厘米。" },
+        { en: "It is repainted once every fifty years.", "zh-tw": "它每五十年才重新油漆一次。", "zh-hk": "佢每五十年先重新油一次漆。", "zh-cn": "它每五十年才重新油漆一次。" },
+        { en: "It was meant to be pulled down after twenty years.", "zh-tw": "它原本預計蓋好二十年後就要拆掉。", "zh-hk": "佢原本預計起好二十年之後就要拆。", "zh-cn": "它原本预计盖好二十年后就要拆掉。" }
+      ], lie: 1,
+      why: { en: "It is repainted roughly every seven years, by hand, using about 60 tonnes of paint.", "zh-tw": "大約每七年就要重漆一次，全靠人工，一次用掉大約 60 公噸油漆。", "zh-hk": "大概每七年就要重新油一次，全部靠人手，一次用大概 60 公噸油漆。", "zh-cn": "大约每七年就要重漆一次，全靠人工，一次用掉大约 60 吨油漆。" } },
+
+    { topic: { en: "Sleep", "zh-tw": "睡眠", "zh-hk": "瞓覺", "zh-cn": "睡眠" },
+      s: [
+        { en: "Dolphins sleep with one half of the brain at a time, so they never forget to surface.", "zh-tw": "海豚一次只讓半邊大腦睡覺，所以牠們不會忘記浮上來呼吸。", "zh-hk": "海豚一次淨係瞓半邊腦，所以佢哋唔會唔記得浮上嚟抖氣。", "zh-cn": "海豚一次只让半边大脑睡觉，所以它们不会忘记浮上来呼吸。" },
+        { en: "Every adult needs exactly eight hours of sleep — no more, no less.", "zh-tw": "每個成年人都需要剛好八小時的睡眠，不能多也不能少。", "zh-hk": "每個成年人都要瞓啱啱八個鐘，唔可以多亦唔可以少。", "zh-cn": "每个成年人都需要刚好八小时的睡眠，不能多也不能少。" },
+        { en: "You spend roughly a third of your life asleep.", "zh-tw": "人一生大約有三分之一的時間在睡覺。", "zh-hk": "人一世人大概有三分之一時間喺度瞓。", "zh-cn": "人一生大约有三分之一的时间在睡觉。" }
+      ], lie: 1,
+      why: { en: "Adults need roughly seven to nine hours, and the right amount differs from person to person.", "zh-tw": "成年人大約需要七到九小時，而且每個人的需求並不一樣。", "zh-hk": "成年人大概要七到九個鐘，而且每個人嘅需求都唔一樣。", "zh-cn": "成年人大约需要七到九小时，而且每个人的需求并不一样。" } },
+
+    { topic: { en: "Bananas", "zh-tw": "香蕉", "zh-hk": "香蕉", "zh-cn": "香蕉" },
+      s: [
+        { en: "A banana is botanically a berry, and a strawberry is not.", "zh-tw": "在植物學上，香蕉是漿果，草莓反而不是。", "zh-hk": "喺植物學上，香蕉先係漿果，士多啤梨反而唔係。", "zh-cn": "在植物学上，香蕉是浆果，草莓反而不是。" },
+        { en: "Nearly every banana sold for export is a clone of one variety, the Cavendish.", "zh-tw": "幾乎所有外銷的香蕉都是同一個品種的複製體，也就是華蕉。", "zh-hk": "幾乎所有出口嘅香蕉都係同一個品種嘅複製體，即係華蕉。", "zh-cn": "几乎所有外销的香蕉都是同一个品种的克隆，也就是华蕉。" },
+        { en: "Bananas grow on trees.", "zh-tw": "香蕉長在樹上。", "zh-hk": "香蕉係生喺樹上面。", "zh-cn": "香蕉长在树上。" }
+      ], lie: 2,
+      why: { en: "The banana plant is a giant herb. Its trunk is a tight bundle of leaf bases, with no wood in it.", "zh-tw": "香蕉其實是巨大的草本植物，它的莖是葉鞘緊緊包起來的，完全沒有木質。", "zh-hk": "香蕉其實係一種好大嘅草本植物，佢條莖係啲葉鞘包實嚟嘅，完全冇木質。", "zh-cn": "香蕉其实是巨大的草本植物，它的茎是叶鞘紧紧包起来的，完全没有木质。" } },
+
+    { topic: { en: "Venus", "zh-tw": "金星", "zh-hk": "金星", "zh-cn": "金星" },
+      s: [
+        { en: "Venus is the hottest planet because it orbits closest to the Sun.", "zh-tw": "金星是最熱的行星，因為它離太陽最近。", "zh-hk": "金星係最熱嘅行星，因為佢離太陽最近。", "zh-cn": "金星是最热的行星，因为它离太阳最近。" },
+        { en: "A day on Venus lasts longer than a Venus year.", "zh-tw": "金星上的一天比金星的一年還要長。", "zh-hk": "金星上面一日仲長過金星一年。", "zh-cn": "金星上的一天比金星的一年还要长。" },
+        { en: "Venus spins the opposite way to almost every other planet.", "zh-tw": "金星的自轉方向和幾乎所有其他行星都相反。", "zh-hk": "金星自轉嘅方向同幾乎所有其他行星都相反。", "zh-cn": "金星的自转方向和几乎所有其他行星都相反。" }
+      ], lie: 0,
+      why: { en: "Mercury orbits closer. Venus is hotter because a thick carbon-dioxide atmosphere traps the heat.", "zh-tw": "離太陽最近的是水星。金星比較熱，是因為濃厚的二氧化碳大氣把熱鎖住了。", "zh-hk": "離太陽最近嘅係水星。金星熱啲係因為好厚嘅二氧化碳大氣層將啲熱鎖住咗。", "zh-cn": "离太阳最近的是水星。金星比较热，是因为浓厚的二氧化碳大气把热锁住了。" } },
+
+    { topic: { en: "Penguins", "zh-tw": "企鵝", "zh-hk": "企鵝", "zh-cn": "企鹅" },
+      s: [
+        { en: "Every wild penguin lives in the Southern Hemisphere, except the Galápagos penguin.", "zh-tw": "除了加拉巴哥企鵝以外，所有野生企鵝都住在南半球。", "zh-hk": "除咗加拉巴哥企鵝之外，所有野生企鵝都住喺南半球。", "zh-cn": "除了加拉帕戈斯企鹅以外，所有野生企鹅都住在南半球。" },
+        { en: "Emperor penguin fathers balance the egg on their feet all through the Antarctic winter.", "zh-tw": "皇帝企鵝的爸爸整個南極冬天都把蛋放在腳上孵。", "zh-hk": "皇帝企鵝老豆成個南極冬天都將隻蛋放喺腳面上孵。", "zh-cn": "帝企鹅的爸爸整个南极冬天都把蛋放在脚上孵。" },
+        { en: "Penguins mate for life.", "zh-tw": "企鵝會和同一個伴侶相守一生。", "zh-hk": "企鵝會同一個伴侶一世。", "zh-cn": "企鹅会和同一个伴侣相守一生。" }
+      ], lie: 2,
+      why: { en: "Most species re-pair each season, and in some colonies the majority change partner from one year to the next.", "zh-tw": "大多數企鵝每季重新配對，有些族群甚至有超過一半會換伴侶。", "zh-hk": "大部分企鵝每一季都會重新配對，有啲族群甚至一半以上都會換伴侶。", "zh-cn": "大多数企鹅每季重新配对，有些族群甚至有超过一半会换伴侣。" } },
+
+    { topic: { en: "The Great Wall of China", "zh-tw": "萬里長城", "zh-hk": "萬里長城", "zh-cn": "万里长城" },
+      s: [
+        { en: "The Great Wall is not one wall but many, built and rebuilt over some 2,000 years.", "zh-tw": "長城不是一道牆，而是兩千多年來反覆修築的許多道牆。", "zh-hk": "長城唔係一道牆，而係兩千幾年嚟不斷起同重建嘅好多道牆。", "zh-cn": "长城不是一道墙，而是两千多年来反复修筑的许多道墙。" },
+        { en: "It is the only human-made object you can see from the Moon.", "zh-tw": "它是唯一在月球上用肉眼就能看見的人造物。", "zh-hk": "佢係唯一喺月球上面用肉眼睇得到嘅人造物。", "zh-cn": "它是唯一在月球上用肉眼就能看见的人造物。" },
+        { en: "Parts of it were bonded with a mortar made using sticky rice.", "zh-tw": "有些段落是用加了糯米的灰漿黏合的。", "zh-hk": "有啲段落係用加咗糯米嘅灰漿黐埋。", "zh-cn": "有些段落是用加了糯米的灰浆黏合的。" }
+      ], lie: 1,
+      why: { en: "Not a chance. It is thin and the colour of the ground around it — hard to pick out even from low Earth orbit.", "zh-tw": "完全看不到。它又細又和周圍地面同色，連在近地軌道上都很難分辨。", "zh-hk": "根本睇唔到。佢又幼又同周圍地面同色，就算喺近地軌道都好難分得出。", "zh-cn": "完全看不到。它又细又和周围地面同色，连在近地轨道上都很难分辨。" } },
+
+    { topic: { en: "Chess", "zh-tw": "西洋棋", "zh-hk": "國際象棋", "zh-cn": "国际象棋" },
+      s: [
+        { en: "The queen has been the strongest piece ever since chess was invented.", "zh-tw": "從西洋棋被發明以來，皇后就一直是最強的棋子。", "zh-hk": "由國際象棋發明嗰陣開始，皇后就一直係最勁嘅棋子。", "zh-cn": "从国际象棋被发明以来，皇后就一直是最强的棋子。" },
+        { en: "There are more possible chess games than there are atoms in the observable universe.", "zh-tw": "西洋棋可能的對局數，比可觀測宇宙裡的原子還多。", "zh-hk": "國際象棋可能出現嘅對局數，仲多過可觀測宇宙入面嘅原子。", "zh-cn": "国际象棋可能的对局数，比可观测宇宙里的原子还多。" },
+        { en: "The fastest possible checkmate takes only two moves.", "zh-tw": "最快的將死只要兩步。", "zh-hk": "最快嘅將死只需要兩步。", "zh-cn": "最快的将死只要两步。" }
+      ], lie: 0,
+      why: { en: "It began as a vizier that shuffled one square diagonally, and only became the strongest piece in Europe around the 15th century.", "zh-tw": "它原本是只能斜走一格的大臣，直到十五世紀左右在歐洲才變成最強的棋子。", "zh-hk": "佢原本係只可以斜行一格嘅大臣，直到十五世紀左右喺歐洲先變成最勁嘅棋子。", "zh-cn": "它原本是只能斜走一格的大臣，直到十五世纪左右在欧洲才变成最强的棋子。" } },
+
+    { topic: { en: "Lightning", "zh-tw": "閃電", "zh-hk": "閃電", "zh-cn": "闪电" },
+      s: [
+        { en: "A lightning bolt can be five times hotter than the surface of the Sun.", "zh-tw": "一道閃電的溫度可以是太陽表面的五倍。", "zh-hk": "一道閃電嘅溫度可以係太陽表面嘅五倍。", "zh-cn": "一道闪电的温度可以是太阳表面的五倍。" },
+        { en: "Lightning never strikes the same place twice.", "zh-tw": "閃電絕不會打中同一個地方兩次。", "zh-hk": "閃電永遠唔會劈中同一個地方兩次。", "zh-cn": "闪电绝不会击中同一个地方两次。" },
+        { en: "Thunder is the sound of air expanding explosively around the bolt.", "zh-tw": "雷聲其實是閃電周圍的空氣瞬間爆炸性膨脹的聲音。", "zh-hk": "行雷嘅聲其實係閃電周圍啲空氣一瞬間爆炸性膨脹嘅聲。", "zh-cn": "雷声其实是闪电周围的空气瞬间爆炸性膨胀的声音。" }
+      ], lie: 1,
+      why: { en: "Tall structures are hit again and again. The Empire State Building takes around twenty strikes a year.", "zh-tw": "高的建築會被反覆擊中，帝國大廈一年大約會被打中二十次。", "zh-hk": "高嘅建築會俾人劈完又劈，帝國大廈一年大概俾閃電劈中二十次。", "zh-cn": "高的建筑会被反复击中，帝国大厦一年大约会被击中二十次。" } },
+
+    { topic: { en: "Cats", "zh-tw": "貓", "zh-hk": "貓", "zh-cn": "猫" },
+      s: [
+        { en: "A cat's nose print is as unique as a human fingerprint.", "zh-tw": "貓的鼻紋和人的指紋一樣，每一隻都不同。", "zh-hk": "貓嘅鼻紋同人嘅指紋一樣，每隻都唔同。", "zh-cn": "猫的鼻纹和人的指纹一样，每一只都不同。" },
+        { en: "Cats cannot taste sweetness at all.", "zh-tw": "貓完全嘗不出甜味。", "zh-hk": "貓完全食唔出甜味。", "zh-cn": "猫完全尝不出甜味。" },
+        { en: "Cats always land on their feet, so a fall can never hurt them.", "zh-tw": "貓一定會四腳著地，所以摔下來永遠不會受傷。", "zh-hk": "貓一定四隻腳落地，所以跌落嚟永遠都唔會受傷。", "zh-cn": "猫一定会四脚着地，所以摔下来永远不会受伤。" }
+      ], lie: 2,
+      why: { en: "They right themselves well, but falls still break bones — vets even have a name for it: high-rise syndrome.", "zh-tw": "牠們翻身的本事很好，但摔下來還是會骨折，獸醫甚至有專門的名字：高樓症候群。", "zh-hk": "佢哋轉身嘅本事係好好，但跌落嚟一樣會斷骨，獸醫仲有個專門名叫高樓症候群。", "zh-cn": "它们翻身的本事很好，但摔下来还是会骨折，兽医甚至有专门的名字：高楼综合征。" } },
+
+    { topic: { en: "The Titanic", "zh-tw": "鐵達尼號", "zh-hk": "鐵達尼號", "zh-cn": "泰坦尼克号" },
+      s: [
+        { en: "The Titanic sank on her way home from New York.", "zh-tw": "鐵達尼號是在從紐約回程的途中沉沒的。", "zh-hk": "鐵達尼號係喺紐約返嚟嘅途中沉咗。", "zh-cn": "泰坦尼克号是在从纽约回程的途中沉没的。" },
+        { en: "She carried lifeboat seats for only about half the people on board.", "zh-tw": "船上的救生艇只夠大約一半的人使用。", "zh-hk": "船上嘅救生艇只夠大概一半人用。", "zh-cn": "船上的救生艇只够大约一半的人使用。" },
+        { en: "The wreck was not found until 1985, seventy-three years after she sank.", "zh-tw": "沉船殘骸直到 1985 年才被找到，距離沉沒已經七十三年。", "zh-hk": "沉船殘骸要到 1985 年先搵到，距離沉沒已經七十三年。", "zh-cn": "沉船残骸直到 1985 年才被找到，距离沉没已经七十三年。" }
+      ], lie: 0,
+      why: { en: "It was the maiden voyage, sailing from Southampton towards New York. The ship never arrived.", "zh-tw": "那是首航，從南安普敦出發前往紐約，船從來沒有抵達。", "zh-hk": "嗰次係首航，由南安普敦出發去紐約，隻船從來冇到過。", "zh-cn": "那是首航，从南安普敦出发前往纽约，船从来没有抵达。" } },
+
+    { topic: { en: "Bamboo", "zh-tw": "竹子", "zh-hk": "竹", "zh-cn": "竹子" },
+      s: [
+        { en: "Some bamboo can grow almost a metre in a single day.", "zh-tw": "有些竹子一天可以長高將近一公尺。", "zh-hk": "有啲竹一日可以生高差唔多一米。", "zh-cn": "有些竹子一天可以长高将近一米。" },
+        { en: "Bamboo flowers every year, like most other grasses.", "zh-tw": "竹子和大多數的草一樣，每年都會開花。", "zh-hk": "竹同大部分草一樣，每年都會開花。", "zh-cn": "竹子和大多数的草一样，每年都会开花。" },
+        { en: "Bamboo is a grass, not a tree.", "zh-tw": "竹子是草，不是樹。", "zh-hk": "竹係草，唔係樹。", "zh-cn": "竹子是草，不是树。" }
+      ], lie: 1,
+      why: { en: "Many species flower just once in several decades — and then nearly every plant of that species flowers at the same time, worldwide.", "zh-tw": "很多竹種幾十年才開一次花，而且開的時候，全世界同種的竹會幾乎同時開。", "zh-hk": "好多竹種要幾十年先開一次花，而且開嗰陣，全世界同種嘅竹會差唔多一齊開。", "zh-cn": "很多竹种几十年才开一次花，而且开的时候，全世界同种的竹会几乎同时开。" } },
+
+    { topic: { en: "Blood", "zh-tw": "血液", "zh-hk": "血", "zh-cn": "血液" },
+      s: [
+        { en: "Blood is blue inside your veins and turns red only when it meets the air.", "zh-tw": "血在靜脈裡是藍色的，碰到空氣才變紅。", "zh-hk": "血喺靜脈裡面係藍色，掂到空氣先變紅。", "zh-cn": "血在静脉里是蓝色的，碰到空气才变红。" },
+        { en: "Laid end to end, your blood vessels would wrap around the Earth about twice.", "zh-tw": "把全身的血管接起來，大約可以繞地球兩圈。", "zh-hk": "將全身嘅血管駁埋一齊，大概可以繞地球兩個圈。", "zh-cn": "把全身的血管接起来，大约可以绕地球两圈。" },
+        { en: "Blood makes up about seven per cent of your body weight.", "zh-tw": "血液大約佔體重的百分之七。", "zh-hk": "血大概佔體重百分之七。", "zh-cn": "血液大约占体重的百分之七。" }
+      ], lie: 0,
+      why: { en: "Blood is always red. Veins look blue because of the way skin scatters light.", "zh-tw": "血永遠是紅色的。靜脈看起來偏藍，是皮膚散射光線造成的錯覺。", "zh-hk": "血永遠都係紅色。靜脈睇落偏藍，係皮膚散射光線造成嘅錯覺。", "zh-cn": "血永远是红色的。静脉看起来偏蓝，是皮肤散射光线造成的错觉。" } },
+
+    { topic: { en: "Iceland", "zh-tw": "冰島", "zh-hk": "冰島", "zh-cn": "冰岛" },
+      s: [
+        { en: "Iceland has no mosquitoes.", "zh-tw": "冰島沒有蚊子。", "zh-hk": "冰島冇蚊。", "zh-cn": "冰岛没有蚊子。" },
+        { en: "Almost all of Iceland's electricity comes from renewable sources.", "zh-tw": "冰島幾乎全部的電力都來自再生能源。", "zh-hk": "冰島幾乎全部電力都係嚟自可再生能源。", "zh-cn": "冰岛几乎全部的电力都来自可再生能源。" },
+        { en: "Iceland is covered by more ice than Greenland is.", "zh-tw": "冰島被冰覆蓋的面積比格陵蘭還大。", "zh-hk": "冰島俾冰蓋住嘅面積仲大過格陵蘭。", "zh-cn": "冰岛被冰覆盖的面积比格陵兰还大。" }
+      ], lie: 2,
+      why: { en: "Greenland is far icier: roughly 80% of it sits under ice, against about a tenth of Iceland. The names are the wrong way round.", "zh-tw": "格陵蘭冰得多，大約八成被冰覆蓋，冰島只有大約一成。這兩個名字剛好反了。", "zh-hk": "格陵蘭冰好多，大概八成俾冰蓋住，冰島得大概一成。呢兩個名啱啱調轉咗。", "zh-cn": "格陵兰冰得多，大约八成被冰覆盖，冰岛只有大约一成。这两个名字刚好反了。" } },
+
+    { topic: { en: "Chocolate", "zh-tw": "巧克力", "zh-hk": "朱古力", "zh-cn": "巧克力" },
+      s: [
+        { en: "Chocolate is dangerous for dogs because they break down theobromine very slowly.", "zh-tw": "巧克力對狗有害，因為狗分解可可鹼的速度非常慢。", "zh-hk": "朱古力對狗仔好危險，因為狗分解可可鹼嘅速度好慢。", "zh-cn": "巧克力对狗有害，因为狗分解可可碱的速度非常慢。" },
+        { en: "White chocolate is made from the same cocoa solids as dark chocolate.", "zh-tw": "白巧克力和黑巧克力用的是同樣的可可固形物。", "zh-hk": "白朱古力同黑朱古力用嘅係同樣嘅可可固形物。", "zh-cn": "白巧克力和黑巧克力用的是同样的可可固形物。" },
+        { en: "Cocoa beans were once used as money by the Maya and the Aztecs.", "zh-tw": "可可豆曾經被馬雅人和阿茲特克人當成貨幣使用。", "zh-hk": "可可豆以前俾馬雅人同阿茲特克人當錢用。", "zh-cn": "可可豆曾经被玛雅人和阿兹特克人当成货币使用。" }
+      ], lie: 1,
+      why: { en: "White chocolate has cocoa butter but no cocoa solids at all — which is exactly why it is not brown.", "zh-tw": "白巧克力只有可可脂，完全沒有可可固形物，這正是它不是褐色的原因。", "zh-hk": "白朱古力只有可可脂，完全冇可可固形物，正正就係佢唔係啡色嘅原因。", "zh-cn": "白巧克力只有可可脂，完全没有可可固形物，这正是它不是褐色的原因。" } },
+
+    { topic: { en: "Elephants", "zh-tw": "大象", "zh-hk": "大象", "zh-cn": "大象" },
+      s: [
+        { en: "An elephant's trunk contains no bone at all, but tens of thousands of muscle units.", "zh-tw": "大象的鼻子裡完全沒有骨頭，卻有好幾萬束肌肉。", "zh-hk": "大象個鼻入面完全冇骨，但係有幾萬束肌肉。", "zh-cn": "大象的鼻子里完全没有骨头，却有好几万束肌肉。" },
+        { en: "Elephants can pick up calls travelling through the ground with their feet.", "zh-tw": "大象可以用腳感覺到從地面傳來的叫聲。", "zh-hk": "大象可以用腳感覺到由地面傳嚟嘅叫聲。", "zh-cn": "大象可以用脚感觉到从地面传来的叫声。" },
+        { en: "Elephants are terrified of mice.", "zh-tw": "大象非常怕老鼠。", "zh-hk": "大象好驚老鼠。", "zh-cn": "大象非常怕老鼠。" }
+      ], lie: 2,
+      why: { en: "Folklore, not biology. In controlled tests elephants react to sudden movement, not to mice as such.", "zh-tw": "這是民間傳說，不是生物學。控制實驗顯示，大象反應的是突然的動作，而不是老鼠本身。", "zh-hk": "呢個係民間傳說，唔係生物學。控制實驗顯示，大象反應嘅係突然嘅郁動，而唔係老鼠本身。", "zh-cn": "这是民间传说，不是生物学。控制实验显示，大象反应的是突然的动作，而不是老鼠本身。" } },
+
+    { topic: { en: "Mount Everest", "zh-tw": "聖母峰", "zh-hk": "珠穆朗瑪峰", "zh-cn": "珠穆朗玛峰" },
+      s: [
+        { en: "Everest's summit is the point on Earth farthest from the planet's centre.", "zh-tw": "聖母峰的峰頂是地球上離地心最遠的一點。", "zh-hk": "珠穆朗瑪峰嘅峰頂係地球上離地心最遠嘅一點。", "zh-cn": "珠穆朗玛峰的峰顶是地球上离地心最远的一点。" },
+        { en: "Everest grows a few millimetres every year, as India pushes into Asia.", "zh-tw": "因為印度板塊持續擠壓亞洲，聖母峰每年都會長高幾公釐。", "zh-hk": "因為印度板塊不停擠壓亞洲，珠穆朗瑪峰每年都會高幾毫米。", "zh-cn": "因为印度板块持续挤压亚洲，珠穆朗玛峰每年都会长高几毫米。" },
+        { en: "Measured from its own base, Mauna Kea in Hawaii is taller than Everest.", "zh-tw": "如果從山腳量起，夏威夷的毛納基山比聖母峰還高。", "zh-hk": "如果由山腳度起，夏威夷嘅毛納基山仲高過珠穆朗瑪峰。", "zh-cn": "如果从山脚量起，夏威夷的冒纳凯阿山比珠穆朗玛峰还高。" }
+      ], lie: 0,
+      why: { en: "That is Chimborazo in Ecuador. The Earth bulges at the equator, which pushes its summit farther out.", "zh-tw": "那是厄瓜多的欽波拉索山。地球在赤道附近鼓起來，把它的峰頂推得更遠。", "zh-hk": "嗰個係厄瓜多爾嘅欽波拉索山。地球喺赤道附近脹起咗，將佢個峰頂推得更遠。", "zh-cn": "那是厄瓜多尔的钦博拉索山。地球在赤道附近鼓起来，把它的峰顶推得更远。" } }
+  ];
+})();

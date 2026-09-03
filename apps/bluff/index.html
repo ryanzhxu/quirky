@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Bluff — spot the lie daily | Quirky</title>
+  <meta name="description" content="Bluff: the free daily two-truths-and-a-lie game. Five rounds, three statements each — two are true, one is not. Find the fake and learn why it is fake.">
+  <link rel="canonical" href="https://quirky.gg/apps/bluff/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Bluff — spot the lie">
+  <meta property="og:description" content="Two truths, one lie. Five rounds a day. Can you tell?">
+  <meta property="og:image" content="og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Bluff — the daily spot-the-lie game">
+  <meta name="twitter:image" content="og.png">
+  <meta name="theme-color" content="#0b0d14">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../common/theme.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Bluff",
+    "url": "https://quirky.gg/apps/bluff/",
+    "applicationCategory": "GameApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "A free daily two-truths-and-a-lie game: five rounds, three statements each. Spot the false one and find out why it is false."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "How do you play Bluff?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Each round shows one topic and three statements. Two of them are true and one is false. Tap the one you think is the lie. The answer is revealed straight away, with a short explanation of why the false statement is false. Five rounds a day." } },
+      { "@type": "Question", "name": "Are the facts in Bluff real?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Every true statement is a checkable fact, and every lie is a common myth or a plain reversal of the truth — never a trick of wording. Facts are chosen to be durable, so they do not go stale." } },
+      { "@type": "Question", "name": "When does a new Bluff come out?",
+        "acceptedAnswer": { "@type": "Answer", "text": "At midnight in your local time zone, every day. Everyone gets the same five rounds. Free, no account needed." } }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <div class="game-head">
+      <div>
+        <h1 style="margin-bottom:2px">🤥 <span data-i18n="apps.bluff.name">Bluff</span></h1>
+        <p class="faint" id="puzzle-no" style="margin:0"></p>
+      </div>
+      <div class="head-btns">
+        <button class="btn btn-ghost icon-btn" id="btn-help" aria-label="How to play">❓</button>
+        <button class="btn btn-ghost icon-btn" id="btn-stats" aria-label="Statistics">📊</button>
+      </div>
+    </div>
+
+    <p class="dim"><span data-i18n="bf.instr">Two of these are true. One is not. Which one is the lie?</span></p>
+
+    <div id="stage">
+      <p class="faint center" id="round-no" style="margin:0"></p>
+      <div class="bf-topic" id="topic-label"></div>
+      <div class="bf-cards" id="cards" role="group" aria-label="Statements"></div>
+      <div class="bf-reveal hidden" id="reveal" aria-live="polite">
+        <p class="bf-verdict" id="verdict"></p>
+        <p class="bf-why" id="why"></p>
+      </div>
+      <button class="btn btn-ghost btn-block hidden" id="btn-next" data-i18n="bf.next">Next →</button>
+      <div id="progress" aria-label="Round progress"></div>
+    </div>
+
+    <div id="endgame" class="card endgame hidden">
+      <div class="center">
+        <div class="end-emoji" id="end-emoji">🤥</div>
+        <h2 id="end-title"></h2>
+        <p id="end-grid" aria-label="Round results"></p>
+      </div>
+      <button class="btn btn-primary btn-block" id="btn-share" data-i18n="bf.share">Share score 📤</button>
+      <button class="btn btn-ghost btn-block" id="btn-card" data-i18n="bf.card">Make a share card 🖼️</button>
+      <p class="faint center" id="next-in" style="margin-top:10px"></p>
+    </div>
+
+    <section class="card" style="margin-top:var(--space-4)">
+      <h2 data-i18n="bf.tipsTitle" style="font-size:1.05rem">How to play Bluff — tips</h2>
+      <ul class="dim" style="margin:8px 0 0; padding-left:1.2em">
+        <li data-i18n="bf.tip1">A statement you have heard a hundred times is the prime suspect — the best-travelled "facts" are usually the myths.</li>
+        <li data-i18n="bf.tip2">Absolutes give the lie away: "only", "never", "always" and "the one and only" are far rarer in real life than in folklore.</li>
+        <li data-i18n="bf.tip3">A statement that sounds too odd to invent usually was not invented. Weird and specific tends to be true.</li>
+      </ul>
+    </section>
+
+    <div class="ad-slot" aria-label="Advertisement"></div>
+  </main>
+  <footer id="site-footer"></footer>
+
+  <script defer src="../../common/config.js"></script>
+  <script defer src="../../common/log.js"></script>
+  <script defer src="../../common/i18n.js"></script>
+  <script defer src="../../data/i18n/en.js"></script>
+  <script defer src="../../data/i18n/zh-tw.js"></script>
+  <script defer src="../../data/i18n/zh-hk.js"></script>
+  <script defer src="../../data/i18n/zh-cn.js"></script>
+  <script defer src="../../common/daily.js"></script>
+  <script defer src="../../common/storage.js"></script>
+  <script defer src="../../common/ui.js"></script>
+  <script defer src="../../common/share.js"></script>
+  <script defer src="../../common/ads.js"></script>
+  <script defer src="../../common/analytics.js"></script>
+  <script defer src="../../data/bluff.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>

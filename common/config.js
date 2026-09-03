@@ -71,6 +71,7 @@
     { id: "takes",       name: "Takes",            dir: "apps/takes/",       emoji: "💅", accent: "#ec4899", daily: true, tier: 1,  added: "2026-08-25", i18nGaps: ["zh-tw"], hook: "Today's tier list. There is no right answer." },
     { id: "freehand",    name: "Freehand",         dir: "apps/freehand/",    emoji: "✏️", accent: "#14b8a6", daily: true,  added: "2026-08-25", hook: "Draw two countries and a mystery shape from memory." },
     { id: "wrapped",     name: "Wrapped",          dir: "apps/wrapped/",     emoji: "🎁", accent: "#fbbf24", daily: false, added: "2026-08-25", hook: "Your month at Quirky, wrapped into one card." },
-    { id: "telepathy",   name: "Telepathy",        dir: "apps/telepathy/",   emoji: "🧠", accent: "#c084fc", daily: true,  added: "2026-08-25", i18nGaps: ["zh-tw"], hook: "8 questions about you. Can your friend read your mind?" }
+    { id: "telepathy",   name: "Telepathy",        dir: "apps/telepathy/",   emoji: "🧠", accent: "#c084fc", daily: true,  added: "2026-08-25", i18nGaps: ["zh-tw"], hook: "8 questions about you. Can your friend read your mind?" },
+    { id: "bluff",       name: "Bluff",            dir: "apps/bluff/",       emoji: "🤥", accent: "#8b5cf6", daily: true,  added: "2026-09-03", hook: "Two truths and a lie, five times over. Spot the fake." }
   ];
 })();
