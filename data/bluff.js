@@ -337,7 +337,87 @@
         { en: "Lemming populations boom and crash dramatically from year to year.", "zh-tw": "旅鼠的數量會年年大起大落。", "zh-hk": "旅鼠嘅數量會年年大起大落。", "zh-cn": "旅鼠的数量会年年大起大落。" },
         { en: "During a population boom, migrating lemmings sometimes drown trying to cross water.", "zh-tw": "在數量暴增時，遷徙的旅鼠有時會在渡水時溺死。", "zh-hk": "喺數量暴增嗰陣，遷徙嘅旅鼠有時會喺渡水嗰陣浸死。", "zh-cn": "在数量暴增时，迁徙的旅鼠有时会在渡水时淹死。" }
       ], lie: 0,
-      why: { en: "Lemmings do not commit suicide. The myth was cemented by a 1958 nature film that pushed the animals off a cliff for the camera.", "zh-tw": "旅鼠並不會自殺。這個迷思是被一部 1958 年的自然紀錄片坐實的，那部片為了拍攝把旅鼠推下懸崖。", "zh-hk": "旅鼠並唔會自殺。呢個傳言係俾一套 1958 年嘅自然紀錄片坐實嘅，嗰套片為咗影相將旅鼠推落懸崖。", "zh-cn": "旅鼠并不会自杀。这个说法是被一部 1958 年的自然纪录片坐实的，那部片为了拍摄把旅鼠推下悬崖。" } }
+      why: { en: "Lemmings do not commit suicide. The myth was cemented by a 1958 nature film that pushed the animals off a cliff for the camera.", "zh-tw": "旅鼠並不會自殺。這個迷思是被一部 1958 年的自然紀錄片坐實的，那部片為了拍攝把旅鼠推下懸崖。", "zh-hk": "旅鼠並唔會自殺。呢個傳言係俾一套 1958 年嘅自然紀錄片坐實嘅，嗰套片為咗影相將旅鼠推落懸崖。", "zh-cn": "旅鼠并不会自杀。这个说法是被一部 1958 年的自然纪录片坐实的，那部片为了拍摄把旅鼠推下悬崖。" } },
+
+    { topic: { en: "The seasons", "zh-tw": "四季", "zh-hk": "四季", "zh-cn": "四季" },
+      s: [
+        { en: "The summer solstice is the longest day of the year.", "zh-tw": "夏至是一年裡白天最長的一天。", "zh-hk": "夏至係一年之中日頭最長嘅一日。", "zh-cn": "夏至是一年里白天最长的一天。" },
+        { en: "Ancient monuments like Stonehenge line up with the sunrise on the solstice.", "zh-tw": "巨石陣這類古代遺跡，會對準至日的日出方向。", "zh-hk": "好似巨石陣噉嘅古代遺跡，會對正至日嘅日出方向。", "zh-cn": "巨石阵这类古代遗迹，会对准至日的日出方向。" },
+        { en: "Summer comes because Earth's orbit carries it much closer to the Sun.", "zh-tw": "夏天之所以來，是因為地球的軌道把它帶到離太陽近得多的地方。", "zh-hk": "夏天之所以嚟，係因為地球嘅軌道將佢帶到離太陽近好多嘅地方。", "zh-cn": "夏天之所以来，是因为地球的轨道把它带到离太阳近得多的地方。" }
+      ], lie: 2,
+      why: { en: "Seasons come from the tilt of Earth's axis, not its distance from the Sun. Earth is in fact nearest the Sun during the northern winter.", "zh-tw": "四季來自地軸的傾斜，而不是地球離太陽的遠近。事實上，地球在北半球的冬天離太陽最近。", "zh-hk": "四季係嚟自地軸嘅傾斜，唔係地球離太陽嘅遠近。其實地球喺北半球嘅冬天離太陽最近。", "zh-cn": "四季来自地轴的倾斜，而不是地球离太阳的远近。事实上，地球在北半球的冬天离太阳最近。" } },
+
+    { topic: { en: "Diamonds", "zh-tw": "鑽石", "zh-hk": "鑽石", "zh-cn": "钻石" },
+      s: [
+        { en: "A diamond is pure carbon — the same element as the graphite in a pencil.", "zh-tw": "鑽石是純碳，和鉛筆芯裡的石墨是同一種元素。", "zh-hk": "鑽石係純碳，同鉛筆芯入面嘅石墨係同一種元素。", "zh-cn": "钻石是纯碳，和铅笔芯里的石墨是同一种元素。" },
+        { en: "The word 'carat' comes from carob seeds, once used to balance scales.", "zh-tw": "克拉這個字來自角豆的種子，古時候被拿來當秤重的砝碼。", "zh-hk": "克拉呢個字係嚟自角豆嘅種子，以前俾人攞嚟做秤重嘅砝碼。", "zh-cn": "克拉这个词来自角豆的种子，古时候被拿来当秤重的砝码。" },
+        { en: "Diamonds form from lumps of coal squeezed hard enough over millions of years.", "zh-tw": "鑽石是煤塊經過數百萬年、被壓得夠緊而形成的。", "zh-hk": "鑽石係一嚿嚿煤，經過幾百萬年、俾壓得夠緊而形成嘅。", "zh-cn": "钻石是煤块经过数百万年、被压得够紧而形成的。" }
+      ], lie: 2,
+      why: { en: "Most diamonds are older than the first land plants, so coal was never there to make them. They crystallise from carbon deep in the mantle and ride up in volcanic rock.", "zh-tw": "大多數鑽石比最早的陸生植物還要古老，所以根本沒有煤可以拿來造它們。它們是地函深處的碳結晶而成，再隨火山岩上升。", "zh-hk": "大多數鑽石比最早嘅陸生植物仲要古老，所以根本冇煤可以攞嚟造佢哋。佢哋係喺地幔深處由碳結晶而成，再隨火山岩升上嚟。", "zh-cn": "大多数钻石比最早的陆生植物还要古老，所以根本没有煤可以拿来造它们。它们是地幔深处的碳结晶而成，再随火山岩上升。" } },
+
+    { topic: { en: "Wolves", "zh-tw": "狼", "zh-hk": "狼", "zh-cn": "狼" },
+      s: [
+        { en: "Wolves can hear another wolf's howl from kilometres away.", "zh-tw": "狼可以聽到幾公里外另一隻狼的嚎叫。", "zh-hk": "狼可以聽到幾公里外另一隻狼嘅嚎叫。", "zh-cn": "狼可以听到几公里外另一只狼的嚎叫。" },
+        { en: "Wolves are the largest wild members of the dog family.", "zh-tw": "狼是犬科動物裡體型最大的野生成員。", "zh-hk": "狼係犬科動物入面體型最大嘅野生成員。", "zh-cn": "狼是犬科动物里体型最大的野生成员。" },
+        { en: "A wild wolf pack is ruled by an 'alpha' that fights its way to the top.", "zh-tw": "野生的狼群由一隻靠打鬥爬到最高位的『頭狼』統治。", "zh-hk": "野生嘅狼群係由一隻靠打交爬到最高位嘅『頭狼』話事。", "zh-cn": "野生的狼群由一只靠打斗爬到最高位的『头狼』统治。" }
+      ], lie: 2,
+      why: { en: "The 'alpha' idea came from unrelated wolves penned together. A wild pack is really a family led by the parents — and the biologist who spread the term later asked people to drop it.", "zh-tw": "『頭狼』這個說法來自把互不相干的狼關在一起的觀察。野外的狼群其實是一個由父母帶領的家庭，而推廣這個詞的生物學家後來還請大家別再用它。", "zh-hk": "『頭狼』呢個講法係嚟自將啲毫無關係嘅狼困埋一齊嘅觀察。野外嘅狼群其實係一個由父母帶領嘅家庭，而當年推廣呢個詞嘅生物學家後嚟仲叫大家唔好再用。", "zh-cn": "『头狼』这个说法来自把互不相干的狼关在一起的观察。野外的狼群其实是一个由父母带领的家庭，而推广这个词的生物学家后来还请大家别再用它。" } },
+
+    { topic: { en: "Spinach", "zh-tw": "菠菜", "zh-hk": "菠菜", "zh-cn": "菠菜" },
+      s: [
+        { en: "Spinach has far more iron than other vegetables, which is what made Popeye strong.", "zh-tw": "菠菜的鐵質遠比其他蔬菜多，這正是大力水手變強壯的原因。", "zh-hk": "菠菜嘅鐵質遠比其他蔬菜多，呢樣正正就係大力水手變強壯嘅原因。", "zh-cn": "菠菜的铁质远比其他蔬菜多，这正是大力水手变强壮的原因。" },
+        { en: "Spinach leaves are rich in vitamin K.", "zh-tw": "菠菜葉富含維生素 K。", "zh-hk": "菠菜葉含好多維生素 K。", "zh-cn": "菠菜叶富含维生素 K。" },
+        { en: "Spinach is closely related to beetroot and chard.", "zh-tw": "菠菜和甜菜、莙薘菜是近親。", "zh-hk": "菠菜同甜菜、莙薘菜係近親。", "zh-cn": "菠菜和甜菜、牛皮菜是近亲。" }
+      ], lie: 0,
+      why: { en: "Spinach has an ordinary amount of iron, and the oxalic acid in it blocks much of that iron from being absorbed. The 'super-iron' reputation is a long-standing exaggeration.", "zh-tw": "菠菜的鐵質其實很普通，而且它含的草酸還會擋掉大半的鐵，讓身體吸收不到。所謂『鐵質特別高』是流傳已久的誇大。", "zh-hk": "菠菜嘅鐵質其實好普通，而且佢含嘅草酸仲會擋走大半嘅鐵，令身體吸收唔到。所謂『鐵質特別高』係流傳咗好耐嘅誇大。", "zh-cn": "菠菜的铁质其实很普通，而且它含的草酸还会挡掉大半的铁，让身体吸收不到。所谓『铁质特别高』是流传已久的夸大。" } },
+
+    { topic: { en: "Owls", "zh-tw": "貓頭鷹", "zh-hk": "貓頭鷹", "zh-cn": "猫头鹰" },
+      s: [
+        { en: "An owl's eyes are fixed in their sockets, so it must turn its head to look around.", "zh-tw": "貓頭鷹的眼睛固定在眼窩裡，所以牠得靠轉頭才能四處看。", "zh-hk": "貓頭鷹嘅眼固定喺眼窩度，所以佢要擰頭先可以周圍望。", "zh-cn": "猫头鹰的眼睛固定在眼窝里，所以它得靠转头才能四处看。" },
+        { en: "Many owls can hear a mouse moving under the snow.", "zh-tw": "許多貓頭鷹能聽見老鼠在雪底下移動。", "zh-hk": "好多貓頭鷹聽得到老鼠喺雪底下郁。", "zh-cn": "许多猫头鹰能听见老鼠在雪底下移动。" },
+        { en: "An owl can spin its head a full 360 degrees to look behind it.", "zh-tw": "貓頭鷹可以把頭轉整整 360 度，回頭看自己背後。", "zh-hk": "貓頭鷹可以將個頭轉足 360 度，回頭望自己後面。", "zh-cn": "猫头鹰可以把头转整整 360 度，回头看自己背后。" }
+      ], lie: 2,
+      why: { en: "An owl turns its head about 270 degrees, not the whole way round. Extra bones and roomy blood vessels in its neck let it do this safely.", "zh-tw": "貓頭鷹的頭大約轉 270 度，並不是整整一圈。牠頸子裡多出來的骨頭和寬鬆的血管，讓牠能安全地這麼做。", "zh-hk": "貓頭鷹個頭大約轉 270 度，唔係成個圈。佢條頸多咗嘅骨同埋寬鬆嘅血管，等佢可以安全噉做到。", "zh-cn": "猫头鹰的头大约转 270 度，并不是整整一圈。它脖子里多出来的骨头和宽松的血管，让它能安全地这么做。" } },
+
+    { topic: { en: "Fingerprints", "zh-tw": "指紋", "zh-hk": "指紋", "zh-cn": "指纹" },
+      s: [
+        { en: "Your fingerprints form before you are born and stay the same for life.", "zh-tw": "指紋在出生前就形成，而且一輩子都不變。", "zh-hk": "指紋喺出世之前就已經形成，而且一世都唔會變。", "zh-cn": "指纹在出生前就形成，而且一辈子都不变。" },
+        { en: "Identical twins have identical fingerprints, since they share the same DNA.", "zh-tw": "同卵雙胞胎的指紋一模一樣，因為他們的 DNA 相同。", "zh-hk": "同卵雙胞胎嘅指紋一模一樣，因為佢哋嘅 DNA 相同。", "zh-cn": "同卵双胞胎的指纹一模一样，因为他们的 DNA 相同。" },
+        { en: "Koala fingerprints are so like ours they can fool crime scene experts.", "zh-tw": "無尾熊的指紋和人類太像，甚至能騙過鑑識專家。", "zh-hk": "樹熊嘅指紋同人類太似，甚至可以呃到鑑證專家。", "zh-cn": "考拉的指纹和人类太像，甚至能骗过刑侦专家。" }
+      ], lie: 1,
+      why: { en: "Twins share their DNA, but fingerprints also depend on random conditions in the womb — so even identical twins have different prints.", "zh-tw": "雙胞胎的 DNA 相同，但指紋還取決於子宮裡的隨機條件，所以就連同卵雙胞胎的指紋也不一樣。", "zh-hk": "雙胞胎嘅 DNA 相同，但指紋仲取決於子宮入面嘅隨機條件，所以就算係同卵雙胞胎，指紋都唔一樣。", "zh-cn": "双胞胎的 DNA 相同，但指纹还取决于子宫里的随机条件，所以就连同卵双胞胎的指纹也不一样。" } },
+
+    { topic: { en: "Shaving", "zh-tw": "剃毛", "zh-hk": "剃毛", "zh-cn": "刮毛" },
+      s: [
+        { en: "Shaving makes hair grow back thicker, darker and faster.", "zh-tw": "把毛剃掉後，長出來的毛會更粗、更黑、也長得更快。", "zh-hk": "剃甩啲毛之後，生返出嚟嘅毛會更粗、更黑、又生得更快。", "zh-cn": "把毛刮掉后，长出来的毛会更粗、更黑、也长得更快。" },
+        { en: "Hair on the scalp grows about a centimetre a month.", "zh-tw": "頭髮大約每個月長一公分。", "zh-hk": "頭髮大約每個月長一厘米。", "zh-cn": "头发大约每个月长一厘米。" },
+        { en: "Each hair grows for a few years, then rests and falls out.", "zh-tw": "每一根頭髮會長好幾年，然後進入休止期並脫落。", "zh-hk": "每一條頭髮會生好幾年，然後進入休止期就甩咗。", "zh-cn": "每一根头发会长好几年，然后进入休止期并脱落。" }
+      ], lie: 0,
+      why: { en: "Shaving cuts the hair at its blunt middle, so regrowth feels coarser and looks darker at first — but the rate, colour and thickness do not change.", "zh-tw": "剃毛是把毛從比較粗的中段切斷，所以剛長出來時摸起來較硬、看起來較黑，但生長速度、顏色和粗細其實都沒變。", "zh-hk": "剃毛係喺毛比較粗嘅中段剪斷，所以啱啱生返出嚟嗰陣摸落去硬啲、睇落黑啲，但係生長速度、顏色同粗幼其實都冇變。", "zh-cn": "刮毛是把毛从比较粗的中段切断，所以刚长出来时摸起来较硬、看起来较黑，但生长速度、颜色和粗细其实都没变。" } },
+
+    { topic: { en: "Cracking knuckles", "zh-tw": "折手指", "zh-hk": "拗手指", "zh-cn": "掰手指" },
+      s: [
+        { en: "The pop you hear is a gas bubble forming and collapsing in the joint fluid.", "zh-tw": "你聽到的『啪』聲，是關節液裡的氣泡形成又破掉的聲音。", "zh-hk": "你聽到嗰下『啪』聲，係關節液入面嘅氣泡形成又爆咗嘅聲。", "zh-cn": "你听到的『啪』声，是关节液里的气泡形成又破掉的声音。" },
+        { en: "After cracking a knuckle, you usually cannot crack the same one again for about twenty minutes.", "zh-tw": "折過一根手指後，同一根通常要等大約二十分鐘才能再折響。", "zh-hk": "拗過一隻手指之後，同一隻通常要等大約二十分鐘先可以再拗到響。", "zh-cn": "掰过一根手指后，同一根通常要等大约二十分钟才能再掰响。" },
+        { en: "Cracking your knuckles for years gives you arthritis later on.", "zh-tw": "長年折手指，日後會得關節炎。", "zh-hk": "長年拗手指，第日會有關節炎。", "zh-cn": "长年掰手指，日后会得关节炎。" }
+      ], lie: 2,
+      why: { en: "Long studies — including a doctor who cracked the knuckles of only one hand for decades — found no link to arthritis.", "zh-tw": "長期研究——包括一位幾十年來只折單手手指的醫生——都沒有找到它和關節炎的關聯。", "zh-hk": "長期研究——包括一位幾十年嚟淨係拗一隻手手指嘅醫生——都搵唔到佢同關節炎有關係。", "zh-cn": "长期研究——包括一位几十年来只掰单手手指的医生——都没有找到它和关节炎的关联。" } },
+
+    { topic: { en: "Columbus", "zh-tw": "哥倫布", "zh-hk": "哥倫布", "zh-cn": "哥伦布" },
+      s: [
+        { en: "Columbus never set foot on the mainland of North America.", "zh-tw": "哥倫布從未踏上過北美洲的大陸。", "zh-hk": "哥倫布從來冇踏上過北美洲嘅大陸。", "zh-cn": "哥伦布从未踏上过北美洲的大陆。" },
+        { en: "Columbus set out to prove the Earth was round, against scholars who insisted it was flat.", "zh-tw": "哥倫布出海是為了證明地球是圓的，反駁那些堅稱地球是平的學者。", "zh-hk": "哥倫布出海係為咗證明地球係圓嘅，駁倒嗰啲堅持地球係平嘅學者。", "zh-cn": "哥伦布出海是为了证明地球是圆的，反驳那些坚称地球是平的学者。" },
+        { en: "Columbus badly underestimated the size of the Earth, and died believing he had reached Asia.", "zh-tw": "哥倫布嚴重低估了地球的大小，到死都以為自己抵達了亞洲。", "zh-hk": "哥倫布嚴重低估咗地球嘅大細，到死都以為自己去到亞洲。", "zh-cn": "哥伦布严重低估了地球的大小，到死都以为自己抵达了亚洲。" }
+      ], lie: 1,
+      why: { en: "Educated Europeans had known the Earth was round since the ancient Greeks. The real argument was over its size — and Columbus had it far too small.", "zh-tw": "有學識的歐洲人從古希臘時代就知道地球是圓的。真正的爭論在於它的大小，而哥倫布把它估得太小了。", "zh-hk": "有學識嘅歐洲人由古希臘時代就已經知道地球係圓嘅。真正嘅爭論係佢有幾大，而哥倫布估得太細。", "zh-cn": "有学识的欧洲人从古希腊时代就知道地球是圆的。真正的争论在于它的大小，而哥伦布把它估得太小了。" } },
+
+    { topic: { en: "Stomach ulcers", "zh-tw": "胃潰瘍", "zh-hk": "胃潰瘍", "zh-cn": "胃溃疡" },
+      s: [
+        { en: "Most stomach ulcers are caused by stress and spicy food.", "zh-tw": "大多數胃潰瘍是壓力和辛辣食物造成的。", "zh-hk": "大多數胃潰瘍係壓力同辛辣食物搞出嚟嘅。", "zh-cn": "大多数胃溃疡是压力和辛辣食物造成的。" },
+        { en: "An ulcer is an open sore in the lining of the stomach or gut.", "zh-tw": "潰瘍是胃或腸道內壁上的一個開放性傷口。", "zh-hk": "潰瘍係胃或者腸道內壁上面嘅一個開放性傷口。", "zh-cn": "溃疡是胃或肠道内壁上的一个开放性伤口。" },
+        { en: "The real cause of most ulcers was only worked out in the 1980s.", "zh-tw": "大多數潰瘍的真正成因，直到 1980 年代才被查明。", "zh-hk": "大多數潰瘍嘅真正成因，去到 1980 年代先至查得出。", "zh-cn": "大多数溃疡的真正成因，直到 1980 年代才被查明。" }
+      ], lie: 0,
+      why: { en: "Most ulcers come from the bacterium Helicobacter pylori, or from long use of painkillers like aspirin — not stress. To prove it, one of the two doctors drank a dose of the bacteria himself, and they later won a Nobel Prize.", "zh-tw": "大多數潰瘍來自幽門螺旋桿菌，或是長期服用阿斯匹靈這類止痛藥，而不是壓力。為了證明這一點，兩位醫生中的一位還親自喝下一劑細菌，他們後來因此得了諾貝爾獎。", "zh-hk": "大多數潰瘍係嚟自幽門螺旋菌，又或者長期食阿士匹靈呢類止痛藥，而唔係壓力。為咗證明呢一點，兩位醫生入面有一位仲親自飲咗一劑細菌，佢哋後嚟仲因為噉攞咗諾貝爾獎。", "zh-cn": "大多数溃疡来自幽门螺杆菌，或是长期服用阿司匹林这类止痛药，而不是压力。为了证明这一点，两位医生中的一位还亲自喝下一剂细菌，他们后来因此得了诺贝尔奖。" } }
 
 
   ];
