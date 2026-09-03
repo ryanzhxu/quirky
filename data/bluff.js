@@ -497,7 +497,87 @@
         { en: "Pluto is smaller than the Earth's Moon.", "zh-tw": "冥王星比地球的月球還要小。", "zh-hk": "冥王星仲細過地球嘅月球。", "zh-cn": "冥王星比地球的月球还要小。" },
         { en: "One year on Pluto lasts about 248 Earth years.", "zh-tw": "冥王星上的一年，大約等於地球的兩百四十八年。", "zh-hk": "冥王星上面嘅一年，大概等於地球嘅二百四十八年。", "zh-cn": "冥王星上的一年，大约等于地球的两百四十八年。" }
       ], lie: 0,
-      why: { en: "Astronomers reclassified Pluto as a 'dwarf planet' in 2006, when many similar worlds were found out beyond it.", "zh-tw": "天文學家在 2006 年把冥王星重新歸類為「矮行星」，因為在它之外又發現了許多類似的天體。", "zh-hk": "天文學家喺 2006 年將冥王星重新歸類做「矮行星」，因為喺佢之外又發現咗好多類似嘅天體。", "zh-cn": "天文学家在 2006 年把冥王星重新归类为「矮行星」，因为在它之外又发现了许多类似的天体。" } }
+      why: { en: "Astronomers reclassified Pluto as a 'dwarf planet' in 2006, when many similar worlds were found out beyond it.", "zh-tw": "天文學家在 2006 年把冥王星重新歸類為「矮行星」，因為在它之外又發現了許多類似的天體。", "zh-hk": "天文學家喺 2006 年將冥王星重新歸類做「矮行星」，因為喺佢之外又發現咗好多類似嘅天體。", "zh-cn": "天文学家在 2006 年把冥王星重新归类为「矮行星」，因为在它之外又发现了许多类似的天体。" } },
+
+    { topic: { en: "The brain", "zh-tw": "大腦", "zh-hk": "大腦", "zh-cn": "大脑" },
+      s: [
+        { en: "The brain uses about a fifth of the body's energy, though it weighs only about 2%.", "zh-tw": "大腦只佔體重的百分之二左右，卻用掉身體大約五分之一的能量。", "zh-hk": "個腦淨係佔體重百分之二左右，但係用咗身體大概五分之一嘅能量。", "zh-cn": "大脑只占体重的百分之二左右，却用掉身体大约五分之一的能量。" },
+        { en: "The brain itself has no pain receptors, so surgeons can operate on it while you are awake.", "zh-tw": "大腦本身沒有痛覺受器，所以外科醫生可以在你清醒時為它動手術。", "zh-hk": "個腦本身冇痛覺受器，所以外科醫生可以喺你醒住嘅時候幫佢做手術。", "zh-cn": "大脑本身没有痛觉受器，所以外科医生可以在你清醒时给它动手术。" },
+        { en: "People are either 'left-brained' and logical or 'right-brained' and creative.", "zh-tw": "人不是「左腦人」偏理性，就是「右腦人」偏創意。", "zh-hk": "人唔係「左腦人」偏理性，就係「右腦人」偏創意。", "zh-cn": "人不是「左脑人」偏理性，就是「右脑人」偏创意。" }
+      ], lie: 2,
+      why: { en: "Brain scans show both hemispheres work together on nearly every task. No one 'side' rules a personality.", "zh-tw": "腦部掃描顯示，幾乎每一件事都是兩邊大腦一起完成的。沒有哪一「邊」能決定一個人的性格。", "zh-hk": "腦掃描顯示，差唔多每件事都係兩邊腦一齊做嘅。冇邊「一邊」可以決定一個人嘅性格。", "zh-cn": "脑部扫描显示，几乎每一件事都是两边大脑一起完成的。没有哪一「边」能决定一个人的性格。" } },
+
+    { topic: { en: "Salt", "zh-tw": "鹽", "zh-hk": "鹽", "zh-cn": "盐" },
+      s: [
+        { en: "Salt lowers the freezing point of water, which is why it is scattered on icy roads.", "zh-tw": "鹽會降低水的凝固點，所以人們會把它撒在結冰的路面上。", "zh-hk": "鹽會降低水嘅凝固點，所以啲人會將佢撒喺結咗冰嘅路面度。", "zh-cn": "盐会降低水的凝固点，所以人们会把它撒在结冰的路面上。" },
+        { en: "Table salt is a little under half sodium by weight, the rest being chloride.", "zh-tw": "食鹽以重量計，鈉大約佔不到一半，其餘的是氯。", "zh-hk": "食鹽以重量計，鈉大概佔唔到一半，其餘嘅係氯。", "zh-cn": "食盐以重量计，钠大约占不到一半，其余的是氯。" },
+        { en: "A pinch of salt makes a pot of water boil noticeably faster.", "zh-tw": "加一撮鹽，能讓一鍋水明顯更快煮滾。", "zh-hk": "落一撮鹽，可以令一鑊水明顯快啲滾。", "zh-cn": "加一撮盐，能让一锅水明显更快煮开。" }
+      ], lie: 2,
+      why: { en: "Salt slightly raises water's boiling point, so if anything it boils a touch slower — and the amount you cook with barely moves it.", "zh-tw": "鹽反而會稍微提高水的沸點，所以真要說的話是煮得慢一點點，而且平常煮菜的用量幾乎沒有影響。", "zh-hk": "鹽反而會令水嘅沸點高少少，所以真係要講嘅話係滾得慢少少，而且平時煮嘢用嗰個份量幾乎冇影響。", "zh-cn": "盐反而会稍微提高水的沸点，所以真要说的话是煮得慢一点点，而且平常做菜的用量几乎没有影响。" } },
+
+    { topic: { en: "The Amazon rainforest", "zh-tw": "亞馬遜雨林", "zh-hk": "亞馬遜雨林", "zh-cn": "亚马逊雨林" },
+      s: [
+        { en: "The Amazon produces about 20% of the world's oxygen.", "zh-tw": "亞馬遜雨林製造了全世界大約百分之二十的氧氣。", "zh-hk": "亞馬遜雨林製造咗全世界大概百分之二十嘅氧氣。", "zh-cn": "亚马逊雨林制造了全世界大约百分之二十的氧气。" },
+        { en: "The Amazon is the largest tropical rainforest on Earth.", "zh-tw": "亞馬遜是地球上最大的熱帶雨林。", "zh-hk": "亞馬遜係地球上最大嘅熱帶雨林。", "zh-cn": "亚马逊是地球上最大的热带雨林。" },
+        { en: "The Amazon River pours more water into the sea than the next several biggest rivers combined.", "zh-tw": "亞馬遜河注入海洋的水量，比接下來好幾條最大的河加起來還多。", "zh-hk": "亞馬遜河流入海嘅水量，多過跟住嗰幾條最大嘅河加埋。", "zh-cn": "亚马逊河注入海洋的水量，比接下来好几条最大的河加起来还多。" }
+      ], lie: 0,
+      why: { en: "The rainforest uses up almost as much oxygen as it makes, through the breathing of its own plants and animals. Its net gift to the air is close to zero.", "zh-tw": "雨林靠自己動植物的呼吸，消耗掉的氧氣幾乎跟它製造的一樣多。它對大氣的淨貢獻接近於零。", "zh-hk": "雨林靠自己啲動植物呼吸，用返嘅氧氣差唔多同佢製造嘅一樣咁多。佢對大氣嘅淨貢獻接近零。", "zh-cn": "雨林靠自己动植物的呼吸，消耗掉的氧气几乎跟它制造的一样多。它对大气的净贡献接近于零。" } },
+
+    { topic: { en: "Rainbows", "zh-tw": "彩虹", "zh-hk": "彩虹", "zh-cn": "彩虹" },
+      s: [
+        { en: "A rainbow is really a full circle; the ground usually hides its lower half.", "zh-tw": "彩虹其實是一個完整的圓，只是下半部通常被地面擋住了。", "zh-hk": "彩虹其實係一個完整嘅圓，只不過下半部通常俾地面擋住咗。", "zh-cn": "彩虹其实是一个完整的圆，只是下半部通常被地面挡住了。" },
+        { en: "A rainbow is made of exactly seven separate colours.", "zh-tw": "彩虹是由剛好七種分開的顏色組成的。", "zh-hk": "彩虹係由啱啱好七種分開嘅顏色組成嘅。", "zh-cn": "彩虹是由刚好七种分开的颜色组成的。" },
+        { en: "You can never reach the end of a rainbow, because it shifts as you move.", "zh-tw": "你永遠走不到彩虹的盡頭，因為它會隨著你移動而移動。", "zh-hk": "你永遠都行唔到彩虹嘅盡頭，因為佢會隨住你郁而郁。", "zh-cn": "你永远走不到彩虹的尽头，因为它会随着你移动而移动。" }
+      ], lie: 1,
+      why: { en: "A rainbow is a smooth, continuous spread of colour. Newton named seven bands to match the notes of a musical scale — the eye sees no clean lines.", "zh-tw": "彩虹是一段平滑、連續的色帶。牛頓分成七種，是為了對應音階上的七個音，肉眼其實看不到清楚的分界。", "zh-hk": "彩虹係一段平滑、連續嘅色帶。牛頓分做七種，係為咗夾音階上面嗰七個音，對眼其實睇唔到清楚嘅界線。", "zh-cn": "彩虹是一段平滑、连续的色带。牛顿分成七种，是为了对应音阶上的七个音，肉眼其实看不到清楚的分界。" } },
+
+    { topic: { en: "The Leaning Tower of Pisa", "zh-tw": "比薩斜塔", "zh-hk": "比薩斜塔", "zh-cn": "比萨斜塔" },
+      s: [
+        { en: "The tower was deliberately built to lean, as an attraction.", "zh-tw": "這座塔是為了吸引人，刻意蓋成傾斜的。", "zh-hk": "呢座塔係為咗吸引人，故意起到斜斜哋嘅。", "zh-cn": "这座塔是为了吸引人，故意盖成倾斜的。" },
+        { en: "The tower began to tilt during construction, because the soft ground gave way on one side.", "zh-tw": "這座塔在興建期間就開始傾斜，因為一側的軟弱地基下陷了。", "zh-hk": "呢座塔喺起緊嗰陣就開始傾斜，因為一邊嘅鬆軟地基沉咗落去。", "zh-cn": "这座塔在修建期间就开始倾斜，因为一侧的软弱地基下陷了。" },
+        { en: "Engineers spent years removing soil from the high side to slow the lean and steady it.", "zh-tw": "工程師花了好幾年，從較高的一側抽走泥土，好減緩傾斜、把塔穩住。", "zh-hk": "工程師花咗好幾年，喺較高嗰邊抽走啲泥，等傾斜慢返、將座塔穩住。", "zh-cn": "工程师花了好几年，从较高的一侧抽走泥土，以减缓倾斜、把塔稳住。" }
+      ], lie: 0,
+      why: { en: "The tilt was an accident of soft, uneven ground. Builders even tried to correct it midway, which is why the tower is slightly curved.", "zh-tw": "傾斜是鬆軟不均的地基造成的意外。工匠中途還試著把它扳正，所以塔身其實略帶彎曲。", "zh-hk": "傾斜係鬆軟又唔平均嘅地基整成嘅意外。工匠中途仲試過想扳返正，所以座塔其實有少少彎。", "zh-cn": "倾斜是松软不均的地基造成的意外。工匠中途还试着把它扳正，所以塔身其实略带弯曲。" } },
+
+    { topic: { en: "Mice", "zh-tw": "老鼠", "zh-hk": "老鼠", "zh-cn": "老鼠" },
+      s: [
+        { en: "A mouse can squeeze through a gap about the width of a pencil.", "zh-tw": "老鼠能鑽過大約一枝鉛筆寬的縫隙。", "zh-hk": "老鼠可以窿過大約一枝鉛筆咁闊嘅罅。", "zh-cn": "老鼠能钻过大约一支铅笔宽的缝隙。" },
+        { en: "Cheese is a mouse's favourite food.", "zh-tw": "起司是老鼠最愛吃的食物。", "zh-hk": "芝士係老鼠最鍾意食嘅嘢。", "zh-cn": "奶酪是老鼠最爱吃的食物。" },
+        { en: "A mouse's front teeth never stop growing, so it must keep gnawing to wear them down.", "zh-tw": "老鼠的門牙會不停生長，所以牠必須一直啃東西來磨短它們。", "zh-hk": "老鼠嘅門牙會不停咁生，所以佢要成日咬嘢嚟磨短啲牙。", "zh-cn": "老鼠的门牙会不停生长，所以它必须一直啃东西来磨短它们。" }
+      ], lie: 1,
+      why: { en: "Mice actually go for grains, seeds and sweet things. The cheese-loving mouse is a cartoon habit, not a real appetite.", "zh-tw": "老鼠其實偏好穀物、種子和甜食。愛吃起司的老鼠是卡通養成的印象，不是牠真正的口味。", "zh-hk": "老鼠其實鍾意穀物、種子同甜嘢。愛食芝士嗰隻老鼠係卡通整出嚟嘅印象，唔係佢真正嘅口味。", "zh-cn": "老鼠其实偏好谷物、种子和甜食。爱吃奶酪的老鼠是卡通养成的印象，不是它真正的口味。" } },
+
+    { topic: { en: "Turkey", "zh-tw": "火雞", "zh-hk": "火雞", "zh-cn": "火鸡" },
+      s: [
+        { en: "The tryptophan in turkey is what makes you sleepy after the meal.", "zh-tw": "火雞裡的色胺酸，就是讓你餐後想睡的原因。", "zh-hk": "火雞入面嘅色胺酸，就係令你食完餐之後眼瞓嘅原因。", "zh-cn": "火鸡里的色氨酸，就是让你餐后犯困的原因。" },
+        { en: "Turkey holds about as much tryptophan as chicken or beef.", "zh-tw": "火雞所含的色胺酸，跟雞肉或牛肉差不多。", "zh-hk": "火雞含嘅色胺酸，同雞肉或者牛肉差唔多。", "zh-cn": "火鸡所含的色氨酸，跟鸡肉或牛肉差不多。" },
+        { en: "Wild turkeys can fly, and roost in trees at night.", "zh-tw": "野生火雞會飛，晚上還會棲息在樹上。", "zh-hk": "野生火雞識飛，夜晚仲會棲喺樹上面。", "zh-cn": "野生火鸡会飞，晚上还会栖息在树上。" }
+      ], lie: 0,
+      why: { en: "The drowsiness comes mostly from a large, carb-heavy meal, not from turkey — its tryptophan is nothing special.", "zh-tw": "餐後想睡主要是因為吃了一頓份量大、澱粉多的飯，不是因為火雞，它的色胺酸並不特別。", "zh-hk": "食完想瞓主要係因為食咗一餐份量大、澱粉多嘅飯，唔係因為火雞，佢嘅色胺酸冇乜特別。", "zh-cn": "餐后犯困主要是因为吃了一顿份量大、淀粉多的饭，不是因为火鸡，它的色氨酸并不特别。" } },
+
+    { topic: { en: "A dropped coin", "zh-tw": "掉下的硬幣", "zh-hk": "跌落嘅硬幣", "zh-cn": "掉下的硬币" },
+      s: [
+        { en: "A coin tumbles as it falls, which keeps its speed low.", "zh-tw": "硬幣下墜時會翻滾，這讓它的速度保持得很低。", "zh-hk": "硬幣跌嘅時候會打筋斗噉轉，令佢嘅速度維持得好低。", "zh-cn": "硬币下坠时会翻滚，这让它的速度保持得很低。" },
+        { en: "Air resistance sets a top speed, called terminal velocity, that a falling object cannot pass.", "zh-tw": "空氣阻力會設下一個上限速度，叫終端速度，下墜的物體無法超過它。", "zh-hk": "空氣阻力會定咗一個上限速度，叫終端速度，跌緊嘅物體超唔過佢。", "zh-cn": "空气阻力会设下一个上限速度，叫终端速度，下坠的物体无法超过它。" },
+        { en: "A coin dropped from a skyscraper would hit the ground hard enough to kill a passer-by.", "zh-tw": "從摩天大樓上掉下一枚硬幣，落地時的力道足以砸死路人。", "zh-hk": "喺摩天大樓上面跌一個硬幣落嚟，落地嗰陣嘅力足以砸死路人。", "zh-cn": "从摩天大楼上掉下一枚硬币，落地时的力道足以砸死路人。" }
+      ], lie: 2,
+      why: { en: "A coin's flat, tumbling shape holds its terminal speed to roughly that of a thrown pebble. It would sting, but not kill.", "zh-tw": "硬幣又扁又會翻滾，終端速度大約只跟丟出去的小石子差不多。砸到會痛，但不會致命。", "zh-hk": "硬幣又扁又會翻滾，終端速度大約只係同掟出去嘅小石仔差唔多。砸到會痛，但唔會死人。", "zh-cn": "硬币又扁又会翻滚，终端速度大约只跟扔出去的小石子差不多。砸到会痛，但不会致命。" } },
+
+    { topic: { en: "Microwave ovens", "zh-tw": "微波爐", "zh-hk": "微波爐", "zh-cn": "微波炉" },
+      s: [
+        { en: "A microwave heats food mainly by making its water molecules vibrate.", "zh-tw": "微波爐主要是讓食物裡的水分子振動來加熱的。", "zh-hk": "微波爐主要係令食物入面嘅水分子震動嚟加熱。", "zh-cn": "微波炉主要是让食物里的水分子振动来加热的。" },
+        { en: "A microwave cooks food from the inside out.", "zh-tw": "微波爐是從食物內部往外加熱的。", "zh-hk": "微波爐係由食物入面向外加熱嘅。", "zh-cn": "微波炉是从食物内部往外加热的。" },
+        { en: "Metal can spark in a microwave, so dishes go in without a metal rim.", "zh-tw": "金屬在微波爐裡可能會產生火花，所以碗盤不能有金屬邊。", "zh-hk": "金屬喺微波爐入面可能會爆火花，所以啲碗碟唔可以有金屬邊。", "zh-cn": "金属在微波炉里可能会产生火花，所以碗盘不能有金属边。" }
+      ], lie: 1,
+      why: { en: "The waves only reach a few centimetres in, so the outer layers heat first and warmth spreads inward — just like a normal oven.", "zh-tw": "微波只能穿進去幾公分，所以外層先熱，熱量再往內傳，跟一般烤箱一樣。", "zh-hk": "微波只可以穿入去幾厘米，所以外層先熱，啲熱再向入面傳，同普通焗爐一樣。", "zh-cn": "微波只能穿进去几厘米，所以外层先热，热量再往里传，跟普通烤箱一样。" } },
+
+    { topic: { en: "The North Star", "zh-tw": "北極星", "zh-hk": "北極星", "zh-cn": "北极星" },
+      s: [
+        { en: "The North Star is the brightest star in the night sky.", "zh-tw": "北極星是夜空中最亮的星。", "zh-hk": "北極星係夜空入面最光嗰粒星。", "zh-cn": "北极星是夜空中最亮的星。" },
+        { en: "The North Star sits almost directly above the North Pole, so it barely moves in the sky.", "zh-tw": "北極星幾乎正對著北極上方，所以它在天上幾乎不動。", "zh-hk": "北極星差唔多啱啱喺北極正上方，所以佢喺天上面幾乎唔郁。", "zh-cn": "北极星几乎正对着北极上方，所以它在天上几乎不动。" },
+        { en: "Because Earth wobbles slowly, a different star will be the pole star thousands of years from now.", "zh-tw": "由於地球會緩慢晃動，幾千年後會換成另一顆星當北極星。", "zh-hk": "因為地球會慢慢噉擺動，幾千年之後會換第二粒星做北極星。", "zh-cn": "由于地球会缓慢晃动，几千年后会换成另一颗星当北极星。" }
+      ], lie: 0,
+      why: { en: "Sirius is far brighter, and dozens of stars outshine Polaris. It is useful for its steady position, not its brightness.", "zh-tw": "天狼星比它亮得多，還有幾十顆星都比北極星亮。它有用是因為位置固定，不是因為亮。", "zh-hk": "天狼星光過佢好多，仲有幾十粒星都光過北極星。佢有用係因為位置固定，唔係因為光。", "zh-cn": "天狼星比它亮得多，还有几十颗星都比北极星亮。它有用是因为位置固定，不是因为亮。" } },
 
 
   ];
