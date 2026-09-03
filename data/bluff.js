@@ -208,6 +208,87 @@
         { en: "Everest grows a few millimetres every year, as India pushes into Asia.", "zh-tw": "因為印度板塊持續擠壓亞洲，聖母峰每年都會長高幾公釐。", "zh-hk": "因為印度板塊不停擠壓亞洲，珠穆朗瑪峰每年都會高幾毫米。", "zh-cn": "因为印度板块持续挤压亚洲，珠穆朗玛峰每年都会长高几毫米。" },
         { en: "Measured from its own base, Mauna Kea in Hawaii is taller than Everest.", "zh-tw": "如果從山腳量起，夏威夷的毛納基山比聖母峰還高。", "zh-hk": "如果由山腳度起，夏威夷嘅毛納基山仲高過珠穆朗瑪峰。", "zh-cn": "如果从山脚量起，夏威夷的冒纳凯阿山比珠穆朗玛峰还高。" }
       ], lie: 0,
-      why: { en: "That is Chimborazo in Ecuador. The Earth bulges at the equator, which pushes its summit farther out.", "zh-tw": "那是厄瓜多的欽波拉索山。地球在赤道附近鼓起來，把它的峰頂推得更遠。", "zh-hk": "嗰個係厄瓜多爾嘅欽波拉索山。地球喺赤道附近脹起咗，將佢個峰頂推得更遠。", "zh-cn": "那是厄瓜多尔的钦博拉索山。地球在赤道附近鼓起来，把它的峰顶推得更远。" } }
+      why: { en: "That is Chimborazo in Ecuador. The Earth bulges at the equator, which pushes its summit farther out.", "zh-tw": "那是厄瓜多的欽波拉索山。地球在赤道附近鼓起來，把它的峰頂推得更遠。", "zh-hk": "嗰個係厄瓜多爾嘅欽波拉索山。地球喺赤道附近脹起咗，將佢個峰頂推得更遠。", "zh-cn": "那是厄瓜多尔的钦博拉索山。地球在赤道附近鼓起来，把它的峰顶推得更远。" } },
+
+    { topic: { en: "Goldfish", "zh-tw": "金魚", "zh-hk": "金魚", "zh-cn": "金鱼" },
+      s: [
+        { en: "A goldfish's memory lasts only a few seconds.", "zh-tw": "金魚的記憶只能維持幾秒鐘。", "zh-hk": "金魚嘅記憶只係得幾秒鐘。", "zh-cn": "金鱼的记忆只能维持几秒钟。" },
+        { en: "Goldfish can see some colours humans cannot, including ultraviolet light.", "zh-tw": "金魚看得到一些人類看不到的顏色，包括紫外光。", "zh-hk": "金魚睇到一啲人類睇唔到嘅顏色，包括紫外光。", "zh-cn": "金鱼能看到一些人类看不到的颜色，包括紫外光。" },
+        { en: "Kept in a pond, a goldfish can grow well past thirty centimetres.", "zh-tw": "養在池塘裡，金魚可以長到超過三十公分。", "zh-hk": "養喺池塘度，金魚可以長到超過三十厘米。", "zh-cn": "养在池塘里，金鱼能长到超过三十厘米。" }
+      ], lie: 0,
+      why: { en: "Goldfish remember for months — they can be trained to react to sounds and even push levers for food.", "zh-tw": "金魚的記憶其實有好幾個月，牠們能被訓練成一聽到聲音就有反應，甚至會按壓桿子換食物。", "zh-hk": "金魚嘅記憶其實有好幾個月，佢哋可以訓練到一聽到聲就有反應，甚至識撳桿嚟換嘢食。", "zh-cn": "金鱼的记忆其实有好几个月，它们能被训练成一听到声音就有反应，甚至会按压杆子换吃的。" } },
+
+    { topic: { en: "Bats", "zh-tw": "蝙蝠", "zh-hk": "蝙蝠", "zh-cn": "蝙蝠" },
+      s: [
+        { en: "Bats are the only mammals that can truly fly.", "zh-tw": "蝙蝠是唯一真正會飛的哺乳類動物。", "zh-hk": "蝙蝠係唯一真正識飛嘅哺乳類動物。", "zh-cn": "蝙蝠是唯一真正会飞的哺乳动物。" },
+        { en: "Bats are blind, which is why they rely on sound to get around.", "zh-tw": "蝙蝠是瞎的，所以要靠聲音來認路。", "zh-hk": "蝙蝠係盲嘅，所以要靠聲音認路。", "zh-cn": "蝙蝠是瞎的，所以要靠声音来认路。" },
+        { en: "Many bats find insects in the dark by listening to their own echoes.", "zh-tw": "很多蝙蝠靠聽自己發出的回音，在黑暗中找到昆蟲。", "zh-hk": "好多蝙蝠靠聽自己發出嘅回音，喺黑暗入面搵到昆蟲。", "zh-cn": "很多蝙蝠靠听自己发出的回音，在黑暗中找到昆虫。" }
+      ], lie: 1,
+      why: { en: "'Blind as a bat' is a myth — every bat can see, and some see very well. Echolocation is an extra sense, not a replacement.", "zh-tw": "「瞎得像蝙蝠」只是迷思，每一種蝙蝠都看得見，有些還看得很清楚。回聲定位是額外的一種感官，不是替代品。", "zh-hk": "「盲到好似蝙蝠」只係傳言，每一種蝙蝠都睇到嘢，有啲仲睇得好清楚。回聲定位係多咗嘅一種感官，唔係代替品。", "zh-cn": "“瞎得像蝙蝠”只是个说法，每一种蝙蝠都看得见，有些还看得很清楚。回声定位是额外的一种感官，不是替代品。" } },
+
+    { topic: { en: "Dogs", "zh-tw": "狗", "zh-hk": "狗", "zh-cn": "狗" },
+      s: [
+        { en: "A dog's sense of smell is tens of thousands of times sharper than a human's.", "zh-tw": "狗的嗅覺比人類靈敏幾萬倍。", "zh-hk": "狗嘅嗅覺比人類靈敏幾萬倍。", "zh-cn": "狗的嗅觉比人类灵敏几万倍。" },
+        { en: "A dog's nose print is unique, a bit like a human fingerprint.", "zh-tw": "狗的鼻紋是獨一無二的，有點像人的指紋。", "zh-hk": "狗嘅鼻紋係獨一無二嘅，有啲似人嘅指紋。", "zh-cn": "狗的鼻纹是独一无二的，有点像人的指纹。" },
+        { en: "Dogs see the world only in black and white.", "zh-tw": "狗眼中的世界只有黑與白。", "zh-hk": "狗眼中嘅世界只有黑同白。", "zh-cn": "狗眼中的世界只有黑和白。" }
+      ], lie: 2,
+      why: { en: "Dogs are not colourblind — they see blues and yellows well, they just cannot tell red from green.", "zh-tw": "狗不是色盲，牠們看得清藍色和黃色，只是分不出紅色和綠色。", "zh-hk": "狗唔係色盲，佢哋睇得清藍色同黃色，只係分唔出紅色同綠色。", "zh-cn": "狗不是色盲，它们看得清蓝色和黄色，只是分不出红色和绿色。" } },
+
+    { topic: { en: "Chameleons", "zh-tw": "變色龍", "zh-hk": "變色龍", "zh-cn": "变色龙" },
+      s: [
+        { en: "A chameleon can aim its two eyes in different directions at the same time.", "zh-tw": "變色龍可以同時把兩隻眼睛看向不同的方向。", "zh-hk": "變色龍可以同一時間望兩隻眼去唔同方向。", "zh-cn": "变色龙可以同时让两只眼睛看向不同的方向。" },
+        { en: "A chameleon changes colour mainly to blend into its background.", "zh-tw": "變色龍變色主要是為了融入背景。", "zh-hk": "變色龍變色主要係為咗融入背景。", "zh-cn": "变色龙变色主要是为了融入背景。" },
+        { en: "A chameleon's tongue can be longer than its own body.", "zh-tw": "變色龍的舌頭可以比自己的身體還長。", "zh-hk": "變色龍條脷可以比自己個身仲長。", "zh-cn": "变色龙的舌头可以比自己的身体还长。" }
+      ], lie: 1,
+      why: { en: "Colour change is mostly about temperature, mood and signalling to other chameleons — camouflage is only a small part.", "zh-tw": "變色其實主要跟溫度、情緒和向其他變色龍傳達訊息有關，偽裝只佔很小一部分。", "zh-hk": "變色其實主要係同溫度、情緒同埋向其他變色龍傳訊息有關，偽裝只係好細部分。", "zh-cn": "变色其实主要跟温度、情绪和向其他变色龙传递信息有关，伪装只占很小一部分。" } },
+
+    { topic: { en: "Camels", "zh-tw": "駱駝", "zh-hk": "駱駝", "zh-cn": "骆驼" },
+      s: [
+        { en: "A camel's hump is a tank that stores water for the desert.", "zh-tw": "駱駝的駝峰是一個儲水槽，替沙漠之旅存水。", "zh-hk": "駱駝個駝峰係一個儲水缸，幫沙漠之旅存水。", "zh-cn": "骆驼的驼峰是一个储水箱，替沙漠之旅存水。" },
+        { en: "A thirsty camel can drink over 100 litres of water in a few minutes.", "zh-tw": "口渴的駱駝可以在幾分鐘內喝下超過一百公升的水。", "zh-hk": "口渴嘅駱駝可以喺幾分鐘之內飲超過一百公升水。", "zh-cn": "口渴的骆驼可以在几分钟内喝下超过一百升水。" },
+        { en: "A camel has a third, clear eyelid that wipes sand away like a windscreen wiper.", "zh-tw": "駱駝有第三片透明的眼瞼，可以像雨刷一樣把沙子撥開。", "zh-hk": "駱駝有第三塊透明嘅眼皮，可以好似水撥噉將啲沙撥開。", "zh-cn": "骆驼有第三片透明的眼睑，可以像雨刷一样把沙子拨开。" }
+      ], lie: 0,
+      why: { en: "The hump stores fat, not water. Breaking that fat down does release a little water, but there is no water tank inside.", "zh-tw": "駝峰儲的是脂肪，不是水。分解脂肪的確會產生一點水，但裡面並沒有水槽。", "zh-hk": "駝峰儲嘅係脂肪，唔係水。分解脂肪的確會出返少少水，但入面根本冇水缸。", "zh-cn": "驼峰储的是脂肪，不是水。分解脂肪的确会产生一点水，但里面并没有水箱。" } },
+
+    { topic: { en: "Ostriches", "zh-tw": "鴕鳥", "zh-hk": "鴕鳥", "zh-cn": "鸵鸟" },
+      s: [
+        { en: "The ostrich is the largest living bird on Earth.", "zh-tw": "鴕鳥是地球上現存最大的鳥。", "zh-hk": "鴕鳥係地球上而家最大隻嘅雀。", "zh-cn": "鸵鸟是地球上现存最大的鸟。" },
+        { en: "Over a long distance, an ostrich can outrun a racehorse.", "zh-tw": "在長距離的比賽裡，鴕鳥可以跑贏賽馬。", "zh-hk": "喺長距離嘅比賽入面，鴕鳥可以跑贏賽馬。", "zh-cn": "在长距离的比赛里，鸵鸟可以跑赢赛马。" },
+        { en: "When it is scared, an ostrich buries its head in the sand.", "zh-tw": "鴕鳥受到驚嚇時，會把頭埋進沙子裡。", "zh-hk": "鴕鳥俾嘢嚇親嗰陣，會將個頭埋入沙度。", "zh-cn": "鸵鸟受到惊吓时，会把头埋进沙子里。" }
+      ], lie: 2,
+      why: { en: "Ostriches never bury their heads — they lower them to the ground to turn their eggs or to feed, and from far away it just looks that way.", "zh-tw": "鴕鳥從來不會把頭埋進沙裡，牠們是把頭低到地面翻蛋或覓食，遠遠看過去才像是埋起來。", "zh-hk": "鴕鳥從來都唔會將個頭埋入沙，佢哋係將個頭放低到地面去翻蛋或者搵嘢食，遠遠望過去先似埋咗噉。", "zh-cn": "鸵鸟从来不会把头埋进沙里，它们是把头低到地面翻蛋或觅食，远远看过去才像是埋起来。" } },
+
+    { topic: { en: "Vikings", "zh-tw": "維京人", "zh-hk": "維京人", "zh-cn": "维京人" },
+      s: [
+        { en: "Viking warriors went into battle wearing helmets with horns.", "zh-tw": "維京戰士上戰場時戴著有角的頭盔。", "zh-hk": "維京戰士上戰場嗰陣戴住有角嘅頭盔。", "zh-cn": "维京战士上战场时戴着有角的头盔。" },
+        { en: "Vikings reached North America around 500 years before Columbus.", "zh-tw": "維京人比哥倫布早大約五百年就抵達了北美洲。", "zh-hk": "維京人比哥倫布早大約五百年就到咗北美洲。", "zh-cn": "维京人比哥伦布早大约五百年就抵达了北美洲。" },
+        { en: "Vikings settled Iceland and held open-air assemblies to make decisions.", "zh-tw": "維京人在冰島定居，還會召開露天集會來做決定。", "zh-hk": "維京人喺冰島定居，仲會開露天大會嚟做決定。", "zh-cn": "维京人在冰岛定居，还会召开露天集会来做决定。" }
+      ], lie: 0,
+      why: { en: "No horned Viking helmet has ever been dug up. The horned image came from 19th-century opera costumes.", "zh-tw": "從來沒有人挖出過有角的維京頭盔。那個有角的形象是十九世紀歌劇的戲服帶出來的。", "zh-hk": "從來都冇人掘到有角嘅維京頭盔。嗰個有角嘅形象係十九世紀歌劇嘅戲服整出嚟嘅。", "zh-cn": "从来没有人挖出过有角的维京头盔。那个有角的形象是十九世纪歌剧的戏服带出来的。" } },
+
+    { topic: { en: "Bulls", "zh-tw": "公牛", "zh-hk": "公牛", "zh-cn": "公牛" },
+      s: [
+        { en: "Cattle are colourblind to red — they cannot pick it out at all.", "zh-tw": "牛對紅色是色盲的，根本分辨不出紅色。", "zh-hk": "牛對紅色係色盲，根本分唔到紅色。", "zh-cn": "牛对红色是色盲的，根本分辨不出红色。" },
+        { en: "A bull charges the matador's cape because the colour red enrages it.", "zh-tw": "公牛衝向鬥牛士的布，是因為紅色讓牠抓狂。", "zh-hk": "公牛衝向鬥牛士塊布，係因為紅色激到佢發癲。", "zh-cn": "公牛冲向斗牛士的布，是因为红色让它抓狂。" },
+        { en: "In a bullfight, the cape's colour is for the crowd, not the bull.", "zh-tw": "鬥牛時那塊布的顏色是給觀眾看的，不是給牛看的。", "zh-hk": "鬥牛嗰陣塊布嘅顏色係俾觀眾睇嘅，唔係俾隻牛睇。", "zh-cn": "斗牛时那块布的颜色是给观众看的，不是给牛看的。" }
+      ], lie: 1,
+      why: { en: "The bull is chasing the movement of the cape, not its colour — a white cloth waved the same way works just as well.", "zh-tw": "公牛追的是布揮動的動作，不是顏色，換一塊白布同樣揮，效果一樣。", "zh-hk": "公牛追嘅係塊布揈嘅動作，唔係顏色，換塊白布一樣噉揈，效果一樣。", "zh-cn": "公牛追的是布挥动的动作，不是颜色，换一块白布同样挥，效果一样。" } },
+
+    { topic: { en: "Glass", "zh-tw": "玻璃", "zh-hk": "玻璃", "zh-cn": "玻璃" },
+      s: [
+        { en: "Glass has no orderly crystal structure — its atoms are jumbled like a frozen liquid.", "zh-tw": "玻璃沒有整齊的結晶結構，它的原子像被凍住的液體一樣雜亂排列。", "zh-hk": "玻璃冇整齊嘅結晶結構，佢啲原子好似凍住咗嘅液體噉亂咁排。", "zh-cn": "玻璃没有整齐的结晶结构，它的原子像被冻住的液体一样杂乱排列。" },
+        { en: "Old windows are thicker at the bottom because glass slowly flows downward over centuries.", "zh-tw": "舊窗戶下方比較厚，是因為玻璃在幾百年間慢慢往下流。", "zh-hk": "舊窗下面厚啲，係因為玻璃喺幾百年之間慢慢向下流。", "zh-cn": "旧窗户下方比较厚，是因为玻璃在几百年间慢慢往下流。" },
+        { en: "Ordinary window glass is made mostly from melted sand.", "zh-tw": "一般的窗玻璃主要是用熔化的沙子做的。", "zh-hk": "普通嘅窗玻璃主要係用熔化咗嘅沙整嘅。", "zh-cn": "一般的窗玻璃主要是用熔化的沙子做的。" }
+      ], lie: 1,
+      why: { en: "Glass is a solid and does not flow at room temperature. Old panes are uneven because of how they were made, and were often fitted thick-side down.", "zh-tw": "玻璃是固體，在室溫下並不會流動。舊玻璃厚薄不均，是當年製作方式造成的，而且常常被厚的一邊朝下裝上去。", "zh-hk": "玻璃係固體，喺室溫下根本唔會流動。舊玻璃厚薄唔均，係當年整嘅方法搞出嚟嘅，而且好多時都係厚嗰邊向下裝。", "zh-cn": "玻璃是固体，在室温下并不会流动。旧玻璃厚薄不均，是当年制作方式造成的，而且常常被厚的一边朝下装上去。" } },
+
+    { topic: { en: "The Sahara", "zh-tw": "撒哈拉沙漠", "zh-hk": "撒哈拉沙漠", "zh-cn": "撒哈拉沙漠" },
+      s: [
+        { en: "The Sahara is roughly the size of the whole United States.", "zh-tw": "撒哈拉沙漠的面積差不多跟整個美國一樣大。", "zh-hk": "撒哈拉沙漠嘅面積差唔多同成個美國一樣大。", "zh-cn": "撒哈拉沙漠的面积差不多跟整个美国一样大。" },
+        { en: "The Sahara is the largest desert on Earth.", "zh-tw": "撒哈拉是地球上最大的沙漠。", "zh-hk": "撒哈拉係地球上最大嘅沙漠。", "zh-cn": "撒哈拉是地球上最大的沙漠。" },
+        { en: "On rare days, snow has fallen on the northern edge of the Sahara.", "zh-tw": "在極少數的日子裡，撒哈拉北緣曾經下過雪。", "zh-hk": "喺極少數嘅日子，撒哈拉北邊曾經落過雪。", "zh-cn": "在极少数的日子里，撒哈拉北缘曾经下过雪。" }
+      ], lie: 1,
+      why: { en: "A desert is defined by how little rain it gets, not by heat. Antarctica is far larger and is the biggest desert of all.", "zh-tw": "沙漠的定義是降雨極少，而不是炎熱。南極洲大得多，才是全世界最大的沙漠。", "zh-hk": "沙漠嘅定義係落雨極少，而唔係熱。南極洲大好多，先至係全世界最大嘅沙漠。", "zh-cn": "沙漠的定义是降雨极少，而不是炎热。南极洲大得多，才是全世界最大的沙漠。" } }
+
   ];
 })();
