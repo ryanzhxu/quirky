@@ -510,7 +510,7 @@
     { topic: { en: "Salt", "zh-tw": "鹽", "zh-hk": "鹽", "zh-cn": "盐" },
       s: [
         { en: "Salt lowers the freezing point of water, which is why it is scattered on icy roads.", "zh-tw": "鹽會降低水的凝固點，所以人們會把它撒在結冰的路面上。", "zh-hk": "鹽會降低水嘅凝固點，所以啲人會將佢撒喺結咗冰嘅路面度。", "zh-cn": "盐会降低水的凝固点，所以人们会把它撒在结冰的路面上。" },
-        { en: "Table salt is a little under half sodium by weight, the rest being chloride.", "zh-tw": "食鹽以重量計，鈉大約佔不到一半，其餘的是氯。", "zh-hk": "食鹽以重量計，鈉大概佔唔到一半，其餘嘅係氯。", "zh-cn": "食盐以重量计，钠大约占不到一半，其余的是氯。" },
+        { en: "Table salt is about 40% sodium by weight, the rest being chloride.", "zh-tw": "食鹽以重量計，鈉大約佔四成，其餘的是氯。", "zh-hk": "食鹽以重量計，鈉大概佔四成，其餘嘅係氯。", "zh-cn": "食盐以重量计，钠大约占四成，其余的是氯。" },
         { en: "A pinch of salt makes a pot of water boil noticeably faster.", "zh-tw": "加一撮鹽，能讓一鍋水明顯更快煮滾。", "zh-hk": "落一撮鹽，可以令一鑊水明顯快啲滾。", "zh-cn": "加一撮盐，能让一锅水明显更快煮开。" }
       ], lie: 2,
       why: { en: "Salt slightly raises water's boiling point, so if anything it boils a touch slower — and the amount you cook with barely moves it.", "zh-tw": "鹽反而會稍微提高水的沸點，所以真要說的話是煮得慢一點點，而且平常煮菜的用量幾乎沒有影響。", "zh-hk": "鹽反而會令水嘅沸點高少少，所以真係要講嘅話係滾得慢少少，而且平時煮嘢用嗰個份量幾乎冇影響。", "zh-cn": "盐反而会稍微提高水的沸点，所以真要说的话是煮得慢一点点，而且平常做菜的用量几乎没有影响。" } },
