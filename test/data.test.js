@@ -450,6 +450,26 @@ if (fs.existsSync(path.join(ROOT, "data/i18n/zh-tw.js"))) {
 }
 if (failures === beforeTw) ok("zh-tw carries no Cantonese particles, HK vocabulary or Simplified characters");
 
+// ---- DAILY_APPS matches the registry ----
+// The cross-app streak only counts an app when its id is in storage.js's
+// DAILY_APPS. If the registry marks an app daily: true but the id is absent
+// from that list, the app can never advance a player's streak. That drifted
+// once — chroma and nonogram were daily but missing from the list.
+console.log("\n[registry] DAILY_APPS matches apps marked daily:true");
+{
+  const beforeReg = failures;
+  const cfgSrc = fs.readFileSync(path.join(ROOT, "common/config.js"), "utf8");
+  const registryDaily = [...cfgSrc.matchAll(/\{ id: "([a-z0-9]+)"[^}]*daily: *true/g)].map((m) => m[1]);
+  const stoSrc = fs.readFileSync(path.join(ROOT, "common/storage.js"), "utf8");
+  const listMatch = stoSrc.match(/DAILY_APPS *= *\[([^\]]*)\]/);
+  const dailyApps = listMatch ? [...listMatch[1].matchAll(/"([a-z0-9]+)"/g)].map((m) => m[1]) : [];
+  const missing = registryDaily.filter((id) => !dailyApps.includes(id));
+  const extra = dailyApps.filter((id) => !registryDaily.includes(id));
+  if (missing.length) fail(`DAILY_APPS missing daily apps: ${missing.join(", ")} (streak never counts them)`);
+  if (extra.length) fail(`DAILY_APPS has ids not marked daily:true in registry: ${extra.join(", ")}`);
+  if (failures === beforeReg) ok(`DAILY_APPS lists exactly the ${registryDaily.length} apps marked daily:true`);
+}
+
 // ---- summary ----
 console.log("\n" + (failures ? `FAILED — ${failures} issue(s)` : "PASSED — all dataset checks green"));
 process.exit(failures ? 1 : 0);
