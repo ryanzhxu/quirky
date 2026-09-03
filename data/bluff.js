@@ -751,11 +751,11 @@
 
     { topic: { en: "Mercury", "zh-tw": "水星", "zh-hk": "水星", "zh-cn": "水星" },
       s: [
-        { en: "Mercury is the hottest planet, because it orbits closest to the Sun.", "zh-tw": "水星是最熱的行星，因為它繞太陽繞得最近。", "zh-hk": "水星係最熱嘅行星，因為佢繞太陽繞得最近。", "zh-cn": "水星是最热的行星，因为它绕太阳绕得最近。" },
+        { en: "Mercury always keeps the same face turned toward the Sun.", "zh-tw": "水星永遠以同一面朝向太陽。", "zh-hk": "水星永遠都係同一面向住太陽。", "zh-cn": "水星永远以同一面朝向太阳。" },
         { en: "Mercury is the smallest planet in the Solar System.", "zh-tw": "水星是太陽系裡最小的行星。", "zh-hk": "水星係太陽系入面最細嘅行星。", "zh-cn": "水星是太阳系里最小的行星。" },
         { en: "A year on Mercury lasts only 88 Earth days.", "zh-tw": "水星上的一年只有 88 個地球日。", "zh-hk": "水星上嘅一年只係得 88 個地球日。", "zh-cn": "水星上的一年只有 88 个地球日。" }
       ], lie: 0,
-      why: { en: "Venus is hotter. Its thick atmosphere traps heat like a blanket, holding it near 460°C — hotter than Mercury, even though Venus is farther from the Sun.", "zh-tw": "金星更熱。它厚厚的大氣層像棉被一樣把熱鎖住，讓表面維持在攝氏 460 度左右，即使離太陽比較遠，還是比水星熱。", "zh-hk": "金星仲熱。佢厚厚嘅大氣層好似張棉胎咁把熱鎖住，令表面維持喺攝氏 460 度左右，就算離太陽遠啲，都仲熱過水星。", "zh-cn": "金星更热。它厚厚的大气层像棉被一样把热锁住，让表面维持在摄氏 460 度左右，即使离太阳比较远，还是比水星热。" } },
+      why: { en: "Astronomers thought so until radar showed otherwise in 1965. Mercury turns three times for every two orbits, so every part of it meets the Sun.", "zh-tw": "天文學家一度這樣認為，直到 1965 年的雷達觀測推翻了它。水星每繞太陽兩圈就自轉三次，所以每一面都會曬到太陽。", "zh-hk": "天文學家一度係咁認為，直到 1965 年嘅雷達觀測推翻咗。水星每繞太陽兩個圈就自轉三次，所以每一面都曬得到太陽。", "zh-cn": "天文学家一度这样认为，直到 1965 年的雷达观测推翻了它。水星每绕太阳两圈就自转三次，所以每一面都会晒到太阳。" } },
 
     { topic: { en: "Snakes", "zh-tw": "蛇", "zh-hk": "蛇", "zh-cn": "蛇" },
       s: [

@@ -504,7 +504,22 @@ console.log("\n[bluff] no round states as true what another calls a lie");
     if (seenLie.has(lk)) fail(`bluff round ${i + 1} repeats the lie of round ${seenLie.get(lk) + 1}: "${r.s[r.lie].en.slice(0, 50)}"`);
     else seenLie.set(lk, i);
   });
-  if (failures === beforeBluff) ok(`${rounds.length} bluff rounds: distinct topics and lies, no round contradicts another`);
+  // Near-duplicates too. Two lies can be worded differently and still turn on
+  // the same fact: "Venus is hottest because it is closest" and "Mercury is
+  // hottest because it is closest" both teach Mercury-closest/Venus-hottest,
+  // so seeing one gives away the other. Measured over the pool, the only pair
+  // above 0.30 Jaccard was that one, at 0.75 — so 0.45 separates cleanly.
+  const STOP = new Set("a an the is are was were be been it its of to in on at for and or but that this these those you your they them their with from as so not no than then there here what which who when how much many very only just all can could would will do does did have has had".split(" "));
+  const bag = (t) => new Set(t.toLowerCase().replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter((w) => w.length > 2 && !STOP.has(w)));
+  const jac = (a, b) => { const inter = [...a].filter((x) => b.has(x)).length; return inter / (a.size + b.size - inter); };
+  const lieBags = rounds.map((r) => bag(r.s[r.lie].en));
+  for (let i = 0; i < rounds.length; i++) {
+    for (let j = i + 1; j < rounds.length; j++) {
+      const sim = jac(lieBags[i], lieBags[j]);
+      if (sim >= 0.45) fail(`bluff rounds ${i + 1} and ${j + 1} turn on the same fact (${sim.toFixed(2)} overlap): "${rounds[i].s[rounds[i].lie].en}" / "${rounds[j].s[rounds[j].lie].en}"`);
+    }
+  }
+  if (failures === beforeBluff) ok(`${rounds.length} bluff rounds: distinct topics and lies, none near-duplicate, no round contradicts another`);
 }
 
 // ---- summary ----
