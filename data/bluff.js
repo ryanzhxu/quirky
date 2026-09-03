@@ -580,5 +580,86 @@
       why: { en: "Sirius is far brighter, and dozens of stars outshine Polaris. It is useful for its steady position, not its brightness.", "zh-tw": "天狼星比它亮得多，還有幾十顆星都比北極星亮。它有用是因為位置固定，不是因為亮。", "zh-hk": "天狼星光過佢好多，仲有幾十粒星都光過北極星。佢有用係因為位置固定，唔係因為光。", "zh-cn": "天狼星比它亮得多，还有几十颗星都比北极星亮。它有用是因为位置固定，不是因为亮。" } },
 
 
+    { topic: { en: "Peanuts", "zh-tw": "花生", "zh-hk": "花生", "zh-cn": "花生" },
+      s: [
+        { en: "Some people are so allergic to peanuts that even a trace can be dangerous.", "zh-tw": "有些人對花生過敏到，連一點點都可能有危險。", "zh-hk": "有啲人對花生敏感到，就算得一啲啲都可能好危險。", "zh-cn": "有些人对花生过敏到，连一点点都可能有危险。" },
+        { en: "Peanuts are a type of tree nut, like almonds and walnuts.", "zh-tw": "花生是一種堅果，跟杏仁、核桃一樣長在樹上。", "zh-hk": "花生係一種堅果，同杏仁、合桃一樣係生喺樹上面。", "zh-cn": "花生是一种坚果，跟杏仁、核桃一样长在树上。" },
+        { en: "Peanuts are a key ingredient in many satay sauces.", "zh-tw": "花生是許多沙嗲醬的主要材料。", "zh-hk": "花生係好多沙嗲醬嘅主要材料。", "zh-cn": "花生是许多沙嗲酱的主要材料。" }
+      ], lie: 1,
+      why: { en: "Peanuts are legumes, related to peas and beans — not tree nuts. They ripen in pods underground.", "zh-tw": "花生是豆科植物，跟豌豆、蠶豆是親戚，不是堅果。它的豆莢是在地底下成熟的。", "zh-hk": "花生係豆科植物，同豌豆、蠶豆係親戚，唔係堅果。佢啲豆莢係喺泥底下面成熟嘅。", "zh-cn": "花生是豆科植物，跟豌豆、蚕豆是亲戚，不是坚果。它的豆荚是在地底下成熟的。" } },
+
+    { topic: { en: "Fortune cookies", "zh-tw": "幸運餅乾", "zh-hk": "幸運曲奇", "zh-cn": "幸运饼干" },
+      s: [
+        { en: "Fortune cookies are an ancient Chinese tradition, served in China for centuries.", "zh-tw": "幸運餅乾是中國的古老傳統，在中國已經吃了好幾百年。", "zh-hk": "幸運曲奇係中國嘅古老傳統，喺中國食咗成幾百年。", "zh-cn": "幸运饼干是中国的古老传统，在中国已经吃了好几百年。" },
+        { en: "Today most fortune cookies are folded into shape by machine.", "zh-tw": "現在大部分的幸運餅乾都是用機器折成形狀的。", "zh-hk": "而家大部分幸運曲奇都係用機器摺成個形嘅。", "zh-cn": "现在大部分的幸运饼干都是用机器折成形状的。" },
+        { en: "Their flavour usually comes from vanilla, and sometimes sesame.", "zh-tw": "它們的味道通常來自香草，有時候還會加芝麻。", "zh-hk": "佢哋嘅味道通常係嚟自雲呢拿，有時仲會加芝麻。", "zh-cn": "它们的味道通常来自香草，有时候还会加芝麻。" }
+      ], lie: 0,
+      why: { en: "Fortune cookies are not Chinese. They were popularized in early-1900s California and likely trace back to Japanese cracker makers.", "zh-tw": "幸運餅乾其實不是中國的。它是二十世紀初在加州流行起來的，源頭很可能是日本的仙貝師傅。", "zh-hk": "幸運曲奇其實唔係中國嘅。佢係二十世紀初喺加州興起，源頭好可能係日本啲仙貝師傅。", "zh-cn": "幸运饼干其实不是中国的。它是二十世纪初在加州流行起来的，源头很可能是日本的仙贝师傅。" } },
+
+    { topic: { en: "Houseflies", "zh-tw": "蒼蠅", "zh-hk": "烏蠅", "zh-cn": "苍蝇" },
+      s: [
+        { en: "A housefly tastes with receptors on its feet.", "zh-tw": "蒼蠅是用腳上的感受器來嚐味道的。", "zh-hk": "烏蠅係用腳上面嘅感受器嚟試味嘅。", "zh-cn": "苍蝇是用脚上的感受器来尝味道的。" },
+        { en: "A housefly beats its wings around 200 times a second.", "zh-tw": "蒼蠅每秒大約拍動翅膀 200 下。", "zh-hk": "烏蠅每秒大概拍翼 200 下。", "zh-cn": "苍蝇每秒大约拍动翅膀 200 下。" },
+        { en: "A housefly lives for only about 24 hours.", "zh-tw": "蒼蠅一生只能活大約 24 小時。", "zh-hk": "烏蠅一世人只可以活大概 24 個鐘。", "zh-cn": "苍蝇一生只能活大约 24 小时。" }
+      ], lie: 2,
+      why: { en: "A housefly usually lives about a month — roughly 28 days — not a single day.", "zh-tw": "蒼蠅通常能活大約一個月，差不多 28 天，不是只有一天。", "zh-hk": "烏蠅通常可以活大概一個月，差唔多 28 日，唔係得一日。", "zh-cn": "苍蝇通常能活大约一个月，差不多 28 天，不是只有一天。" } },
+
+    { topic: { en: "The five-second rule", "zh-tw": "五秒規則", "zh-hk": "五秒定律", "zh-cn": "五秒规则" },
+      s: [
+        { en: "Bacteria such as Salmonella can survive on a dry floor for weeks.", "zh-tw": "像沙門氏菌這類細菌，可以在乾燥的地板上存活好幾週。", "zh-hk": "好似沙門氏菌呢類細菌，可以喺乾嘅地板上面生存幾個禮拜。", "zh-cn": "像沙门氏菌这类细菌，可以在干燥的地板上存活好几周。" },
+        { en: "Food is safe to eat if you pick it up within five seconds of dropping it.", "zh-tw": "食物掉到地上，只要在五秒內撿起來就還能安全吃。", "zh-hk": "食物跌咗落地，只要五秒內執返起就仲可以安全食。", "zh-cn": "食物掉到地上，只要在五秒内捡起来就还能安全吃。" },
+        { en: "A carpet can transfer fewer bacteria to dropped food than a smooth tile floor.", "zh-tw": "掉在地毯上的食物，沾到的細菌可能比掉在光滑磁磚上還少。", "zh-hk": "跌喺地氈上面嘅食物，黐到嘅細菌可能仲少過跌喺光滑瓷磚上面。", "zh-cn": "掉在地毯上的食物，沾到的细菌可能比掉在光滑瓷砖上还少。" }
+      ], lie: 1,
+      why: { en: "Time is not the deciding factor — bacteria transfer to food almost instantly. The surface and moisture matter far more than five seconds.", "zh-tw": "時間不是關鍵，細菌幾乎一碰到就沾上去了。地面材質和濕度，比那五秒重要得多。", "zh-hk": "時間唔係重點，細菌幾乎一掂到就黐上去。地面係咩質料同濕唔濕，重要過嗰五秒好多。", "zh-cn": "时间不是关键，细菌几乎一碰到就沾上去了。地面材质和湿度，比那五秒重要得多。" } },
+
+    { topic: { en: "Sunflowers", "zh-tw": "向日葵", "zh-hk": "向日葵", "zh-cn": "向日葵" },
+      s: [
+        { en: "A sunflower head is actually made of hundreds of tiny flowers.", "zh-tw": "一朵向日葵其實是由好幾百朵小花組成的。", "zh-hk": "一朵向日葵其實係由好幾百朵細花組成嘅。", "zh-cn": "一朵向日葵其实是由好几百朵小花组成的。" },
+        { en: "A sunflower can grow taller than a person in a single summer.", "zh-tw": "向日葵在一個夏天裡就能長得比人還高。", "zh-hk": "向日葵一個夏天就可以生到高過人。", "zh-cn": "向日葵在一个夏天里就能长得比人还高。" },
+        { en: "A fully grown sunflower turns to follow the Sun across the sky all day long.", "zh-tw": "長大成熟的向日葵，一整天都會轉頭跟著太陽走。", "zh-hk": "生到成熟嘅向日葵，成日都會轉頭跟住個太陽行。", "zh-cn": "长大成熟的向日葵，一整天都会转头跟着太阳走。" }
+      ], lie: 2,
+      why: { en: "Only young sunflowers track the Sun. Once mature, the flower stops moving and settles facing east.", "zh-tw": "只有年輕的向日葵會追著太陽轉。一旦長成熟，花就不再動，固定朝向東方。", "zh-hk": "只有後生嘅向日葵先會追住個太陽轉。一長成熟，朵花就唔再郁，固定朝東。", "zh-cn": "只有年轻的向日葵会追着太阳转。一旦长成熟，花就不再动，固定朝向东方。" } },
+
+    { topic: { en: "Ducks", "zh-tw": "鴨子", "zh-hk": "鴨仔", "zh-cn": "鸭子" },
+      s: [
+        { en: "A duck's quack does not echo, and no one knows why.", "zh-tw": "鴨子的叫聲不會有回音，而且沒人知道為什麼。", "zh-hk": "鴨仔嘅叫聲唔會有回音，而且冇人知點解。", "zh-cn": "鸭子的叫声不会有回音，而且没人知道为什么。" },
+        { en: "Ducks stay waterproof thanks to oil they spread while preening.", "zh-tw": "鴨子能防水，是因為牠們整理羽毛時會抹上一層油。", "zh-hk": "鴨仔可以防水，係因為佢哋執毛嗰陣會搽一層油。", "zh-cn": "鸭子能防水，是因为它们整理羽毛时会抹上一层油。" },
+        { en: "A duck can sleep with one eye open and half its brain awake.", "zh-tw": "鴨子可以睜著一隻眼睛睡覺，讓半邊大腦保持清醒。", "zh-hk": "鴨仔可以擘開一隻眼瞓覺，等半邊腦仲醒住。", "zh-cn": "鸭子可以睁着一只眼睛睡觉，让半边大脑保持清醒。" }
+      ], lie: 0,
+      why: { en: "A duck's quack does echo — it just sounds soft and gradual, so the echo is easy to miss.", "zh-tw": "鴨子的叫聲其實會有回音，只是聲音又軟又拖，回音很難聽出來而已。", "zh-hk": "鴨仔嘅叫聲其實會有回音，只不過把聲又軟又拖，個回音好難聽得出啫。", "zh-cn": "鸭子的叫声其实会有回音，只是声音又软又拖，回音很难听出来而已。" } },
+
+    { topic: { en: "Vitamin C", "zh-tw": "維他命 C", "zh-hk": "維他命 C", "zh-cn": "维生素 C" },
+      s: [
+        { en: "The human body cannot make vitamin C, so it has to come from food.", "zh-tw": "人體沒辦法自己製造維他命 C，所以必須從食物攝取。", "zh-hk": "人體冇辦法自己整維他命 C，所以一定要靠食物攝取。", "zh-cn": "人体没办法自己制造维生素 C，所以必须从食物摄取。" },
+        { en: "A serious lack of vitamin C causes a disease called scurvy.", "zh-tw": "嚴重缺乏維他命 C 會引起一種叫壞血病的疾病。", "zh-hk": "嚴重缺乏維他命 C 會引起一種叫壞血病嘅病。", "zh-cn": "严重缺乏维生素 C 会引起一种叫坏血病的疾病。" },
+        { en: "Taking vitamin C cures the common cold.", "zh-tw": "吃維他命 C 可以治好感冒。", "zh-hk": "食維他命 C 可以醫好感冒。", "zh-cn": "吃维生素 C 可以治好感冒。" }
+      ], lie: 2,
+      why: { en: "For most people vitamin C does not prevent or cure a cold. At best it may shorten one very slightly.", "zh-tw": "對大多數人來說，維他命 C 既不能預防也不能治好感冒。頂多讓病程稍微短一點點。", "zh-hk": "對大部分人嚟講，維他命 C 既唔預防到又醫唔好感冒。最多令病程短少少啫。", "zh-cn": "对大多数人来说，维生素 C 既不能预防也不能治好感冒。顶多让病程稍微短一点点。" } },
+
+    { topic: { en: "Sleepwalking", "zh-tw": "夢遊", "zh-hk": "夢遊", "zh-cn": "梦游" },
+      s: [
+        { en: "Sleepwalkers usually have no memory of it the next morning.", "zh-tw": "夢遊的人通常隔天早上完全不記得這回事。", "zh-hk": "夢遊嘅人通常第二朝完全唔記得件事。", "zh-cn": "梦游的人通常隔天早上完全不记得这回事。" },
+        { en: "Waking a sleepwalker can shock them into a heart attack or brain damage.", "zh-tw": "叫醒夢遊的人，可能會嚇到他們心臟病發或腦部受損。", "zh-hk": "嗌醒夢遊嘅人，可能會嚇到佢哋心臟病發或者傷到個腦。", "zh-cn": "叫醒梦游的人，可能会吓到他们心脏病发或脑部受损。" },
+        { en: "Sleepwalking is more common in children than in adults.", "zh-tw": "夢遊在小孩身上比在大人身上更常見。", "zh-hk": "夢遊喺細路身上比喺大人身上更常見。", "zh-cn": "梦游在小孩身上比在大人身上更常见。" }
+      ], lie: 1,
+      why: { en: "Waking a sleepwalker is not dangerous. They may be confused or startled, but no harm comes from it.", "zh-tw": "叫醒夢遊的人並不危險。他們可能會迷糊或嚇一跳，但不會有什麼傷害。", "zh-hk": "嗌醒夢遊嘅人其實唔危險。佢哋可能會蒙查查或者嚇一嚇，但係唔會有咩傷害。", "zh-cn": "叫醒梦游的人并不危险。他们可能会迷糊或吓一跳，但不会有什么伤害。" } },
+
+    { topic: { en: "The Bermuda Triangle", "zh-tw": "百慕達三角", "zh-hk": "百慕達三角", "zh-cn": "百慕大三角" },
+      s: [
+        { en: "The Bermuda Triangle lies between Florida, Puerto Rico and the island of Bermuda.", "zh-tw": "百慕達三角位於佛羅里達、波多黎各和百慕達島之間。", "zh-hk": "百慕達三角喺佛羅里達、波多黎各同百慕達島之間。", "zh-cn": "百慕大三角位于佛罗里达、波多黎各和百慕大岛之间。" },
+        { en: "It is one of the busiest shipping and flight regions in the world.", "zh-tw": "那裡是世界上船隻和航班最繁忙的海域之一。", "zh-hk": "嗰度係全世界船同航班最繁忙嘅海域之一。", "zh-cn": "那里是世界上船只和航班最繁忙的海域之一。" },
+        { en: "Ships and planes vanish in the Bermuda Triangle far more often than anywhere else.", "zh-tw": "在百慕達三角，船和飛機失蹤的機率遠遠高過其他地方。", "zh-hk": "喺百慕達三角，船同飛機失蹤嘅機會遠遠高過其他地方。", "zh-cn": "在百慕大三角，船和飞机失踪的机率远远高过其他地方。" }
+      ], lie: 2,
+      why: { en: "Insurers and coast guards find no unusual loss rate there. With so much traffic, ordinary accidents just draw more attention.", "zh-tw": "保險公司和海岸防衛隊都發現，那裡的事故率並沒有特別高。只是流量大，普通意外才顯得特別引人注意。", "zh-hk": "保險公司同海岸防衛隊都發現，嗰度嘅事故率其實冇特別高。只不過流量大，普通意外先顯得咁引人注意。", "zh-cn": "保险公司和海岸警卫队都发现，那里的事故率并没有特别高。只是流量大，普通意外才显得特别引人注意。" } },
+
+    { topic: { en: "Alcohol", "zh-tw": "酒精", "zh-hk": "酒精", "zh-cn": "酒精" },
+      s: [
+        { en: "Alcohol widens the blood vessels near the skin, which is why the face can flush.", "zh-tw": "酒精會讓皮膚附近的血管擴張，所以臉會變紅。", "zh-hk": "酒精會令皮膚附近嘅血管擴張，所以塊面會變紅。", "zh-cn": "酒精会让皮肤附近的血管扩张，所以脸会变红。" },
+        { en: "A strong drink warms you up and helps you survive the cold.", "zh-tw": "喝一杯烈酒能讓身體暖起來，幫你熬過寒冷。", "zh-hk": "飲一杯烈酒可以令身體暖返，幫你捱過寒冷。", "zh-cn": "喝一杯烈酒能让身体暖起来，帮你熬过寒冷。" },
+        { en: "Alcohol is a depressant, so it slows the nervous system down.", "zh-tw": "酒精是一種抑制劑，會讓神經系統變慢。", "zh-hk": "酒精係一種抑制劑，會令神經系統慢落嚟。", "zh-cn": "酒精是一种抑制剂，会让神经系统变慢。" }
+      ], lie: 1,
+      why: { en: "Alcohol only feels warming — it moves blood to the skin and bleeds core heat away, making cold more dangerous, not less.", "zh-tw": "酒精只是讓你「感覺」暖，它把血液帶到皮膚表面，反而流失掉核心體溫，讓寒冷更危險，不是更安全。", "zh-hk": "酒精只不過令你「覺得」暖，佢將血帶去皮膚表面，反而流失咗身體核心嘅溫度，令寒冷更危險，唔係更安全。", "zh-cn": "酒精只是让你「感觉」暖，它把血液带到皮肤表面，反而流失掉核心体温，让寒冷更危险，不是更安全。" } },
+
+
   ];
 })();
