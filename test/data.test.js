@@ -20,6 +20,11 @@ function load(p) { /* eslint-disable-line */ eval(rd(p)); }
 console.log("\n[connections] board integrity");
 load("data/connections.js");
 const LOCALES = ["en", "zh-hk", "zh-cn"];
+// zh-tw is deliberately NOT in LOCALES: several datasets have no zh-tw yet and
+// are hidden in that locale via i18nGaps, so demanding it everywhere would fail
+// by design. But zh-tw content that DOES exist must still be well formed — it
+// was landing entirely unchecked for shape. Validate it where present.
+const locsIn = (obj) => (obj && obj["zh-tw"]) ? LOCALES.concat("zh-tw") : LOCALES;
 const puzzles = Quirky.data.connections || [];
 if (!puzzles.length) fail("no connections puzzles loaded");
 puzzles.forEach((p, i) => {
@@ -217,7 +222,7 @@ const beforeTk = failures;
 const boards = Quirky.data.takes || [];
 if (boards.length < 25) fail(`takes: expected >=25 boards, has ${boards.length}`);
 boards.forEach((b, i) => {
-  for (const loc of LOCALES) {
+  for (const loc of locsIn(b)) {
     const board = b[loc];
     if (!board) { fail(`takes board ${i + 1}: missing locale ${loc}`); continue; }
     if (!board.prompt) fail(`takes board ${i + 1} ${loc}: missing prompt`);
@@ -235,7 +240,7 @@ boards.forEach((b, i) => {
     if (dupes.length) fail(`takes board ${i + 1} ${loc}: duplicate labels: ${[...new Set(dupes)].join(", ")}`);
   }
 });
-if (failures === beforeTk) ok(`${boards.length} boards x ${LOCALES.length} locales: 8 items each, emoji+label present, no duplicate labels`);
+if (failures === beforeTk) ok(`${boards.length} boards (${boards.filter((b) => b["zh-tw"]).length} with zh-tw): 8 items each, emoji+label present, no duplicate labels`);
 
 // ---- freehand (wildcard shapes) ----
 console.log("\n[freehand] shape integrity");
@@ -269,7 +274,7 @@ const beforeTp = failures;
 const sets = Quirky.data.telepathy || [];
 if (sets.length < 14) fail(`telepathy: expected >=14 sets, has ${sets.length}`);
 sets.forEach((set, i) => {
-  for (const loc of LOCALES) {
+  for (const loc of locsIn(set)) {
     const block = set[loc];
     if (!block || !Array.isArray(block.qs)) { fail(`telepathy set ${i + 1}: missing locale ${loc}`); continue; }
     if (block.qs.length !== 8) { fail(`telepathy set ${i + 1} ${loc}: needs exactly 8 questions (has ${block.qs.length})`); continue; }
