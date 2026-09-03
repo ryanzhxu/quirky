@@ -661,5 +661,86 @@
       why: { en: "Alcohol only feels warming — it moves blood to the skin and bleeds core heat away, making cold more dangerous, not less.", "zh-tw": "酒精只是讓你「感覺」暖，它把血液帶到皮膚表面，反而流失掉核心體溫，讓寒冷更危險，不是更安全。", "zh-hk": "酒精只不過令你「覺得」暖，佢將血帶去皮膚表面，反而流失咗身體核心嘅溫度，令寒冷更危險，唔係更安全。", "zh-cn": "酒精只是让你「感觉」暖，它把血液带到皮肤表面，反而流失掉核心体温，让寒冷更危险，不是更安全。" } },
 
 
+    { topic: { en: "Spiders", "zh-tw": "蜘蛛", "zh-hk": "蜘蛛", "zh-cn": "蜘蛛" },
+      s: [
+        { en: "The average person swallows several spiders a year while asleep.", "zh-tw": "一般人每年睡覺時會不小心吞下好幾隻蜘蛛。", "zh-hk": "一般人每年瞓覺嗰陣會唔覺意吞咗幾隻蜘蛛。", "zh-cn": "一般人每年睡觉时会不小心吞下好几只蜘蛛。" },
+        { en: "A spider is not an insect: it has eight legs and two body sections, not six and three.", "zh-tw": "蜘蛛不是昆蟲，牠有八隻腳、兩個身體部分，而不是六隻腳、三個部分。", "zh-hk": "蜘蛛唔係昆蟲，佢有八隻腳、兩個身體部分，而唔係六隻腳、三個部分。", "zh-cn": "蜘蛛不是昆虫，它有八只脚、两个身体部分，而不是六只脚、三个部分。" },
+        { en: "Weight for weight, spider silk is stronger than steel.", "zh-tw": "以相同重量來比，蜘蛛絲比鋼還要堅韌。", "zh-hk": "以相同重量嚟比，蜘蛛絲仲堅韌過鋼。", "zh-cn": "以相同重量来比，蜘蛛丝比钢还要坚韧。" }
+      ], lie: 0,
+      why: { en: "There is no evidence for this. Sleeping people breathe, snore and shift, and spiders avoid all of that.", "zh-tw": "這件事毫無根據。睡著的人會呼吸、打鼾、翻身，蜘蛛只會避開這些。", "zh-hk": "呢件事完全冇根據。瞓著咗嘅人會呼吸、打鼻鼾、轉身，蜘蛛淨係會避開晒呢啲嘢。", "zh-cn": "这件事毫无根据。睡着的人会呼吸、打鼾、翻身，蜘蛛只会避开这些。" } },
+
+    { topic: { en: "Earthworms", "zh-tw": "蚯蚓", "zh-hk": "蚯蚓", "zh-cn": "蚯蚓" },
+      s: [
+        { en: "An earthworm breathes through its skin, which has to stay moist.", "zh-tw": "蚯蚓靠皮膚呼吸，所以皮膚必須保持濕潤。", "zh-hk": "蚯蚓靠皮膚呼吸，所以皮膚一定要保持濕潤。", "zh-cn": "蚯蚓靠皮肤呼吸，所以皮肤必须保持湿润。" },
+        { en: "An earthworm is a hermaphrodite, carrying both male and female organs.", "zh-tw": "蚯蚓是雌雄同體，同時擁有雄性和雌性的器官。", "zh-hk": "蚯蚓係雌雄同體，同時有雄性同雌性嘅器官。", "zh-cn": "蚯蚓是雌雄同体，同时拥有雄性和雌性的器官。" },
+        { en: "Cut an earthworm in half and each half grows into a whole new worm.", "zh-tw": "把蚯蚓切成兩半，每一半都會長成一條全新的蚯蚓。", "zh-hk": "將蚯蚓切開兩橛，每一橛都會生成一條全新嘅蚯蚓。", "zh-cn": "把蚯蚓切成两半，每一半都会长成一条全新的蚯蚓。" }
+      ], lie: 2,
+      why: { en: "The head end can sometimes survive and regrow a few segments. The tail end just dies. You do not get two worms.", "zh-tw": "有頭的那一半有時能活下來，長回幾節，尾巴那一半則會死掉。你不會得到兩條蚯蚓。", "zh-hk": "有頭嗰半有時可以生返幾節、活得返，尾巴嗰半就會死。你唔會得到兩條蚯蚓。", "zh-cn": "有头的那一半有时能活下来，长回几节，尾巴那一半则会死掉。你不会得到两条蚯蚓。" } },
+
+    { topic: { en: "Toads", "zh-tw": "蟾蜍", "zh-hk": "蟾蜍", "zh-cn": "蟾蜍" },
+      s: [
+        { en: "A toad's dry, bumpy skin has glands that can release toxins.", "zh-tw": "蟾蜍乾燥、凹凸不平的皮膚上有腺體，可以分泌毒素。", "zh-hk": "蟾蜍乾爭爭、凹凹凸凸嘅皮膚有腺體，可以分泌毒素。", "zh-cn": "蟾蜍干燥、凹凸不平的皮肤上有腺体，可以分泌毒素。" },
+        { en: "Handling a toad gives you warts.", "zh-tw": "手摸蟾蜍會讓你長疣。", "zh-hk": "用手摸蟾蜍會令你生疣。", "zh-cn": "手摸蟾蜍会让你长疣。" },
+        { en: "A toad spends much of its life on land and returns to water mainly to breed.", "zh-tw": "蟾蜍一生大部分時間待在陸地上，主要是為了繁殖才回到水裡。", "zh-hk": "蟾蜍一世人大部分時間都喺陸地度，主要係為咗繁殖先返去水入面。", "zh-cn": "蟾蜍一生大部分时间待在陆地上，主要是为了繁殖才回到水里。" }
+      ], lie: 1,
+      why: { en: "Warts are caused by a human virus (HPV). The bumps on a toad are its own glands and cannot pass warts to you.", "zh-tw": "疣是由一種人類病毒（HPV）引起的。蟾蜍身上的凸起是牠自己的腺體，不會把疣傳給你。", "zh-hk": "疣係由一種人類病毒（HPV）引起。蟾蜍身上啲凸起係佢自己嘅腺體，唔會將疣傳俾你。", "zh-cn": "疣是由一种人类病毒（HPV）引起的。蟾蜍身上的凸起是它自己的腺体，不会把疣传给你。" } },
+
+    { topic: { en: "Tomatoes", "zh-tw": "番茄", "zh-hk": "番茄", "zh-cn": "西红柿" },
+      s: [
+        { en: "Botanically, a tomato is a vegetable, not a fruit.", "zh-tw": "從植物學來看，番茄是蔬菜，不是水果。", "zh-hk": "以植物學嚟講，番茄係蔬菜，唔係生果。", "zh-cn": "从植物学来看，西红柿是蔬菜，不是水果。" },
+        { en: "Tomatoes belong to the nightshade family, alongside potatoes and peppers.", "zh-tw": "番茄屬於茄科，和馬鈴薯、辣椒是一家。", "zh-hk": "番茄屬於茄科，同薯仔、辣椒係一家人。", "zh-cn": "西红柿属于茄科，和土豆、辣椒是一家。" },
+        { en: "In an 1893 case, the US Supreme Court ruled that tomatoes should be taxed as vegetables.", "zh-tw": "在 1893 年的一宗案件裡，美國最高法院裁定番茄應該當作蔬菜來課稅。", "zh-hk": "喺 1893 年一宗案件入面，美國最高法院裁定番茄應該當蔬菜嚟收稅。", "zh-cn": "在 1893 年的一宗案件里，美国最高法院裁定西红柿应该当作蔬菜来纳税。" }
+      ], lie: 0,
+      why: { en: "Botanically a tomato is a fruit: it grows from a flower and holds seeds. 'Vegetable' is a kitchen and legal label, not a botanical one.", "zh-tw": "從植物學看，番茄是水果，因為它由花長成、裡面有種子。「蔬菜」是廚房和法律上的說法，不是植物學的分類。", "zh-hk": "以植物學嚟講，番茄係生果，因為佢由花生成、入面有種子。「蔬菜」係廚房同法律上嘅講法，唔係植物學嘅分類。", "zh-cn": "从植物学看，西红柿是水果，因为它由花长成、里面有种子。「蔬菜」是厨房和法律上的说法，不是植物学的分类。" } },
+
+    { topic: { en: "The Statue of Liberty", "zh-tw": "自由女神像", "zh-hk": "自由女神像", "zh-cn": "自由女神像" },
+      s: [
+        { en: "The Statue of Liberty was a gift from France to the United States.", "zh-tw": "自由女神像是法國送給美國的禮物。", "zh-hk": "自由女神像係法國送俾美國嘅禮物。", "zh-cn": "自由女神像是法国送给美国的礼物。" },
+        { en: "Its outer skin is copper, only about as thick as two stacked coins.", "zh-tw": "它的外層是銅，厚度大約只有兩枚硬幣疊起來那麼厚。", "zh-hk": "佢嘅外層係銅，厚度大約只係兩枚硬幣疊埋咁厚。", "zh-cn": "它的外层是铜，厚度大约只有两枚硬币叠起来那么厚。" },
+        { en: "The statue has been green ever since the day it was unveiled.", "zh-tw": "這座雕像從揭幕那天起就一直是綠色的。", "zh-hk": "呢座雕像由揭幕嗰日起就一直係綠色。", "zh-cn": "这座雕像从揭幕那天起就一直是绿色的。" }
+      ], lie: 2,
+      why: { en: "It started out the shiny brown of new copper. Decades of weather turned the copper surface green with patina.", "zh-tw": "它一開始是新銅那種亮亮的棕色。經過數十年的風吹雨打，銅的表面才長出綠色的銅綠。", "zh-hk": "佢一開始係新銅嗰種光亮嘅啡色。經過幾十年風吹雨打，銅嘅表面先形成綠色嘅銅綠。", "zh-cn": "它一开始是新铜那种亮亮的棕色。经过数十年的风吹雨打，铜的表面才长出绿色的铜绿。" } },
+
+    { topic: { en: "Red hair", "zh-tw": "紅髮", "zh-hk": "紅頭髮", "zh-cn": "红头发" },
+      s: [
+        { en: "Red hair comes from a variation in a gene called MC1R.", "zh-tw": "紅髮源自一個叫 MC1R 的基因的變異。", "zh-hk": "紅頭髮源自一個叫 MC1R 嘅基因嘅變異。", "zh-cn": "红头发源自一个叫 MC1R 的基因的变异。" },
+        { en: "Redheads are dying out and will disappear within a few generations.", "zh-tw": "紅髮的人正在消失，再過幾代就會完全絕跡。", "zh-hk": "紅頭髮嘅人正喺度消失，再過幾代就會完全絕跡。", "zh-cn": "红头发的人正在消失，再过几代就会完全绝迹。" },
+        { en: "Red is the rarest natural hair colour, in only a small percentage of people.", "zh-tw": "紅色是最罕見的天然髮色，只出現在一小部分人身上。", "zh-hk": "紅色係最罕見嘅天然髮色，淨係出現喺一小部分人身上。", "zh-cn": "红色是最罕见的天然发色，只出现在一小部分人身上。" }
+      ], lie: 1,
+      why: { en: "The red-hair gene is recessive, so it can skip generations, but it keeps getting passed along. It is not vanishing.", "zh-tw": "紅髮基因是隱性的，所以可能隔代出現，但它會一直傳下去，並不會消失。", "zh-hk": "紅頭髮嘅基因係隱性，所以可能隔代先出現，但佢會一直傳落去，唔會消失。", "zh-cn": "红头发的基因是隐性的，所以可能隔代出现，但它会一直传下去，并不会消失。" } },
+
+    { topic: { en: "The full moon", "zh-tw": "滿月", "zh-hk": "滿月", "zh-cn": "满月" },
+      s: [
+        { en: "Hospitals and police see a real surge in crime and chaos on a full-moon night.", "zh-tw": "在滿月的夜晚，醫院和警察真的會遇到犯罪和混亂的高峰。", "zh-hk": "喺滿月嘅夜晚，醫院同警察真係會遇到犯罪同混亂嘅高峰。", "zh-cn": "在满月的夜晚，医院和警察真的会遇到犯罪和混乱的高峰。" },
+        { en: "The Moon always shows us the same face, because it turns once for every orbit.", "zh-tw": "月球永遠只給我們看同一面，因為它每繞地球一圈就自轉一圈。", "zh-hk": "月球永遠只俾我哋睇同一面，因為佢每繞地球一圈就自轉一圈。", "zh-cn": "月球永远只给我们看同一面，因为它每绕地球一圈就自转一圈。" },
+        { en: "A full moon happens when Earth sits between the Sun and the Moon.", "zh-tw": "滿月發生在地球剛好處於太陽和月球之間的時候。", "zh-hk": "滿月發生喺地球啱啱喺太陽同月球中間嗰陣。", "zh-cn": "满月发生在地球刚好处于太阳和月球之间的时候。" }
+      ], lie: 0,
+      why: { en: "Big studies find no link between the full moon and crime, births or emergency visits. We remember the wild nights and forget the quiet ones.", "zh-tw": "大型研究都找不到滿月與犯罪、生產或急診之間的關聯。我們只是記得那些瘋狂的夜晚，忘了平靜的。", "zh-hk": "大型研究都搵唔到滿月同犯罪、生仔或者急症之間有關聯。我哋只係記得嗰啲癲狂嘅夜晚，唔記得平靜嗰啲。", "zh-cn": "大型研究都找不到满月与犯罪、生产或急诊之间的关联。我们只是记得那些疯狂的夜晚，忘了平静的。" } },
+
+    { topic: { en: "The vacuum of space", "zh-tw": "太空真空", "zh-hk": "太空真空", "zh-cn": "太空真空" },
+      s: [
+        { en: "There is no sound in the vacuum of space, because sound needs a medium to travel through.", "zh-tw": "太空的真空裡沒有聲音，因為聲音需要介質才能傳播。", "zh-hk": "太空嘅真空入面冇聲，因為聲音要有介質先傳得到。", "zh-cn": "太空的真空里没有声音，因为声音需要介质才能传播。" },
+        { en: "Space is not perfectly empty: it holds a thin scattering of gas and dust.", "zh-tw": "太空並不是完全空無一物，裡面有稀薄的氣體和塵埃。", "zh-hk": "太空唔係完全乜都冇，入面有稀薄嘅氣體同塵埃。", "zh-cn": "太空并不是完全空无一物，里面有稀薄的气体和尘埃。" },
+        { en: "A person exposed to space with no suit would instantly freeze solid and explode.", "zh-tw": "沒有穿太空衣就暴露在太空中的人，會瞬間凍成冰塊並爆炸。", "zh-hk": "冇著太空衣就暴露喺太空嘅人，會瞬間凍成冰再爆炸。", "zh-cn": "没有穿宇航服就暴露在太空中的人，会瞬间冻成冰块并爆炸。" }
+      ], lie: 2,
+      why: { en: "With no air to carry heat off, you would not freeze quickly, and your skin holds you together, so no exploding. Passing out from lack of oxygen in seconds is the real danger.", "zh-tw": "因為沒有空氣帶走熱量，人不會很快結凍；皮膚也會把身體固定住，不會爆炸。真正的危險是幾秒內就會因缺氧而昏迷。", "zh-hk": "因為冇空氣帶走熱量，人唔會好快結冰；皮膚亦會將身體固定住，唔會爆。真正嘅危險係幾秒內就會因為缺氧而暈低。", "zh-cn": "因为没有空气带走热量，人不会很快结冰；皮肤也会把身体固定住，不会爆炸。真正的危险是几秒内就会因缺氧而昏迷。" } },
+
+    { topic: { en: "Twinkies", "zh-tw": "Twinkie 蛋糕", "zh-hk": "Twinkie 蛋糕", "zh-cn": "Twinkie 蛋糕" },
+      s: [
+        { en: "A Twinkie never goes stale and can sit on a shelf for decades.", "zh-tw": "Twinkie 永遠不會壞，可以在架上放幾十年。", "zh-hk": "Twinkie 永遠都唔會壞，可以喺架上面擺幾十年。", "zh-cn": "Twinkie 永远不会坏，可以在货架上放几十年。" },
+        { en: "The Twinkie was invented in Illinois in the 1930s.", "zh-tw": "Twinkie 是 1930 年代在美國伊利諾州發明的。", "zh-hk": "Twinkie 係 1930 年代喺美國伊利諾州發明嘅。", "zh-cn": "Twinkie 是 1930 年代在美国伊利诺伊州发明的。" },
+        { en: "The original Twinkie filling was banana-flavoured, not vanilla.", "zh-tw": "最早的 Twinkie 夾心是香蕉味的，不是香草味。", "zh-hk": "最早嘅 Twinkie 夾心係香蕉味，唔係雲呢拿味。", "zh-cn": "最早的 Twinkie 夹心是香蕉味的，不是香草味。" }
+      ], lie: 0,
+      why: { en: "A Twinkie's real shelf life is around 45 days. The 'lasts forever' idea is a joke that people took literally.", "zh-tw": "Twinkie 真正的保存期限大約只有 45 天。「放不壞」是個玩笑，卻被人當真了。", "zh-hk": "Twinkie 真正嘅保存期限大約只有 45 日。「放唔壞」係個玩笑，但俾人當咗真。", "zh-cn": "Twinkie 真正的保质期大约只有 45 天。「放不坏」是个玩笑，却被人当真了。" } },
+
+    { topic: { en: "Bee stings", "zh-tw": "蜜蜂螫人", "zh-hk": "蜜蜂針人", "zh-cn": "蜜蜂蜇人" },
+      s: [
+        { en: "A honeybee that stings a person usually dies, because its barbed stinger tears loose.", "zh-tw": "螫了人的蜜蜂通常會死，因為牠帶倒鉤的螫針會被扯下來。", "zh-hk": "針咗人嘅蜜蜂通常會死，因為佢帶倒鉤嘅針會俾扯甩。", "zh-cn": "蜇了人的蜜蜂通常会死，因为它带倒钩的蜇针会被扯下来。" },
+        { en: "Every kind of bee dies after it uses its sting.", "zh-tw": "每一種蜜蜂用了螫針之後都會死。", "zh-hk": "每一種蜜蜂用咗針之後都會死。", "zh-cn": "每一种蜜蜂用了蜇针之后都会死。" },
+        { en: "Only female bees can sting, because the stinger evolved from an egg-laying organ.", "zh-tw": "只有雌蜂會螫人，因為螫針是從產卵的器官演化來的。", "zh-hk": "只有雌蜂會針人，因為針係由產卵嘅器官演化出嚟嘅。", "zh-cn": "只有雌蜂会蜇人，因为蜇针是从产卵的器官演化来的。" }
+      ], lie: 1,
+      why: { en: "Honeybees die because their barbed sting stays stuck in skin. Bumblebees and most other bees have smooth stings and can sting again and again.", "zh-tw": "蜜蜂會死，是因為牠帶倒鉤的螫針會卡在皮膚裡。大黃蜂和大多數其他蜂類的螫針很光滑，可以一再螫人。", "zh-hk": "蜜蜂會死，係因為佢帶倒鉤嘅針會卡喺皮膚度。大黃蜂同大多數其他蜂嘅針好滑，可以針完又針。", "zh-cn": "蜜蜂会死，是因为它带倒钩的蜇针会卡在皮肤里。大黄蜂和大多数其他蜂类的蜇针很光滑，可以一再蜇人。" } },
+
+
   ];
 })();
