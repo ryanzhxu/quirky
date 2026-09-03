@@ -9,6 +9,14 @@
    well-known myths, never trick wording — the player should lose to the myth,
    not to a comma.
 
+   Two fairness rules that cost a round each when they were broken:
+   - The two TRUE statements must not telegraph the lie. If both truths assert
+     that colour is irrelevant, the colour lie is free. Put the reasoning in
+     `why`, and give the round independent facts.
+   - No round may state as TRUE something another round marks as its LIE. Five
+     rounds are drawn per day, so a colliding pair spoils each other. The data
+     test enforces this one.
+
    All four locales are TRANSCREATED, not translated. zh-hk is spoken Cantonese
    (口語). zh-tw is Taiwan Mandarin. zh-cn is mainland casual. Local names differ
    on purpose — 朱古力 vs 巧克力 · 珠穆朗瑪峰 vs 聖母峰 · 國際象棋 vs 西洋棋. */
@@ -268,9 +276,9 @@
 
     { topic: { en: "Bulls", "zh-tw": "公牛", "zh-hk": "公牛", "zh-cn": "公牛" },
       s: [
-        { en: "Cattle are colourblind to red — they cannot pick it out at all.", "zh-tw": "牛對紅色是色盲的，根本分辨不出紅色。", "zh-hk": "牛對紅色係色盲，根本分唔到紅色。", "zh-cn": "牛对红色是色盲的，根本分辨不出红色。" },
+        { en: "A cow has one stomach with four separate chambers, not four stomachs.", "zh-tw": "牛只有一個胃，裡面分成四個腔室，並不是四個胃。", "zh-hk": "牛只有一個胃，入面分做四個腔，唔係四個胃。", "zh-cn": "牛只有一个胃，里面分成四个腔室，并不是四个胃。" },
         { en: "A bull charges the matador's cape because the colour red enrages it.", "zh-tw": "公牛衝向鬥牛士的布，是因為紅色讓牠抓狂。", "zh-hk": "公牛衝向鬥牛士塊布，係因為紅色激到佢發癲。", "zh-cn": "公牛冲向斗牛士的布，是因为红色让它抓狂。" },
-        { en: "In a bullfight, the cape's colour is for the crowd, not the bull.", "zh-tw": "鬥牛時那塊布的顏色是給觀眾看的，不是給牛看的。", "zh-hk": "鬥牛嗰陣塊布嘅顏色係俾觀眾睇嘅，唔係俾隻牛睇。", "zh-cn": "斗牛时那块布的颜色是给观众看的，不是给牛看的。" }
+        { en: "Cattle can see nearly all the way around themselves without turning their heads.", "zh-tw": "牛不用轉頭，就能看到自己周圍幾乎一圈的範圍。", "zh-hk": "牛唔使擰頭，就睇到自己周圍差唔多一圈。", "zh-cn": "牛不用转头，就能看到自己周围几乎一圈的范围。" }
       ], lie: 1,
       why: { en: "The bull is chasing the movement of the cape, not its colour — a white cloth waved the same way works just as well.", "zh-tw": "公牛追的是布揮動的動作，不是顏色，換一塊白布同樣揮，效果一樣。", "zh-hk": "公牛追嘅係塊布揈嘅動作，唔係顏色，換塊白布一樣噉揈，效果一樣。", "zh-cn": "公牛追的是布挥动的动作，不是颜色，换一块白布同样挥，效果一样。" } },
 
@@ -285,10 +293,10 @@
     { topic: { en: "The Sahara", "zh-tw": "撒哈拉沙漠", "zh-hk": "撒哈拉沙漠", "zh-cn": "撒哈拉沙漠" },
       s: [
         { en: "The Sahara is roughly the size of the whole United States.", "zh-tw": "撒哈拉沙漠的面積差不多跟整個美國一樣大。", "zh-hk": "撒哈拉沙漠嘅面積差唔多同成個美國一樣大。", "zh-cn": "撒哈拉沙漠的面积差不多跟整个美国一样大。" },
-        { en: "The Sahara is the largest desert on Earth.", "zh-tw": "撒哈拉是地球上最大的沙漠。", "zh-hk": "撒哈拉係地球上最大嘅沙漠。", "zh-cn": "撒哈拉是地球上最大的沙漠。" },
+        { en: "The Sahara has been dry desert for as long as it has existed.", "zh-tw": "撒哈拉從一開始就是乾燥的沙漠，一直沒變過。", "zh-hk": "撒哈拉由一開始就係乾旱沙漠，一直冇變過。", "zh-cn": "撒哈拉从一开始就是干燥的沙漠，一直没变过。" },
         { en: "On rare days, snow has fallen on the northern edge of the Sahara.", "zh-tw": "在極少數的日子裡，撒哈拉北緣曾經下過雪。", "zh-hk": "喺極少數嘅日子，撒哈拉北邊曾經落過雪。", "zh-cn": "在极少数的日子里，撒哈拉北缘曾经下过雪。" }
       ], lie: 1,
-      why: { en: "A desert is defined by how little rain it gets, not by heat. Antarctica is far larger and is the biggest desert of all.", "zh-tw": "沙漠的定義是降雨極少，而不是炎熱。南極洲大得多，才是全世界最大的沙漠。", "zh-hk": "沙漠嘅定義係落雨極少，而唔係熱。南極洲大好多，先至係全世界最大嘅沙漠。", "zh-cn": "沙漠的定义是降雨极少，而不是炎热。南极洲大得多，才是全世界最大的沙漠。" } }
+      why: { en: "About 6,000 years ago the Sahara was green — grassland and lakes, with hippos and human settlements. Rock art there still shows people swimming.", "zh-tw": "大約六千年前，撒哈拉還是一片綠地，有草原和湖泊，還有河馬和人的聚落。當地的岩畫到現在還畫著人在游泳。", "zh-hk": "大概六千年前，撒哈拉係一片綠地，有草原同湖泊，仲有河馬同人嘅聚落。當地嘅岩畫到而家仲畫住人喺度游水。", "zh-cn": "大约六千年前，撒哈拉还是一片绿地，有草原和湖泊，还有河马和人的聚落。当地的岩画到现在还画着人在游泳。" } }
 
   ];
 })();

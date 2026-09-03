@@ -470,6 +470,31 @@ console.log("\n[registry] DAILY_APPS matches apps marked daily:true");
   if (failures === beforeReg) ok(`DAILY_APPS lists exactly the ${registryDaily.length} apps marked daily:true`);
 }
 
+// ---- bluff: no round contradicts another ----
+// Five rounds are drawn per day from one pool, so if round A states as TRUE
+// something round B marks as its LIE, drawing both on the same day hands the
+// player one of the answers. That shipped once: a Sahara round whose lie was
+// "the Sahara is the largest desert" sat alongside an Antarctica round stating
+// the same fact as true.
+console.log("\n[bluff] no round states as true what another calls a lie");
+{
+  const beforeBluff = failures;
+  Quirky.data = {};
+  load("data/bluff.js");
+  const rounds = Quirky.data.bluff || [];
+  const norm = (t) => t.toLowerCase().replace(/[^a-z0-9 ]/g, "").trim();
+  const lieOf = new Map();
+  rounds.forEach((r, i) => lieOf.set(norm(r.s[r.lie].en), i));
+  rounds.forEach((r, i) => r.s.forEach((st, j) => {
+    if (j === r.lie) return;
+    const owner = lieOf.get(norm(st.en));
+    if (owner !== undefined && owner !== i) {
+      fail(`bluff round ${i + 1} states as true what round ${owner + 1} calls its lie: "${st.en.slice(0, 50)}"`);
+    }
+  }));
+  if (failures === beforeBluff) ok(`${rounds.length} bluff rounds: no round contradicts another`);
+}
+
 // ---- summary ----
 console.log("\n" + (failures ? `FAILED — ${failures} issue(s)` : "PASSED — all dataset checks green"));
 process.exit(failures ? 1 : 0);
