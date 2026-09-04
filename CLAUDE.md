@@ -69,12 +69,25 @@ a phased-out school subject, Cantonese leaking into Mandarin.)
 
 ## Deploy
 
+**Deploy is automatic on merge.** `.github/workflows/deploy.yml` runs on every push to `main`
+(a PR merge is just the normal way that happens): `npm test`, then `wrangler pages deploy`.
+It needs two repo secrets (Settings → Secrets and variables → Actions):
+`CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
+
+**No server-side merge gate.** The repo is private on GitHub Free, so branch protection and
+rulesets are both paywalled (`gh api repos/.../branches/main/protection` returns "Upgrade to
+GitHub Pro or make this repository public"). `.github/workflows/ci.yml` runs tests on every PR
+and shows a check mark, but nothing actually blocks a merge, or a direct push to `main`, with
+failing tests. "PR + CI required to merge" is discipline, not enforcement, unless GitHub Pro
+is added to this account.
+
+For a manual/emergency deploy from this machine (bypassing Actions, e.g. Actions itself is
+down):
 ```
 cd /Users/ryan.xu/Developer/quirky
 npx -y wrangler@latest pages deploy . --project-name=playorbit --branch=main
 ```
-Direct upload from this machine — **GitHub (`ryanzhxu/quirky`, private) is backup only, not a
-deploy path.** Push after deploying.
+Push afterward — this also re-triggers the Actions deploy, which is redundant but harmless.
 
 **Verifying a deploy — the trap that costs an hour:** `cache: "reload"` bypasses the HTTP
 cache but **NOT the service worker**. A page controlled by an old SW hands back its own stale
