@@ -68,7 +68,7 @@
     { id: "reflex",      name: "Reflex",           dir: "apps/reflex/",      emoji: "🚦", accent: "#84cc16", daily: false, hook: "Wait for green. Tap fast. Rank up." },
     { id: "stargaze",    name: "Stargaze",         dir: "apps/stargaze/",    emoji: "🔭", accent: "#f0abfc", daily: true,  hook: "One star map, one constellation. Name it in 6." },
     { id: "push",        name: "Push",             dir: "apps/push/",        emoji: "🃏", accent: "#dc2626", daily: true,  added: "2026-08-25", hook: "Flip for more, or bank it. Same deck for everyone." },
-    { id: "takes",       name: "Takes",            dir: "apps/takes/",       emoji: "💅", accent: "#ec4899", daily: true, tier: 1,  added: "2026-08-25", i18nGaps: ["zh-tw"], hook: "Today's tier list. There is no right answer." },
+    { id: "takes",       name: "Takes",            dir: "apps/takes/",       emoji: "💅", accent: "#ec4899", daily: true, tier: 1,  added: "2026-08-25", hook: "Today's tier list. There is no right answer." },
     { id: "freehand",    name: "Freehand",         dir: "apps/freehand/",    emoji: "✏️", accent: "#14b8a6", daily: true,  added: "2026-08-25", hook: "Draw two countries and a mystery shape from memory." },
     { id: "wrapped",     name: "Wrapped",          dir: "apps/wrapped/",     emoji: "🎁", accent: "#fbbf24", daily: false, added: "2026-08-25", hook: "Your month at Quirky, wrapped into one card." },
     { id: "telepathy",   name: "Telepathy",        dir: "apps/telepathy/",   emoji: "🧠", accent: "#c084fc", daily: true,  added: "2026-08-25", i18nGaps: ["zh-tw"], hook: "8 questions about you. Can your friend read your mind?" },
