@@ -36,9 +36,8 @@
    so rotation goes on the inner element instead. */
 .gc-arrow-wrap { pointer-events: none; }
 .gc-arrow {
-  width: 0; height: 0;
-  border-left: 6px solid transparent;
-  border-right: 6px solid transparent;
-  border-bottom: 12px solid currentColor;
-  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.6));
+  width: 14px; height: 14px;
+  background: currentColor;
+  border-radius: 50% 50% 50% 0;
+  filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.7));
 }

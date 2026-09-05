@@ -30,12 +30,12 @@
       var size = Math.min(elg.clientWidth || 320, 440);
       world = Globe()(elg)
         .backgroundColor("rgba(0,0,0,0)")
-        .showAtmosphere(true).atmosphereColor("#38bdf8").atmosphereAltitude(0.16)
+        .showAtmosphere(true).atmosphereColor("#60a5fa").atmosphereAltitude(0.16)
         .width(size).height(size)
         .polygonsData(Quirky.data.globeCountries || [])
-        .polygonCapColor(function () { return "#e7e2d2"; })
-        .polygonSideColor(function () { return "rgba(8,14,26,0.55)"; })
-        .polygonStrokeColor(function () { return "#0a1220"; })
+        .polygonCapColor(function () { return "#8ea678"; })
+        .polygonSideColor(function () { return "rgba(6,20,35,0.6)"; })
+        .polygonStrokeColor(function () { return "#4a5a3f"; })
         .polygonAltitude(0.006)
         .pointLat("lat").pointLng("lon").pointColor("color").pointAltitude(0.03).pointRadius("r").pointLabel("label")
         .arcStartLat("sLat").arcStartLng("sLng").arcEndLat("eLat").arcEndLng("eLng")
@@ -55,7 +55,7 @@
           outer.appendChild(inner);
           return outer;
         });
-      try { world.globeMaterial().color.set("#0a1220"); } catch (e2) { /* flat-color fallback skipped */ }
+      try { world.globeMaterial().color.set("#0c2340"); } catch (e2) { /* flat-color fallback skipped */ }
       var c = world.controls();
       c.autoRotate = true; c.autoRotateSpeed = 0.5;
       window.addEventListener("resize", function () {
