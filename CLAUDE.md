@@ -110,6 +110,15 @@ CI could not see the gitignored files and the next deploy published a site with 
 Every clip URL then served the hub's HTML and the scheduled Threads posts failed. A missing
 clip returns **200 with HTML**, not a 404 — check `content-type`, not the status code.
 
+**Renaming a DOM id here can break the clip recorders.** The capture scripts live in
+`~/Developer/quirky-promo` (its own git repo as of 2026-09-05) and drive this site through
+Playwright, selecting 21 ids across the apps — `#btn-start`, `#opt-a`, `#opt-b`,
+`#view-result`, `#result-card`, `#globe`, `#guess-input`, `#stage`, `#chart`, `#skyline`,
+`#sign-picker`, `#quiz-grid`, `#btn-higher`, `#btn-lower`, `#btn-next`, `#btn-submit`,
+`#in-monthly`, `#year-input`, `#q-options`, `#btn-guess`, `#eab308`. Nothing in this repo
+tests them, so a rename fails silently and is only noticed the next time a clip is shot.
+Grep `record-*.js` over there before renaming an id an app's flow depends on.
+
 ## Analytics
 
 Anonymous per-device uid → `/track` → KV counters (`/stats?key=…`, incl. a daily-traffic
