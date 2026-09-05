@@ -124,8 +124,39 @@
     }
     .hp-btn.primary { background: var(--accent); border-color: var(--accent); color: #0b0d14; }
     .hp-btn:disabled { opacity: 0.4; cursor: default; }
-    .hub-play-sub { text-align: center; font-size: 0.85rem; margin: 0 0 var(--space-4); }
+    .hub-play-sub { text-align: center; font-size: 0.95rem; margin: 0 0 var(--space-4); }
+    .hub-instr-main { font-weight: 600; color: var(--text); }
     @media (max-width: 380px) { .hp-tile { font-size: 0.7rem; min-height: 48px; } }
+
+    /* --- Pulse & Reflex hub minis (apps/pulse/mini.js, apps/reflex/mini.js) --
+       Same reasoning as the .cx-banner mirror below: the hub does not load
+       each app's own style.css, so the handful of classes these two minis
+       need are hand-mirrored here instead. */
+    .pm-wrap { position: relative; }
+    .pm-canvas { width: 100%; max-width: 320px; aspect-ratio: 1 / 1; display: block; margin: 0 auto; border-radius: var(--radius-sm); touch-action: none; }
+    .pm-start {
+      position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center;
+      justify-content: center; gap: 10px; text-align: center; padding: 12px;
+      background: color-mix(in srgb, var(--bg-elev) 88%, transparent); border-radius: var(--radius-sm);
+    }
+    .pm-start-txt { color: var(--text-dim); font-size: 0.9rem; max-width: 260px; }
+    .pm-done { display: flex; flex-direction: column; align-items: center; gap: 8px; margin-top: 10px; }
+    .pm-bar { letter-spacing: 3px; }
+    .pm-rx-foot { text-align: center; margin: 8px 0 0; }
+    .pm-stage {
+      min-height: 180px; display: grid; place-content: center; text-align: center; gap: 6px;
+      border-radius: var(--radius); border: 1px solid var(--border); cursor: pointer;
+      user-select: none; -webkit-user-select: none; touch-action: manipulation;
+      transition: background 120ms var(--ease), border-color 120ms var(--ease); margin: var(--space-2) 0;
+    }
+    .pm-stage-text { font-size: clamp(1.3rem, 6vw, 1.9rem); font-weight: 800; }
+    .pm-stage-sub { color: var(--text-dim); font-weight: 600; font-size: 0.85rem; }
+    .pm-stage.idle { background: var(--bg-elev); }
+    .pm-stage.wait { background: color-mix(in srgb, #ef4444 22%, var(--bg-elev)); border-color: #ef4444; }
+    .pm-stage.go { background: color-mix(in srgb, #22c55e 30%, var(--bg-elev)); border-color: #22c55e; }
+    .pm-stage.false { background: color-mix(in srgb, #f97316 22%, var(--bg-elev)); border-color: #f97316; }
+    .pm-stage.hit { background: color-mix(in srgb, var(--accent) 18%, var(--bg-elev)); border-color: var(--accent); }
+    .pm-stage.done { background: color-mix(in srgb, var(--accent) 22%, var(--bg-elev)); border-color: var(--accent); }
 
     /* Banner + mistake-dot rules mirrored from apps/connections/style.css —
        the hub does not load that stylesheet, and the class names are shared so
@@ -153,12 +184,14 @@
       <h1 data-i18n="hero.title">Something new every day.</h1>
     </section>
 
-    <!-- Today's real Connections board, playable right here. Filled by
-         hubplay.js; shares the dataset and "cx:state" with the full app. -->
-    <section id="hub-play" aria-label="Today's Connections"></section>
-    <p class="dim hub-play-sub">
-      <span data-i18n="cx.instr">Find the four hidden groups of four. Four mistakes allowed.</span><br>
-      <span data-i18n="hero.sub2">No account. No downloads. Just play.</span>
+    <!-- Today's real featured game, playable right here. Which one rotates
+         daily (common/hub-rotate.js) among the minis registered by
+         hubplay.js, apps/pulse/mini.js and apps/reflex/mini.js — see
+         common/hubembed.js for the contract they register against. -->
+    <section id="hub-play" aria-label="Today's game" data-i18n-attr="aria-label:hub.playAria"></section>
+    <p class="hub-play-sub">
+      <span id="hub-instr-text" class="hub-instr-main">Find the four hidden groups of four. Four mistakes allowed.</span><br>
+      <span class="dim" data-i18n="hero.sub2">No account. No downloads. Just play.</span>
     </p>
 
     <div id="firstrun-zone" class="hidden"></div>
@@ -292,6 +325,11 @@
           <span class="meta"><span class="name"><span data-i18n="apps.bluff.name">Bluff</span> <span class="tag-daily" data-i18n="tag.daily">DAILY</span></span>
           <p class="hook" data-i18n="apps.bluff.hook">Two truths and a lie, five times over. Spot the fake.</p></span>
         </a>
+        <a class="card app-card" href="apps/prism/index.html" style="--card-accent:#6366f1">
+          <span class="icon" aria-hidden="true">🌈</span>
+          <span class="meta"><span class="name"><span data-i18n="apps.prism.name">Prism</span></span>
+          <p class="hook" data-i18n="apps.prism.hook">Pick a side, 32 times. Get your four letters.</p></span>
+        </a>
       </div>
     </section>
 
@@ -313,8 +351,13 @@
   <script defer src="common/share.js"></script>
   <script defer src="common/ads.js"></script>
   <script defer src="common/analytics.js"></script>
+  <script defer src="common/hubembed.js"></script>
   <script defer src="data/connections.js"></script>
+  <script defer src="apps/pulse/game.js"></script>
+  <script defer src="apps/pulse/mini.js"></script>
+  <script defer src="apps/reflex/mini.js"></script>
   <script defer src="hub.js"></script>
   <script defer src="hubplay.js"></script>
+  <script defer src="common/hub-rotate.js"></script>
 </body>
 </html>

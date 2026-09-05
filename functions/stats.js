@@ -56,6 +56,31 @@ function table(title, blob) {
     <tbody>${body}</tbody></table></section>`;
 }
 
+/* ---- Leaderboard records ---------------------------------------------------
+   Who holds the all-time record in each of the four score-native games (see
+   functions/leaderboard.js), the score, when it was set, and the aggregate
+   region it came from. Reads lb:<id>:all — the same top-N list the in-game
+   "View leaderboard" modal fetches — so this costs one extra KV read per game
+   per /stats load, no extra writes. */
+const LB_GAMES = ["pulse", "reflex", "push", "rankle"];
+function lbScoreLabel(id, score) {
+  if (id === "pulse") return score + "%";
+  if (id === "reflex") return score + " ms";
+  if (id === "rankle") return score + "/10";
+  return String(score); // push: raw vault amount
+}
+function leaderboardTable(records) {
+  const body = LB_GAMES.map((id) => {
+    const best = records[id];
+    if (!best) return `<tr><td>${label(id)}</td><td colspan="4" class="dim">No scores yet</td></tr>`;
+    const when = new Date(best.ts).toISOString().slice(0, 10);
+    return `<tr><td>${label(id)}</td><td>${esc(best.nick)}</td><td>${esc(lbScoreLabel(id, best.score))}</td><td>${esc(when)}</td><td>${esc(best.region || "")}</td></tr>`;
+  }).join("");
+  return `<section><h2>Leaderboard records</h2><table>
+    <thead><tr><th>Game</th><th>Record holder</th><th>Score</th><th>When</th><th>Region</th></tr></thead>
+    <tbody>${body}</tbody></table></section>`;
+}
+
 /* ---- Region views ---------------------------------------------------------
    Both tables read the `g` map that track.js folds into the same blob as the
    per-app counters, so region reporting costs no extra KV reads or writes.
@@ -303,14 +328,18 @@ export async function onRequestGet(context) {
   }
   const days = Math.min(90, Math.max(7, parseInt(url.searchParams.get("days"), 10) || 30));
   const day = new Date().toISOString().slice(0, 10);
-  let all = null, today = null, legacyTotal = "0", bound = !!env.COUNTER;
+  let all = null, today = null, legacyTotal = "0", bound = !!env.COUNTER, lbRecords = {};
   if (env.COUNTER) {
-    const [a, d, l] = await Promise.all([
-      env.COUNTER.get("agg:all"), env.COUNTER.get("agg:d:" + day), env.COUNTER.get("total")
+    const [a, d, l, ...lbRaw] = await Promise.all([
+      env.COUNTER.get("agg:all"), env.COUNTER.get("agg:d:" + day), env.COUNTER.get("total"),
+      ...LB_GAMES.map((id) => env.COUNTER.get("lb:" + id + ":all"))
     ]);
     try { all = a ? JSON.parse(a) : null; } catch (e) {}
     try { today = d ? JSON.parse(d) : null; } catch (e) {}
     legacyTotal = l || "0";
+    LB_GAMES.forEach((id, i) => {
+      try { const list = lbRaw[i] ? JSON.parse(lbRaw[i]) : []; if (list.length) lbRecords[id] = list[0]; } catch (e) {}
+    });
   }
   const total = all ? all.t : parseInt(legacyTotal, 10) || 0;
   const todayTotal = today ? today.t : 0;
@@ -364,6 +393,7 @@ export async function onRequestGet(context) {
  ${historySection}
  ${table("Today by game", today)}
  ${table("All-time by game", all)}
+ ${leaderboardTable(lbRecords)}
  ${geoTable("Where the traffic comes from (all-time)", all)}
  ${geoTable("Regions today", today)}
  ${gameByRegionTable("Each game's biggest region (all-time)", all)}

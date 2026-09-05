@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Prism — a fun 4-letter personality quiz | Quirky</title>
+  <meta name="description" content="32 quick either/or picks built around four classic personality dichotomies. Get your four-letter type and a playful read — entertainment only, not a clinical or licensed assessment.">
+  <link rel="canonical" href="https://quirky.gg/apps/prism/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Prism — get your four-letter type">
+  <meta property="og:description" content="32 quick either/or picks. One four-letter you. Entertainment only.">
+  <meta property="og:image" content="og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Prism — get your four-letter type">
+  <meta name="twitter:image" content="og.png">
+  <meta name="theme-color" content="#0b0d14">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../common/theme.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Prism",
+  "url": "https://quirky.gg/apps/prism/",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "A fun, self-authored personality quiz built around four classic personality dichotomies. 32 either/or picks, one four-letter type. Entertainment only."
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is Prism?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A fun, self-authored personality quiz inspired by the classic four-dichotomy framework popularized by well-known personality tests. Answer 32 quick either/or questions and get a four-letter type with a playful read."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is this an official or licensed personality test?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Prism is an original, independently written quiz made for entertainment. It is not affiliated with, endorsed by, or a licensed version of any commercial personality assessment."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are the results scientifically valid?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No — treat it as a fun toy, not a diagnostic tool. Personality-type tests face real psychometric criticism, and Prism is built for entertainment and self-expression, not clinical use."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <!-- Intro -->
+    <section id="view-intro">
+      <h1 class="center">🌈 <span data-i18n="apps.prism.name">Prism</span></h1>
+      <p class="dim center" data-i18n="ps.tagline">Pick a side, 32 times. Get your four letters.</p>
+
+      <div class="card ps-intro-card">
+        <p class="dim" data-i18n="ps.introBody">
+          Inspired by the classic four-letter personality frameworks you've probably taken before —
+          rebuilt from scratch, just for fun. Not a licensed test, not a diagnosis.
+        </p>
+      </div>
+
+      <div class="start-actions">
+        <button class="btn btn-primary btn-block" id="btn-start" data-i18n="ps.startBtn">Start the quiz →</button>
+      </div>
+
+      <p class="faint center" style="margin-top:20px" data-i18n="ps.disclaimer">
+        For fun only — a playful toy, not a validated psychological instrument.
+      </p>
+    </section>
+
+    <!-- Question flow -->
+    <section id="view-quiz" class="hidden" aria-live="polite">
+      <div class="quiz-top">
+        <button class="btn btn-sm btn-ghost" id="btn-quit" data-i18n="ps.quit" data-i18n-attr="aria-label:ps.quitLabel" aria-label="Quit quiz">← Quit</button>
+        <span class="faint" id="q-count"></span>
+      </div>
+      <div class="progress" aria-hidden="true"><div class="bar" id="q-progress"></div></div>
+      <p class="dim center ps-pick-hint" data-i18n="ps.pickHint">Pick the one that sounds more like you.</p>
+      <div id="q-pair" class="ps-pair">
+        <button class="ps-option" id="opt-a"></button>
+        <span class="ps-or" aria-hidden="true" data-i18n="ps.or">or</span>
+        <button class="ps-option" id="opt-b"></button>
+      </div>
+    </section>
+
+    <!-- Result -->
+    <section id="view-result" class="hidden">
+      <div id="result-card" class="card result-card anim-in"></div>
+      <div class="result-actions">
+        <button class="btn btn-primary btn-block" id="btn-share-card" data-i18n="ps.shareBtn">Save image / Share 📤</button>
+        <button class="btn btn-block" id="btn-copy-text" data-i18n="ps.copyText">Copy result text 📋</button>
+        <button class="btn btn-block" id="btn-retake" data-i18n="ps.retakeBtn">Take it again</button>
+      </div>
+      <p class="faint center" style="margin-top:16px" data-i18n="ps.resultFooter">
+        A fun read, not a diagnosis — your four letters can shift day to day, and that's fine.
+      </p>
+    </section>
+
+    <div class="ad-slot" aria-label="Advertisement"></div>
+  </main>
+  <footer id="site-footer"></footer>
+
+  <script defer src="../../common/config.js"></script>
+  <script defer src="../../common/log.js"></script>
+  <script defer src="../../common/i18n.js"></script>
+  <script defer src="../../data/i18n/en.js"></script>
+  <script defer src="../../data/i18n/zh-tw.js"></script>
+  <script defer src="../../data/i18n/zh-hk.js"></script>
+  <script defer src="../../data/i18n/zh-cn.js"></script>
+  <script defer src="../../common/daily.js"></script>
+  <script defer src="../../common/storage.js"></script>
+  <script defer src="../../common/ui.js"></script>
+  <script defer src="../../common/share.js"></script>
+  <script defer src="../../common/ads.js"></script>
+  <script defer src="../../common/analytics.js"></script>
+  <script defer src="../../data/prism.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>

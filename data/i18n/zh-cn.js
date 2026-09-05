@@ -78,6 +78,7 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-cn", {
     sub1: "免费每日小游戏、性格测验，还有好用的小工具。",
     sub2: "不用注册、免下载，打开就玩。"
   },
+  hub: { playAria: "今日游戏" },
   streak: { unit: " 天连续", best: "最佳：", shareDay: "分享今日战绩 📤" },
   pwa: { title: "安装 Quirky", body: "把每日谜题放上主屏幕，一点就玩。", install: "安装", later: "以后再说" },
   badge: {
@@ -116,7 +117,8 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-cn", {
     freehand: { name: "徒手画", hook: "凭记忆徒手画两个国家和一个神秘图案。" },
     wrapped: { name: "年度总结", hook: "你在Quirky的一个月，五下点开就看完。" },
     telepathy: { name: "心灵感应", hook: "8个关于你的问题，朋友能全猜中吗？" },
-    bluff: { name: "吹牛", hook: "两真一假，一天五回合。你看得出来吗？" }
+    bluff: { name: "吹牛", hook: "两真一假，一天五回合。你看得出来吗？" },
+    prism: { name: "棱镜", hook: "选边选 32 次，找到属于你的四个字母。" }
   },
   ph: {
     name: "贪一把",
@@ -363,6 +365,7 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-cn", {
   },
   rx: {
     tagline: "你的反应到底有多快？",
+    instr: "等变绿灯立刻点一下。五轮下来，平均时间越短越好。",
     tapToStart: "点一下开始", idleSub: "5 轮。等变绿，马上点。",
     wait: "等绿灯……", waitSub: "别抢跑 🚦",
     go: "点！", nice: "记录了 ✓",
@@ -546,6 +549,7 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-cn", {
   gc: {
     instr: "猜出神秘机场——距离、方位与冷热提示助你找到它。",
     globeLabel: "3D 地球仪，显示你的猜测和指向神秘机场的方向",
+    arrowNote: "这支箭头只表示方向和距离，不是真正的机场位置。",
     guesses: "次机会。", ph: "机场、城市或 IATA 代码…",
     inputLabel: "输入机场、城市或 IATA 代码", share: "分享结果 📤",
     guess: "猜测", sameCountry: "🚩 与神秘机场同属一国",
@@ -678,7 +682,7 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-cn", {
     s1t: "按现状提供",
     s1b: "Quirky 免费按现状、按可用状态提供。游戏随时可能调整、出故障或下架；我们不保证网站始终可用，也不保证你的连胜和本地数据在更换浏览器后仍然存在。",
     s2t: "纯属娱乐——不是专业意见",
-    s2b: "这里的一切都是娱乐。Ticker Tape 使用近似历史股价，不构成投资建议；FIRE Lab 是教育性计算器，不是理财规划；Cosmic 是娱乐星座；Glow-Up Studio 是好玩的小玩具，不是医学或美容评估。你自己的决定由你自己负责。",
+    s2b: "这里的一切都是娱乐。Ticker Tape 使用近似历史股价，不构成投资建议；FIRE Lab 是教育性计算器，不是理财规划；Cosmic 是娱乐星座；Glow-Up Studio 是好玩的小玩具，不是医学或美容评估；棱镜是纯粹为了好玩的人格测试，不是经过验证的心理测试。你自己的决定由你自己负责。",
     s3t: "公平使用",
     s3b: "请勿攻击、刷量、爬取或搬运本站，也不要假冒与 Quirky 有关联。欢迎随意分享你的成绩卡——做出来就是给你分享的。",
     s4t: "权利归属",
@@ -717,10 +721,40 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-cn", {
     reply: "所有邮件都由真人阅读；通常几天内回复。",
     contactLine: "没有别的渠道啦——邮件是唯一方式："
   },
+  ps: {
+    tagline: "选边选 32 次，找到属于你的四个字母。",
+    introBody: "灵感来自你可能做过的经典四字母人格测试——这次从零重新打造，纯粹为了好玩。不是正式授权的测试，也不是诊断。",
+    startBtn: "开始测试 →",
+    disclaimer: "纯粹为了好玩——一个好玩的小工具，不是经过验证的心理测试。",
+    quit: "← 退出", quitLabel: "退出测试",
+    pickHint: "选出比较像你的那一个。",
+    or: "或者",
+    shareBtn: "保存图片／分享 📤", copyText: "复制结果文字 📋",
+    retakeBtn: "再测一次",
+    resultFooter: "纯粹为了好玩，不是诊断——你的四个字母本来就可能每天不一样，这很正常。",
+    yourType: "你的类型", iGot: "我测出了：",
+    axisEI: "你怎么充电", axisSN: "你怎么接收信息",
+    axisTF: "你怎么做决定", axisJP: "你怎么过生活"
+  },
   toast: {
     adsHidden: "已在此设备隐藏广告 🙌",
     adsRestored: "已恢复广告",
     adsThanks: "✨ 已去除广告——谢谢支持！",
     notVerified: "支付未核实——未产生扣款。"
+  },
+  lb: {
+    viewBtn: "排行榜 🏆",
+    title: "排行榜",
+    today: "今天",
+    allTime: "历史最佳",
+    empty: "还没有记录——来当第一个吧！",
+    loadError: "现在加载不了排行榜，稍后再试。",
+    nickTitle: "起个昵称上榜",
+    nickBody: "你的昵称（和大致地区）会显示在成绩旁边。不需要账号。",
+    nickPlaceholder: "你的昵称",
+    nickSubmit: "保存并提交成绩",
+    nickError: "先输入昵称",
+    submitOk: "成绩已提交 🏆",
+    submitErr: "提交失败——稍后再试"
   }
 });

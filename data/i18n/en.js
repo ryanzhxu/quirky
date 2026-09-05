@@ -77,6 +77,7 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("en", {
     sub1: "Free daily games, identity toys and sharp little tools.",
     sub2: "No account. No downloads. Just play."
   },
+  hub: { playAria: "Today's game" },
   streak: { unit: "-day streak", best: "Best:", shareDay: "Share my day 📤" },
   pwa: { title: "Install Quirky", body: "Your daily puzzles, one tap from the home screen.", install: "Install", later: "Later" },
   badge: {
@@ -115,7 +116,8 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("en", {
     freehand: { name: "Freehand", hook: "Draw two countries and a mystery shape from memory." },
     wrapped: { name: "Wrapped", hook: "Your month at Quirky, recapped in five taps." },
     telepathy: { name: "Telepathy", hook: "8 questions about you. Can your friend predict every answer?" },
-    bluff: { name: "Bluff", hook: "Two truths and a lie, five times over. Spot the fake." }
+    bluff: { name: "Bluff", hook: "Two truths and a lie, five times over. Spot the fake." },
+    prism: { name: "Prism", hook: "Pick a side, 32 times. Get your four letters." }
   },
   ph: {
     name: "Push",
@@ -362,6 +364,7 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("en", {
   },
   rx: {
     tagline: "How fast are you, really?",
+    instr: "Wait for green, then tap fast. Five rounds — the lower your average, the better.",
     tapToStart: "Tap to start", idleSub: "5 rounds. Wait for green, then tap.",
     wait: "Wait for green…", waitSub: "don't jump the gun 🚦",
     go: "GO!", nice: "logged ✓",
@@ -545,6 +548,7 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("en", {
   gc: {
     instr: "Guess the mystery airport. Distance, bearing and heat guide you.",
     globeLabel: "3D globe showing your guesses and their direction toward the mystery airport",
+    arrowNote: "The arrow only shows direction & distance — not the real airport.",
     guesses: "guesses.", ph: "Airport, city or IATA code…",
     inputLabel: "Type an airport, city or IATA code", share: "Share result 📤",
     guess: "Guess", sameCountry: "🚩 Same country as the mystery airport",
@@ -675,7 +679,7 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("en", {
     s1t: "Play as-is",
     s1b: "Quirky is provided as-is and as-available, free of charge. Games may change, break, or retire at any time, and we can't guarantee uptime or that streaks and local data survive browser changes.",
     s2t: "For fun — not advice",
-    s2b: "Everything here is entertainment. Ticker Tape uses approximate historical prices and is not investment advice; FIRE Lab is an educational calculator, not financial planning; Cosmic is astrology for fun; Glow-Up Studio is a playful toy, not a medical or cosmetic assessment. Decisions you make remain your own.",
+    s2b: "Everything here is entertainment. Ticker Tape uses approximate historical prices and is not investment advice; FIRE Lab is an educational calculator, not financial planning; Cosmic is astrology for fun; Glow-Up Studio is a playful toy, not a medical or cosmetic assessment; Prism is a personality quiz for fun, not a validated psychological assessment. Decisions you make remain your own.",
     s3t: "Fair use",
     s3b: "Don't attack, overload, scrape, or repackage the site, and don't pretend to be affiliated with Quirky. Sharing your results and cards anywhere is welcome — that's what they're for.",
     s4t: "Ownership",
@@ -716,10 +720,40 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("en", {
     reply: "A real person reads everything; replies usually come within a few days.",
     contactLine: "There's no other channel — email is it:"
   },
+  ps: {
+    tagline: "Pick a side, 32 times. Get your four letters.",
+    introBody: "Inspired by the classic four-letter personality frameworks you've probably taken before — rebuilt from scratch, just for fun. Not a licensed test, not a diagnosis.",
+    startBtn: "Start the quiz →",
+    disclaimer: "For fun only — a playful toy, not a validated psychological instrument.",
+    quit: "← Quit", quitLabel: "Quit quiz",
+    pickHint: "Pick the one that sounds more like you.",
+    or: "or",
+    shareBtn: "Save image / Share 📤", copyText: "Copy result text 📋",
+    retakeBtn: "Take it again",
+    resultFooter: "A fun read, not a diagnosis — your four letters can shift day to day, and that's fine.",
+    yourType: "YOUR TYPE", iGot: "I got:",
+    axisEI: "How you recharge", axisSN: "How you take things in",
+    axisTF: "How you decide", axisJP: "How you live"
+  },
   toast: {
     adsHidden: "Ads hidden on this device 🙌",
     adsRestored: "Ads restored",
     adsThanks: "✨ Ads removed — thank you!",
     notVerified: "Payment not verified — no charge was made."
+  },
+  lb: {
+    viewBtn: "Leaderboard 🏆",
+    title: "Leaderboard",
+    today: "Today",
+    allTime: "All-time",
+    empty: "No scores yet — be the first!",
+    loadError: "Couldn't load the leaderboard right now.",
+    nickTitle: "Pick a name for the leaderboard",
+    nickBody: "Your nickname (and rough region) shows next to your score. No account needed.",
+    nickPlaceholder: "Your nickname",
+    nickSubmit: "Save & submit score",
+    nickError: "Enter a nickname first",
+    submitOk: "Score submitted 🏆",
+    submitErr: "Couldn't submit — try again later"
   }
 });

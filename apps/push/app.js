@@ -163,6 +163,7 @@
       leftOnTable: reveal.leftOnTable, lostToSkulls: reveal.lostToSkulls,
       nearMiss: reveal.nearMiss, skullsHit: reveal.skullsHit
     });
+    lbSubmit(state.vault);
   }
 
   // ---- Verdict quips ------------------------------------------------------
@@ -368,4 +369,91 @@
   document.addEventListener("quirky:languagechange", function () { render(); });
   render();
   Quirky.analytics.track("ph_start");
+
+  // ---- Leaderboard --------------------------------------------------------
+  // Submits the run's final vault to /leaderboard (validated server-side, see
+  // functions/leaderboard.js). No account: a locally-stored nickname is asked
+  // for once via a modal (Quirky.ui.modal), then reused silently. Every fetch
+  // degrades to a no-op on failure (offline, file://, no live Functions
+  // runtime) — never throws.
+  function lbFormatScore(score) { return String(score); }
+
+  function lbPromptNickname(onDone) {
+    var input = el("input", {
+      class: "field", type: "text", maxlength: "16", autocomplete: "off",
+      placeholder: t("lb.nickPlaceholder"), "aria-label": t("lb.nickPlaceholder")
+    });
+    var err = el("p", { class: "faint", style: "color:var(--bad);min-height:1.2em;margin:6px 0 0" });
+    var submitBtn = el("button", { class: "btn btn-primary btn-block", text: t("lb.nickSubmit") });
+    var body = el("div", {}, [el("p", { class: "dim", text: t("lb.nickBody") }), input, err]);
+    var m = ui.modal({ title: t("lb.nickTitle"), body: body, actions: [submitBtn] });
+    setTimeout(function () { input.focus(); }, 30);
+    function trySubmit() {
+      var name = input.value.trim().slice(0, 16);
+      if (!name) { err.textContent = t("lb.nickError"); return; }
+      Quirky.storage.set("nickname", name);
+      m.close();
+      onDone(name);
+    }
+    submitBtn.addEventListener("click", trySubmit);
+    input.addEventListener("keydown", function (e) { if (e.key === "Enter") trySubmit(); });
+  }
+
+  function lbSend(nick, score) {
+    fetch("/leaderboard", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ app: APP_ID, nick: nick, score: score })
+    }).then(function (r) { return r.json(); }).then(function (data) {
+      Quirky.ui.toast(data && data.ok ? t("lb.submitOk") : t("lb.submitErr"));
+    }).catch(function () { /* offline / file:// / Functions not running */ });
+  }
+
+  function lbSubmit(score) {
+    var nick = Quirky.storage.get("nickname", null);
+    if (nick) lbSend(nick, score);
+    else lbPromptNickname(function (name) { lbSend(name, score); });
+  }
+
+  function lbRenderList(container, list) {
+    container.innerHTML = "";
+    if (!list || !list.length) { container.appendChild(el("p", { class: "faint", text: t("lb.empty") })); return; }
+    list.forEach(function (row, i) {
+      container.appendChild(el("div", {
+        style: "display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--border)"
+      }, [
+        el("span", { style: "min-width:22px;color:var(--text-faint);font-weight:700", text: "#" + (i + 1) }),
+        el("span", { style: "flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap", text: row.nick }),
+        el("span", { class: "dim", style: "font-size:.8rem", text: row.region || "" }),
+        el("span", { style: "font-weight:800", text: lbFormatScore(row.score) })
+      ]));
+    });
+  }
+
+  function lbOpen() {
+    var todayWrap = el("div", {}, [el("p", { class: "faint", text: "…" })]);
+    var allWrap = el("div", {}, [el("p", { class: "faint", text: "…" })]);
+    var body = el("div", {}, [
+      el("h3", { style: "margin:0 0 6px;font-size:.85rem;letter-spacing:.04em;text-transform:uppercase;color:var(--text-dim)", text: t("lb.today") }),
+      todayWrap,
+      el("h3", { style: "margin:18px 0 6px;font-size:.85rem;letter-spacing:.04em;text-transform:uppercase;color:var(--text-dim)", text: t("lb.allTime") }),
+      allWrap
+    ]);
+    ui.modal({ title: t("lb.title"), body: body });
+    fetch("/leaderboard?app=" + APP_ID).then(function (r) { return r.json(); }).then(function (data) {
+      if (!data || !data.ok) throw new Error("bad response");
+      lbRenderList(todayWrap, data.today);
+      lbRenderList(allWrap, data.allTime);
+    }).catch(function () {
+      todayWrap.innerHTML = ""; allWrap.innerHTML = "";
+      todayWrap.appendChild(el("p", { class: "faint", text: t("lb.loadError") }));
+      allWrap.appendChild(el("p", { class: "faint", text: t("lb.loadError") }));
+    });
+  }
+
+  var headBtns = document.querySelector(".head-btns");
+  if (headBtns) {
+    headBtns.appendChild(el("button", {
+      class: "btn btn-ghost icon-btn", "aria-label": t("lb.viewBtn"), text: "🏆", onclick: lbOpen
+    }));
+  }
 })();

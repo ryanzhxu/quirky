@@ -78,6 +78,7 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-hk", {
     sub1: "免費每日遊戲、性格測驗，仲有啲精巧實用嘅小工具。",
     sub2: "唔使登記、唔使下載，即開即玩。"
   },
+  hub: { playAria: "今日玩嘅遊戲" },
   streak: { unit: " 日連續", best: "最勁：", shareDay: "分享今日戰績 📤" },
   pwa: { title: "安裝 Quirky", body: "將每日謎題放上主畫面，一撳即玩。", install: "安裝", later: "遲啲先" },
   badge: {
@@ -116,7 +117,8 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-hk", {
     freehand: { name: "徒手畫", hook: "憑記憶徒手畫兩個國家同一個神秘圖案。" },
     wrapped: { name: "年度回顧", hook: "你喺Quirky嘅一個月，五下tap睇晒。" },
     telepathy: { name: "心靈感應", hook: "8條關於你嘅問題。朋友估唔估到晒？" },
-    bluff: { name: "吹水", hook: "兩真一假，一日五回合。你睇唔睇得出？" }
+    bluff: { name: "吹水", hook: "兩真一假，一日五回合。你睇唔睇得出？" },
+    prism: { name: "稜鏡", hook: "揀邊揀 32 次，搵返屬於你嘅四個字母。" }
   },
   ph: {
     name: "搏一鋪",
@@ -363,6 +365,7 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-hk", {
   },
   rx: {
     tagline: "你反應究竟有幾快？",
+    instr: "等轉綠色即刻㩒，愈快愈好。玩五個round，睇你嘅平均反應。",
     tapToStart: "㩒一下開始", idleSub: "5 round。等轉綠色，即刻㩒。",
     wait: "等綠燈……", waitSub: "咪偷步 🚦",
     go: "㩒呀！", nice: "紀錄咗 ✓",
@@ -546,6 +549,7 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-hk", {
   gc: {
     instr: "估中神秘機場——距離、方位同冷熱提示幫你搵到佢。",
     globeLabel: "3D 地球儀，顯示你嘅估同指向神秘機場嘅方向",
+    arrowNote: "支箭嘴淨係話你知方向同距離，唔係真係嗰個機場。",
     guesses: "次機會。", ph: "機場、城市定 IATA 代碼…",
     inputLabel: "輸入機場、城市定 IATA 代碼", share: "分享結果 📤",
     guess: "估", sameCountry: "🚩 同神秘機場同一個國家",
@@ -678,7 +682,7 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-hk", {
     s1t: "照現狀提供",
     s1b: "Quirky 免費照現狀、照供應情況提供。遊戲隨時可能改動、出問題或者落架；我哋唔保證網站長開，亦唔保證你嘅連勝同本地資料換咗瀏覽器之後仲喺度。",
     s2t: "純粹玩吓——唔係專業意見",
-    s2b: "呢度所有嘢都係娛樂。Ticker Tape 用嘅係近似歷史股價，唔係投資建議；FIRE Lab 係教育性計數機，唔係理財規劃；Cosmic 係娛樂性星座；Glow-Up Studio 係好玩嘅小玩具，唔係醫學或者美容評估。你自己嘅決定，責任喺你自己。",
+    s2b: "呢度所有嘢都係娛樂。Ticker Tape 用嘅係近似歷史股價，唔係投資建議；FIRE Lab 係教育性計數機，唔係理財規劃；Cosmic 係娛樂性星座；Glow-Up Studio 係好玩嘅小玩具，唔係醫學或者美容評估；稜鏡係純粹為咗好玩嘅人格測驗，唔係經過驗證嘅心理測驗。你自己嘅決定，責任喺你自己。",
     s3t: "公平使用",
     s3b: "唔好攻擊、狂轟、爬取或者翻版呢個網站，亦唔好扮同 Quirky 有關係。分享你嘅成績卡就梗係歡迎——整嚟就係俾你分享㗎。",
     s4t: "版權誰屬",
@@ -717,10 +721,40 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-hk", {
     reply: "所有郵件都係真人睇；通常幾日內覆。",
     contactLine: "冇其他渠道喇——電郵就係唯一方法："
   },
+  ps: {
+    tagline: "揀邊揀 32 次，搵返屬於你嘅四個字母。",
+    introBody: "靈感嚟自你可能做過嘅經典四字母人格測驗——今次從頭砌過，純粹為咗好玩。唔係正式授權嘅測驗，亦唔係診斷。",
+    startBtn: "開始測驗 →",
+    disclaimer: "純粹為咗好玩——一個得意嘅小工具，唔係經過驗證嘅心理測驗。",
+    quit: "← 離開", quitLabel: "離開測驗",
+    pickHint: "揀出比較似你嘅嗰個。",
+    or: "或者",
+    shareBtn: "儲存圖片／分享 📤", copyText: "複製結果文字 📋",
+    retakeBtn: "再玩多次",
+    resultFooter: "純粹為咗好玩，唔係診斷——你嘅四個字母本身就可能日日唔同，好正常㗎。",
+    yourType: "你嘅類型", iGot: "我測到：",
+    axisEI: "你點樣叉電", axisSN: "你點樣接收資訊",
+    axisTF: "你點樣做決定", axisJP: "你點樣過生活"
+  },
   toast: {
     adsHidden: "呢部機嘅廣告已經熄咗 🙌",
     adsRestored: "已經開返廣告",
     adsThanks: "✨ 廣告已經熄咗——多謝支持！",
     notVerified: "付款未能核實——冇扣到錢㗎。"
+  },
+  lb: {
+    viewBtn: "排行榜 🏆",
+    title: "排行榜",
+    today: "今日",
+    allTime: "歷來最勁",
+    empty: "仲未有紀錄——嚟做第一個啦！",
+    loadError: "而家攞唔到排行榜，遲啲再試吓。",
+    nickTitle: "改個暱稱上排行榜",
+    nickBody: "你嘅暱稱（同大概地區）會喺你嘅成績旁邊顯示。唔使開戶口。",
+    nickPlaceholder: "你嘅暱稱",
+    nickSubmit: "儲存並交成績",
+    nickError: "先打個暱稱先",
+    submitOk: "成績交咗喇 🏆",
+    submitErr: "交唔到——遲啲再試"
   }
 });

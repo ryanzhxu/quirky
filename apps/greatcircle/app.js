@@ -20,6 +20,8 @@
 
   // ---- 3D globe (vendored globe.gl) — rotates to each guess, heat pins, ------
   // directional arcs toward the mystery airport; flies to the answer at the end.
+  // Land/water are drawn as programmatic country polygons (light land, dark
+  // ocean) rather than a baked texture, so contrast is exact and tunable.
   var world = null;
   (function initGlobe() {
     var elg = document.getElementById("globe");
@@ -27,18 +29,33 @@
     try {
       var size = Math.min(elg.clientWidth || 320, 440);
       world = Globe()(elg)
-        .globeImageUrl("../../vendor/earth-dark.jpg")
-        .bumpImageUrl("../../vendor/earth-topology.png")
         .backgroundColor("rgba(0,0,0,0)")
         .showAtmosphere(true).atmosphereColor("#38bdf8").atmosphereAltitude(0.16)
         .width(size).height(size)
+        .polygonsData(Quirky.data.globeCountries || [])
+        .polygonCapColor(function () { return "#e7e2d2"; })
+        .polygonSideColor(function () { return "rgba(8,14,26,0.55)"; })
+        .polygonStrokeColor(function () { return "#0a1220"; })
+        .polygonAltitude(0.006)
         .pointLat("lat").pointLng("lon").pointColor("color").pointAltitude(0.03).pointRadius("r").pointLabel("label")
         .arcStartLat("sLat").arcStartLng("sLng").arcEndLat("eLat").arcEndLng("eLng")
         .arcColor("color").arcStroke(0.7).arcAltitude(0.2)
         .arcDashLength(0.5).arcDashGap(0.25).arcDashAnimateTime(1600)
         .ringLat("lat").ringLng("lon")
         .ringColor(function () { return function (t) { return "rgba(251,191,36," + (1 - t).toFixed(2) + ")"; }; })
-        .ringMaxRadius(6).ringPropagationSpeed(3).ringRepeatPeriod(800);
+        .ringMaxRadius(6).ringPropagationSpeed(3).ringRepeatPeriod(800)
+        .htmlLat("lat").htmlLng("lon").htmlAltitude(0.02)
+        .htmlElement(function (d) {
+          var outer = document.createElement("div");
+          outer.className = "gc-arrow-wrap";
+          var inner = document.createElement("div");
+          inner.className = "gc-arrow";
+          inner.style.color = d.color;
+          inner.style.transform = "rotate(" + d.bearing + "deg)";
+          outer.appendChild(inner);
+          return outer;
+        });
+      try { world.globeMaterial().color.set("#0a1220"); } catch (e2) { /* flat-color fallback skipped */ }
       var c = world.controls();
       c.autoRotate = true; c.autoRotateSpeed = 0.5;
       window.addEventListener("resize", function () {
@@ -63,8 +80,9 @@
       var g = guessInfo(byIata[iata]);
       return { lat: g.airport.lat, lon: g.airport.lon, color: g.hit ? "#fbbf24" : heatColor(g.km), r: g.hit ? 0.8 : 0.45, label: g.airport.iata };
     });
-    var arcs = [];
+    var arcs = [], arrows = [];
     world.ringsData([]);
+    var note = document.getElementById("globe-note");
     if (state.done) {
       if (!state.won) pts.push({ lat: target.lat, lon: target.lon, color: "#fbbf24", r: 0.9, label: target.iata });
       var last = byIata[state.guesses[state.guesses.length - 1]];
@@ -72,17 +90,29 @@
       world.ringsData([{ lat: target.lat, lon: target.lon }]);   // gold bloom at the answer
       world.controls().autoRotate = false;
       world.pointOfView({ lat: target.lat, lng: target.lon, altitude: 1.9 }, 1000);
+      if (note) note.classList.add("hidden");
     } else if (state.guesses.length) {
       arcs = state.guesses.map(function (iata) {
         var g = guessInfo(byIata[iata]);
         var dp = destPoint(g.airport.lat, g.airport.lon, g.bearing, g.km);
         return { sLat: g.airport.lat, sLng: g.airport.lon, eLat: dp.lat, eLng: dp.lon, color: heatColor(g.km) };
       });
+      // Arrowheads at each arc's landing point, rotated to the guess's compass
+      // bearing — this point marks DIRECTION + capped distance, not a place,
+      // which the arc's random-looking endpoint used to imply on its own.
+      arrows = state.guesses.map(function (iata) {
+        var g = guessInfo(byIata[iata]);
+        var dp = destPoint(g.airport.lat, g.airport.lon, g.bearing, g.km);
+        return { lat: dp.lat, lon: dp.lon, bearing: g.bearing, color: heatColor(g.km) };
+      });
       var lg = byIata[state.guesses[state.guesses.length - 1]];
       world.controls().autoRotate = false;
       world.pointOfView({ lat: lg.lat, lng: lg.lon, altitude: 1.9 }, 900);
+      if (note) note.classList.remove("hidden");
+    } else if (note) {
+      note.classList.add("hidden");
     }
-    world.pointsData(pts).arcsData(arcs);
+    world.pointsData(pts).arcsData(arcs).htmlElementsData(arrows);
   }
 
   // Curated daily-answer pool: hubs most players can reasonably find.

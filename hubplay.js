@@ -197,11 +197,20 @@
     zone.appendChild(row);
   }
 
-  function boot() { render(); }
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
-  else boot();
+  // Registered with the hub's rotation contract (common/hubembed.js) rather
+  // than self-booting: some other day the hub-play slot may belong to a
+  // different game, and only common/hub-rotate.js knows which one today is.
+  var mounted = false;
+  function mount() { mounted = true; render(); }
 
-  // Re-render on language switch: the board is fully transcreated per locale,
-  // so switching language changes the words, not just the chrome.
-  document.addEventListener("quirky:languagechange", function () { selected = []; render(); });
+  // Re-render on language switch, but only while this mini is the one on
+  // screen — otherwise a switch while Pulse or Reflex is featured would wipe
+  // their DOM out from under them.
+  document.addEventListener("quirky:languagechange", function () {
+    if (!mounted) return;
+    selected = []; render();
+  });
+
+  if (Quirky.hub) Quirky.hub.registerMini("connections", { mount: mount, instrKey: "cx.instr" });
+  else mount(); // hub-rotate.js unavailable (stale cache mid-deploy) — old always-on behavior.
 })();

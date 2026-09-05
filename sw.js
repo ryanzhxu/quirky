@@ -7,7 +7,7 @@
    shows an error page). So we refetch and rebuild a clean 200 for navigations,
    and fall back to cache only when offline. Assets stay cache-first.
    Bump VERSION to invalidate. */
-var VERSION = "quirky-v101";
+var VERSION = "quirky-v103";
 
 var CORE = [
   "./",
@@ -27,6 +27,8 @@ var CORE = [
   "./data/i18n/zh-hk.js",
   "./data/i18n/zh-cn.js",
   "./common/daily.js",
+  "./common/hubembed.js",
+  "./common/hub-rotate.js",
   "./hubplay.js",
   "./common/link.js",
   "./common/storage.js",
@@ -48,7 +50,8 @@ var CORE = [
   "./apps/quiz/index.html", "./apps/quiz/style.css", "./apps/quiz/app.js",
   "./apps/glowup/index.html", "./apps/glowup/style.css", "./apps/glowup/app.js",
   "./apps/cosmic/index.html", "./apps/cosmic/style.css", "./apps/cosmic/app.js", "./apps/cosmic/astro.js",
-  "./apps/pulse/index.html", "./apps/pulse/style.css", "./apps/pulse/app.js", "./apps/pulse/game.js",
+  "./apps/pulse/index.html", "./apps/pulse/style.css", "./apps/pulse/app.js", "./apps/pulse/game.js", "./apps/pulse/mini.js",
+  "./data/globe-countries.js",
   "./apps/greatcircle/index.html", "./apps/greatcircle/style.css", "./apps/greatcircle/app.js",
   "./apps/tickertape/index.html", "./apps/tickertape/style.css", "./apps/tickertape/app.js",
   "./apps/skyline/index.html", "./apps/skyline/style.css", "./apps/skyline/app.js",
@@ -68,7 +71,7 @@ var CORE = [
   "./data/nonogram.js",
   "./apps/nonogram/index.html", "./apps/nonogram/style.css", "./apps/nonogram/app.js",
   "./apps/chroma/index.html", "./apps/chroma/style.css", "./apps/chroma/app.js",
-  "./apps/reflex/index.html", "./apps/reflex/style.css", "./apps/reflex/app.js",
+  "./apps/reflex/index.html", "./apps/reflex/style.css", "./apps/reflex/app.js", "./apps/reflex/mini.js",
   "./data/constellations.js",
   "./apps/stargaze/index.html", "./apps/stargaze/style.css", "./apps/stargaze/app.js",
   "./apps/push/index.html", "./apps/push/style.css", "./apps/push/app.js",
@@ -81,6 +84,8 @@ var CORE = [
   "./data/bluff.js",
   "./apps/telepathy/index.html", "./apps/telepathy/style.css", "./apps/telepathy/app.js", "./apps/telepathy/link.js",
   "./apps/bluff/index.html", "./apps/bluff/style.css", "./apps/bluff/app.js",
+  "./data/prism.js",
+  "./apps/prism/index.html", "./apps/prism/style.css", "./apps/prism/app.js",
   "./terms/index.html", "./terms/page.js",
   "./refunds/index.html", "./refunds/page.js",
   "./contact/index.html", "./contact/page.js"
