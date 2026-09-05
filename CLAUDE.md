@@ -94,10 +94,21 @@ cache but **NOT the service worker**. A page controlled by an old SW hands back 
 copy, which looks exactly like a failed deploy. Verify on the **deploy-preview origin** (no SW
 registered there) or with `curl`. Never trust a fetch made from a page the old SW controls.
 
-**`promo/` is gitignored and wrangler honours it**, so campaign clips are NOT uploaded by a
-normal deploy. To publish them: temporarily unignore `promo/`, deploy, restore `.gitignore`.
-A missing clip returns **200 with the hub's HTML**, not a 404 — check `content-type`, not the
-status code.
+**Campaign clips no longer live on this site.** They moved to the R2 bucket `quirky-promo`
+on 2026-09-05, served at `https://promo.quirky.gg`, which is what Flywheel's `MEDIA_BASE_URL`
+points at. Add or replace one with:
+```
+npx -y wrangler@latest r2 object put quirky-promo/<key> --file=<path> \
+  --content-type=video/mp4 --remote
+```
+Keys mirror the old paths at the bucket root: `<app>.mp4`, `yue/<app>.mp4`,
+`vertical/<app>_916.mp4`. Deploying this site does nothing for them either way.
+
+**Why they moved:** `promo/` is gitignored, so it reached Pages only through a manual
+`wrangler pages deploy` from this machine. Once `5ab967e` made Actions the only deploy path,
+CI could not see the gitignored files and the next deploy published a site with no `/promo`.
+Every clip URL then served the hub's HTML and the scheduled Threads posts failed. A missing
+clip returns **200 with HTML**, not a 404 — check `content-type`, not the status code.
 
 ## Analytics
 
