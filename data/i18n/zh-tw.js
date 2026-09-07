@@ -753,7 +753,6 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-tw", {
     nickBody: "你的暱稱（跟大概地區）會顯示在成績旁邊。不用帳號。",
     nickPlaceholder: "你的暱稱",
     nickSubmit: "儲存並送出成績",
-    nickError: "先輸入暱稱吧",
     submitOk: "成績已送出 🏆",
     submitErr: "送出失敗——晚點再試"
   }

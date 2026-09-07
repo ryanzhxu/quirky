@@ -245,14 +245,12 @@
       class: "field", type: "text", maxlength: "16", autocomplete: "off",
       placeholder: t("lb.nickPlaceholder"), "aria-label": t("lb.nickPlaceholder")
     });
-    var err = el("p", { class: "faint", style: "color:var(--bad);min-height:1.2em;margin:6px 0 0" });
     var submitBtn = el("button", { class: "btn btn-primary btn-block", text: t("lb.nickSubmit") });
-    var body = el("div", {}, [el("p", { class: "dim", text: t("lb.nickBody") }), input, err]);
+    var body = el("div", {}, [el("p", { class: "dim", text: t("lb.nickBody") }), input]);
     var m = ui.modal({ title: t("lb.nickTitle"), body: body, actions: [submitBtn] });
     setTimeout(function () { input.focus(); }, 30);
     function trySubmit() {
-      var name = input.value.trim().slice(0, 16);
-      if (!name) { err.textContent = t("lb.nickError"); return; }
+      var name = input.value.trim().slice(0, 16) || "Anonymous";
       Quirky.storage.set("nickname", name);
       m.close();
       onDone(name);

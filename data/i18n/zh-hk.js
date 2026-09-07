@@ -753,7 +753,6 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-hk", {
     nickBody: "你嘅暱稱（同大概地區）會喺你嘅成績旁邊顯示。唔使開戶口。",
     nickPlaceholder: "你嘅暱稱",
     nickSubmit: "儲存並交成績",
-    nickError: "先打個暱稱先",
     submitOk: "成績交咗喇 🏆",
     submitErr: "交唔到——遲啲再試"
   }

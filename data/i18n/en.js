@@ -752,7 +752,6 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("en", {
     nickBody: "Your nickname (and rough region) shows next to your score. No account needed.",
     nickPlaceholder: "Your nickname",
     nickSubmit: "Save & submit score",
-    nickError: "Enter a nickname first",
     submitOk: "Score submitted 🏆",
     submitErr: "Couldn't submit — try again later"
   }
