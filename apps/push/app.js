@@ -409,6 +409,7 @@
   }
 
   function lbSubmit(score) {
+    if (Quirky.storage && Quirky.storage.get("qa", false)) return; // testing traffic, never counted
     var nick = Quirky.storage.get("nickname", null);
     if (nick) lbSend(nick, score);
     else lbPromptNickname(function (name) { lbSend(name, score); });
