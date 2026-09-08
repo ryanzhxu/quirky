@@ -42,6 +42,12 @@ function rows(blob) {
     .map(([id, v]) => ({ id, o: v.o || 0, d: v.d || 0 }))
     .sort((x, y) => y.o - x.o || y.d - x.d);
 }
+// A visit that completes a game (a "play") had to actually run the client JS
+// and finish something — the same signal used manually to floor today's real
+// traffic. Not every real visitor plays, so this is a floor, not the true count.
+function playedTotal(blob) {
+  return rows(blob).reduce((sum, r) => sum + r.d, 0);
+}
 function top(blob) {
   const games = rows(blob).filter(r => r.id !== "hub");
   return games.length && (games[0].o || games[0].d) ? games[0] : null;
@@ -378,6 +384,7 @@ export async function onRequestGet(context) {
   }
   const total = all ? all.t : parseInt(legacyTotal, 10) || 0;
   const todayTotal = today ? today.t : 0;
+  const todayPlayed = playedTotal(today);
   const topToday = top(today), topAll = top(all);
   const scheduleItems = env.STATS_KEY ? await scheduleRows(env.STATS_KEY) : null;
   const note = bound ? "" : `<p class="note">Counter not wired — bind a KV namespace named COUNTER.</p>`;
@@ -420,7 +427,10 @@ export async function onRequestGet(context) {
 </style></head><body>
  <div class="k">Quirky · all-time visits</div>
  <div class="big">${total.toLocaleString()}</div>
- <div class="sub"><div class="cell"><div class="n">${todayTotal.toLocaleString()}</div><div class="l">today (${day})</div></div></div>
+ <div class="sub">
+   <div class="cell"><div class="n">${todayTotal.toLocaleString()}</div><div class="l">today (${day})</div></div>
+   <div class="cell"><div class="n">${todayPlayed.toLocaleString()}</div><div class="l">confirmed real (played)</div></div>
+ </div>
  <div class="tops">
    ${topToday ? `<span class="chip"><small>Top today</small>${label(topToday.id)} · ${topToday.o.toLocaleString()}</span>` : ""}
    ${topAll ? `<span class="chip"><small>Top all-time</small>${label(topAll.id)} · ${topAll.o.toLocaleString()}</span>` : ""}
