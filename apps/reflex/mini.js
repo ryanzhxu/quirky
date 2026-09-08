@@ -31,7 +31,12 @@
       : { emoji: "🦥", key: "tierSloth" };
   }
 
+  var mounted = false, lastContainer = null, activeTimer = null;
+
   function mount(container) {
+    clearTimeout(activeTimer);
+    mounted = true;
+    lastContainer = container;
     container.innerHTML = "";
     var announced = false;
     var phase = "idle", goAt = 0, timer = null, times = [];
@@ -58,7 +63,7 @@
       phase = "waiting";
       setStage("wait", t("rx.wait"), t("rx.waitSub"));
       foot.textContent = t("rx.round").replace("{r}", times.length + 1).replace("{n}", ROUNDS);
-      timer = setTimeout(function () {
+      timer = activeTimer = setTimeout(function () {
         phase = "go"; goAt = performance.now(); setStage("go", t("rx.go"), "");
       }, 1500 + Math.random() * 2500);
     }
@@ -85,14 +90,14 @@
         clearTimeout(timer);
         phase = "between";
         setStage("false", t("rx.tooSoon"), t("rx.tooSoonSub"));
-        setTimeout(startRound, 900);
+        timer = activeTimer = setTimeout(startRound, 900);
       } else if (phase === "go") {
         var ms = performance.now() - goAt;
         times.push(ms);
         if (times.length >= ROUNDS) { endGame(); return; }
         phase = "between";
         setStage("hit", Math.round(ms) + " ms", t("rx.nice"));
-        setTimeout(startRound, 800);
+        timer = activeTimer = setTimeout(startRound, 800);
       }
     }
 
@@ -103,6 +108,13 @@
       e.preventDefault(); tap();
     });
   }
+
+  // Re-render on language switch, but only while this mini is the one on
+  // screen — otherwise a switch while Connections or Pulse is featured
+  // would wipe their DOM out from under them.
+  document.addEventListener("quirky:languagechange", function () {
+    if (mounted) mount(lastContainer);
+  });
 
   Quirky.hub.registerMini("reflex", { mount: mount, instrKey: "rx.instr" });
 })();
