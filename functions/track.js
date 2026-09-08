@@ -130,7 +130,10 @@ export async function onRequestPost({ request, env }) {
   // 3) Grafana Cloud Loki
   if (env.LOKI_URL && env.LOKI_USER && env.LOKI_TOKEN && ev) {
     try {
-      const line = JSON.stringify({ uid: ev.uid, app: app, event: name, props: ev.props, path: ev.path });
+      // ua (not asn/region — those stay aggregate-only per the region policy above)
+      // lets a future day's traffic be re-checked against the bot UA regex after the fact.
+      const ua = (request.headers.get("user-agent") || "").slice(0, 200);
+      const line = JSON.stringify({ uid: ev.uid, app: app, event: name, props: ev.props, path: ev.path, ua: ua });
       const auth = btoa(env.LOKI_USER + ":" + env.LOKI_TOKEN);
       await fetch(env.LOKI_URL, {
         method: "POST",
