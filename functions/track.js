@@ -13,6 +13,39 @@ const DONE = new Set(["quiz_finish", "pulse_over", "pulse_daily", "cosmic_checki
   "glowup_result", "weeks_render", "split_calc"]);
 function isDone(ev) { return DONE.has(ev) || /_done$/.test(ev); }
 
+/* ---- Bot / automation filtering -------------------------------------------
+   Server-side backstop for the traffic COUNTER only (Mixpanel/Loki still see
+   everything, which is useful for ops). The client already skips known
+   WebDriver automation and gates "open" behind a real interaction — this
+   catches what a client can't be trusted to police itself: bots that
+   self-identify in their UA, and traffic from cloud/CI compute rather than a
+   residential/mobile ISP (the shape of a scraper or a forgotten agent/CI run
+   against the live site, not a customer). Best-effort, not exhaustive. */
+const BOT_UA = /bot|spider|crawl|headless|puppeteer|playwright|selenium|phantomjs|curl\/|wget\/|python-requests|go-http-client|scrapy|okhttp|node-fetch|axios\//i;
+
+const DATACENTER_ASN = new Set([
+  14618, 16509, 8987,   // AWS
+  15169, 396982,        // Google Cloud
+  8075, 8074,           // Microsoft Azure (incl. GitHub Actions runners)
+  14061,                // DigitalOcean
+  24940,                // Hetzner
+  16276,                // OVH
+  63949,                // Linode / Akamai Connected Cloud
+  31898,                // Oracle Cloud
+  20473,                // Vultr
+  45102, 37963,         // Alibaba Cloud
+  12876,                // Scaleway
+  51167,                // Contabo
+  132203, 45090         // Tencent Cloud
+]);
+
+function isBotRequest(request) {
+  const ua = (request.headers.get("user-agent") || "").toLowerCase();
+  if (BOT_UA.test(ua)) return true;
+  const asn = request.cf && request.cf.asn;
+  return !!(asn && DATACENTER_ASN.has(asn));
+}
+
 /* ---- Region ---------------------------------------------------------------
    Cloudflare resolves the visitor's location at the edge and hands it to us on
    request.cf, so THE IP ADDRESS IS NEVER READ OR STORED — we only ever see a
@@ -55,7 +88,7 @@ export async function onRequestPost({ request, env }) {
   const app = (ev && ev.app) || "hub";
 
   // 1) aggregate counters (best effort; concurrent losses acceptable)
-  if (env.COUNTER && (name === "open" || isDone(name))) {
+  if (env.COUNTER && !isBotRequest(request) && (name === "open" || isDone(name))) {
     const day = new Date().toISOString().slice(0, 10);
     try {
       const [allRaw, dayRaw, legacy] = await Promise.all([

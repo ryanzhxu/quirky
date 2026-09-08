@@ -31,9 +31,17 @@
 
   var ENDPOINT = "/track";
 
+  // WebDriver-controlled browsers (Playwright/Puppeteer/Selenium default
+  // launches, incl. the quirky-promo capture scripts) expose this — a free
+  // backstop alongside the qa flag for anything that forgets to set it.
+  function isAutomated() {
+    try { return !!navigator.webdriver; } catch (e) { return false; }
+  }
+
   function send(payload) {
     try {
       if (Quirky.storage && Quirky.storage.get("qa", false)) return; // testing traffic, never counted
+      if (isAutomated()) return; // WebDriver-controlled browser, never counted
       var body = JSON.stringify(payload);
       if (navigator.sendBeacon) { navigator.sendBeacon(ENDPOINT, new Blob([body], { type: "application/json" })); return; }
       fetch(ENDPOINT, { method: "POST", body: body, keepalive: true, headers: { "Content-Type": "application/json" } });
@@ -56,7 +64,24 @@
       return new URLSearchParams(location.search).has("p") ? { via: "share" } : {};
     } catch (e) { return {}; }
   }
-  function pageview() { track("open", arrival()); }
+  // Only count an "open" once the visit shows a real human signal (touch,
+  // click, key, scroll) — a page that gets fetched/rendered and torn down
+  // without ever being interacted with is exactly the shape of a scraper or
+  // monitoring bot, not a customer. Games need input to play, so this costs
+  // essentially no genuine visits.
+  var ENGAGE_EVENTS = ["pointerdown", "touchstart", "keydown", "wheel"];
+  function whenEngaged(fn) {
+    var fired = false;
+    function fire() {
+      if (fired) return;
+      fired = true;
+      ENGAGE_EVENTS.forEach(function (t) { window.removeEventListener(t, fire); });
+      fn();
+    }
+    ENGAGE_EVENTS.forEach(function (t) { window.addEventListener(t, fire, { passive: true, once: true }); });
+  }
+
+  function pageview() { whenEngaged(function () { track("open", arrival()); }); }
 
   Quirky.analytics = { track: track, pageview: pageview, uid: uid };
 
