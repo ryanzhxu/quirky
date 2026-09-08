@@ -57,22 +57,41 @@ function table(title, blob) {
 }
 
 /* ---- Leaderboard records ---------------------------------------------------
-   Who holds the all-time record in each of the four score-native games (see
-   functions/leaderboard.js), the score, when it was set, and the aggregate
-   region it came from. Reads lb:<id>:all — the same top-N list the in-game
-   "View leaderboard" modal fetches — so this costs one extra KV read per game
-   per /stats load, no extra writes. */
-const LB_GAMES = ["pulse", "reflex", "push", "rankle"];
+   Who holds the all-time record in each game that actually has one — no
+   hardcoded game list here. functions/leaderboard.js writes an lb:<id>:all
+   key the first time any game accepts a submission, so this table discovers
+   which games have real scores by listing that key prefix, rather than
+   naming a fixed set of apps up front. A game with no submissions yet simply
+   has no lb:<id>:all key and never appears in this table (no "No scores yet"
+   row to maintain either). Costs one KV list + one read per game with data,
+   per /stats load. */
+async function lbAllTimeRecords(env) {
+  const records = {};
+  const list = await env.COUNTER.list({ prefix: "lb:" });
+  const ids = list.keys
+    .map((k) => k.name)
+    .filter((name) => name.endsWith(":all"))
+    .map((name) => name.slice(3, -4)); // strip "lb:" prefix and ":all" suffix
+  const blobs = await Promise.all(ids.map((id) => env.COUNTER.get(`lb:${id}:all`)));
+  ids.forEach((id, i) => {
+    try {
+      const arr = blobs[i] ? JSON.parse(blobs[i]) : [];
+      if (arr.length) records[id] = arr[0];
+    } catch (e) {}
+  });
+  return records;
+}
 function lbScoreLabel(id, score) {
   if (id === "pulse") return score + "%";
   if (id === "reflex") return score + " ms";
   if (id === "rankle") return score + "/10";
-  return String(score); // push: raw vault amount
+  return String(score); // no known unit for this game: raw number
 }
 function leaderboardTable(records) {
-  const body = LB_GAMES.map((id) => {
+  const ids = Object.keys(records).sort();
+  if (!ids.length) return `<section><h2>Leaderboard records</h2><p class="dim">No scores yet.</p></section>`;
+  const body = ids.map((id) => {
     const best = records[id];
-    if (!best) return `<tr><td>${label(id)}</td><td colspan="4" class="dim">No scores yet</td></tr>`;
     const when = new Date(best.ts).toISOString().slice(0, 10);
     return `<tr><td>${label(id)}</td><td>${esc(best.nick)}</td><td>${esc(lbScoreLabel(id, best.score))}</td><td>${esc(when)}</td><td>${esc(best.region || "")}</td></tr>`;
   }).join("");
@@ -330,16 +349,14 @@ export async function onRequestGet(context) {
   const day = new Date().toISOString().slice(0, 10);
   let all = null, today = null, legacyTotal = "0", bound = !!env.COUNTER, lbRecords = {};
   if (env.COUNTER) {
-    const [a, d, l, ...lbRaw] = await Promise.all([
+    const [a, d, l, records] = await Promise.all([
       env.COUNTER.get("agg:all"), env.COUNTER.get("agg:d:" + day), env.COUNTER.get("total"),
-      ...LB_GAMES.map((id) => env.COUNTER.get("lb:" + id + ":all"))
+      lbAllTimeRecords(env)
     ]);
     try { all = a ? JSON.parse(a) : null; } catch (e) {}
     try { today = d ? JSON.parse(d) : null; } catch (e) {}
     legacyTotal = l || "0";
-    LB_GAMES.forEach((id, i) => {
-      try { const list = lbRaw[i] ? JSON.parse(lbRaw[i]) : []; if (list.length) lbRecords[id] = list[0]; } catch (e) {}
-    });
+    lbRecords = records;
   }
   const total = all ? all.t : parseInt(legacyTotal, 10) || 0;
   const todayTotal = today ? today.t : 0;
