@@ -118,7 +118,6 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-cn", {
     wrapped: { name: "年度总结", hook: "你在Quirky的一个月，五下点开就看完。" },
     telepathy: { name: "心灵感应", hook: "8个关于你的问题，朋友能全猜中吗？" },
     bluff: { name: "吹牛", hook: "两真一假，一天五回合。你看得出来吗？" },
-    prism: { name: "棱镜", hook: "选边选 32 次，找到属于你的四个字母。" }
   },
   ph: {
     name: "贪一把",
@@ -682,7 +681,7 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-cn", {
     s1t: "按现状提供",
     s1b: "Quirky 免费按现状、按可用状态提供。游戏随时可能调整、出故障或下架；我们不保证网站始终可用，也不保证你的连胜和本地数据在更换浏览器后仍然存在。",
     s2t: "纯属娱乐——不是专业意见",
-    s2b: "这里的一切都是娱乐。Ticker Tape 使用近似历史股价，不构成投资建议；FIRE Lab 是教育性计算器，不是理财规划；Cosmic 是娱乐星座；Glow-Up Studio 是好玩的小玩具，不是医学或美容评估；棱镜是纯粹为了好玩的人格测试，不是经过验证的心理测试。你自己的决定由你自己负责。",
+    s2b: "这里的一切都是娱乐。Ticker Tape 使用近似历史股价，不构成投资建议；FIRE Lab 是教育性计算器，不是理财规划；Cosmic 是娱乐星座；Glow-Up Studio 是好玩的小玩具，不是医学或美容评估。你自己的决定由你自己负责。",
     s3t: "公平使用",
     s3b: "请勿攻击、刷量、爬取或搬运本站，也不要假冒与 Quirky 有关联。欢迎随意分享你的成绩卡——做出来就是给你分享的。",
     s4t: "权利归属",
@@ -719,28 +718,19 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-cn", {
     s1b: "隐私请求：隐私页底部显示的匿名 ID，方便我们找到并删除你的使用记录。",
     s1c: "退款：你的 Stripe 收据（或付款邮箱）——详见退款政策。",
     reply: "所有邮件都由真人阅读；通常几天内回复。",
-    contactLine: "没有别的渠道啦——邮件是唯一方式："
-  },
-  ps: {
-    tagline: "选边选 32 次，找到属于你的四个字母。",
-    introBody: "灵感来自你可能做过的经典四字母人格测试——这次从零重新打造，纯粹为了好玩。不是正式授权的测试，也不是诊断。",
-    startBtn: "开始测试 →",
-    disclaimer: "纯粹为了好玩——一个好玩的小工具，不是经过验证的心理测试。",
-    quit: "← 退出", quitLabel: "退出测试",
-    pickHint: "选出比较像你的那一个。",
-    or: "或者",
-    shareBtn: "保存图片／分享 📤", copyText: "复制结果文字 📋",
-    retakeBtn: "再测一次",
-    resultFooter: "纯粹为了好玩，不是诊断——你的四个字母本来就可能每天不一样，这很正常。",
-    yourType: "你的类型", iGot: "我测出了：",
-    axisEI: "你怎么充电", axisSN: "你怎么接收信息",
-    axisTF: "你怎么做决定", axisJP: "你怎么过生活"
+    contactLine: "没有别的渠道啦——邮件是唯一方式：",
+    formTitle: "或者直接在这里发送",
+    formMessageLabel: "你的留言",
+    formEmailLabel: "你的邮箱（选填，想收到回复才需要）",
+    formSubmit: "发送"
   },
   toast: {
     adsHidden: "已在此设备隐藏广告 🙌",
     adsRestored: "已恢复广告",
     adsThanks: "✨ 已去除广告——谢谢支持！",
-    notVerified: "支付未核实——未产生扣款。"
+    notVerified: "支付未核实——未产生扣款。",
+    feedbackSent: "谢谢——已经发出去了 📮",
+    feedbackError: "发送失败——请稍后再试一次。"
   },
   lb: {
     viewBtn: "排行榜 🏆",

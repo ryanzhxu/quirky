@@ -118,7 +118,6 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-hk", {
     wrapped: { name: "年度回顧", hook: "你喺Quirky嘅一個月，五下tap睇晒。" },
     telepathy: { name: "心靈感應", hook: "8條關於你嘅問題。朋友估唔估到晒？" },
     bluff: { name: "吹水", hook: "兩真一假，一日五回合。你睇唔睇得出？" },
-    prism: { name: "稜鏡", hook: "揀邊揀 32 次，搵返屬於你嘅四個字母。" }
   },
   ph: {
     name: "搏一鋪",
@@ -682,7 +681,7 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-hk", {
     s1t: "照現狀提供",
     s1b: "Quirky 免費照現狀、照供應情況提供。遊戲隨時可能改動、出問題或者落架；我哋唔保證網站長開，亦唔保證你嘅連勝同本地資料換咗瀏覽器之後仲喺度。",
     s2t: "純粹玩吓——唔係專業意見",
-    s2b: "呢度所有嘢都係娛樂。Ticker Tape 用嘅係近似歷史股價，唔係投資建議；FIRE Lab 係教育性計數機，唔係理財規劃；Cosmic 係娛樂性星座；Glow-Up Studio 係好玩嘅小玩具，唔係醫學或者美容評估；稜鏡係純粹為咗好玩嘅人格測驗，唔係經過驗證嘅心理測驗。你自己嘅決定，責任喺你自己。",
+    s2b: "呢度所有嘢都係娛樂。Ticker Tape 用嘅係近似歷史股價，唔係投資建議；FIRE Lab 係教育性計數機，唔係理財規劃；Cosmic 係娛樂性星座；Glow-Up Studio 係好玩嘅小玩具，唔係醫學或者美容評估。你自己嘅決定，責任喺你自己。",
     s3t: "公平使用",
     s3b: "唔好攻擊、狂轟、爬取或者翻版呢個網站，亦唔好扮同 Quirky 有關係。分享你嘅成績卡就梗係歡迎——整嚟就係俾你分享㗎。",
     s4t: "版權誰屬",
@@ -719,28 +718,19 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-hk", {
     s1b: "私隱要求：私隱頁最底顯示嘅匿名 ID，等我哋搵到同刪除你嘅使用紀錄。",
     s1c: "退款：你嘅 Stripe 收據（或者付款用嘅電郵）——詳見退款政策。",
     reply: "所有郵件都係真人睇；通常幾日內覆。",
-    contactLine: "冇其他渠道喇——電郵就係唯一方法："
-  },
-  ps: {
-    tagline: "揀邊揀 32 次，搵返屬於你嘅四個字母。",
-    introBody: "靈感嚟自你可能做過嘅經典四字母人格測驗——今次從頭砌過，純粹為咗好玩。唔係正式授權嘅測驗，亦唔係診斷。",
-    startBtn: "開始測驗 →",
-    disclaimer: "純粹為咗好玩——一個得意嘅小工具，唔係經過驗證嘅心理測驗。",
-    quit: "← 離開", quitLabel: "離開測驗",
-    pickHint: "揀出比較似你嘅嗰個。",
-    or: "或者",
-    shareBtn: "儲存圖片／分享 📤", copyText: "複製結果文字 📋",
-    retakeBtn: "再玩多次",
-    resultFooter: "純粹為咗好玩，唔係診斷——你嘅四個字母本身就可能日日唔同，好正常㗎。",
-    yourType: "你嘅類型", iGot: "我測到：",
-    axisEI: "你點樣叉電", axisSN: "你點樣接收資訊",
-    axisTF: "你點樣做決定", axisJP: "你點樣過生活"
+    contactLine: "冇其他渠道喇——電郵就係唯一方法：",
+    formTitle: "或者直接喺呢度send",
+    formMessageLabel: "你嘅訊息",
+    formEmailLabel: "你嘅電郵（選填，想收到回覆先要填）",
+    formSubmit: "送出"
   },
   toast: {
     adsHidden: "呢部機嘅廣告已經熄咗 🙌",
     adsRestored: "已經開返廣告",
     adsThanks: "✨ 廣告已經熄咗——多謝支持！",
-    notVerified: "付款未能核實——冇扣到錢㗎。"
+    notVerified: "付款未能核實——冇扣到錢㗎。",
+    feedbackSent: "多謝晒——已經傳咗出去 📮",
+    feedbackError: "傳唔到——遲啲再試多次啦。"
   },
   lb: {
     viewBtn: "排行榜 🏆",

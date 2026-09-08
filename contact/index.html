@@ -39,6 +39,17 @@
     <p data-i18n="ct.reply">A real person reads everything; replies usually come within a few days.</p>
     <p data-i18n="pp.operatorBody">Quirky is operated from British Columbia, Canada; the operator is accountable for the practices described here.</p>
     <p class="contact-line"><span data-i18n="ct.contactLine">Questions? Email us:</span> <a class="contact-link" href="#" hidden></a></p>
+
+    <h2 data-i18n="ct.formTitle">Or send it straight from here</h2>
+    <form id="feedback-form" novalidate>
+      <label class="lbl" for="fb-message" data-i18n="ct.formMessageLabel">Your message</label>
+      <textarea class="field" id="fb-message" name="message" rows="4" maxlength="2000" required></textarea>
+      <label class="lbl" for="fb-email" style="margin-top:var(--space-3)" data-i18n="ct.formEmailLabel">Your email (optional, if you want a reply)</label>
+      <input class="field" id="fb-email" name="email" type="email" maxlength="200" autocomplete="email">
+      <input type="text" name="website" id="fb-website" tabindex="-1" autocomplete="off" aria-label="Leave this field blank" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+      <button type="submit" class="btn btn-primary btn-block" id="fb-submit" style="margin-top:var(--space-3)" data-i18n="ct.formSubmit">Send</button>
+    </form>
+
     <a class="back" href="../index.html" data-i18n="pp.backHome">← Back to the games</a>
   </main>
   <footer id="site-footer"></footer>

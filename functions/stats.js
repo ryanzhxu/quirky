@@ -161,6 +161,23 @@ function esc(x) {
   return String(x == null ? "" : x).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 }
 
+/* ---- Feedback ---------------------------------------------------------
+   Submissions land in fb:list via functions/feedback.js — see that file's
+   header for the storage shape. Shown newest-first, capped to the most
+   recent 30 so the page stays light; the KV blob itself holds more. Never
+   exposed outside this STATS_KEY-gated page, since entries carry freeform
+   text and an optional email address. */
+function feedbackTable(list) {
+  if (!list || !list.length) return `<section><h2>Feedback</h2><p class="dim">No feedback yet.</p></section>`;
+  const rows = list.slice(0, 30).map((f) => {
+    const when = new Date(f.ts).toISOString().slice(0, 16).replace("T", " ");
+    return `<tr><td>${esc(when)}</td><td>${label(f.app)}</td><td>${esc(f.message)}</td><td>${f.email ? esc(f.email) : '<span class="dim">—</span>'}</td><td>${esc(f.region || "")}</td></tr>`;
+  }).join("");
+  return `<section><h2>Feedback (${list.length})</h2><table>
+    <thead><tr><th>When (UTC)</th><th>App</th><th>Message</th><th>Email</th><th>Region</th></tr></thead>
+    <tbody>${rows}</tbody></table></section>`;
+}
+
 // ---- Daily-traffic history chart -------------------------------------------
 
 function historyDates(n) {
@@ -347,16 +364,17 @@ export async function onRequestGet(context) {
   }
   const days = Math.min(90, Math.max(7, parseInt(url.searchParams.get("days"), 10) || 30));
   const day = new Date().toISOString().slice(0, 10);
-  let all = null, today = null, legacyTotal = "0", bound = !!env.COUNTER, lbRecords = {};
+  let all = null, today = null, legacyTotal = "0", bound = !!env.COUNTER, lbRecords = {}, feedback = [];
   if (env.COUNTER) {
-    const [a, d, l, records] = await Promise.all([
+    const [a, d, l, records, fb] = await Promise.all([
       env.COUNTER.get("agg:all"), env.COUNTER.get("agg:d:" + day), env.COUNTER.get("total"),
-      lbAllTimeRecords(env)
+      lbAllTimeRecords(env), env.COUNTER.get("fb:list")
     ]);
     try { all = a ? JSON.parse(a) : null; } catch (e) {}
     try { today = d ? JSON.parse(d) : null; } catch (e) {}
     legacyTotal = l || "0";
     lbRecords = records;
+    try { feedback = fb ? JSON.parse(fb) : []; } catch (e) {}
   }
   const total = all ? all.t : parseInt(legacyTotal, 10) || 0;
   const todayTotal = today ? today.t : 0;
@@ -410,6 +428,7 @@ export async function onRequestGet(context) {
  ${historySection}
  ${table("Today by game", today)}
  ${table("All-time by game", all)}
+ ${feedbackTable(feedback)}
  ${leaderboardTable(lbRecords)}
  ${geoTable("Where the traffic comes from (all-time)", all)}
  ${geoTable("Regions today", today)}

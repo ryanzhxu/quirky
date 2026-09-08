@@ -118,7 +118,6 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-tw", {
     wrapped: { name: "年度回顧", hook: "你在 Quirky 這個月的紀錄，點五下就看完。" },
     telepathy: { name: "心靈感應", hook: "8 個關於你的問題，朋友猜不猜得中？" },
     bluff: { name: "詐唬", hook: "兩真一假，一天五回合。你看得出來嗎？" },
-    prism: { name: "稜鏡", hook: "選邊選 32 次，找出屬於你的四個字母。" }
   },
   ph: {
     name: "賭一把",
@@ -680,7 +679,7 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-tw", {
     s1t: "照現況提供",
     s1b: "Quirky 免費、依現況及可用狀況提供。遊戲隨時可能調整、出問題或下架；我們不保證網站一定能用，也不保證你的連續紀錄跟本機資料在換瀏覽器之後還在。",
     s2t: "純粹好玩——不是專業建議",
-    s2b: "這裡的一切都是娛樂性質。Ticker Tape 用的是近似歷史股價，不構成投資建議；FIRE Lab 是教育用計算機，不是理財規劃；Cosmic 是娛樂性質的星座內容；Glow-Up Studio 是好玩的小工具，不是醫學或美容評估；稜鏡是純粹好玩的人格測驗，不是經過驗證的心理測驗。你自己做的決定，責任在你自己。",
+    s2b: "這裡的一切都是娛樂性質。Ticker Tape 用的是近似歷史股價，不構成投資建議；FIRE Lab 是教育用計算機，不是理財規劃；Cosmic 是娛樂性質的星座內容；Glow-Up Studio 是好玩的小工具，不是醫學或美容評估。你自己做的決定，責任在你自己。",
     s3t: "合理使用",
     s3b: "請不要攻擊、灌爆、爬取或轉貼這個網站，也不要假裝自己跟 Quirky 有關係。分享你的成績或分享卡當然歡迎——這些東西本來就是設計給你分享的。",
     s4t: "所有權",
@@ -719,28 +718,19 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-tw", {
     s1b: "隱私請求：隱私頁面最下面顯示的匿名 ID，方便我們找到並刪除你的使用紀錄。",
     s1c: "退款：你的 Stripe 收據（或付款時用的電子郵件）——詳情請看退款政策。",
     reply: "所有信件都是真人在看，通常幾天內就會回覆。",
-    contactLine: "沒有其他聯絡管道了——電子郵件是唯一方式："
-  },
-  ps: {
-    tagline: "選邊選 32 次，找出屬於你的四個字母。",
-    introBody: "靈感來自你可能做過的經典四字母人格測驗——這次從零開始重新打造，純粹好玩。不是正式授權的測驗，也不是診斷。",
-    startBtn: "開始測驗 →",
-    disclaimer: "純粹好玩——一個好玩的小工具，不是經過驗證的心理測驗。",
-    quit: "← 離開", quitLabel: "離開測驗",
-    pickHint: "選出比較像你的那一個。",
-    or: "或",
-    shareBtn: "儲存圖片／分享 📤", copyText: "複製結果文字 📋",
-    retakeBtn: "再測一次",
-    resultFooter: "純粹好玩，不是診斷——你的四個字母本來就可能每天不一樣，這很正常。",
-    yourType: "你的類型", iGot: "我測出：",
-    axisEI: "你怎麼充電", axisSN: "你怎麼接收資訊",
-    axisTF: "你怎麼做決定", axisJP: "你怎麼過生活"
+    contactLine: "沒有其他聯絡管道了——電子郵件是唯一方式：",
+    formTitle: "或者直接在這裡送出",
+    formMessageLabel: "你的訊息",
+    formEmailLabel: "你的電子郵件（選填，想收到回覆才需要）",
+    formSubmit: "送出"
   },
   toast: {
     adsHidden: "已經在這台裝置隱藏廣告 🙌",
     adsRestored: "廣告已恢復顯示",
     adsThanks: "✨ 廣告已移除——謝謝支持！",
-    notVerified: "付款尚未驗證——沒有產生扣款。"
+    notVerified: "付款尚未驗證——沒有產生扣款。",
+    feedbackSent: "謝謝——已經送出囉 📮",
+    feedbackError: "送出失敗——請稍後再試一次。"
   },
   lb: {
     viewBtn: "排行榜 🏆",

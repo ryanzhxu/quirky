@@ -117,7 +117,6 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("en", {
     wrapped: { name: "Wrapped", hook: "Your month at Quirky, recapped in five taps." },
     telepathy: { name: "Telepathy", hook: "8 questions about you. Can your friend predict every answer?" },
     bluff: { name: "Bluff", hook: "Two truths and a lie, five times over. Spot the fake." },
-    prism: { name: "Prism", hook: "Pick a side, 32 times. Get your four letters." }
   },
   ph: {
     name: "Push",
@@ -679,7 +678,7 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("en", {
     s1t: "Play as-is",
     s1b: "Quirky is provided as-is and as-available, free of charge. Games may change, break, or retire at any time, and we can't guarantee uptime or that streaks and local data survive browser changes.",
     s2t: "For fun — not advice",
-    s2b: "Everything here is entertainment. Ticker Tape uses approximate historical prices and is not investment advice; FIRE Lab is an educational calculator, not financial planning; Cosmic is astrology for fun; Glow-Up Studio is a playful toy, not a medical or cosmetic assessment; Prism is a personality quiz for fun, not a validated psychological assessment. Decisions you make remain your own.",
+    s2b: "Everything here is entertainment. Ticker Tape uses approximate historical prices and is not investment advice; FIRE Lab is an educational calculator, not financial planning; Cosmic is astrology for fun; Glow-Up Studio is a playful toy, not a medical or cosmetic assessment. Decisions you make remain your own.",
     s3t: "Fair use",
     s3b: "Don't attack, overload, scrape, or repackage the site, and don't pretend to be affiliated with Quirky. Sharing your results and cards anywhere is welcome — that's what they're for.",
     s4t: "Ownership",
@@ -718,28 +717,19 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("en", {
     s1b: "Privacy request: the anonymous ID shown at the bottom of the Privacy page, so we can find and delete your usage events.",
     s1c: "Refunds: your Stripe receipt (or the email you paid with) — see the Refund Policy.",
     reply: "A real person reads everything; replies usually come within a few days.",
-    contactLine: "There's no other channel — email is it:"
-  },
-  ps: {
-    tagline: "Pick a side, 32 times. Get your four letters.",
-    introBody: "Inspired by the classic four-letter personality frameworks you've probably taken before — rebuilt from scratch, just for fun. Not a licensed test, not a diagnosis.",
-    startBtn: "Start the quiz →",
-    disclaimer: "For fun only — a playful toy, not a validated psychological instrument.",
-    quit: "← Quit", quitLabel: "Quit quiz",
-    pickHint: "Pick the one that sounds more like you.",
-    or: "or",
-    shareBtn: "Save image / Share 📤", copyText: "Copy result text 📋",
-    retakeBtn: "Take it again",
-    resultFooter: "A fun read, not a diagnosis — your four letters can shift day to day, and that's fine.",
-    yourType: "YOUR TYPE", iGot: "I got:",
-    axisEI: "How you recharge", axisSN: "How you take things in",
-    axisTF: "How you decide", axisJP: "How you live"
+    contactLine: "There's no other channel — email is it:",
+    formTitle: "Or send it straight from here",
+    formMessageLabel: "Your message",
+    formEmailLabel: "Your email (optional, if you want a reply)",
+    formSubmit: "Send"
   },
   toast: {
     adsHidden: "Ads hidden on this device 🙌",
     adsRestored: "Ads restored",
     adsThanks: "✨ Ads removed — thank you!",
-    notVerified: "Payment not verified — no charge was made."
+    notVerified: "Payment not verified — no charge was made.",
+    feedbackSent: "Thanks — that's on its way 📮",
+    feedbackError: "Couldn't send that — try again in a bit."
   },
   lb: {
     viewBtn: "Leaderboard 🏆",
