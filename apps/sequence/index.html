@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sequence — the daily memory pattern game | Quirky</title>
+  <meta name="description" content="Sequence: a free daily memory game. Watch a pattern of four tiles, play it back, and the pattern grows by one step every round. How many steps can you hold in your head?">
+  <link rel="canonical" href="https://quirky.gg/apps/sequence/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sequence — how many steps can you remember?">
+  <meta property="og:description" content="Four tiles. One growing pattern. Watch it, play it back, survive as long as you can.">
+  <meta property="og:image" content="og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sequence — the daily memory pattern game">
+  <meta name="twitter:image" content="og.png">
+  <meta name="theme-color" content="#0b0d14">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../common/theme.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Sequence",
+    "url": "https://quirky.gg/apps/sequence/",
+    "applicationCategory": "GameApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "A free daily memory pattern game: watch a sequence of four tiles light up, play it back, and the pattern grows by one step every round."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "How many steps can most people remember?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Most people start losing the thread somewhere around seven to nine steps, which is why Sequence's daily target is set at eight. Chunking the pattern into small groups, rather than holding every tap separately, is what lets people go further." } },
+      { "@type": "Question", "name": "Does playing with sound on help?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Each tile has its own note, so the pattern becomes a short tune as well as a shape. Two independent memories, a sound and a position, are harder to lose than one, and sound is on by default." } },
+      { "@type": "Question", "name": "Is the pattern the same for everyone?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Sequence is a daily puzzle: the pattern for every round is generated from the calendar date, so everyone in the world sees the exact same sequence on the same day." } }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <div class="game-head">
+      <div>
+        <h1 style="margin-bottom:2px">🔁 <span data-i18n="apps.sequence.name">Sequence</span></h1>
+        <p class="faint" id="puzzle-no" style="margin:0"></p>
+      </div>
+      <div class="head-btns">
+        <button class="btn btn-ghost icon-btn" id="btn-sound" aria-label="Sound on">🔊</button>
+        <button class="btn btn-ghost icon-btn" id="btn-stats" aria-label="Statistics">📊</button>
+        <button class="btn btn-ghost icon-btn" id="btn-help" aria-label="How to play">❓</button>
+      </div>
+    </div>
+
+    <p class="dim center" data-i18n="sq.tagline">Watch the pattern. Play it back.</p>
+
+    <div id="stage" class="sq-stage idle">
+      <p class="sq-stage-text" id="stage-text"></p>
+      <p class="sq-stage-sub dim" id="stage-sub"></p>
+
+      <div id="tiles" class="sq-tiles" role="group" aria-label="Pattern tiles">
+        <button class="sq-tile" data-i="0" aria-label="Tile 1" disabled><span class="sq-glyph">▲</span></button>
+        <button class="sq-tile" data-i="1" aria-label="Tile 2" disabled><span class="sq-glyph">●</span></button>
+        <button class="sq-tile" data-i="2" aria-label="Tile 3" disabled><span class="sq-glyph">■</span></button>
+        <button class="sq-tile" data-i="3" aria-label="Tile 4" disabled><span class="sq-glyph">◆</span></button>
+      </div>
+
+      <div id="sq-progress" class="sq-progress" hidden aria-label="Round progress"></div>
+
+      <button class="btn btn-primary btn-block" id="btn-start" data-i18n="sq.tapToStart">Tap to start</button>
+    </div>
+
+    <div id="endgame" class="card" hidden>
+      <div class="center">
+        <div class="end-emoji" aria-hidden="true">🔁</div>
+        <h2 id="end-score"></h2>
+        <div id="sq-meter" class="sq-meter" aria-hidden="true"></div>
+        <p class="faint" id="end-sub"></p>
+      </div>
+      <button class="btn btn-primary btn-block" id="btn-share" data-i18n="sq.share">Share result 📤</button>
+      <button class="btn btn-ghost btn-block" id="btn-card" data-i18n="sq.card">Make a share card 🖼️</button>
+    </div>
+
+    <section class="card" style="margin-top:var(--space-4)">
+      <h2 data-i18n="sq.tipsTitle" style="font-size:1.05rem">Remembering longer patterns</h2>
+      <ul class="dim" style="margin:8px 0 0; padding-left:1.2em">
+        <li data-i18n="sq.tip1">Chunk it. Nobody holds eleven separate taps — they hold three groups of three or four, the way you hold a phone number.</li>
+        <li data-i18n="sq.tip2">Leave the sound on. Each tile has its own note, so the pattern becomes a short tune as well as a shape — two memories are harder to lose than one.</li>
+        <li data-i18n="sq.tip3">Don't rush your reply. The clock only runs while the pattern is playing; once it's your turn you have all the time you want.</li>
+      </ul>
+    </section>
+
+    <div class="ad-slot" aria-label="Advertisement"></div>
+  </main>
+  <footer id="site-footer"></footer>
+
+  <script defer src="../../common/config.js"></script>
+  <script defer src="../../common/log.js"></script>
+  <script defer src="../../common/i18n.js"></script>
+  <script defer src="../../data/i18n/en.js"></script>
+  <script defer src="../../data/i18n/zh-tw.js"></script>
+  <script defer src="../../data/i18n/zh-hk.js"></script>
+  <script defer src="../../data/i18n/zh-cn.js"></script>
+  <script defer src="../../common/daily.js"></script>
+  <script defer src="../../common/storage.js"></script>
+  <script defer src="../../common/ui.js"></script>
+  <script defer src="../../common/share.js"></script>
+  <script defer src="../../common/ads.js"></script>
+  <script defer src="../../common/analytics.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>

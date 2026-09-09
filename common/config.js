@@ -71,6 +71,9 @@
     { id: "freehand",    name: "Freehand",         dir: "apps/freehand/",    emoji: "✏️", accent: "#14b8a6", daily: true,  added: "2026-08-25", hook: "Draw two countries and a mystery shape from memory." },
     { id: "wrapped",     name: "Wrapped",          dir: "apps/wrapped/",     emoji: "🎁", accent: "#fbbf24", daily: false, added: "2026-08-25", hook: "Your month at Quirky, wrapped into one card." },
     { id: "telepathy",   name: "Telepathy",        dir: "apps/telepathy/",   emoji: "🧠", accent: "#c084fc", daily: true,  added: "2026-08-25", i18nGaps: ["zh-tw"], hook: "8 questions about you. Can your friend read your mind?" },
-    { id: "bluff",       name: "Bluff",            dir: "apps/bluff/",       emoji: "🤥", accent: "#8b5cf6", daily: true,  added: "2026-09-03", hook: "Two truths and a lie, five times over. Spot the fake." }
+    { id: "bluff",       name: "Bluff",            dir: "apps/bluff/",       emoji: "🤥", accent: "#8b5cf6", daily: true,  added: "2026-09-03", hook: "Two truths and a lie, five times over. Spot the fake." },
+    { id: "sequence",    name: "Sequence",         dir: "apps/sequence/",    emoji: "🔁", accent: "#6366f1", daily: true,  added: "2026-09-08", hook: "Watch the pattern. Play it back. It gets longer." },
+    { id: "wyr",         name: "Would You Rather", dir: "apps/wyr/",         emoji: "🤔", accent: "#eab308", daily: true,  added: "2026-09-08", hook: "One impossible choice a day. Pick a side." },
+    { id: "numberline",  name: "Numberline",       dir: "apps/numberline/",  emoji: "🔢", accent: "#3b82f6", daily: true,  added: "2026-09-08", hook: "Four numbers. Three moves. Make 24." }
   ];
 })();

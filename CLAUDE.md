@@ -55,8 +55,10 @@ visitors. Only `test/` and `scripts/` changes are deploy-free.
 i18n (key parity + placeholders + no stale-brand strings + **every page loads every
 dictionary** + **every app ships and references its own `og.png`**) · data (integrity, CJK
 full-width punctuation, zh-hk purity, **zh-tw purity**, **no hint contains its own answer**) ·
-link (challenge links survive pool growth, both codecs) · smoke (every page loads clean on
-`file://`) · a11y (accessible names, labels, alt, h1, 24×24 targets).
+numberline (puzzle-engine invariants — every daily 24-puzzle is proven solvable, exact
+rational arithmetic, no repeat inside 400 days) · link (challenge links survive pool growth,
+both codecs) · smoke (every page loads clean on `file://`) · a11y (accessible names, labels,
+alt, h1, 24×24 targets).
 
 The **zh-tw purity guard** rejects Cantonese particles, HK vocabulary (軟件/網絡/視頻/新西蘭/
 老撾/意大利) and Simplified characters. `係` is deliberately NOT blacklisted — it is ordinary

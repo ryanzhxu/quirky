@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Would You Rather — one impossible choice a day | Quirky</title>
+  <meta name="description" content="Would You Rather: a free daily either/or dilemma. Two options, no good ones. Pick a side, see the case for the other one, and share your pick.">
+  <link rel="canonical" href="https://quirky.gg/apps/wyr/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Would You Rather — one impossible choice a day">
+  <meta property="og:description" content="Two options. No good ones. Choose — then see the case for the side you didn't pick.">
+  <meta property="og:image" content="og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Would You Rather — the daily dilemma">
+  <meta name="twitter:image" content="og.png">
+  <meta name="theme-color" content="#0b0d14">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../common/theme.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Would You Rather",
+    "url": "https://quirky.gg/apps/wyr/",
+    "applicationCategory": "GameApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "A free daily either/or dilemma: two options, no good ones. Pick a side and see the case for the other one."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "Is there a right answer in Would You Rather?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. There is no score and no win condition — the point is the argument you have with a friend afterward, not a correct choice." } },
+      { "@type": "Question", "name": "Does Would You Rather show how other people voted?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. Quirky does not tally votes. The reveal shows an editorial hunch about which way most people would lean, clearly labelled as an opinion, not a live vote count." } },
+      { "@type": "Question", "name": "Is the dilemma the same for everyone?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. One dilemma a day, the same one worldwide, picked deterministically from the calendar date — no account and no server needed." } }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <div class="game-head">
+      <div>
+        <h1 style="margin-bottom:2px">🤔 Would You Rather</h1>
+        <p class="faint" style="margin:0" id="puzzle-no"></p>
+      </div>
+      <div class="head-btns">
+        <button class="btn btn-ghost icon-btn" id="btn-help" aria-label="How to play">❓</button>
+      </div>
+    </div>
+
+    <div id="friend-banner" class="card wy-friend-banner" hidden></div>
+
+    <p id="stem" class="wy-stem"></p>
+
+    <div id="choices" class="wy-choices">
+      <button id="opt-a" class="wy-opt wy-opt-a" aria-pressed="false"></button>
+      <span class="wy-vs" aria-hidden="true"></span>
+      <button id="opt-b" class="wy-opt wy-opt-b" aria-pressed="false"></button>
+    </div>
+
+    <div id="reveal" class="card" hidden>
+      <p id="reveal-verdict" class="wy-verdict"></p>
+      <div class="wy-cases">
+        <p id="case-a" class="wy-case"></p>
+        <p id="case-b" class="wy-case"></p>
+      </div>
+      <p id="lean-line" class="dim"></p>
+      <p id="lean-note" class="faint"></p>
+      <p id="source-line" class="faint" hidden></p>
+      <div id="history-block" hidden>
+        <p id="history-title" class="wy-history-title"></p>
+        <p id="history-strip" class="wy-history-strip"></p>
+        <p id="hunch-stat" class="dim"></p>
+      </div>
+      <p id="friend-result" class="dim" hidden></p>
+      <div class="wy-share-row">
+        <button class="btn btn-primary btn-block" id="btn-share">Share result 📤</button>
+        <button class="btn btn-ghost btn-block" id="btn-card">Make a share card 🖼️</button>
+      </div>
+    </div>
+
+    <section class="card" style="margin-top:var(--space-4)">
+      <h2 id="tips-title" style="font-size:1.05rem">How to argue about it</h2>
+      <ul class="dim" style="margin:8px 0 0; padding-left:1.2em">
+        <li id="tip-1"></li>
+        <li id="tip-2"></li>
+        <li id="tip-3"></li>
+      </ul>
+    </section>
+
+    <div class="ad-slot" aria-label="Advertisement"></div>
+  </main>
+  <footer id="site-footer"></footer>
+
+  <script defer src="../../common/config.js"></script>
+  <script defer src="../../common/log.js"></script>
+  <script defer src="../../common/i18n.js"></script>
+  <script defer src="../../data/i18n/en.js"></script>
+  <script defer src="../../data/i18n/zh-tw.js"></script>
+  <script defer src="../../data/i18n/zh-hk.js"></script>
+  <script defer src="../../data/i18n/zh-cn.js"></script>
+  <script defer src="../../common/daily.js"></script>
+  <script defer src="../../common/storage.js"></script>
+  <script defer src="../../common/ui.js"></script>
+  <script defer src="../../common/share.js"></script>
+  <script defer src="../../data/wyr.js"></script>
+  <script defer src="../../common/ads.js"></script>
+  <script defer src="../../common/analytics.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>

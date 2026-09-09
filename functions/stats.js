@@ -33,7 +33,11 @@ const APPS = {
   telepathy:   ["🔮", "Telepathy"],
   wrapped:     ["🎁", "Wrapped"],
   chroma:      ["🎨", "Chroma"],
-  nonogram:    ["🔲", "Nonogram"]
+  nonogram:    ["🔲", "Nonogram"],
+  bluff:       ["🤥", "Bluff"],
+  sequence:    ["🔁", "Sequence"],
+  wyr:         ["🤔", "Would You Rather"],
+  numberline:  ["🔢", "Numberline"]
 };
 function label(id) { const m = APPS[id]; return m ? m[0] + " " + m[1] : "❔ " + id; }
 

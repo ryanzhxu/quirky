@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Numberline — the daily 24 puzzle | Quirky</title>
+  <meta name="description" content="Numberline: a free daily arithmetic puzzle. Combine four numbers with + − × ÷ to hit exactly 24. Every puzzle is proven solvable. Same four numbers for everyone, every day.">
+  <link rel="canonical" href="https://quirky.gg/apps/numberline/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Numberline — four numbers, three moves, make 24">
+  <meta property="og:description" content="Combine four numbers with + − × ÷ to hit exactly 24. Every puzzle is proven solvable.">
+  <meta property="og:image" content="og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Numberline — the daily 24 puzzle">
+  <meta name="twitter:image" content="og.png">
+  <meta name="theme-color" content="#0b0d14">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../common/theme.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Numberline",
+    "url": "https://quirky.gg/apps/numberline/",
+    "applicationCategory": "GameApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "A free daily arithmetic puzzle: combine four numbers with + − × ÷ to make exactly 24. Every puzzle is proven solvable before it is shown."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "What is the goal of Numberline?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Combine all four of the day's numbers, using each exactly once with + − × ÷, to make exactly 24. Tap a number, tap an operator, then tap a second number to combine them." } },
+      { "@type": "Question", "name": "Is every puzzle actually solvable?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Every daily set of four numbers is drawn from a pool proven solvable by exhaustive search before it is ever shown — no puzzle here can be unsolvable." } },
+      { "@type": "Question", "name": "Do I need fractions?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Occasionally. A small number of puzzles have no integer-only path to 24 and need a fraction along the way, such as 6 ÷ (1 − 3/4). Undo is free, so experimenting costs nothing." } }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <div class="game-head">
+      <div>
+        <h1 style="margin-bottom:2px">🔢 <span data-i18n="apps.numberline.name">Numberline</span></h1>
+        <p class="faint" style="margin:0" data-i18n="nl.tagline">Four numbers. Three moves. Make 24.</p>
+      </div>
+      <div class="head-btns">
+        <button class="btn btn-ghost icon-btn" id="btn-help" aria-label="How to play">❓</button>
+      </div>
+    </div>
+
+    <p class="faint" id="puzzle-no" style="margin:0 0 var(--space-2)">Puzzle #1</p>
+
+    <div class="nl-target-row">
+      <span class="nl-make" data-i18n="nl.makeLabel">Make</span>
+      <span class="nl-target">24</span>
+    </div>
+    <p class="dim nl-instr" id="nl-instr" data-i18n="nl.instr">Tap a number, tap an operator, then tap a second number. Combine all four into exactly 24.</p>
+
+    <div id="tiles" class="nl-tiles" role="group" aria-label="Numbers"></div>
+    <div id="ops" class="nl-ops" role="group" aria-label="Operators"></div>
+
+    <div id="nl-bar" class="nl-bar">
+      <button class="btn btn-ghost btn-sm" id="btn-undo" data-i18n="nl.undo">Undo</button>
+      <button class="btn btn-ghost btn-sm" id="btn-reset" data-i18n="nl.reset">Reset</button>
+      <span id="nl-attempts" class="faint hidden"></span>
+    </div>
+
+    <button class="btn btn-ghost btn-block" id="btn-reveal" style="margin-top:var(--space-2)" data-i18n="nl.reveal">Show me a solution</button>
+
+    <div id="endgame" class="card hidden" style="margin-top:var(--space-4)">
+      <p id="end-title" class="nl-end-title"></p>
+      <div id="end-steps" class="nl-steps"></div>
+      <p id="end-seconds" class="dim"></p>
+      <p class="dim" id="next-in"></p>
+      <div class="nl-end-actions">
+        <button class="btn btn-primary btn-block" id="btn-share" data-i18n="nl.share">Share result 📤</button>
+        <button class="btn btn-ghost btn-block" id="btn-card" data-i18n="nl.card">Make a share card 🖼️</button>
+        <button class="btn btn-ghost btn-block hidden" id="btn-solution" data-i18n="nl.solutionCopy">Copy my solution (spoiler) 🔓</button>
+      </div>
+    </div>
+
+    <section class="card" style="margin-top:var(--space-4)">
+      <h2 data-i18n="nl.tipsTitle" style="font-size:1.05rem">Ways in when you are stuck</h2>
+      <ul class="dim" style="margin:8px 0 0; padding-left:1.2em">
+        <li data-i18n="nl.tip1">Aim for 24 as a product first: 3×8, 4×6, 2×12. Then ask which two numbers make the other factor.</li>
+        <li data-i18n="nl.tip2">24 is also 25−1, 20+4 and 48÷2. If multiplying is going nowhere, get near and correct.</li>
+        <li data-i18n="nl.tip3">Do not try to throw a number away. All four must be used, so the stubborn 7 or 9 is usually the key, not the obstacle.</li>
+      </ul>
+    </section>
+
+    <div class="ad-slot" aria-label="Advertisement"></div>
+  </main>
+  <footer id="site-footer"></footer>
+
+  <script defer src="../../common/config.js"></script>
+  <script defer src="../../common/log.js"></script>
+  <script defer src="../../common/i18n.js"></script>
+  <script defer src="../../data/i18n/en.js"></script>
+  <script defer src="../../data/i18n/zh-tw.js"></script>
+  <script defer src="../../data/i18n/zh-hk.js"></script>
+  <script defer src="../../data/i18n/zh-cn.js"></script>
+  <script defer src="../../common/daily.js"></script>
+  <script defer src="../../common/storage.js"></script>
+  <script defer src="../../common/ui.js"></script>
+  <script defer src="../../common/share.js"></script>
+  <script defer src="../../common/ads.js"></script>
+  <script defer src="../../common/analytics.js"></script>
+  <script defer src="puzzle.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>

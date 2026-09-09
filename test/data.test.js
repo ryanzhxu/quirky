@@ -301,7 +301,7 @@ const beforeCjk = failures;
 const CJK_FILES = [
   "data/telepathy.js", "data/takes.js", "data/connections.js", "data/rankle.js",
   "data/movies.js", "data/rewind.js", "data/languages.js", "data/countries.js",
-  "data/constellations.js", "data/freehand.js", "data/bluff.js",
+  "data/constellations.js", "data/freehand.js", "data/bluff.js", "data/wyr.js",
   "data/i18n/zh-hk.js", "data/i18n/zh-cn.js"
 ];
 const HALF = { ",": "，", "?": "？", "!": "！", ";": "；" };
@@ -367,7 +367,7 @@ function purityDescend(node, where, hits) {
 }
 ["data/takes.js", "data/telepathy.js", "data/connections.js", "data/rankle.js",
  "data/movies.js", "data/rewind.js", "data/languages.js", "data/constellations.js",
- "data/freehand.js", "data/countries.js", "data/bluff.js"].forEach((rel) => {
+ "data/freehand.js", "data/countries.js", "data/bluff.js", "data/wyr.js"].forEach((rel) => {
   if (!fs.existsSync(path.join(ROOT, rel))) return;
   Quirky.data = {};
   load(rel);
@@ -432,7 +432,7 @@ function twDescend(node, where, hits) {
 }
 ["data/takes.js", "data/telepathy.js", "data/connections.js", "data/rankle.js",
  "data/movies.js", "data/rewind.js", "data/languages.js", "data/constellations.js",
- "data/freehand.js", "data/countries.js", "data/horoscope.js", "data/bluff.js"].forEach((rel) => {
+ "data/freehand.js", "data/countries.js", "data/horoscope.js", "data/bluff.js", "data/wyr.js"].forEach((rel) => {
   if (!fs.existsSync(path.join(ROOT, rel))) return;
   Quirky.data = {};
   load(rel);
@@ -525,6 +525,71 @@ console.log("\n[bluff] no round states as true what another calls a lie");
     }
   }
   if (failures === beforeBluff) ok(`${rounds.length} bluff rounds: distinct topics and lies, none near-duplicate, no round contradicts another`);
+}
+
+// ---- wyr: dilemma integrity ----
+// wyr ships all four locales from day one (no i18nGaps), unlike the shared
+// LOCALES = ["en","zh-hk","zh-cn"] const used above for i18nGaps-aware apps.
+console.log("\n[wyr] dilemma integrity");
+{
+  const beforeWyr = failures;
+  Quirky.data = {};
+  load("data/wyr.js");
+  const entries = Quirky.data.wyr || [];
+  const WYR_LOCALES = ["en", "zh-tw", "zh-hk", "zh-cn"];
+  const norm = (t) => (t || "").toLowerCase().replace(/[^a-z0-9一-鿿 ]/g, "").trim();
+  const bag = (t) => new Set(norm(t).split(/\s+/).filter((w) => w.length > 1));
+  const jac = (a, b) => { const inter = [...a].filter((x) => b.has(x)).length; return a.size + b.size ? inter / (a.size + b.size - inter) : 0; };
+
+  if (entries.length < 12) fail(`wyr has only ${entries.length} entries — pilot floor is 12 (release floor is 40, matching connections/telepathy's pickDaily class)`);
+
+  const seenId = new Set(), seenStem = new Map(), seenPair = new Map();
+  entries.forEach((e, i) => {
+    const tag = `wyr[${i}] (${e.id || "no id"})`;
+    if (!e.id || !/^[a-z0-9-]+$/.test(e.id)) fail(`${tag}: id missing or not /^[a-z0-9-]+$/`);
+    else if (seenId.has(e.id)) fail(`${tag}: duplicate id`);
+    else seenId.add(e.id);
+
+    if (!["a", "b", "split"].includes(e.lean)) fail(`${tag}: lean must be "a"/"b"/"split", got ${JSON.stringify(e.lean)}`);
+
+    const hasEst = e.est !== null && e.est !== undefined;
+    const hasSource = !!e.source;
+    if (hasEst !== hasSource) fail(`${tag}: est and source must appear together (attribution rule) — est=${JSON.stringify(e.est)} source=${JSON.stringify(e.source)}`);
+    if (hasEst && (!Number.isInteger(e.est) || e.est < 50 || e.est > 95)) fail(`${tag}: est must be an integer in [50,95], got ${e.est}`);
+
+    if (!e.a || !e.a.e || !e.b || !e.b.e) { fail(`${tag}: missing a.e/b.e emoji`); return; }
+    if (e.a.e === e.b.e) fail(`${tag}: a and b use the same emoji ${e.a.e}`);
+
+    WYR_LOCALES.forEach((loc) => {
+      const stem = e.stem && e.stem[loc];
+      const aT = e.a[loc] && e.a[loc].text, aC = e.a[loc] && e.a[loc].case;
+      const bT = e.b[loc] && e.b[loc].text, bC = e.b[loc] && e.b[loc].case;
+      if (!stem || !aT || !aC || !bT || !bC) { fail(`${tag}: missing stem/a.text/a.case/b.text/b.case for locale "${loc}"`); return; }
+      if (loc === "en" && (!/\?\s*$/.test(stem) || !/\brather\b/i.test(stem))) fail(`${tag}: en stem should be a "would you rather...?" question — got "${stem}"`);
+      if (/\?/.test(aT) || /\?/.test(bT)) fail(`${tag}: option text should be a noun phrase, not a question, in locale "${loc}"`);
+      const capText = loc === "en" ? 60 : 24, capCase = loc === "en" ? 110 : 40;
+      if (aT.length > capText || bT.length > capText) fail(`${tag}: option text over ${capText} chars in locale "${loc}"`);
+      if (aC.length > capCase || bC.length > capCase) fail(`${tag}: case text over ${capCase} chars in locale "${loc}"`);
+      // Only the editorial "case for" commentary is checked, not the stem/option
+      // text — a dilemma is allowed to mention a real quantity as its own premise
+      // (e.g. "phone always at 100%"), that's not a crowd-opinion statistic.
+      if (!hasSource && (/%|％|\/10/.test(aC + bC))) fail(`${tag}: locale "${loc}" case text contains an unattributed number-like statistic (no source on this entry)`);
+      if (norm(aT) === norm(bT) || jac(bag(aT), bag(bT)) >= 0.8) fail(`${tag}: locale "${loc}" — a.text and b.text are near-duplicate ("${aT}" / "${bT}")`);
+      if (norm(aC) === norm(bC) || jac(bag(aC), bag(bC)) >= 0.8) fail(`${tag}: locale "${loc}" — a.case and b.case are near-duplicate ("${aC}" / "${bC}")`);
+    });
+
+    const stemKey = norm(e.stem && e.stem.en);
+    if (stemKey) {
+      if (seenStem.has(stemKey)) fail(`${tag}: stem duplicates entry "${seenStem.get(stemKey)}"`);
+      else seenStem.set(stemKey, e.id);
+    }
+    const pairKey = e.a.en && e.b.en ? [norm(e.a.en.text), norm(e.b.en.text)].sort().join("|") : null;
+    if (pairKey) {
+      if (seenPair.has(pairKey)) fail(`${tag}: same option pair as entry "${seenPair.get(pairKey)}" (sides may just be flipped)`);
+      else seenPair.set(pairKey, e.id);
+    }
+  });
+  if (failures === beforeWyr) ok(`${entries.length} wyr dilemmas x ${WYR_LOCALES.length} locales: ids unique, lean valid, est/source paired and bounded, sides distinct, no duplicate stems or pairs, no unattributed statistics`);
 }
 
 // ---- summary ----

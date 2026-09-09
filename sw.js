@@ -7,7 +7,7 @@
    shows an error page). So we refetch and rebuild a clean 200 for navigations,
    and fall back to cache only when offline. Assets stay cache-first.
    Bump VERSION to invalidate. */
-var VERSION = "quirky-v109";
+var VERSION = "quirky-v110";
 
 var CORE = [
   "./",
@@ -82,8 +82,12 @@ var CORE = [
   "./apps/wrapped/index.html", "./apps/wrapped/style.css", "./apps/wrapped/app.js",
   "./data/telepathy.js",
   "./data/bluff.js",
+  "./data/wyr.js",
   "./apps/telepathy/index.html", "./apps/telepathy/style.css", "./apps/telepathy/app.js", "./apps/telepathy/link.js",
   "./apps/bluff/index.html", "./apps/bluff/style.css", "./apps/bluff/app.js",
+  "./apps/sequence/index.html", "./apps/sequence/style.css", "./apps/sequence/app.js",
+  "./apps/wyr/index.html", "./apps/wyr/style.css", "./apps/wyr/app.js",
+  "./apps/numberline/index.html", "./apps/numberline/style.css", "./apps/numberline/app.js", "./apps/numberline/puzzle.js",
   "./terms/index.html", "./terms/page.js",
   "./refunds/index.html", "./refunds/page.js",
   "./contact/index.html", "./contact/page.js"

@@ -28,4 +28,7 @@
   <url><loc>https://quirky.gg/apps/wrapped/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://quirky.gg/apps/telepathy/</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://quirky.gg/apps/bluff/</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://quirky.gg/apps/sequence/</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://quirky.gg/apps/wyr/</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://quirky.gg/apps/numberline/</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
 </urlset>
