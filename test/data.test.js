@@ -302,7 +302,7 @@ const CJK_FILES = [
   "data/telepathy.js", "data/takes.js", "data/connections.js", "data/rankle.js",
   "data/movies.js", "data/rewind.js", "data/languages.js", "data/countries.js",
   "data/constellations.js", "data/freehand.js", "data/bluff.js", "data/wyr.js",
-  "data/pricecheck.js", "data/compatibility.js", "data/trivia.js", "data/earworm.js", "data/riddler.js", "data/firstline.js", "data/snapcaption.js", "data/almanac.js", "data/i18n/zh-hk.js", "data/i18n/zh-cn.js"
+  "data/pricecheck.js", "data/compatibility.js", "data/trivia.js", "data/earworm.js", "data/riddler.js", "data/firstline.js", "data/snapcaption.js", "data/almanac.js", "data/tierlist.js", "data/i18n/zh-hk.js", "data/i18n/zh-cn.js"
 ];
 const HALF = { ",": "，", "?": "？", "!": "！", ";": "；" };
 CJK_FILES.forEach((rel) => {
@@ -368,7 +368,7 @@ function purityDescend(node, where, hits) {
 ["data/takes.js", "data/telepathy.js", "data/connections.js", "data/rankle.js",
  "data/movies.js", "data/rewind.js", "data/languages.js", "data/constellations.js",
  "data/freehand.js", "data/countries.js", "data/bluff.js", "data/wyr.js",
- "data/pricecheck.js", "data/compatibility.js", "data/trivia.js", "data/earworm.js", "data/riddler.js", "data/firstline.js", "data/snapcaption.js", "data/almanac.js"].forEach((rel) => {
+ "data/pricecheck.js", "data/compatibility.js", "data/trivia.js", "data/earworm.js", "data/riddler.js", "data/firstline.js", "data/snapcaption.js", "data/almanac.js", "data/tierlist.js"].forEach((rel) => {
   if (!fs.existsSync(path.join(ROOT, rel))) return;
   Quirky.data = {};
   load(rel);
@@ -434,7 +434,7 @@ function twDescend(node, where, hits) {
 ["data/takes.js", "data/telepathy.js", "data/connections.js", "data/rankle.js",
  "data/movies.js", "data/rewind.js", "data/languages.js", "data/constellations.js",
  "data/freehand.js", "data/countries.js", "data/horoscope.js", "data/bluff.js", "data/wyr.js",
- "data/pricecheck.js", "data/compatibility.js", "data/trivia.js", "data/earworm.js", "data/riddler.js", "data/firstline.js", "data/snapcaption.js", "data/almanac.js"].forEach((rel) => {
+ "data/pricecheck.js", "data/compatibility.js", "data/trivia.js", "data/earworm.js", "data/riddler.js", "data/firstline.js", "data/snapcaption.js", "data/almanac.js", "data/tierlist.js"].forEach((rel) => {
   if (!fs.existsSync(path.join(ROOT, rel))) return;
   Quirky.data = {};
   load(rel);
@@ -1056,6 +1056,59 @@ console.log("\n[tactics] mate-in-2 puzzle pool integrity");
 
   if (failures === beforeTc) {
     ok(`${puzzles.length} tactics puzzles: unique ids, well-formed FEN, White to move, Black a bare king, no mate-in-1 shortcut, at least one proven forced mate-in-2`);
+  }
+}
+
+// ---- tierlist: real-ranking category integrity ----
+// Every category's `items` array IS the real, sourced rank order (index 0 =
+// rank 1) — the whole point of this app is that the "correct answer" is a
+// citation, never a Quirky guess (see data/tierlist.js's own header on why,
+// and why that avoids duplicating rankle's pairwise-stat mechanic). A
+// category with no source, or with duplicate/missing items, would silently
+// turn into either a fabricated statistic or an unplayable round.
+console.log("\n[tierlist] real-ranking category integrity");
+{
+  const beforeTl = failures;
+  Quirky.data = {};
+  load("data/tierlist.js");
+  const cats = Quirky.data.tierlist || [];
+  const TL_LOCALES = ["en", "zh-tw", "zh-hk", "zh-cn"];
+
+  if (cats.length < 4) fail(`tierlist has only ${cats.length} categories — pilot floor is 4 (each entry is a full 7-item sourced ranking, heavier per-entry than a single dilemma/price item)`);
+
+  const seenId = new Set();
+  cats.forEach((cat, i) => {
+    const tag = `tierlist[${i}] (${cat.id || "no id"})`;
+    if (!cat.id || !/^[a-z0-9-]+$/.test(cat.id)) { fail(`${tag}: id missing or not /^[a-z0-9-]+$/`); return; }
+    if (seenId.has(cat.id)) { fail(`${tag}: duplicate id`); return; }
+    seenId.add(cat.id);
+
+    // A ranking with no citation is a fabricated statistic — same discipline
+    // as wyr's est+source pair and pricecheck's source+asOf pair.
+    if (!cat.source || typeof cat.source !== "string") fail(`${tag}: missing source (attribution is mandatory, not optional here)`);
+    if (!cat.asOf || typeof cat.asOf !== "string") fail(`${tag}: missing asOf (a ranking with no date reads as a live, ongoing measurement, which this app must never claim)`);
+
+    TL_LOCALES.forEach((loc) => {
+      const label = cat.label && cat.label[loc];
+      const detail = cat.detail && cat.detail[loc];
+      if (!label || !detail) fail(`${tag}: missing label/detail for locale "${loc}"`);
+    });
+
+    if (!Array.isArray(cat.items) || cat.items.length !== 7) {
+      fail(`${tag}: items must be an array of exactly 7 (has ${cat.items ? cat.items.length : 0})`);
+      return;
+    }
+    const seenName = new Set();
+    cat.items.forEach((item, j) => {
+      const itag = `${tag} item[${j}]`;
+      if (!item.name || typeof item.name !== "string" || !item.name.trim()) fail(`${itag}: missing name`);
+      else if (seenName.has(item.name)) fail(`${itag}: duplicate name "${item.name}" — every rank must be a distinct item`);
+      else seenName.add(item.name);
+      if (typeof item.meta !== "string") fail(`${itag}: meta must be a string (may be empty, never missing)`);
+    });
+  });
+  if (failures === beforeTl) {
+    ok(`${cats.length} tierlist categories x ${TL_LOCALES.length} locales: unique ids, source+asOf present, label+detail present, exactly 7 distinct-name items each`);
   }
 }
 

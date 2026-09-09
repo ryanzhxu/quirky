@@ -1,0 +1,45 @@
+/* Tier List — daily personal-ranking game styles. */
+
+.game-head { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-3); }
+.head-btns { display: flex; gap: 6px; }
+
+.tl-card { text-align: center; }
+
+.tl-slots { list-style: none; margin: var(--space-3) 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.tl-slot {
+  width: 100%; display: flex; align-items: center; gap: 10px; text-align: left;
+  padding: 8px 12px; border-radius: 10px; border: 1px dashed var(--border);
+  background: transparent; color: var(--text); font: inherit; min-height: 44px;
+}
+.tl-slot-filled { border-style: solid; background: var(--bg-elev); cursor: pointer; }
+.tl-slot:disabled { opacity: 0.6; cursor: default; }
+.tl-slot-num {
+  flex: 0 0 auto; width: 24px; height: 24px; border-radius: 50%; background: var(--accent);
+  color: #fff; font-weight: 800; font-size: 0.8rem; display: flex; align-items: center; justify-content: center;
+}
+.tl-slot-text { flex: 1 1 auto; font-weight: 600; }
+
+.tl-pool { display: flex; flex-wrap: wrap; gap: 6px; margin-top: var(--space-2); justify-content: center; }
+.tl-pool-item {
+  padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border);
+  background: var(--bg-elev); color: var(--text); font: inherit; font-weight: 600;
+  min-height: 24px; cursor: pointer;
+}
+.tl-pool-item:hover { border-color: var(--accent); }
+
+.tl-end-emoji { font-size: 2.6rem; margin-bottom: 4px; }
+.tl-end-title { font-size: 1.15rem; font-weight: 800; margin: 0 0 6px; }
+
+.tl-reveal { list-style: none; margin: var(--space-3) 0 0; padding: 0; text-align: left; }
+.tl-reveal-row {
+  display: flex; align-items: center; gap: 8px; padding: 6px 4px; border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+.tl-reveal-rank { flex: 0 0 auto; width: 22px; font-weight: 800; color: var(--text-dim); }
+.tl-reveal-name { flex: 1 1 auto; font-weight: 600; }
+.tl-reveal-mark { flex: 0 0 auto; }
+.tl-reveal-you { flex: 1 0 100%; margin-left: 30px; font-size: 0.82rem; }
+.tl-correct { background: color-mix(in srgb, var(--accent) 12%, transparent); border-radius: 6px; }
+
+#endgame .btn { margin-top: var(--space-2); }
+.stats-grid { margin: var(--space-3) 0; }

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tier List — rank it, then see the real answer | Quirky</title>
+  <meta name="description" content="Tier List: a free daily ranking game. Put 7 real, famous items into your own order, then see how many landed in the exact real position — sourced from a real published ranking, never a fabricated crowd number.">
+  <link rel="canonical" href="https://quirky.gg/apps/tierlist/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Tier List — rank 7 real items, meet the real answer">
+  <meta property="og:description" content="One category a day. Put 7 real, famous items into your own order, then see how many landed in the exact real, sourced position.">
+  <meta property="og:image" content="og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Tier List — the daily ranking game">
+  <meta name="twitter:image" content="og.png">
+  <meta name="theme-color" content="#0b0d14">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../common/theme.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Tier List",
+    "url": "https://quirky.gg/apps/tierlist/",
+    "applicationCategory": "GameApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "A free daily ranking game: put 7 real, famous items into your own order, then see how many landed in the exact real, sourced position."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "How do you play Tier List?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Tap items to place them into rank order, 1 through 7. Tap a filled rank to send that item back if you change your mind. Once every rank is filled, lock in to see the real order." } },
+      { "@type": "Question", "name": "Is the real order a live crowd vote?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. Every category's order comes from a real, named, published source — a critics' or industry poll, or an official count — never a fabricated live number." } },
+      { "@type": "Question", "name": "What counts as a correct guess?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Only an item placed in its exact real rank counts as correct. Getting the right items in the wrong order still scores 0 for that rank — this game is about the exact order, not just recognizing the set." } }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <div class="game-head">
+      <div>
+        <h1 style="margin-bottom:2px">🏆 <span data-i18n="apps.tierlist.name">Tier List</span></h1>
+        <p class="faint" id="puzzle-no" style="margin:0"></p>
+      </div>
+      <div class="head-btns">
+        <button class="btn btn-ghost icon-btn" id="btn-stats" aria-label="Statistics">📊</button>
+        <button class="btn btn-ghost icon-btn" id="btn-help" aria-label="How to play">❓</button>
+      </div>
+    </div>
+
+    <p class="dim" data-i18n="tl.instr">Tap items into your own rank order, then see how many landed in the exact real position — sourced from a real published ranking, never a fabricated crowd number.</p>
+
+    <div id="stage" class="card tl-card">
+      <p class="faint center" id="cat-label" style="font-weight:700; font-size:1.05rem"></p>
+      <p class="faint center" id="cat-detail" style="margin-top:2px"></p>
+
+      <div id="edit-panel">
+        <p class="dim center" data-i18n="tl.editInstr">Tap an item below to place it in the next open rank. Tap a filled rank to undo it.</p>
+
+        <ol class="tl-slots" id="slots" aria-label="Your ranking"></ol>
+
+        <p class="faint center" style="margin-top:var(--space-3)" data-i18n="tl.poolTitle">Items to place</p>
+        <div class="tl-pool" id="pool"></div>
+
+        <button class="btn btn-primary btn-block" id="btn-lock" data-i18n="tl.lockIn" style="margin-top:var(--space-3)" disabled>Lock in my ranking</button>
+      </div>
+
+      <div id="endgame" class="tl-end" hidden>
+        <div id="end-emoji" class="tl-end-emoji" aria-hidden="true"></div>
+        <p id="end-title" class="tl-end-title"></p>
+        <p class="dim center" id="score-line"></p>
+
+        <ol class="tl-reveal" id="reveal" aria-label="Real ranking vs. your ranking"></ol>
+
+        <p class="faint center" id="source-line" style="margin-top:var(--space-3)"></p>
+        <p class="faint center" id="next-in" style="margin-top:10px" data-i18n="tl.nextIn">A new category at midnight (your time) 🏆</p>
+        <button class="btn btn-primary btn-block" id="btn-share" data-i18n="tl.share">Share result 📤</button>
+        <button class="btn btn-ghost btn-block" id="btn-card" data-i18n="tl.card">Make a share card 🖼️</button>
+      </div>
+    </div>
+
+    <section class="card" style="margin-top:var(--space-4)">
+      <h2 data-i18n="tl.aboutTitle" style="font-size:1.05rem">About the real ranking</h2>
+      <ul class="dim" style="margin:8px 0 0; padding-left:1.2em">
+        <li data-i18n="tl.tip1">Every category's order comes from a real, named, published source — never a Quirky-invented number.</li>
+        <li data-i18n="tl.tip2">Some categories are expert/critic polls, others are official counts — the source line always says which.</li>
+        <li data-i18n="tl.tip3">Only an exact rank match counts. Same items, different order still scores 0 for that rank.</li>
+      </ul>
+    </section>
+
+    <div class="ad-slot" aria-label="Advertisement"></div>
+  </main>
+  <footer id="site-footer"></footer>
+
+  <script defer src="../../common/config.js"></script>
+  <script defer src="../../common/log.js"></script>
+  <script defer src="../../common/i18n.js"></script>
+  <script defer src="../../data/i18n/en.js"></script>
+  <script defer src="../../data/i18n/zh-tw.js"></script>
+  <script defer src="../../data/i18n/zh-hk.js"></script>
+  <script defer src="../../data/i18n/zh-cn.js"></script>
+  <script defer src="../../common/daily.js"></script>
+  <script defer src="../../common/storage.js"></script>
+  <script defer src="../../common/ui.js"></script>
+  <script defer src="../../common/share.js"></script>
+  <script defer src="../../common/ads.js"></script>
+  <script defer src="../../common/analytics.js"></script>
+  <script defer src="../../data/tierlist.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>
