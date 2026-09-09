@@ -302,7 +302,7 @@ const CJK_FILES = [
   "data/telepathy.js", "data/takes.js", "data/connections.js", "data/rankle.js",
   "data/movies.js", "data/rewind.js", "data/languages.js", "data/countries.js",
   "data/constellations.js", "data/freehand.js", "data/bluff.js", "data/wyr.js",
-  "data/pricecheck.js", "data/i18n/zh-hk.js", "data/i18n/zh-cn.js"
+  "data/pricecheck.js", "data/compatibility.js", "data/i18n/zh-hk.js", "data/i18n/zh-cn.js"
 ];
 const HALF = { ",": "，", "?": "？", "!": "！", ";": "；" };
 CJK_FILES.forEach((rel) => {
@@ -368,7 +368,7 @@ function purityDescend(node, where, hits) {
 ["data/takes.js", "data/telepathy.js", "data/connections.js", "data/rankle.js",
  "data/movies.js", "data/rewind.js", "data/languages.js", "data/constellations.js",
  "data/freehand.js", "data/countries.js", "data/bluff.js", "data/wyr.js",
- "data/pricecheck.js"].forEach((rel) => {
+ "data/pricecheck.js", "data/compatibility.js"].forEach((rel) => {
   if (!fs.existsSync(path.join(ROOT, rel))) return;
   Quirky.data = {};
   load(rel);
@@ -434,7 +434,7 @@ function twDescend(node, where, hits) {
 ["data/takes.js", "data/telepathy.js", "data/connections.js", "data/rankle.js",
  "data/movies.js", "data/rewind.js", "data/languages.js", "data/constellations.js",
  "data/freehand.js", "data/countries.js", "data/horoscope.js", "data/bluff.js", "data/wyr.js",
- "data/pricecheck.js"].forEach((rel) => {
+ "data/pricecheck.js", "data/compatibility.js"].forEach((rel) => {
   if (!fs.existsSync(path.join(ROOT, rel))) return;
   Quirky.data = {};
   load(rel);
@@ -640,6 +640,42 @@ console.log("\n[pricecheck] price item integrity");
     });
   });
   if (failures === beforePc) ok(`${items.length} pricecheck items x ${PC_LOCALES.length} locales: ids unique, prices unique/positive/sourced/dated, name+detail present`);
+}
+
+// ---- compatibility (question sets) ----
+// Unlike telepathy, this app ships zh-tw for real from day one — no
+// i18nGaps entry — so all four locales are required on every set, not just
+// checked-where-present like telepathy's locsIn() helper allows.
+console.log("\n[compatibility] question-set integrity");
+{
+  const beforeCp = failures;
+  Quirky.data = {};
+  load("data/compatibility.js");
+  const cpSets = Quirky.data.compatibility || [];
+  const CP_LOCALES = ["en", "zh-tw", "zh-hk", "zh-cn"];
+
+  // Pilot floor is lower than wyr/pricecheck's 12: each entry here is a full
+  // 10-question x 2-option x 4-locale set (heavier than a single dilemma or
+  // price item), so 8 sets is a comparable amount of curated content.
+  if (cpSets.length < 8) fail(`compatibility has only ${cpSets.length} sets — pilot floor is 8 (heavier per-entry than wyr/pricecheck, so a lower count matches similar total content)`);
+
+  cpSets.forEach((set, i) => {
+    CP_LOCALES.forEach((loc) => {
+      const block = set[loc];
+      if (!block || !Array.isArray(block.qs)) { fail(`compatibility set ${i + 1}: missing locale ${loc}`); return; }
+      if (block.qs.length !== 10) { fail(`compatibility set ${i + 1} ${loc}: needs exactly 10 questions (has ${block.qs.length})`); return; }
+      block.qs.forEach((q, j) => {
+        if (!q.q) fail(`compatibility set ${i + 1} ${loc} q${j + 1}: missing question text`);
+        if (!Array.isArray(q.opts) || q.opts.length !== 2) {
+          fail(`compatibility set ${i + 1} ${loc} q${j + 1}: needs exactly 2 options`);
+          return;
+        }
+        if (q.opts.some((o) => !o)) fail(`compatibility set ${i + 1} ${loc} q${j + 1}: empty option`);
+        if (q.opts[0] === q.opts[1]) fail(`compatibility set ${i + 1} ${loc} q${j + 1}: duplicate options`);
+      });
+    });
+  });
+  if (failures === beforeCp) ok(`${cpSets.length} sets x ${CP_LOCALES.length} locales: 10 questions x 2 distinct options each`);
 }
 
 // ---- summary ----

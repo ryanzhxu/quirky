@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Compatibility — how alike are you and your friend? | Quirky</title>
+  <meta name="description" content="Compatibility: a free daily game. Answer 10 quick either/or questions about yourself, then challenge a friend to answer the same ones and see how much you overlap.">
+  <link rel="canonical" href="https://quirky.gg/apps/compatibility/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Compatibility — how much are you and a friend alike?">
+  <meta property="og:description" content="10 quick either/or questions, no right or wrong. Answer for yourself, then challenge a friend to answer the same ones — see your overlap score.">
+  <meta property="og:image" content="og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Compatibility — the daily friendship overlap game">
+  <meta name="twitter:image" content="og.png">
+  <meta name="theme-color" content="#0b0d14">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../common/theme.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Compatibility",
+    "url": "https://quirky.gg/apps/compatibility/",
+    "applicationCategory": "GameApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "A free daily friendship game: answer 10 quick either/or questions about yourself, then challenge a friend to answer the same ones and see your overlap score."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "How do you play Compatibility?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Answer 10 quick either/or questions about yourself, then lock in. You get a link — send it to a friend, and they answer the same 10 questions about themselves. Once they lock in, you both see your overlap score." } },
+      { "@type": "Question", "name": "Am I predicting my friend's answers?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No — that is Telepathy's game. In Compatibility, both people answer honestly about themselves, and the score is how much you genuinely have in common, not how well you guessed." } },
+      { "@type": "Question", "name": "What happens after we both answer?",
+        "acceptedAnswer": { "@type": "Answer", "text": "You see a percentage — how many of the 10 answers matched — plus a verdict and exactly where you lined up or differed. Then it's your turn to send your own link to someone else." } }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <div class="game-head">
+      <div>
+        <h1 style="margin-bottom:2px">💘 <span data-i18n="apps.compatibility.name">Compatibility</span></h1>
+        <p class="faint" id="puzzle-no" style="margin:0"></p>
+      </div>
+      <div class="head-btns">
+        <button class="btn btn-ghost icon-btn" id="btn-help" aria-label="How to play">❓</button>
+        <button class="btn btn-ghost icon-btn" id="btn-stats" aria-label="Statistics">📊</button>
+      </div>
+    </div>
+
+    <div id="cp-banner" class="cp-banner hidden">
+      <span class="cp-banner-emoji" aria-hidden="true">💘</span>
+      <span data-i18n="cp.banner">A friend wants to check your compatibility.</span>
+    </div>
+
+    <div id="locale-note" class="cp-locale-note hidden"></div>
+
+    <p class="dim" id="cp-instr" style="margin:0 0 var(--space-2)"></p>
+    <div class="cp-progress-wrap">
+      <div class="progress"><div class="bar" id="cp-progress-bar"></div></div>
+      <p class="faint" id="cp-progress-label" style="margin:6px 0 0"></p>
+    </div>
+
+    <div id="cp-questions" class="cp-questions"></div>
+
+    <button class="btn btn-primary btn-block" id="btn-primary" disabled style="margin-top:var(--space-3)"></button>
+
+    <div id="endgame" class="card endgame hidden">
+      <div class="center">
+        <div class="end-emoji" id="end-emoji">💘</div>
+        <h2 id="end-title"></h2>
+        <p class="dim" id="end-sub"></p>
+      </div>
+      <div id="cp-results" class="cp-results hidden"></div>
+      <button class="btn btn-primary btn-block" id="btn-flip"></button>
+      <button class="btn btn-ghost btn-block" id="btn-share" style="margin-top:8px"></button>
+      <button class="btn btn-ghost btn-block" id="btn-card" data-i18n="cp.card" style="margin-top:8px">Make a share card 🖼️</button>
+      <p class="faint center" id="next-in" style="margin-top:10px"></p>
+    </div>
+
+    <section class="card" style="margin-top:var(--space-4)">
+      <h2 data-i18n="cp.tipsTitle" style="font-size:1.05rem">How to play Compatibility — tips</h2>
+      <ul class="dim" style="margin:8px 0 0; padding-left:1.2em">
+        <li data-i18n="cp.tip1">Answer honestly about yourself — this is not about guessing anyone else.</li>
+        <li data-i18n="cp.tip2">Comparing with a friend? Answer for YOU, not for how you think they'd answer.</li>
+        <li data-i18n="cp.tip3">After you see your score, it's your turn — answer for yourself and send the link back.</li>
+      </ul>
+    </section>
+
+    <div class="ad-slot" aria-label="Advertisement"></div>
+  </main>
+  <footer id="site-footer"></footer>
+
+  <script defer src="../../common/config.js"></script>
+  <script defer src="../../common/log.js"></script>
+  <script defer src="../../common/i18n.js"></script>
+  <script defer src="../../data/i18n/en.js"></script>
+  <script defer src="../../data/i18n/zh-tw.js"></script>
+  <script defer src="../../data/i18n/zh-hk.js"></script>
+  <script defer src="../../data/i18n/zh-cn.js"></script>
+  <script defer src="../../common/daily.js"></script>
+  <script defer src="../../common/storage.js"></script>
+  <script defer src="../../common/ui.js"></script>
+  <script defer src="../../common/share.js"></script>
+  <script defer src="../../common/ads.js"></script>
+  <script defer src="../../common/analytics.js"></script>
+  <script defer src="../../data/compatibility.js"></script>
+  <script defer src="link.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>
