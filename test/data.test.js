@@ -302,7 +302,7 @@ const CJK_FILES = [
   "data/telepathy.js", "data/takes.js", "data/connections.js", "data/rankle.js",
   "data/movies.js", "data/rewind.js", "data/languages.js", "data/countries.js",
   "data/constellations.js", "data/freehand.js", "data/bluff.js", "data/wyr.js",
-  "data/pricecheck.js", "data/compatibility.js", "data/trivia.js", "data/earworm.js", "data/riddler.js", "data/firstline.js", "data/i18n/zh-hk.js", "data/i18n/zh-cn.js"
+  "data/pricecheck.js", "data/compatibility.js", "data/trivia.js", "data/earworm.js", "data/riddler.js", "data/firstline.js", "data/snapcaption.js", "data/i18n/zh-hk.js", "data/i18n/zh-cn.js"
 ];
 const HALF = { ",": "，", "?": "？", "!": "！", ";": "；" };
 CJK_FILES.forEach((rel) => {
@@ -368,7 +368,7 @@ function purityDescend(node, where, hits) {
 ["data/takes.js", "data/telepathy.js", "data/connections.js", "data/rankle.js",
  "data/movies.js", "data/rewind.js", "data/languages.js", "data/constellations.js",
  "data/freehand.js", "data/countries.js", "data/bluff.js", "data/wyr.js",
- "data/pricecheck.js", "data/compatibility.js", "data/trivia.js", "data/earworm.js", "data/riddler.js", "data/firstline.js"].forEach((rel) => {
+ "data/pricecheck.js", "data/compatibility.js", "data/trivia.js", "data/earworm.js", "data/riddler.js", "data/firstline.js", "data/snapcaption.js"].forEach((rel) => {
   if (!fs.existsSync(path.join(ROOT, rel))) return;
   Quirky.data = {};
   load(rel);
@@ -434,7 +434,7 @@ function twDescend(node, where, hits) {
 ["data/takes.js", "data/telepathy.js", "data/connections.js", "data/rankle.js",
  "data/movies.js", "data/rewind.js", "data/languages.js", "data/constellations.js",
  "data/freehand.js", "data/countries.js", "data/horoscope.js", "data/bluff.js", "data/wyr.js",
- "data/pricecheck.js", "data/compatibility.js", "data/trivia.js", "data/earworm.js", "data/riddler.js", "data/firstline.js"].forEach((rel) => {
+ "data/pricecheck.js", "data/compatibility.js", "data/trivia.js", "data/earworm.js", "data/riddler.js", "data/firstline.js", "data/snapcaption.js"].forEach((rel) => {
   if (!fs.existsSync(path.join(ROOT, rel))) return;
   Quirky.data = {};
   load(rel);
@@ -894,6 +894,35 @@ console.log("\n[firstline] opening-line pool integrity");
   });
   if (failures === beforeFl) {
     ok(`${fl.list.length} firstline works x ${FL_LOCALES.length} locales: ids unique, category/genre valid, blanks are literal substrings, no line names its own title`);
+  }
+}
+
+console.log("\n[snapcaption] meme-caption pool integrity");
+{
+  const beforeSc = failures;
+  Quirky.data = {};
+  load("data/snapcaption.js");
+  const caps = Quirky.data.snapcaption || [];
+  const SC_LOCALES = ["en", "zh-tw", "zh-hk", "zh-cn"];
+
+  if (caps.length < 8) fail(`snapcaption has only ${caps.length} captions — pilot floor is 8 (matches riddler/firstline/earworm's per-pool floor)`);
+
+  const seenId = new Set();
+  caps.forEach((c, i) => {
+    const tag = `snapcaption[${i}] (${c.id || "no id"})`;
+    if (!c.id || !/^[a-z0-9-]+$/.test(c.id)) fail(`${tag}: id missing or not /^[a-z0-9-]+$/`);
+    else if (seenId.has(c.id)) fail(`${tag}: duplicate id`);
+    else seenId.add(c.id);
+
+    ["top", "bottom"].forEach((field) => {
+      SC_LOCALES.forEach((loc) => {
+        const val = c[field] && c[field][loc];
+        if (!val || typeof val !== "string" || !val.trim()) fail(`${tag}: missing ${field} for locale "${loc}"`);
+      });
+    });
+  });
+  if (failures === beforeSc) {
+    ok(`${caps.length} snapcaption entries x ${SC_LOCALES.length} locales: ids unique, top+bottom present for every locale`);
   }
 }
 

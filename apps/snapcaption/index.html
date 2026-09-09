@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Snap Caption — today's meme caption, on your own photo | Quirky</title>
+  <meta name="description" content="Snap Caption: a free daily meme toy. Upload a photo and get today's witty caption drawn straight onto it, entirely on your device. Nothing is ever uploaded.">
+  <link rel="canonical" href="https://quirky.gg/apps/snapcaption/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Snap Caption — today's meme caption, on your own photo">
+  <meta property="og:description" content="Upload a photo. Get today's witty caption drawn straight onto it, on-device. Same caption for everyone, every day.">
+  <meta property="og:image" content="og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Snap Caption — today's meme caption, on your own photo">
+  <meta name="twitter:image" content="og.png">
+  <meta name="theme-color" content="#0b0d14">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../common/theme.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Snap Caption",
+  "url": "https://quirky.gg/apps/snapcaption/",
+  "applicationCategory": "EntertainmentApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "A daily meme-caption toy: today's witty caption is drawn onto a user-supplied photo, entirely on-device. The photo never leaves the browser."
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is my photo uploaded anywhere?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Never. The caption is drawn directly onto the photo in your browser using canvas, and the photo is not uploaded, stored or shared."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the caption change every day?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. One caption from the pool is picked for everyone, worldwide, each day — the whole pool cycles through before any caption repeats."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use my own photo more than once?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Upload as many photos as you like — every one gets today's same caption, and nothing is saved unless you choose to save or share it."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <div class="game-head">
+      <div>
+        <h1 style="margin-bottom:2px">📸 <span data-i18n="apps.snapcaption.name">Snap Caption</span></h1>
+        <p class="faint" id="puzzle-no" style="margin:0"></p>
+      </div>
+      <div class="head-btns">
+        <button class="btn btn-ghost icon-btn" id="btn-help" aria-label="How to play">❓</button>
+      </div>
+    </div>
+
+    <!-- Intro -->
+    <section id="view-intro">
+      <p class="dim" data-i18n="sc.tagline">Upload a photo. Slap on today's caption. Screenshot-ready in seconds.</p>
+
+      <div class="card sc-caption-preview">
+        <div class="sc-kicker" data-i18n="sc.todayLabel">Today's caption</div>
+        <div class="sc-preview-top" id="preview-top"></div>
+        <div class="sc-preview-bottom" id="preview-bottom"></div>
+      </div>
+
+      <div class="card privacy-card">
+        <strong data-i18n="sc.privacyTitle">🔒 Your photo never leaves this device.</strong>
+        <p class="dim" style="margin:6px 0 0" data-i18n="sc.privacyBody">
+          The caption is drawn right here in your browser. Nothing is uploaded, stored, or shared — ever.
+        </p>
+      </div>
+
+      <div class="start-actions">
+        <button class="btn btn-primary btn-block" id="btn-upload" data-i18n="sc.uploadBtn">🖼️ Upload a photo</button>
+        <input type="file" id="file-input" accept="image/*" class="visually-hidden" aria-label="Upload a photo" data-i18n-attr="aria-label:sc.uploadAria">
+      </div>
+
+      <p class="faint center" style="margin-top:20px">
+        <span data-i18n="sc.disclaimer1">New caption every day, same for everyone. 📅</span><br>
+        <span data-i18n="sc.disclaimer2">100% on-device. Works offline, no internet needed.</span>
+      </p>
+    </section>
+
+    <!-- Result -->
+    <section id="view-result" class="hidden center">
+      <div class="card sc-result-card anim-in">
+        <canvas id="sc-canvas" class="sc-canvas" aria-label="Your captioned photo" data-i18n-attr="aria-label:sc.canvasAria"></canvas>
+      </div>
+
+      <div class="start-actions">
+        <button class="btn btn-primary btn-block" id="btn-share-sc" data-i18n="sc.shareBtn">Save my Snap Caption 📤</button>
+        <button class="btn btn-block" id="btn-again" data-i18n="sc.againBtn">Try another photo</button>
+      </div>
+
+      <p class="faint center" style="margin-top:16px" data-i18n="sc.resultFooter">Your photo, today's caption. Screenshot or share — either works. 😄</p>
+      <p class="faint center" id="next-in" style="margin-top:6px"></p>
+    </section>
+
+    <!-- Error -->
+    <section id="view-error" class="hidden center">
+      <div class="sc-emoji-lg" aria-hidden="true">🫠</div>
+      <h2 id="error-title" data-i18n="sc.errorTitleDefault">Hmm, the caption machine hiccuped</h2>
+      <p class="dim" id="error-msg"></p>
+      <button class="btn btn-primary" id="btn-retry" data-i18n="sc.retryBtn">Try again</button>
+    </section>
+
+    <div class="ad-slot" aria-label="Advertisement"></div>
+  </main>
+  <footer id="site-footer"></footer>
+
+  <script defer src="../../common/config.js"></script>
+  <script defer src="../../common/log.js"></script>
+  <script defer src="../../common/i18n.js"></script>
+  <script defer src="../../data/i18n/en.js"></script>
+  <script defer src="../../data/i18n/zh-tw.js"></script>
+  <script defer src="../../data/i18n/zh-hk.js"></script>
+  <script defer src="../../data/i18n/zh-cn.js"></script>
+  <script defer src="../../data/snapcaption.js"></script>
+  <script defer src="../../common/daily.js"></script>
+  <script defer src="../../common/storage.js"></script>
+  <script defer src="../../common/ui.js"></script>
+  <script defer src="../../common/share.js"></script>
+  <script defer src="../../common/ads.js"></script>
+  <script defer src="../../common/analytics.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>
