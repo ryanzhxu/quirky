@@ -131,6 +131,7 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-cn", {
     riddler: { name: "猜谜", hook: "一件神秘物品用谜语形容自己，6 次机会猜出它是什么。" },
     firstline: { name: "猜首句", hook: "一句真实的（英文）开头句子，人名都被遮住了，6 次机会猜出书名或演讲。" },
     roastcard: { name: "毒舌卡", hook: "上传一张照片，让系统毒舌吐槽它的打光、色彩和氛围——吐槽的是照片，不是你。" },
+    pathfinder: { name: "走迷宫", hook: "每天一座新迷宫。步数最少、用时最短，两个都能拿出来吹。" },
   },
   ph: {
     name: "贪一把",
@@ -1217,5 +1218,32 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-cn", {
     errorBadImageMsg: "换一张 JPG、PNG 或其他常见图片格式试试。",
     errorTitleDefault: "毒舌机好像卡住了",
     retryBtn: "再试一次"
+  },
+  pf: {
+    instr: "想办法走到终点。点相邻又没有墙的格子就能移动，其他格子会被墙挡住。",
+    puzzleNo: "第 {n} 座迷宫",
+    timeLabel: "用时",
+    movesLabel: "步数",
+    cellCurrent: "第 {r} 行第 {c} 列，你现在的位置",
+    cellGoal: "第 {r} 行第 {c} 列，终点",
+    cellMove: "第 {r} 行第 {c} 列，点这里可以走过去",
+    cellPath: "第 {r} 行第 {c} 列",
+    solved: "走到终点啦！🏁",
+    perfectStat: "{time} · {moves} 步——这就是最短路径 🏆",
+    movesStat: "{time} · {moves} 步（最短路径：{min} 步）",
+    nextIn: "午夜（按你的时区）会换一座新迷宫 🧭",
+    share: "分享成绩 📤",
+    card: "生成分享卡片 🖼️",
+    shareText: "🧭 {brand} 走迷宫 第 {n} 座\n{stats}\n\n你能比我快吗？",
+    helpTitle: "怎么玩",
+    help1: "每天都有一座迷宫，全世界玩的都是同一座。从左上角出发，走到右下角的旗子那里。",
+    help2: "点任何相邻又没被墙隔开的格子就能走过去，两格之间有墙就会挡住那一步。",
+    help3: "随时都能沿原路退回去——往回走也算一步，跟其他步数一样要计入。",
+    help4: "打开今天迷宫的那一刻，计时就开始了，步数会算上你走的每一步，不管是前进还是后退。",
+    helpFoot: "每天全世界玩的都是同一座迷宫。",
+    tipsTitle: "解得更快的小技巧",
+    tip1: "试着记住整座迷宫的样子，别每走一步就从当前格子重新扫视一遍。",
+    tip2: "走进死路本身不浪费步数，忘了怎么走回去才会——刻意记住原路退回，别瞎试。",
+    tip3: "迷宫里任意两格之间只有一条路——走过的岔路不会再接回来。"
   }
 });

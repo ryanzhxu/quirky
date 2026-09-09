@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Pathfinder — solve today's maze, fastest wins | Quirky</title>
+  <meta name="description" content="Pathfinder: a free daily maze. Same maze for everyone, every day — reach the goal in the fewest moves and the least time, then share your run.">
+  <link rel="canonical" href="https://quirky.gg/apps/pathfinder/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Pathfinder — today's daily maze">
+  <meta property="og:description" content="One maze a day, the same for everyone. Reach the goal — fewest moves, fastest time.">
+  <meta property="og:image" content="og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Pathfinder — solve today's maze, fastest wins">
+  <meta name="twitter:image" content="og.png">
+  <meta name="theme-color" content="#0b0d14">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../common/theme.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Pathfinder",
+    "url": "https://quirky.gg/apps/pathfinder/",
+    "applicationCategory": "GameApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "A free daily maze: the same maze for everyone, every day. Reach the goal in the fewest moves and the least time, then share your run."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "How do you play Pathfinder?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Every day hides one maze, the same for everyone. Start in the top-left corner and tap any open, adjacent cell to move toward the flag in the bottom-right. A wall between two cells blocks that move." } },
+      { "@type": "Question", "name": "Does time or moves matter more?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Both are tracked and both are shareable. Your time is real elapsed time from the moment you open today's maze, and your move count includes every step, forward or back." } },
+      { "@type": "Question", "name": "Can a maze have more than one solution?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. Every maze here is generated as a single connected tree of passages, so there is exactly one route between the start and the goal. You can always step back the way you came if you hit a dead end." } }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <div class="game-head">
+      <div>
+        <h1 style="margin-bottom:2px">🧭 <span data-i18n="apps.pathfinder.name">Pathfinder</span></h1>
+        <p class="faint" id="puzzle-no" style="margin:0"></p>
+      </div>
+      <div class="head-btns">
+        <button class="btn btn-ghost icon-btn" id="btn-help" aria-label="How to play">❓</button>
+      </div>
+    </div>
+
+    <p class="dim"><span data-i18n="pf.instr">Reach the goal. Tap an open, adjacent cell to move — walls block the rest.</span></p>
+
+    <div id="stage" class="card">
+      <div class="stat-row pf-stats">
+        <div class="stat">
+          <div class="num" id="pf-time">0:00</div>
+          <div class="lab" data-i18n="pf.timeLabel">Time</div>
+        </div>
+        <div class="stat">
+          <div class="num" id="pf-moves">0</div>
+          <div class="lab" data-i18n="pf.movesLabel">Moves</div>
+        </div>
+      </div>
+
+      <div id="board" role="group" aria-label="Maze board"></div>
+
+      <div id="endgame" hidden>
+        <div class="pf-end-emoji" aria-hidden="true">🏁</div>
+        <p id="end-title"></p>
+        <p class="faint" id="end-stats"></p>
+        <p class="faint" id="next-in" style="margin-top:10px"></p>
+        <button class="btn btn-primary btn-block" id="btn-share" data-i18n="pf.share">Share result 📤</button>
+        <button class="btn btn-ghost btn-block" id="btn-card" data-i18n="pf.card">Make a share card 🖼️</button>
+      </div>
+    </div>
+
+    <section class="card" style="margin-top:var(--space-4)">
+      <h2 data-i18n="pf.tipsTitle" style="font-size:1.05rem">Tips for solving fast</h2>
+      <ul class="dim" style="margin:8px 0 0; padding-left:1.2em">
+        <li data-i18n="pf.tip1">Keep a picture of the whole maze in mind rather than re-scanning from your current cell every move.</li>
+        <li data-i18n="pf.tip2">A dead end only wastes moves if you forget the way back — retrace it with intent, not by trial and error.</li>
+        <li data-i18n="pf.tip3">There is exactly one path between any two cells in the maze — a fork you already explored will not reconnect.</li>
+      </ul>
+    </section>
+
+    <div class="ad-slot" aria-label="Advertisement"></div>
+  </main>
+  <footer id="site-footer"></footer>
+
+  <script defer src="../../common/config.js"></script>
+  <script defer src="../../common/log.js"></script>
+  <script defer src="../../common/i18n.js"></script>
+  <script defer src="../../data/i18n/en.js"></script>
+  <script defer src="../../data/i18n/zh-tw.js"></script>
+  <script defer src="../../data/i18n/zh-hk.js"></script>
+  <script defer src="../../data/i18n/zh-cn.js"></script>
+  <script defer src="../../common/daily.js"></script>
+  <script defer src="../../common/storage.js"></script>
+  <script defer src="../../common/ui.js"></script>
+  <script defer src="../../common/share.js"></script>
+  <script defer src="../../common/ads.js"></script>
+  <script defer src="../../common/analytics.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>

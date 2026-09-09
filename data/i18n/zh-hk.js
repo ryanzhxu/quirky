@@ -131,6 +131,7 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-hk", {
     riddler: { name: "估嘢", hook: "一件神秘物品用謎語形容自己，6 次機會估出佢係咩。" },
     firstline: { name: "估開頭", hook: "一句真人真事嘅（英文）開頭句子，啲人名都遮咗，6 次機會估出係邊本書定邊篇演講。" },
     roastcard: { name: "毒舌卡", hook: "上載一張相，等佢毒舌吐槽吓張相嘅打燈、色彩同氣氛——吐槽緊嘅係張相，唔係你。" },
+    pathfinder: { name: "行迷宮", hook: "每日一個新迷宮，睇你用最少步數、最快時間走到終點。" },
   },
   ph: {
     name: "搏一鋪",
@@ -1217,5 +1218,32 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-hk", {
     errorBadImageMsg: "轉張 JPG、PNG 或者其他常見圖片格式試吓。",
     errorTitleDefault: "毒舌機好似卡咗",
     retryBtn: "再試多次"
+  },
+  pf: {
+    instr: "諗辦法去到終點。撳相鄰又冇牆嘅格仔就可以郁過去，其他格仔會俾牆擋住。",
+    puzzleNo: "第 {n} 個迷宮",
+    timeLabel: "時間",
+    movesLabel: "步數",
+    cellCurrent: "第 {r} 行第 {c} 列，你而家喺度嘅位置",
+    cellGoal: "第 {r} 行第 {c} 列，終點",
+    cellMove: "第 {r} 行第 {c} 列，撳呢度可以郁過去",
+    cellPath: "第 {r} 行第 {c} 列",
+    solved: "去到終點喇！🏁",
+    perfectStat: "{time} · {moves} 步——呢個已經係最短路線 🏆",
+    movesStat: "{time} · {moves} 步（最短路線：{min} 步）",
+    nextIn: "夜晚十二點（你嗰邊嘅時間）會換一個新迷宮 🧭",
+    share: "分享成績 📤",
+    card: "整張分享卡 🖼️",
+    shareText: "🧭 {brand} 行迷宮 第 {n} 個\n{stats}\n\n睇你快唔快得過我？",
+    helpTitle: "點玩",
+    help1: "每日都有一個迷宮，全世界玩緊嘅係同一個。由左上角出發，行到右下角嗰支旗。",
+    help2: "撳任何相鄰又冇牆隔住嘅格仔就可以行過去，兩格中間有牆就會擋住嗰一步。",
+    help3: "隨時都可以沿返原路走返轉頭——行返轉頭都算一步，同其他步數一樣要計。",
+    help4: "一打開今日嘅迷宮，個鐘就開始計時，步數就會計晒你行嘅每一步，唔理係前定係後。",
+    helpFoot: "每日全世界玩嘅都係同一個迷宮。",
+    tipsTitle: "行快啲嘅貼士",
+    tip1: "試吓記住成個迷宮嘅樣，唔好每行一步就淨係睇返自己而家企緊嘅格仔。",
+    tip2: "行入死路本身唔會蝕步數，唔記得點行返轉頭先會——認真記住條路行返轉頭，唔好亂咁試。",
+    tip3: "迷宮入面任何兩格之間淨係得一條路——已經行過嘅岔路唔會再接返埋一齊。"
   }
 });

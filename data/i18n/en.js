@@ -130,6 +130,7 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("en", {
     riddler: { name: "Riddler", hook: "A mystery object describes itself in riddles. Guess what it is in 6 tries." },
     firstline: { name: "Firstline", hook: "A real opening line, names redacted. Guess the book or speech in 6 tries." },
     roastcard: { name: "Roast Card", hook: "Upload a photo. Get an on-device, satirical roast of its lighting, colour and vibe — never about you." },
+    pathfinder: { name: "Pathfinder", hook: "A fresh daily maze. Fewest moves, fastest time — brag about both." },
   },
   ph: {
     name: "Push",
@@ -1216,5 +1217,32 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("en", {
     errorBadImageMsg: "Try a JPG, PNG, or another common image format.",
     errorTitleDefault: "Hmm, the roast machine hiccuped",
     retryBtn: "Try again"
+  },
+  pf: {
+    instr: "Reach the goal. Tap an open, adjacent cell to move — walls block the rest.",
+    puzzleNo: "Maze #{n}",
+    timeLabel: "Time",
+    movesLabel: "Moves",
+    cellCurrent: "Row {r} column {c}, your position",
+    cellGoal: "Row {r} column {c}, goal",
+    cellMove: "Row {r} column {c}, move here",
+    cellPath: "Row {r} column {c}",
+    solved: "Reached the goal! 🏁",
+    perfectStat: "{time} · {moves} moves — the shortest path there is 🏆",
+    movesStat: "{time} · {moves} moves (shortest path: {min})",
+    nextIn: "A new maze at midnight (your time) 🧭",
+    share: "Share result 📤",
+    card: "Make a share card 🖼️",
+    shareText: "🧭 {brand} Pathfinder #{n}\n{stats}\n\nBeat my time?",
+    helpTitle: "How to play",
+    help1: "Every day hides one maze, the same for everyone. Start in the top-left corner and reach the flag in the bottom-right.",
+    help2: "Tap any open, adjacent cell to step into it. A wall between two cells blocks that move.",
+    help3: "You can always step back the way you came — backtracking is a real move, and it costs one, same as any other step.",
+    help4: "Your time starts the moment you open today's maze, and your move count includes every step, forward or back.",
+    helpFoot: "Same maze for everyone, every day.",
+    tipsTitle: "Tips for solving fast",
+    tip1: "Keep a picture of the whole maze in mind rather than re-scanning from your current cell every move.",
+    tip2: "A dead end only wastes moves if you forget the way back — retrace it with intent, not by trial and error.",
+    tip3: "There is exactly one path between any two cells in the maze — a fork you already explored will not reconnect."
   }
 });
