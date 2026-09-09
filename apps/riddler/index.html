@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Riddler — guess the mystery object daily | Quirky</title>
+  <meta name="description" content="Riddler: a free daily riddle game. A mystery object describes itself in cryptic first-person clues — guess what it is in 6 tries. More reveals with every miss.">
+  <link rel="canonical" href="https://quirky.gg/apps/riddler/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Riddler — guess the mystery object">
+  <meta property="og:description" content="A cryptic clue, a mystery object, 6 guesses. New riddle every day.">
+  <meta property="og:image" content="og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Riddler — the daily riddle game">
+  <meta name="twitter:image" content="og.png">
+  <meta name="theme-color" content="#0b0d14">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../common/theme.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Riddler",
+    "url": "https://quirky.gg/apps/riddler/",
+    "applicationCategory": "GameApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "A free daily riddle game: a mystery object describes itself in cryptic first-person clues. Guess what it is in 6 tries, with a new clue revealed after every miss."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "How do you play Riddler?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Read the cryptic first-person clue and guess the mystery object in 6 tries. Every wrong guess reveals another clue — the first is the vaguest, the last nearly gives it away." } },
+      { "@type": "Question", "name": "What kind of objects appear in Riddler?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Everyday objects and natural features — things like a volcano, a compass or a lighthouse. Every clue is a real, checkable fact, written as a riddle." } },
+      { "@type": "Question", "name": "When does a new Riddler puzzle come out?",
+        "acceptedAnswer": { "@type": "Answer", "text": "At midnight in your local time zone, every day. Free, no account needed." } }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <div class="game-head">
+      <div>
+        <h1 style="margin-bottom:2px">🔍 <span data-i18n="apps.riddler.name">Riddler</span></h1>
+        <p class="faint" id="puzzle-no" style="margin:0"></p>
+      </div>
+      <div class="head-btns">
+        <button class="btn btn-ghost icon-btn" id="btn-help" aria-label="How to play">❓</button>
+        <button class="btn btn-ghost icon-btn" id="btn-stats" aria-label="Statistics">📊</button>
+      </div>
+    </div>
+
+    <p class="dim"><span data-i18n="rd.instr">A mystery object describes itself in cryptic clues. What is it?</span> <strong id="guesses-left">6</strong> <span data-i18n="rd.guesses">guesses.</span></p>
+
+    <div id="clues" aria-live="polite"></div>
+
+    <div class="ac-wrap">
+      <label class="visually-hidden" for="guess-input" data-i18n="rd.inputLabel">Type an object</label>
+      <input class="field" id="guess-input" placeholder="Object… (English or Chinese name)" data-i18n-attr="placeholder:rd.ph" autocomplete="off" autocapitalize="off" spellcheck="false">
+    </div>
+
+    <div id="guess-list" class="guess-list" aria-live="polite"></div>
+
+    <div id="endgame" class="card endgame hidden">
+      <div class="center">
+        <div class="end-emoji" id="end-emoji">🔍</div>
+        <h2 id="end-title"></h2>
+        <p class="dim" id="end-answer"></p>
+      </div>
+      <button class="btn btn-primary btn-block" id="btn-share" data-i18n="rd.share">Share result 📤</button>
+      <button class="btn btn-ghost btn-block" id="btn-card" data-i18n="rd.card">Make a share card 🖼️</button>
+      <p class="faint center" id="next-in" style="margin-top:10px"></p>
+    </div>
+
+    <section class="card" style="margin-top:var(--space-4)">
+      <h2 data-i18n="rd.tipsTitle" style="font-size:1.05rem">How to play Riddler — tips</h2>
+      <ul class="dim" style="margin:8px 0 0; padding-left:1.2em">
+        <li data-i18n="rd.tip1">The first clue is deliberately vague — read it as a category, not a literal description.</li>
+        <li data-i18n="rd.tip2">Later clues get concrete fast — by clue 4 or 5, a specific detail usually locks in the answer.</li>
+        <li data-i18n="rd.tip3">Stuck? Guess anyway — a wrong guess costs nothing but reveals the next clue.</li>
+      </ul>
+    </section>
+
+    <div class="ad-slot" aria-label="Advertisement"></div>
+  </main>
+  <footer id="site-footer"></footer>
+
+  <script defer src="../../common/config.js"></script>
+  <script defer src="../../common/log.js"></script>
+  <script defer src="../../common/i18n.js"></script>
+  <script defer src="../../data/i18n/en.js"></script>
+  <script defer src="../../data/i18n/zh-tw.js"></script>
+  <script defer src="../../data/i18n/zh-hk.js"></script>
+  <script defer src="../../data/i18n/zh-cn.js"></script>
+  <script defer src="../../common/daily.js"></script>
+  <script defer src="../../common/storage.js"></script>
+  <script defer src="../../common/ui.js"></script>
+  <script defer src="../../common/share.js"></script>
+  <script defer src="../../common/ads.js"></script>
+  <script defer src="../../common/analytics.js"></script>
+  <script defer src="../../data/riddler.js"></script>
+  <script defer src="../../common/link.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>

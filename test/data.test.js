@@ -302,7 +302,7 @@ const CJK_FILES = [
   "data/telepathy.js", "data/takes.js", "data/connections.js", "data/rankle.js",
   "data/movies.js", "data/rewind.js", "data/languages.js", "data/countries.js",
   "data/constellations.js", "data/freehand.js", "data/bluff.js", "data/wyr.js",
-  "data/pricecheck.js", "data/compatibility.js", "data/trivia.js", "data/earworm.js", "data/i18n/zh-hk.js", "data/i18n/zh-cn.js"
+  "data/pricecheck.js", "data/compatibility.js", "data/trivia.js", "data/earworm.js", "data/riddler.js", "data/i18n/zh-hk.js", "data/i18n/zh-cn.js"
 ];
 const HALF = { ",": "，", "?": "？", "!": "！", ";": "；" };
 CJK_FILES.forEach((rel) => {
@@ -368,7 +368,7 @@ function purityDescend(node, where, hits) {
 ["data/takes.js", "data/telepathy.js", "data/connections.js", "data/rankle.js",
  "data/movies.js", "data/rewind.js", "data/languages.js", "data/constellations.js",
  "data/freehand.js", "data/countries.js", "data/bluff.js", "data/wyr.js",
- "data/pricecheck.js", "data/compatibility.js", "data/trivia.js", "data/earworm.js"].forEach((rel) => {
+ "data/pricecheck.js", "data/compatibility.js", "data/trivia.js", "data/earworm.js", "data/riddler.js"].forEach((rel) => {
   if (!fs.existsSync(path.join(ROOT, rel))) return;
   Quirky.data = {};
   load(rel);
@@ -434,7 +434,7 @@ function twDescend(node, where, hits) {
 ["data/takes.js", "data/telepathy.js", "data/connections.js", "data/rankle.js",
  "data/movies.js", "data/rewind.js", "data/languages.js", "data/constellations.js",
  "data/freehand.js", "data/countries.js", "data/horoscope.js", "data/bluff.js", "data/wyr.js",
- "data/pricecheck.js", "data/compatibility.js", "data/trivia.js", "data/earworm.js"].forEach((rel) => {
+ "data/pricecheck.js", "data/compatibility.js", "data/trivia.js", "data/earworm.js", "data/riddler.js"].forEach((rel) => {
   if (!fs.existsSync(path.join(ROOT, rel))) return;
   Quirky.data = {};
   load(rel);
@@ -786,6 +786,55 @@ console.log("\n[earworm] melody pool integrity");
     }
   });
   if (failures === beforeEw) ok(`${pieces.length} earworm pieces x ${EW_LOCALES.length} locales: ids/titles unique, genre valid, title+composer present, notes well formed`);
+}
+
+// ---- riddler (mystery-object pool) ----
+// Ships all four locales from day one, like compatibility/trivia/earworm —
+// no i18nGaps entry. The one risk specific to this dataset is a clue that
+// spoils its own answer (same bug class stargaze's constellation hints hit:
+// Cygnus/Leo/Pegasus/Libra all named themselves in Chinese) — checked below
+// against every locale's own name, not just English, since a clue can leak
+// the answer in Chinese while reading fine in English.
+console.log("\n[riddler] mystery-object pool integrity");
+{
+  const beforeRd = failures;
+  Quirky.data = {};
+  load("data/riddler.js");
+  const objs = Quirky.data.riddler || [];
+  const RD_LOCALES = ["en", "zh-tw", "zh-hk", "zh-cn"];
+
+  if (objs.length < 8) fail(`riddler has only ${objs.length} objects — pilot floor is 8 (matches compatibility/trivia/earworm's per-pool floor)`);
+
+  const seenId = new Set();
+  objs.forEach((o, i) => {
+    const tag = `riddler[${i}] (${o.id || "no id"})`;
+    if (!o.id || !/^[a-z0-9-]+$/.test(o.id)) fail(`${tag}: id missing or not /^[a-z0-9-]+$/`);
+    else if (seenId.has(o.id)) fail(`${tag}: duplicate id`);
+    else seenId.add(o.id);
+
+    RD_LOCALES.forEach((loc) => {
+      const name = o.name && o.name[loc];
+      if (!name) { fail(`${tag}: missing name for locale "${loc}"`); return; }
+      const clues = o.clues && o.clues[loc];
+      if (!Array.isArray(clues) || clues.length !== 6) {
+        fail(`${tag} [${loc}]: needs exactly 6 clues, got ${clues ? clues.length : "none"}`);
+        return;
+      }
+      clues.forEach((clue, ci) => {
+        if (!clue || typeof clue !== "string" || !clue.trim()) fail(`${tag} [${loc}] clue ${ci + 1}: empty`);
+        // A clue must never contain its own answer, in any locale — the same
+        // "no hint contains its own answer" rule the constellation dataset
+        // enforces, since a clue can name the object even when the game
+        // design intends it to stay cryptic until the reveal ladder finishes.
+        if (clue && name.length >= 2 && clue.includes(name)) {
+          fail(`${tag} [${loc}] clue ${ci + 1}: names its own answer ("${name}")`);
+        }
+      });
+    });
+  });
+  if (failures === beforeRd) {
+    ok(`${objs.length} riddler objects x ${RD_LOCALES.length} locales: ids unique, 6 clues each, no clue names its own answer`);
+  }
 }
 
 // ---- summary ----

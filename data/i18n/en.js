@@ -127,6 +127,7 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("en", {
     sorter: { name: "Sorter", hook: "12 items, one hidden rule. Sort them all before the clock catches you." },
     trivia: { name: "Trivia Sprint", hook: "One rotating category, real questions, 60 seconds on the clock. How many can you get?" },
     earworm: { name: "Earworm", hook: "A synthesized snippet of a real melody. Name the piece in 6 tries — wrong guesses unlock more." },
+    riddler: { name: "Riddler", hook: "A mystery object describes itself in riddles. Guess what it is in 6 tries." },
   },
   ph: {
     name: "Push",
@@ -1134,5 +1135,29 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("en", {
     tip1: "Listen for the rhythm as much as the pitch — a galloping beat or a slow waltz narrows it down fast.",
     tip2: "The genre hint (classical, folk, holiday) unlocks after 2 misses — the composer or origin after 4.",
     tip3: "Every melody is a famous public-domain tune, played as plain synthesized tones — never a licensed clip."
+  },
+  rd: {
+    instr: "A mystery object describes itself in cryptic clues. What is it?",
+    guesses: "guesses.",
+    inputLabel: "Type an object",
+    ph: "Object… (English or Chinese name)",
+    puzzleNo: "Riddle #{n}",
+    guess: "Guess",
+    won: "Solved it in {n}! 🔍",
+    wasIt: "So close — what was it?",
+    share: "Share result 📤",
+    card: "Make a share card 🖼️",
+    nextIn: "A new mystery object at midnight (your time) 🔍",
+    helpTitle: "How to play",
+    help1: "A mystery object describes itself with a cryptic first-person clue. Guess what it is in 6 tries.",
+    help2: "Every wrong guess reveals another clue — the first is the vaguest, the last nearly gives it away.",
+    help3: "Search accepts English or Chinese names — type whichever you know.",
+    help4: "Every clue is a real, checkable fact about the object, written as a riddle.",
+    helpFoot: "Same object for everyone each day. 6 tries.",
+    tipsTitle: "How to play Riddler — tips",
+    tip1: "The first clue is deliberately vague — read it as a category, not a literal description.",
+    tip2: "Later clues get concrete fast — by clue 4 or 5, a specific detail usually locks in the answer.",
+    tip3: "Stuck? Guess anyway — a wrong guess costs nothing but reveals the next clue.",
+    statsTitle: "Your stats", played: "Played", winRate: "Win rate", streak: "Streak", best: "Best"
   }
 });
