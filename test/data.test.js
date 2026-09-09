@@ -969,6 +969,96 @@ console.log("\n[almanac] history-card pool integrity");
   }
 }
 
+// ---- tactics ----
+// Tactics ships zero natural-language content (SAN/board squares are
+// universal, same shape as data-free codebreak/latinsquare), so there is
+// nothing here for the CJK/purity checks above to walk. What DOES need
+// checking is correctness of a from-scratch chess engine — a wrong verdict
+// here ("that move forces mate") is the same class of bug as inventing a
+// fact, just for a puzzle instead of a claim. Trust the checker before
+// trusting what it says about the dataset: first prove chess.js against
+// textbook-fixed facts (mirrors numberline.test.js's own independent-solver
+// cross-check), then run it against every shipped puzzle.
+console.log("\n[tactics] chess engine self-check against known facts");
+{
+  const beforeTcEngine = failures;
+  load("apps/tactics/chess.js");
+  const TC = Quirky.tacticsChess;
+
+  function perft(board, color, depth) {
+    if (depth === 0) return 1;
+    const moves = TC.generateLegalMoves(board, color);
+    if (depth === 1) return moves.length;
+    let count = 0;
+    for (const m of moves) count += perft(TC.applyMove(board, m), color === "w" ? "b" : "w", depth - 1);
+    return count;
+  }
+  const start = TC.parseFEN("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w - - 0 1");
+  // The standard perft(1..3) counts from the start position — well-known,
+  // independently verifiable facts, unrelated to anything this repo authored.
+  if (perft(start.board, "w", 1) !== 20) fail("perft(1) from the start position must be 20");
+  if (perft(start.board, "w", 2) !== 400) fail("perft(2) from the start position must be 400");
+  if (perft(start.board, "w", 3) !== 8902) fail("perft(3) from the start position must be 8902");
+
+  // Fool's mate: 1.f3 e5 2.g4 Qh4# — the fastest possible checkmate in chess.
+  const fools = TC.parseFEN("rnb1kbnr/pppp1ppp/8/4p3/6Pq/5P2/PPPPP2P/RNBQKBNR w KQkq - 1 3");
+  if (!TC.isCheckmate(fools.board, "w")) fail("fool's mate position must be detected as checkmate");
+  if (TC.isStalemate(fools.board, "w")) fail("fool's mate is checkmate, not stalemate");
+
+  // A textbook stalemate (not a mate): black king a8, boxed in by white king
+  // a5 and queen b6, no legal move and not in check.
+  const stale = TC.parseFEN("k7/8/1Q6/K7/8/8/8/8 b - - 0 1");
+  if (!TC.isStalemate(stale.board, "b")) fail("known stalemate position must be detected as stalemate");
+  if (TC.isCheckmate(stale.board, "b")) fail("stalemate must not also register as checkmate");
+
+  if (failures === beforeTcEngine) ok("chess engine matches perft(1-3), fool's mate and a known stalemate");
+}
+
+console.log("\n[tactics] mate-in-2 puzzle pool integrity");
+{
+  const beforeTc = failures;
+  Quirky.data = {};
+  load("data/tactics.js");
+  const TC = Quirky.tacticsChess;
+  const puzzles = Quirky.data.tactics || [];
+
+  if (puzzles.length < 8) fail(`tactics has only ${puzzles.length} puzzles — pilot floor is 8 (matches compatibility/riddler/firstline/trivia/earworm/almanac/snapcaption's per-pool floor)`);
+
+  const seenId = new Set();
+  puzzles.forEach((p, i) => {
+    const tag = `tactics[${i}] (${p.id || "no id"})`;
+    if (!p.id || !/^[a-z0-9-]+$/.test(p.id)) { fail(`${tag}: id missing or not /^[a-z0-9-]+$/`); return; }
+    if (seenId.has(p.id)) { fail(`${tag}: duplicate id`); return; }
+    seenId.add(p.id);
+
+    if (typeof p.fen !== "string" || p.fen.split(/\s+/).length !== 6) {
+      fail(`${tag}: fen must be a well-formed 6-field FEN string, got ${JSON.stringify(p.fen)}`);
+      return;
+    }
+    const pos = TC.parseFEN(p.fen);
+    if (pos.turn !== "w") { fail(`${tag}: puzzle must have White to move`); return; }
+
+    const whiteKings = pos.board.filter((s) => s && s.color === "w" && s.type === "K").length;
+    const blackPieces = pos.board.filter((s) => s && s.color === "b");
+    if (whiteKings !== 1) fail(`${tag}: must have exactly one white king (has ${whiteKings})`);
+    if (blackPieces.length !== 1 || blackPieces[0].type !== "K") {
+      fail(`${tag}: Black must be a bare king and nothing else (castling/en passant become reachable otherwise, and chess.js does not model either)`);
+    }
+
+    if (TC.isInCheck(pos.board, "b")) { fail(`${tag}: Black must not already be in check at the puzzle's start`); return; }
+    if (TC.isCheckmate(pos.board, "b") || TC.isStalemate(pos.board, "b")) { fail(`${tag}: position is already checkmate/stalemate before White's first move`); return; }
+    if (TC.hasMateInOne(pos.board, "w")) { fail(`${tag}: has an immediate mate in 1 — mislabels itself as "mate in 2"`); return; }
+
+    if (TC.findForcedMateIn2(pos.board, "w").length === 0) {
+      fail(`${tag}: no move forces checkmate in 2 against every Black reply — not actually solvable as labelled`);
+    }
+  });
+
+  if (failures === beforeTc) {
+    ok(`${puzzles.length} tactics puzzles: unique ids, well-formed FEN, White to move, Black a bare king, no mate-in-1 shortcut, at least one proven forced mate-in-2`);
+  }
+}
+
 // ---- summary ----
 console.log("\n" + (failures ? `FAILED — ${failures} issue(s)` : "PASSED — all dataset checks green"));
 process.exit(failures ? 1 : 0);
