@@ -1,83 +1,201 @@
-# AUTOPILOT.md — autobuild descriptor for Quirky
+# AUTOPILOT.md — autobuild descriptor for THIS repo
 
-Read this every pass, together with `CLAUDE.md` (the architecture rules, which
-outrank everything here) and `.autobuild/PROGRESS.md` (what earlier passes did).
+Campaign started 2026-09-08 by Ryan's explicit instruction: implement the
+remaining brainstormed game ideas overnight, push each one, but do NOT make
+any of them visible on the live site yet. Supersedes the previous campaign's
+goal (dataset-deepening / i18nGaps closure) recorded in `.autobuild/PROGRESS.md`
+above the "NEW CAMPAIGN" marker — that goal is done; ignore those older entries
+as history, not current instructions.
+
+## ⚠️ Deploy reality check (this changed since the last campaign)
+
+**A push to `main` now deploys live within ~40 seconds.**
+`.github/workflows/deploy.yml` runs `npm test` then `wrangler pages deploy` on
+every push to `main` — confirmed repeatedly tonight. The previous version of
+this file said pushing was "backup only and publishes nothing" — that was true
+before this Action existed and is **no longer true**. Do not believe that claim
+if you see it anywhere else (old memory, old docs).
+
+This means: **"don't show it yet" is enforced ENTIRELY by NOT registering the
+app** (see below), not by anything about the push itself. A pushed-but-
+unregistered app's files ARE live and fetchable at their direct URL — nobody
+will find them (not linked from the hub, not in `sitemap.xml`, not indexed),
+but do not treat that as a security boundary, only as "not shown."
 
 ## Goal
 
-Keep making Quirky a deeper, more correct, more genuinely multilingual daily-games
-hub — without ever breaking the no-build-step, pure-client-side architecture.
-Content depth and factual correctness beat new features: an existing game whose
-puzzles repeat in a week, or whose Chinese reads like machine translation, costs
-more players than a missing game does.
+Implement game ideas from `.autobuild/GAME_IDEAS.md` (31 brainstormed
+concepts; 3 already shipped: Would You Rather `wyr`, Sequence `sequence`,
+Numberline `numberline` — check `apps/` and this file's "Buildable ideas"
+list below before picking one, never re-implement a shipped or
+already-attempted-and-parked idea). One app per pass. Build it completely
+(files, dataset if needed, all 4 locales, tests), verify, commit, push —
+but do **NOT** register it anywhere that makes it visible or reachable from
+the live site. Ryan reviews and releases in a batch later, by hand.
 
-## Value ranking (what "highest-value" means here)
+**Study the four already-shipped apps as your reference implementations
+before building anything**: `apps/chroma/` (zero-content-cost design,
+JS-timed-not-CSS-animation flash pattern), `apps/sequence/` (daily
+determinism via `common/daily.js`, synthesized audio via Web Audio,
+prefix-growing pattern), `apps/wyr/` (curated content dataset shape,
+honesty-first "no fabricated statistics" pattern, `?p=` friend-share query
+param instead of a link codec), `apps/numberline/` (exact-arithmetic /
+no-eval engine, empirically-proven daily generation, standalone Node
+verify script folded into `npm test`). Match their code style, IIFE
+structure, and the way they call `Quirky.ui.initChrome`,
+`Quirky.storage.markDailyDone`/`recordResult`, and `Quirky.share.shareResult`.
 
-1. **Fix a reproducible correctness bug** in shipped behaviour. Add or extend a
-   test that fails first, then make it pass.
-   - Known open bug: `common/storage.js` `DAILY_APPS` lists 16 ids, but the
-     registry has 18 apps with `daily: true`. `chroma` and `nonogram` are
-     missing, so they never count toward the daily streak. Verify before fixing.
-2. **Deepen a dataset that is thin enough to repeat.** Rounds-per-day divided
-   into pool size is the measure.
-   - `data/bluff.js` is the thinnest: 5 rounds are consumed per day, so a round
-     recurs roughly every pool-size/5 days. **Target ~100 rounds, then STOP and
-     move to item 3.** At 100 a round comes back about every 20 days, which is
-     enough; grinding past that buys little while four apps stay invisible to
-     an entire locale. Add ~10 rounds per pass, all four locales, following the
-     content rules in that file's header comment.
-   - **Before adding rounds, list the topics and lies already in the pool and
-     avoid them.** A pass that skipped this re-added five myths that were
-     already there, one of them byte-identical. The data test now fails on a
-     repeated topic or a repeated lie, so a pass that skips the check will not
-     land — but reading first is faster than being rejected.
-3. **Close an `i18nGaps` entry.** `quiz`, `plottwist`, `takes` and `telepathy`
-   are hidden in zh-tw for want of a dataset. Transcreating one makes a whole
-   app appear for an entire locale. Do it in tranches; only delete the
-   `i18nGaps` entry when that locale's dataset is complete.
-4. **Read existing Chinese content as a native reader would** and fix register,
-   fairness or factual currency. Automated checks cannot judge these — see the
-   note in CLAUDE.md. Past misses: hints naming their own answer, a phased-out
-   school subject, Cantonese leaking into Mandarin.
-5. **A real, measured a11y / SEO / performance fix.** Not a speculative one.
-6. **Delete code your own change orphaned.** Never pre-existing dead code.
+## "Don't show it yet" — the exact mechanism
 
-## Protected paths — NEVER modify
+An app is invisible on the live site if and only if it is **absent** from:
+- `common/config.js`'s `Quirky.apps` registry
+- `index.html`'s hub "Everything" grid (hardcoded cards)
+- `common/storage.js`'s `DAILY_APPS` array
+- `sitemap.xml`
 
-- `vendor/**` — third party. Never sweep, never find/replace (see CLAUDE.md).
-- `functions/**` — Cloudflare Pages Functions. Server behaviour and secrets.
-- `promo/**` — gitignored campaign assets.
-- `.autobuild/**` beyond appending to `PROGRESS.md` and writing `MILESTONE.md`.
-- The `Quirky.config` object at the top of `common/config.js` — brand,
-  `BASE_URL`, `ADSENSE_*`, `REMOVE_ADS_PAYMENT_LINK`, `CONTACT_EMAIL`. These are
-  business decisions. **Adding an app to the `Quirky.apps` registry lower in the
-  same file is allowed and expected.**
+**These four files/lists are PROTECTED — never add an entry to them in this
+campaign.** (`sw.js` is also left alone: `scripts/og-gen.js` needs a registry
+entry to generate `og.png` anyway, so that step naturally can't happen yet
+either — don't try, don't stub it.) Everything else about building the app is
+normal: write real files, write real content, write real tests, ship
+something Ryan could register with a two-line diff later.
+
+## Buildable ideas — 20 are yours; 7 are explicitly NOT (read before picking)
+
+Pull the concept and mechanic description straight from
+`.autobuild/GAME_IDEAS.md` by its number below. Assign it a fixed lowercase
+`id` (kebab-case, matching the existing `wyr`/`numberline` style), an unused
+emoji and accent hex (check ALL of `common/config.js` — 25 apps now, not 22 —
+plus the three prior-pass warnings: Sequence/WYR/Numberline all independently
+picked `#3b82f6` before I caught it by hand; you have no orchestrator
+catching that for you this time, so check the full existing list yourself).
+
+**Build these, roughly in this priority order** (matches the ranking already
+worked out in GAME_IDEAS.md's "Running top-picks", adjusted for what's
+shipped):
+1. Price Check (#27)
+2. Codebreak (#10)
+3. Latin Square (#18)
+4. Compatibility (#9) — reuses ~half of Telepathy's data model, read
+   `apps/telepathy/app.js` and `data/telepathy.js` first
+5. Sorter (#26)
+6. Trivia Sprint (#28)
+7. Earworm (#1) — use synthesized Web Audio tones (public-domain melody or
+   generated intervals), NOT a licensed audio clip; see `apps/sequence/app.js`
+   for the existing synth pattern to copy
+8. Riddler (#3)
+9. Firstline (#4)
+10. Roast Card (#8) — kind/comedic tone per GAME_IDEAS.md's notes, on-device
+    only, no upload, same privacy posture as `apps/glowup`
+11. Pathfinder (#11)
+12. Grid Detective (#13) — extends Chroma's odd-one-out mechanic; stay
+    abstract/procedural, no real image assets
+13. Snap Caption (#15) — user-supplied photo via canvas, on-device only
+14. Almanac (#17)
+15. Tactics (#12) — chess puzzle; heaviest build here (board renderer +
+    legal-move validation), do this one later in the run once the pattern is
+    warmed up, not first
+16. Tier List (#20), Streakline (#5), Runway (#23) — **all three originally
+    wanted live crowd/vote data.** Do NOT build a new backend for this: `wyr`'s
+    own header explains why (`functions/track.js`'s KV write budget is already
+    at its documented ceiling). Ship the same fix `wyr` shipped instead — an
+    honestly-labeled editorial hunch/estimate, never a fabricated live number,
+    with `est`+`source` allowed together only when citing a real published
+    poll. Read `apps/wyr/app.js` and `data/wyr.js`'s file header before
+    building any of these three.
+17. Capsule (#29) — the delayed-gratification one (write today, sealed until
+    a future date). Note it has NO daily puzzle/determinism — that's fine,
+    it's deliberately a different retention mechanic; don't force
+    `common/daily.js` seeding onto something that isn't a daily puzzle.
+18. Bracket (#30) — multi-day tournament; also has no daily-seed shape, same
+    note as Capsule.
+19. Escape (#22) — lowest priority of the buildable set (GAME_IDEAS.md flags
+    it as the most labor-intensive to author per-puzzle). Fine to leave for
+    last, or to explicitly park under "Needs human" if the run is winding
+    down and this would be the only thing left — a single bespoke scenario
+    beats none, but don't burn the whole budget authoring content for one app.
+
+**Do NOT build these 7 — park them under "## Needs human" in PROGRESS.md the
+first time you'd otherwise pick one, and move on:**
+- **Wager (#6)** — explicitly flagged architectural, not bounded; touches
+  `storage.js` broadly, cross-cutting.
+- **Duet (#7)** — a wrapper mechanic bolted onto *existing* apps
+  (Connections/Rankle/Bluff), not a self-contained new app; would require
+  touching those apps' own files, which breaks the confinement rule below.
+- **Signal (#14)** — the only true co-op idea, explicitly flagged
+  highest-novelty/highest-risk, needs a real design conversation with Ryan.
+- **Tally (#16)** — a retention *layer* across all existing apps, not a new
+  app; touches `storage.js`/hub rendering broadly.
+- **Mini-crossword (#19)** — explicitly flagged: needs a real *different* grid
+  mechanic for CJK (intersecting characters, not letters), not a translation.
+  A genuine unsolved design problem, not an implementation task.
+- **Tilt (#24)** — explicitly flagged against: gyroscope-only input has no
+  accessible fallback and no clean desktop story.
+- **Pull (#31)** — a cosmetic layer bolted onto every existing app's
+  completion flow, not a self-contained new app.
+
+## Confinement — same discipline as the last three apps, no exceptions
+
+A pass may create/edit **only**:
+- `apps/<new-id>/*` (new files only — never edit an existing app's directory)
+- `data/<new-id>.js` (only if the idea genuinely needs a curated content
+  dataset — several of these, like Codebreak/Latin Square/Sorter, need none,
+  matching Chroma/Sequence/Numberline's "zero content cost" pattern; don't
+  invent a dataset file an idea doesn't need)
+- `data/i18n/{en,zh-tw,zh-hk,zh-cn}.js` — add your app's new top-level key
+  block (e.g. `pc: {...}` for Price Check) and its `apps.<id>` entry directly,
+  the same shape already in those files for `sq`/`wy`/`nl`. **No staging file
+  needed this time** — the pilot wave's `i18n.pending.js` dance existed only
+  because three builds ran in *parallel* and would have write-raced on a
+  shared file; this campaign runs passes one at a time, sequentially, so
+  direct edits are safe. Write all 4 locales for real (transcreate, don't
+  machine-translate) — flag in PROGRESS.md that zh content (zh-tw especially)
+  still needs Ryan's human read before release, same standing note as the
+  first three apps.
+- `test/data.test.js` — append one new `[<id>] ...` integrity block for your
+  app's dataset, following the existing `[wyr]`/`[bluff]` block shape
+  (search for those to see the pattern). Only if the app has curated content
+  worth checking; a zero-content app like Sequence/Numberline needs no block
+  here (Numberline instead got its own `test/numberline.test.js` — only do
+  that for an app whose core correctness needs its own heavy standalone
+  verification; default to a `test/data.test.js` block, it's simpler and
+  avoids a `package.json` edit).
+- `test/i18n.test.js` — append your app's 2-letter prefix to the `PREFIXES`
+  list (optional but encouraged; strengthens verification, does not gate
+  anything if skipped).
+- `.autobuild/PROGRESS.md` — your pass's own ledger line, and the
+  "## Needs human" section if you parked one of the 7 excluded ideas.
+
+**Never touch**: `common/config.js`, `index.html`, `common/storage.js`,
+`sitemap.xml`, `sw.js`, `scripts/*`, `functions/*` (no new backend endpoints —
+see the Tier List/Streakline/Runway note above), `.github/workflows/**`,
+`package.json` (unless an app genuinely needs the `test/numberline.test.js`
+treatment — prefer the `test/data.test.js`-block route to avoid this), any
+OTHER app's directory under `apps/`.
 
 ## Constraints
 
-- **Never deploy.** No `wrangler`, no `pages deploy`. Committing and pushing to
-  GitHub is backup only and publishes nothing. Deploying is a human action.
-- **No build step, ever.** Plain HTML + CSS + vanilla JS, classic scripts only.
-  Every page must still work when opened as a `file://` double-click.
-- **No new dependencies.** `package.json` exists only to run `npm test`.
-- **Four locales or nothing.** Any new user-facing string needs `en`, `zh-tw`,
-  `zh-hk` and `zh-cn`, with identical keys and identical `{placeholders}`.
-  Transcreate, never translate. zh-hk is Cantonese 口語; zh-tw is Taiwan
-  Mandarin; they are different languages and must not be copied across.
-- **Bump `VERSION` in `sw.js`** in any pass that touches `data/`, `common/`,
-  `apps/`, or a root HTML file. Those are cache-first, so without a bump the
-  change never reaches a returning visitor. Only `test/` and `scripts/` changes
-  are exempt.
-- **Never invent a fact.** If a statement cannot be confidently verified, do not
-  ship it. Prefer durable facts over current ones — nothing that needs an annual
-  re-check. A wrong "true" statement is the worst bug this repo can ship.
-- **A new app must be registered everywhere it is referenced**: `Quirky.apps`,
-  `DAILY_APPS` if daily, the hub's hardcoded "Everything" grid, `sitemap.xml`,
-  `sw.js`, all four dictionaries, and its own `og.png` via
-  `node scripts/og-gen.js <id>`.
-- One logical change per pass. Keep the diff small and reviewable.
-- If a change needs a judgment only Ryan should make (pricing, branding, ads,
-  anything outward-facing), skip it and say why in PROGRESS.md.
+- No build step, ever. Plain HTML + CSS + vanilla JS, classic `<script defer>`
+  tags only. Every page must still work opened as `file://`.
+- No new npm dependencies. `package.json`'s `scripts.test` chain is the only
+  reason it exists.
+- Four locales, always, identical keys, identical `{placeholders}` — transcreate,
+  never translate, never machine-convert Simplified↔Traditional. zh-hk is
+  Cantonese 口語, zh-tw is Taiwan Mandarin (zero Cantonese particles/HK
+  vocabulary — `test/data.test.js`'s zh-tw purity block enforces this
+  automatically for anything you add to a `CJK_FILES`/purity-walked file; if
+  your dataset needs the same coverage as `data/wyr.js`, add it to those
+  lists too, following the pattern right next to the `"data/wyr.js"` entries).
+- Never invent a fact as content. A wrong "true" statement is the worst bug
+  this repo can ship — same standing rule as the dataset-deepening campaign.
+- Never fabricate a statistic presented as real/live data (see the crowd-%
+  note above) — an editorial estimate must say so in its own copy.
+- One app per pass. Keep the diff reviewable — this is a single new app's
+  worth of files, not several.
+- If an idea turns out to need a design decision only Ryan should make
+  (pricing, a new backend endpoint, anything visible before he's approved
+  it), stop, park it under "## Needs human" in PROGRESS.md with why, and
+  pick a different idea from the list instead.
 
 ## Machine config (read by autobuild.sh — keep exact key = value format)
 
@@ -86,11 +204,32 @@ verify = npm test
 gate = direct
 notify = gh issue create --title "{title}" --body "{body}"
 branch_prefix = autobuild
-email_to = ryanxu.dev@gmail.com
+email_to = ryan.xu282@gmail.com
 email_cmd = curl -s -X POST https://api.resend.com/emails -H "Authorization: Bearer $RESEND_API_KEY" -H "Content-Type: application/json" -d "$(jq -n --arg to "$AB_TO" --arg s "$AB_SUBJECT" --arg b "$(cat)" '{from:"onboarding@resend.dev",to:$to,subject:$s,text:$b}')"
 ```
 
-`gate = direct` is deliberate: this repo has **no CI and no PR checks**, so a PR
-gate would wait on nothing and then discard the change as if it had failed.
-Pushing to `main` here reaches the private GitHub backup only — the live site is
-deployed by hand, so nothing an autobuild pass writes can reach quirky.gg.
+`gate = direct` is deliberate and (unlike the last campaign's note) DOES reach
+the live site — see the deploy-reality-check section above. It is still the
+right choice here, for a different reason than last time: this repo has no
+branch protection (GitHub Free plan) so a `pr` gate would find no required
+checks and discard every change as if CI had failed. Safety here comes from
+confinement + non-registration (an unregistered app changes nothing a visitor
+can reach), not from the push being inert.
+
+`email_cmd` uses the Resend API key already present in
+`~/.config/autobuild/env` from a prior setup — no new credential needed.
+`onboarding@resend.dev` only delivers to the Resend account's own verified
+address; if milestone emails don't arrive, check that `ryan.xu282@gmail.com`
+is that account's address, and fall back to the `notify` GitHub issue (which
+also emails, via GitHub's own notification settings).
+
+## Milestone emails
+
+Write `.autobuild/MILESTONE.md` after a pass that FINISHES AND VERIFIES a
+whole app (not a partial/in-progress one) — three sections: **Implemented**,
+**Tested** (name the exact verify command and what it checked), **Next
+steps**. The driver sends it and clears it automatically. Don't write one for
+an ordinary pass; every finished app this campaign is arguably a milestone
+given Ryan asked to be emailed "as you make progress" — err toward sending
+one per completed app rather than batching several, since the whole point is
+he's asleep and wants to see forward motion.
