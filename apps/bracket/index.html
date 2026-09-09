@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Bracket — vote your way to a champion | Quirky</title>
+  <meta name="description" content="Bracket: pick a themed 8-item set and vote your way through Quarterfinals, Semifinals and a Final. One round unlocks per day. Purely your own picks, no crowd data.">
+  <link rel="canonical" href="https://quirky.gg/apps/bracket/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Bracket — vote your way to a champion">
+  <meta property="og:description" content="Pick a themed bracket, vote one round at a time, crown a champion over a few days.">
+  <meta property="og:image" content="og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Bracket — vote your way to a champion">
+  <meta name="twitter:image" content="og.png">
+  <meta name="theme-color" content="#0b0d14">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../common/theme.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Bracket",
+    "url": "https://quirky.gg/apps/bracket/",
+    "applicationCategory": "GameApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Pick a themed 8-item bracket and vote your way through Quarterfinals, Semifinals and a Final, one round unlocking per day, until a champion is crowned. Purely personal picks, no crowd data."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "How does Bracket work?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Pick a themed set of 8 items, then vote your way through Quarterfinals, Semifinals and a Final. One round unlocks per day until a champion is crowned." } },
+      { "@type": "Question", "name": "Does Bracket show how other people voted?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. Every pick is yours alone — Bracket never tallies or shows anyone else's votes." } },
+      { "@type": "Question", "name": "Why does a round take a day to unlock?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Bracket is a multi-day event, not a same-day puzzle. Each round unlocks the day after you lock in the previous one, so it plays out like a real tournament." } }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <div class="game-head">
+      <div>
+        <h1 style="margin-bottom:2px">🥊 <span data-i18n="apps.bracket.name">Bracket</span></h1>
+        <p class="faint" style="margin:0" data-i18n="br.sub">Pick a themed bracket. Vote your way to a champion.</p>
+      </div>
+      <div class="head-btns">
+        <button class="btn btn-ghost icon-btn" id="btn-stats" aria-label="Statistics">📊</button>
+        <button class="btn btn-ghost icon-btn" id="btn-help" aria-label="How to play">❓</button>
+      </div>
+    </div>
+
+    <p class="dim" data-i18n="br.instr">One round unlocks per day. Vote every matchup, lock it in, and come back tomorrow for the next round.</p>
+
+    <div id="stage" class="card br-card">
+      <div id="view-pick">
+        <p class="lbl" data-i18n="br.pickTitle">Choose a bracket</p>
+        <p class="faint" data-i18n="br.pickSub">Only one bracket runs at a time. Crown a champion, then start another.</p>
+        <div id="br-themes" class="br-themes"></div>
+      </div>
+
+      <div id="view-voting" class="hidden">
+        <p class="br-round-title" id="br-round-title"></p>
+        <div id="br-matchups" class="br-matchups"></div>
+        <button class="btn btn-primary btn-block" id="btn-lock-round" disabled style="margin-top:var(--space-3)" data-i18n="br.lockRound">Lock in this round</button>
+      </div>
+
+      <div id="view-waiting" class="hidden">
+        <div class="br-lock-emoji" aria-hidden="true">🔒</div>
+        <p class="center" id="br-waiting-msg"></p>
+        <p class="faint center" style="margin-top:var(--space-2)" data-i18n="br.progressTitle">So far</p>
+        <div id="br-progress" class="br-progress"></div>
+      </div>
+
+      <div id="view-champion" class="hidden">
+        <p class="faint center" data-i18n="br.championKicker">Champion</p>
+        <div class="br-champion-emoji" id="br-champion-emoji" aria-hidden="true"></div>
+        <p class="br-champion-name" id="br-champion-name"></p>
+        <p class="faint center" id="br-champion-sub"></p>
+        <p class="faint center" style="margin-top:var(--space-2)" data-i18n="br.progressTitle">So far</p>
+        <div id="br-recap" class="br-progress"></div>
+        <button class="btn btn-primary btn-block" id="btn-start-new" style="margin-top:var(--space-3)" data-i18n="br.startNew">Start a new bracket</button>
+        <div class="br-share-row">
+          <button class="btn btn-ghost btn-block" id="btn-share" data-i18n="br.share">Share result 📤</button>
+          <button class="btn btn-ghost btn-block" id="btn-card" data-i18n="br.card">Make a share card 🖼️</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="ad-slot" aria-label="Advertisement"></div>
+  </main>
+  <footer id="site-footer"></footer>
+
+  <script defer src="../../common/config.js"></script>
+  <script defer src="../../common/log.js"></script>
+  <script defer src="../../common/i18n.js"></script>
+  <script defer src="../../data/i18n/en.js"></script>
+  <script defer src="../../data/i18n/zh-tw.js"></script>
+  <script defer src="../../data/i18n/zh-hk.js"></script>
+  <script defer src="../../data/i18n/zh-cn.js"></script>
+  <script defer src="../../common/daily.js"></script>
+  <script defer src="../../common/storage.js"></script>
+  <script defer src="../../common/ui.js"></script>
+  <script defer src="../../common/share.js"></script>
+  <script defer src="../../common/ads.js"></script>
+  <script defer src="../../common/analytics.js"></script>
+  <script defer src="../../data/bracket.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>

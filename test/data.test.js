@@ -302,7 +302,7 @@ const CJK_FILES = [
   "data/telepathy.js", "data/takes.js", "data/connections.js", "data/rankle.js",
   "data/movies.js", "data/rewind.js", "data/languages.js", "data/countries.js",
   "data/constellations.js", "data/freehand.js", "data/bluff.js", "data/wyr.js",
-  "data/pricecheck.js", "data/compatibility.js", "data/trivia.js", "data/earworm.js", "data/riddler.js", "data/firstline.js", "data/snapcaption.js", "data/almanac.js", "data/tierlist.js", "data/i18n/zh-hk.js", "data/i18n/zh-cn.js"
+  "data/pricecheck.js", "data/compatibility.js", "data/trivia.js", "data/earworm.js", "data/riddler.js", "data/firstline.js", "data/snapcaption.js", "data/almanac.js", "data/tierlist.js", "data/bracket.js", "data/i18n/zh-hk.js", "data/i18n/zh-cn.js"
 ];
 const HALF = { ",": "，", "?": "？", "!": "！", ";": "；" };
 CJK_FILES.forEach((rel) => {
@@ -368,7 +368,7 @@ function purityDescend(node, where, hits) {
 ["data/takes.js", "data/telepathy.js", "data/connections.js", "data/rankle.js",
  "data/movies.js", "data/rewind.js", "data/languages.js", "data/constellations.js",
  "data/freehand.js", "data/countries.js", "data/bluff.js", "data/wyr.js",
- "data/pricecheck.js", "data/compatibility.js", "data/trivia.js", "data/earworm.js", "data/riddler.js", "data/firstline.js", "data/snapcaption.js", "data/almanac.js", "data/tierlist.js"].forEach((rel) => {
+ "data/pricecheck.js", "data/compatibility.js", "data/trivia.js", "data/earworm.js", "data/riddler.js", "data/firstline.js", "data/snapcaption.js", "data/almanac.js", "data/tierlist.js", "data/bracket.js"].forEach((rel) => {
   if (!fs.existsSync(path.join(ROOT, rel))) return;
   Quirky.data = {};
   load(rel);
@@ -434,7 +434,7 @@ function twDescend(node, where, hits) {
 ["data/takes.js", "data/telepathy.js", "data/connections.js", "data/rankle.js",
  "data/movies.js", "data/rewind.js", "data/languages.js", "data/constellations.js",
  "data/freehand.js", "data/countries.js", "data/horoscope.js", "data/bluff.js", "data/wyr.js",
- "data/pricecheck.js", "data/compatibility.js", "data/trivia.js", "data/earworm.js", "data/riddler.js", "data/firstline.js", "data/snapcaption.js", "data/almanac.js", "data/tierlist.js"].forEach((rel) => {
+ "data/pricecheck.js", "data/compatibility.js", "data/trivia.js", "data/earworm.js", "data/riddler.js", "data/firstline.js", "data/snapcaption.js", "data/almanac.js", "data/tierlist.js", "data/bracket.js"].forEach((rel) => {
   if (!fs.existsSync(path.join(ROOT, rel))) return;
   Quirky.data = {};
   load(rel);
@@ -1109,6 +1109,54 @@ console.log("\n[tierlist] real-ranking category integrity");
   });
   if (failures === beforeTl) {
     ok(`${cats.length} tierlist categories x ${TL_LOCALES.length} locales: unique ids, source+asOf present, label+detail present, exactly 7 distinct-name items each`);
+  }
+}
+
+// ---- bracket: themed item-set integrity ----
+// Every theme needs exactly 8 items — app.js's bracket engine is fixed at 3
+// rounds (Quarterfinals/Semifinals/Final = log2(8)), not generalized to an
+// arbitrary power of two, so a wrong item count would silently break the
+// pairing logic rather than just looking sparse.
+console.log("\n[bracket] themed item-set integrity");
+{
+  const beforeBr = failures;
+  Quirky.data = {};
+  load("data/bracket.js");
+  const themes = (Quirky.data.bracket && Quirky.data.bracket.themes) || [];
+  const BR_LOCALES = ["en", "zh-tw", "zh-hk", "zh-cn"];
+
+  if (themes.length < 2) fail(`bracket has only ${themes.length} themes — pilot floor is 2 (so there is somewhere to go after finishing one)`);
+
+  const seenThemeId = new Set();
+  themes.forEach((theme) => {
+    const tag = `bracket theme (${theme.id || "no id"})`;
+    if (!theme.id || !/^[a-z0-9-]+$/.test(theme.id)) { fail(`${tag}: id missing or not /^[a-z0-9-]+$/`); return; }
+    if (seenThemeId.has(theme.id)) { fail(`${tag}: duplicate theme id`); return; }
+    seenThemeId.add(theme.id);
+    if (!theme.emoji) fail(`${tag}: missing emoji`);
+
+    BR_LOCALES.forEach((loc) => {
+      if (!theme.label || !theme.label[loc]) fail(`${tag}: missing theme label for locale "${loc}"`);
+    });
+
+    if (!Array.isArray(theme.items) || theme.items.length !== 8) {
+      fail(`${tag}: items must be an array of exactly 8 (has ${theme.items ? theme.items.length : 0})`);
+      return;
+    }
+    const seenItemId = new Set();
+    theme.items.forEach((item, j) => {
+      const itag = `${tag} item[${j}]`;
+      if (!item.id || !/^[a-z0-9-]+$/.test(item.id)) { fail(`${itag}: id missing or not /^[a-z0-9-]+$/`); return; }
+      if (seenItemId.has(item.id)) fail(`${itag}: duplicate item id "${item.id}" within theme`);
+      else seenItemId.add(item.id);
+      if (!item.emoji) fail(`${itag}: missing emoji`);
+      BR_LOCALES.forEach((loc) => {
+        if (!item.label || !item.label[loc]) fail(`${itag}: missing label for locale "${loc}"`);
+      });
+    });
+  });
+  if (failures === beforeBr) {
+    ok(`${themes.length} bracket themes x ${BR_LOCALES.length} locales: unique ids, emoji + label present, exactly 8 distinct-id items each`);
   }
 }
 
