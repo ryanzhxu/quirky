@@ -1,0 +1,28 @@
+/* Sorter — daily speed-classification game styles. */
+
+.game-head { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-3); }
+.head-btns { display: flex; gap: 6px; }
+
+.sr-card { text-align: center; }
+
+#rule-text { min-height: 1.4em; margin: 0 0 var(--space-2); }
+
+.sr-item-stage {
+  display: grid; place-items: center; min-height: 170px;
+  margin: var(--space-3) 0; border-radius: var(--radius);
+  background: var(--bg-elev); border: 1px solid var(--border);
+  transition: background 120ms var(--ease), border-color 120ms var(--ease);
+}
+.sr-item-stage.good { background: color-mix(in srgb, var(--good) 22%, var(--bg-elev)); border-color: var(--good); }
+.sr-item-stage.bad { background: color-mix(in srgb, var(--bad) 22%, var(--bg-elev)); border-color: var(--bad); }
+
+.sr-number { font-size: clamp(2.4rem, 12vw, 4rem); font-weight: 800; font-variant-numeric: tabular-nums; }
+.sr-shape { fill: color-mix(in srgb, var(--accent) 35%, transparent); stroke: var(--accent); stroke-width: 4; }
+
+.sr-bins { display: flex; gap: 10px; }
+.sr-bin { flex: 1 1 0; padding: 16px 10px; font-weight: 700; font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+.sr-bin:disabled { opacity: 0.5; cursor: default; }
+
+.sr-end-emoji { font-size: 2.6rem; margin-bottom: 4px; }
+.sr-end-title { font-size: 1.3rem; font-weight: 800; margin: 0 0 4px; font-variant-numeric: tabular-nums; }
+#endgame .btn { margin-top: var(--space-2); }

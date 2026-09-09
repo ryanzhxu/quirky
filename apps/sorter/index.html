@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sorter — the daily speed-sorting game | Quirky</title>
+  <meta name="description" content="Sorter: a free daily speed game. One simple rule hides behind 12 items — sort each one into the right bin as fast as you can. Wrong taps cost time, not progress.">
+  <link rel="canonical" href="https://quirky.gg/apps/sorter/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sorter — sort fast, sort right">
+  <meta property="og:description" content="One hidden rule. 12 items. Two bins. How fast can you sort them all?">
+  <meta property="og:image" content="og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sorter — the daily speed-sorting game">
+  <meta name="twitter:image" content="og.png">
+  <meta name="theme-color" content="#0b0d14">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../common/theme.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Sorter",
+    "url": "https://quirky.gg/apps/sorter/",
+    "applicationCategory": "GameApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "A free daily speed-sorting game: one simple rule hides behind 12 items, and you sort each into the right bin as fast as you can."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "How do you play Sorter?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Every day picks one simple rule and 12 items. Sort each item into the correct bin as fast as you can — a correct tap moves you straight to the next item, a wrong one adds a time penalty." } },
+      { "@type": "Question", "name": "What are the rules in Sorter?",
+        "acceptedAnswer": { "@type": "Answer", "text": "The rule rotates daily between three kinds: numbers by even or odd, numbers by whether they are under 50, and shapes by their number of sides. Every rule is announced up front, so there is nothing to guess about it." } },
+      { "@type": "Question", "name": "Does a mistake end the run?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. A wrong tap adds a time penalty and moves on to the next item, so the final score always rewards both speed and accuracy together." } }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <div class="game-head">
+      <div>
+        <h1 style="margin-bottom:2px">🗂️ <span data-i18n="apps.sorter.name">Sorter</span></h1>
+        <p class="faint" id="puzzle-no" style="margin:0"></p>
+      </div>
+      <div class="head-btns">
+        <button class="btn btn-ghost icon-btn" id="btn-stats" aria-label="Statistics">📊</button>
+        <button class="btn btn-ghost icon-btn" id="btn-help" aria-label="How to play">❓</button>
+      </div>
+    </div>
+
+    <p class="dim"><span data-i18n="so.instr">Every day hides one simple rule. Sort all 12 items into the right bin, as fast as you can.</span></p>
+
+    <div id="stage" class="card sr-card">
+      <p class="faint center" id="rule-text"></p>
+
+      <div id="idle-panel">
+        <button class="btn btn-primary btn-block" id="btn-start" data-i18n="so.start">Start</button>
+      </div>
+
+      <div id="play-panel" hidden>
+        <p class="faint center" id="progress-label"></p>
+        <div id="item-stage" class="sr-item-stage" aria-live="polite"></div>
+        <div class="sr-bins">
+          <button class="btn btn-ghost sr-bin" id="bin-a"></button>
+          <button class="btn btn-ghost sr-bin" id="bin-b"></button>
+        </div>
+      </div>
+
+      <div id="endgame" class="sr-end" hidden>
+        <div id="end-emoji" class="sr-end-emoji" aria-hidden="true"></div>
+        <p id="end-title" class="sr-end-title"></p>
+        <p class="dim center" id="end-sub"></p>
+        <p class="faint center" id="end-best"></p>
+        <p class="faint center" id="next-in" style="margin-top:10px" data-i18n="so.nextIn">A new rule at midnight (your time) 🗂️</p>
+        <button class="btn btn-primary btn-block" id="btn-share" data-i18n="so.share">Share result 📤</button>
+        <button class="btn btn-ghost btn-block" id="btn-card" data-i18n="so.card">Make a share card 🖼️</button>
+      </div>
+    </div>
+
+    <section class="card" style="margin-top:var(--space-4)">
+      <h2 data-i18n="so.tipsTitle" style="font-size:1.05rem">Sorting faster</h2>
+      <ul class="dim" style="margin:8px 0 0; padding-left:1.2em">
+        <li data-i18n="so.tip1">Read the rule once, then stop thinking about it — reacting on reflex beats double-checking every item.</li>
+        <li data-i18n="so.tip2">A wrong tap costs more than a slow right one. Slow down a step if you are guessing instead of seeing.</li>
+        <li data-i18n="so.tip3">The rule never changes during the run. Once it clicks, every item after the first few gets faster.</li>
+      </ul>
+    </section>
+
+    <div class="ad-slot" aria-label="Advertisement"></div>
+  </main>
+  <footer id="site-footer"></footer>
+
+  <script defer src="../../common/config.js"></script>
+  <script defer src="../../common/log.js"></script>
+  <script defer src="../../common/i18n.js"></script>
+  <script defer src="../../data/i18n/en.js"></script>
+  <script defer src="../../data/i18n/zh-tw.js"></script>
+  <script defer src="../../data/i18n/zh-hk.js"></script>
+  <script defer src="../../data/i18n/zh-cn.js"></script>
+  <script defer src="../../common/daily.js"></script>
+  <script defer src="../../common/storage.js"></script>
+  <script defer src="../../common/ui.js"></script>
+  <script defer src="../../common/share.js"></script>
+  <script defer src="../../common/ads.js"></script>
+  <script defer src="../../common/analytics.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>
