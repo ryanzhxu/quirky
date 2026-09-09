@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Almanac — one true moment from history a day | Quirky</title>
+  <meta name="description" content="Almanac: a free daily history card. One real, verified moment from the past, revealed once a day — no score, no guessing, just something true to read and share.">
+  <link rel="canonical" href="https://quirky.gg/apps/almanac/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Almanac — one true moment from history">
+  <meta property="og:description" content="No score, no guessing — one real, verified historical moment, revealed once a day.">
+  <meta property="og:image" content="og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Almanac — a daily history card">
+  <meta name="twitter:image" content="og.png">
+  <meta name="theme-color" content="#0b0d14">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../common/theme.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Almanac",
+    "url": "https://quirky.gg/apps/almanac/",
+    "applicationCategory": "LifestyleApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "A free daily history card: one real, verified moment from the past, revealed once a day. No score and no guessing — just something true to read and share."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "Is Almanac a game?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Not really. There is no score and nothing to guess — tap to reveal today's card, read it, and share it if you like." } },
+      { "@type": "Question", "name": "Does the date shown match today's actual date?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. The date on the card is the event's own real date in history, not necessarily today's calendar date — the card always says so." } },
+      { "@type": "Question", "name": "Are the facts real?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Every card describes a real, independently verifiable historical event. Nothing is invented." } }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <div class="game-head">
+      <div>
+        <h1 style="margin-bottom:2px">📅 <span data-i18n="apps.almanac.name">Almanac</span></h1>
+        <p class="faint" style="margin:0" id="card-no"></p>
+      </div>
+      <div class="head-btns">
+        <button class="btn btn-ghost icon-btn" id="btn-help" aria-label="How Almanac works">❓</button>
+      </div>
+    </div>
+
+    <div id="teaser" class="card al-card">
+      <p id="teaser-cat" class="al-cat"></p>
+      <p id="teaser-text" class="al-teaser-text"></p>
+      <button class="btn btn-primary btn-block" id="btn-reveal"></button>
+    </div>
+
+    <div id="reveal" class="card al-card" hidden>
+      <p id="reveal-cat" class="al-cat"></p>
+      <p id="reveal-date" class="al-date"></p>
+      <p id="reveal-headline" class="al-headline"></p>
+      <p id="reveal-detail" class="dim"></p>
+      <p id="date-note" class="faint"></p>
+      <p id="read-count" class="dim" hidden></p>
+      <div class="al-share-row">
+        <button class="btn btn-primary btn-block" id="btn-share" data-i18n="al.share">Share result 📤</button>
+        <button class="btn btn-ghost btn-block" id="btn-card" data-i18n="al.card">Make a share card 🖼️</button>
+      </div>
+    </div>
+
+    <section class="card" style="margin-top:var(--space-4)">
+      <h2 id="tips-title" style="font-size:1.05rem">How Almanac works</h2>
+      <ul class="dim" style="margin:8px 0 0; padding-left:1.2em">
+        <li id="tip-1"></li>
+        <li id="tip-2"></li>
+        <li id="tip-3"></li>
+      </ul>
+    </section>
+
+    <div class="ad-slot" aria-label="Advertisement"></div>
+  </main>
+  <footer id="site-footer"></footer>
+
+  <script defer src="../../common/config.js"></script>
+  <script defer src="../../common/log.js"></script>
+  <script defer src="../../common/i18n.js"></script>
+  <script defer src="../../data/i18n/en.js"></script>
+  <script defer src="../../data/i18n/zh-tw.js"></script>
+  <script defer src="../../data/i18n/zh-hk.js"></script>
+  <script defer src="../../data/i18n/zh-cn.js"></script>
+  <script defer src="../../common/daily.js"></script>
+  <script defer src="../../common/storage.js"></script>
+  <script defer src="../../common/ui.js"></script>
+  <script defer src="../../common/share.js"></script>
+  <script defer src="../../data/almanac.js"></script>
+  <script defer src="../../common/ads.js"></script>
+  <script defer src="../../common/analytics.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>

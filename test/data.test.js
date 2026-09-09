@@ -302,7 +302,7 @@ const CJK_FILES = [
   "data/telepathy.js", "data/takes.js", "data/connections.js", "data/rankle.js",
   "data/movies.js", "data/rewind.js", "data/languages.js", "data/countries.js",
   "data/constellations.js", "data/freehand.js", "data/bluff.js", "data/wyr.js",
-  "data/pricecheck.js", "data/compatibility.js", "data/trivia.js", "data/earworm.js", "data/riddler.js", "data/firstline.js", "data/snapcaption.js", "data/i18n/zh-hk.js", "data/i18n/zh-cn.js"
+  "data/pricecheck.js", "data/compatibility.js", "data/trivia.js", "data/earworm.js", "data/riddler.js", "data/firstline.js", "data/snapcaption.js", "data/almanac.js", "data/i18n/zh-hk.js", "data/i18n/zh-cn.js"
 ];
 const HALF = { ",": "，", "?": "？", "!": "！", ";": "；" };
 CJK_FILES.forEach((rel) => {
@@ -368,7 +368,7 @@ function purityDescend(node, where, hits) {
 ["data/takes.js", "data/telepathy.js", "data/connections.js", "data/rankle.js",
  "data/movies.js", "data/rewind.js", "data/languages.js", "data/constellations.js",
  "data/freehand.js", "data/countries.js", "data/bluff.js", "data/wyr.js",
- "data/pricecheck.js", "data/compatibility.js", "data/trivia.js", "data/earworm.js", "data/riddler.js", "data/firstline.js", "data/snapcaption.js"].forEach((rel) => {
+ "data/pricecheck.js", "data/compatibility.js", "data/trivia.js", "data/earworm.js", "data/riddler.js", "data/firstline.js", "data/snapcaption.js", "data/almanac.js"].forEach((rel) => {
   if (!fs.existsSync(path.join(ROOT, rel))) return;
   Quirky.data = {};
   load(rel);
@@ -434,7 +434,7 @@ function twDescend(node, where, hits) {
 ["data/takes.js", "data/telepathy.js", "data/connections.js", "data/rankle.js",
  "data/movies.js", "data/rewind.js", "data/languages.js", "data/constellations.js",
  "data/freehand.js", "data/countries.js", "data/horoscope.js", "data/bluff.js", "data/wyr.js",
- "data/pricecheck.js", "data/compatibility.js", "data/trivia.js", "data/earworm.js", "data/riddler.js", "data/firstline.js", "data/snapcaption.js"].forEach((rel) => {
+ "data/pricecheck.js", "data/compatibility.js", "data/trivia.js", "data/earworm.js", "data/riddler.js", "data/firstline.js", "data/snapcaption.js", "data/almanac.js"].forEach((rel) => {
   if (!fs.existsSync(path.join(ROOT, rel))) return;
   Quirky.data = {};
   load(rel);
@@ -923,6 +923,49 @@ console.log("\n[snapcaption] meme-caption pool integrity");
   });
   if (failures === beforeSc) {
     ok(`${caps.length} snapcaption entries x ${SC_LOCALES.length} locales: ids unique, top+bottom present for every locale`);
+  }
+}
+
+console.log("\n[almanac] history-card pool integrity");
+{
+  const beforeAl = failures;
+  Quirky.data = {};
+  load("data/almanac.js");
+  const al = Quirky.data.almanac || { categories: {}, list: [] };
+  const AL_LOCALES = ["en", "zh-tw", "zh-hk", "zh-cn"];
+  const CUR_YEAR = new Date().getFullYear();
+
+  if (al.list.length < 8) fail(`almanac has only ${al.list.length} cards — pilot floor is 8 (matches riddler/firstline/snapcaption's per-pool floor)`);
+
+  const seenId = new Set();
+  al.list.forEach((c, i) => {
+    const tag = `almanac[${i}] (${c.id || "no id"})`;
+    if (!c.id || !/^[a-z0-9-]+$/.test(c.id)) fail(`${tag}: id missing or not /^[a-z0-9-]+$/`);
+    else if (seenId.has(c.id)) fail(`${tag}: duplicate id`);
+    else seenId.add(c.id);
+
+    if (!al.categories[c.category]) fail(`${tag}: unknown category "${c.category}"`);
+
+    const dt = c.date;
+    if (!dt || !Number.isInteger(dt.y) || !Number.isInteger(dt.m) || !Number.isInteger(dt.d)) {
+      fail(`${tag}: date must be {y,m,d} integers, got ${JSON.stringify(dt)}`);
+    } else {
+      if (dt.y < 1000 || dt.y > CUR_YEAR) fail(`${tag}: date.y implausible, got ${dt.y}`);
+      const rt = new Date(dt.y, dt.m - 1, dt.d);
+      if (rt.getFullYear() !== dt.y || rt.getMonth() !== dt.m - 1 || rt.getDate() !== dt.d) {
+        fail(`${tag}: date {y:${dt.y},m:${dt.m},d:${dt.d}} is not a real calendar date`);
+      }
+    }
+
+    AL_LOCALES.forEach((loc) => {
+      const headline = c.headline && c.headline[loc];
+      const detail = c.detail && c.detail[loc];
+      if (!headline || typeof headline !== "string" || !headline.trim()) fail(`${tag}: missing headline for locale "${loc}"`);
+      if (!detail || typeof detail !== "string" || !detail.trim()) fail(`${tag}: missing detail for locale "${loc}"`);
+    });
+  });
+  if (failures === beforeAl) {
+    ok(`${al.list.length} almanac cards x ${AL_LOCALES.length} locales: ids unique, category valid, date is a real calendar date, headline+detail present for every locale`);
   }
 }
 

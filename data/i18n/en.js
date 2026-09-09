@@ -133,6 +133,7 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("en", {
     pathfinder: { name: "Pathfinder", hook: "A fresh daily maze. Fewest moves, fastest time — brag about both." },
     griddetective: { name: "Grid Detective", hook: "Two nearly-identical grids of shapes. Spot all 5 that changed." },
     snapcaption: { name: "Snap Caption", hook: "One witty caption a day. Slap it on your photo and share." },
+    almanac: { name: "Almanac", hook: "One real, verified moment from history, revealed once a day. No score, no guessing." },
   },
   ph: {
     name: "Push",
@@ -1302,5 +1303,25 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("en", {
     tip1: "Scan row by row instead of jumping around — a systematic sweep beats random tapping.",
     tip2: "Colour never changes on its own here — every real difference swaps the shape, so trust silhouettes over hue.",
     tip3: "A wrong tap confirms that cell is identical — cross it off mentally and keep moving."
+  },
+  al: {
+    cardNo: "Almanac card #{n}",
+    teaserText: "A true moment from history is waiting. Tap to reveal today's card.",
+    revealBtn: "Reveal today's card",
+    dateNote: "This is the event's own real date in history — not necessarily today's date.",
+    readCount: "You've read {n} cards from history.",
+    share: "Share result 📤",
+    card: "Make a share card 🖼️",
+    shareText: "📅 {brand} Almanac\n{date} — {headline}\n\n{url}",
+    cardKicker: "Almanac",
+    helpTitle: "How Almanac works",
+    help1: "One real historical moment, revealed once a day. No score, no guessing — just something true to read.",
+    help2: "The date on the card is the event's own date in history, not necessarily today's actual calendar date.",
+    help3: "Everyone in the world gets the same card on the same day.",
+    helpFoot: "A different true moment, every day.",
+    tipsTitle: "Why these cards",
+    tip1: "Every card is a real, independently verifiable historical event — nothing here is invented.",
+    tip2: "The date shown is the event's own real date, not necessarily today's calendar date.",
+    tip3: "Read it, share it, and come back tomorrow for a different one."
   }
 });
