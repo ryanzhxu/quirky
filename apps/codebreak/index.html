@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Codebreak — crack the daily code | Quirky</title>
+  <meta name="description" content="Codebreak: a free daily logic deduction game. Crack the secret 4-peg code in 8 tries using colour and position clues. Pure logic, no language needed.">
+  <link rel="canonical" href="https://quirky.gg/apps/codebreak/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Codebreak — crack the code">
+  <meta property="og:description" content="A secret 4-peg code. Black means right colour, right spot. White means right colour, wrong spot. 8 tries.">
+  <meta property="og:image" content="og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Codebreak — crack the daily code">
+  <meta name="twitter:image" content="og.png">
+  <meta name="theme-color" content="#0b0d14">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../common/theme.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Codebreak",
+    "url": "https://quirky.gg/apps/codebreak/",
+    "applicationCategory": "GameApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "A free daily logic deduction game: crack a secret 4-peg colour code in 8 tries using black/white position clues."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "How do you play Codebreak?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Every day hides one secret 4-peg code chosen from 6 colours, repeats allowed. Build a guess from the palette and submit it. You get 8 tries to crack it." } },
+      { "@type": "Question", "name": "What do the black and white pegs mean?",
+        "acceptedAnswer": { "@type": "Answer", "text": "A black peg means one of your pegs is the right colour in the right spot. A white peg means a peg is the right colour but in the wrong spot. The feedback pegs never say which of your guessed pegs earned them." } },
+      { "@type": "Question", "name": "Is Codebreak the same as Mastermind?",
+        "acceptedAnswer": { "@type": "Answer", "text": "It uses the same classic deduction mechanic, reworked as a free daily browser puzzle: one code, shared by everyone, resetting at midnight." } }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <div class="game-head">
+      <div>
+        <h1 style="margin-bottom:2px">🔐 <span data-i18n="apps.codebreak.name">Codebreak</span></h1>
+        <p class="faint" id="puzzle-no" style="margin:0"></p>
+      </div>
+      <div class="head-btns">
+        <button class="btn btn-ghost icon-btn" id="btn-stats" aria-label="Statistics">📊</button>
+        <button class="btn btn-ghost icon-btn" id="btn-help" aria-label="How to play">❓</button>
+      </div>
+    </div>
+
+    <p class="dim"><span data-i18n="cb.instr">Pick 4 colours. Black pegs mean right colour, right spot. White pegs mean right colour, wrong spot.</span></p>
+
+    <div id="stage" class="card cb-card">
+      <div id="history" class="cb-history" role="group" aria-label="Guess history"></div>
+
+      <div id="build-row">
+        <p class="faint center" id="guesses-left"></p>
+        <div id="current-slots" class="cb-current" role="group" aria-label="Current guess"></div>
+        <div id="palette" class="cb-palette" role="group" aria-label="Colour palette"></div>
+        <div class="cb-actions">
+          <button class="btn btn-ghost" id="btn-undo" data-i18n="cb.btnUndo">Undo</button>
+          <button class="btn btn-ghost" id="btn-clear" data-i18n="cb.btnClear">Clear</button>
+          <button class="btn btn-primary" id="btn-submit" data-i18n="cb.btnSubmit">Submit guess</button>
+        </div>
+      </div>
+
+      <div id="endgame" class="cb-end" hidden>
+        <div id="end-emoji" class="cb-end-emoji" aria-hidden="true"></div>
+        <p id="end-title" class="cb-end-title"></p>
+        <div id="end-secret" class="cb-end-secret" aria-live="polite"></div>
+        <p class="faint center" id="next-in" style="margin-top:10px"></p>
+        <button class="btn btn-primary btn-block" id="btn-share" data-i18n="cb.share">Share result 📤</button>
+        <button class="btn btn-ghost btn-block" id="btn-card" data-i18n="cb.card">Make a share card 🖼️</button>
+      </div>
+    </div>
+
+    <section class="card" style="margin-top:var(--space-4)">
+      <h2 data-i18n="cb.tipsTitle" style="font-size:1.05rem">Tips for cracking the code</h2>
+      <ul class="dim" style="margin:8px 0 0; padding-left:1.2em">
+        <li data-i18n="cb.tip1">Open with two colours split 2-and-2. The black/white split tells you more than an all-different guess.</li>
+        <li data-i18n="cb.tip2">A white peg means the colour is right but the spot is wrong — swap it with a neighbour on your next guess to test where it belongs.</li>
+        <li data-i18n="cb.tip3">Lock in any spot that scores a black peg two guesses in a row. Change only the slots still moving.</li>
+      </ul>
+    </section>
+
+    <div class="ad-slot" aria-label="Advertisement"></div>
+  </main>
+  <footer id="site-footer"></footer>
+
+  <script defer src="../../common/config.js"></script>
+  <script defer src="../../common/log.js"></script>
+  <script defer src="../../common/i18n.js"></script>
+  <script defer src="../../data/i18n/en.js"></script>
+  <script defer src="../../data/i18n/zh-tw.js"></script>
+  <script defer src="../../data/i18n/zh-hk.js"></script>
+  <script defer src="../../data/i18n/zh-cn.js"></script>
+  <script defer src="../../common/daily.js"></script>
+  <script defer src="../../common/storage.js"></script>
+  <script defer src="../../common/ui.js"></script>
+  <script defer src="../../common/share.js"></script>
+  <script defer src="../../common/ads.js"></script>
+  <script defer src="../../common/analytics.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>

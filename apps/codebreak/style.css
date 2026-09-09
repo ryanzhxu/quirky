@@ -1,0 +1,56 @@
+/* Codebreak — daily deduction game styles. */
+
+.game-head { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-3); }
+.head-btns { display: flex; gap: 6px; }
+
+.cb-card { text-align: center; }
+
+.cb-peg {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 38px; height: 38px; border-radius: 50%;
+  font-size: 1rem; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,0.4);
+  flex: 0 0 auto;
+}
+.cb-peg-empty { background: var(--surface-2, rgba(255,255,255,0.05)); border: 2px dashed var(--border); }
+
+.cb-history { display: flex; flex-direction: column; gap: 6px; margin-bottom: var(--space-3); }
+.cb-row {
+  display: flex; align-items: center; gap: 8px;
+  padding: 6px 8px; border-radius: 10px;
+  background: var(--surface-2, rgba(255,255,255,0.03)); border: 1px solid var(--border);
+  min-height: 44px;
+}
+.cb-row-empty { opacity: 0.35; }
+.cb-row-n { width: 18px; text-align: right; color: var(--text-dim); font-size: 0.8rem; flex: 0 0 auto; }
+.cb-row-pegs { display: flex; gap: 4px; }
+.cb-row-pegs .cb-peg { width: 30px; height: 30px; font-size: 0.85rem; }
+
+.cb-fb { display: grid; grid-template-columns: repeat(2, 1fr); gap: 3px; margin-left: auto; width: 24px; flex: 0 0 auto; }
+.cb-fb-peg { width: 9px; height: 9px; border-radius: 50%; }
+.cb-fb-black { background: #111827; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.35); }
+.cb-fb-white { background: #f8fafc; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.25); }
+.cb-fb-none { background: transparent; border: 1px solid var(--border); }
+
+#guesses-left { margin: 0 0 var(--space-2); font-weight: 700; }
+
+.cb-current { display: flex; justify-content: center; gap: 8px; margin-bottom: var(--space-3); }
+
+.cb-palette { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin: 0 0 var(--space-3); }
+.cb-swatch {
+  width: 44px; height: 44px; border-radius: 50%; border: none;
+  font-size: 1.1rem; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,0.4);
+  cursor: pointer; padding: 0;
+  transition: transform 90ms var(--ease);
+}
+.cb-swatch:active { transform: scale(0.94); }
+.cb-swatch:disabled { opacity: 0.35; cursor: default; }
+.cb-swatch:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+
+.cb-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.cb-actions .btn { flex: 1 1 100px; }
+
+.cb-end-emoji { font-size: 2.6rem; margin-bottom: 4px; }
+.cb-end-title { font-size: 1.25rem; font-weight: 800; margin: 0 0 10px; }
+.cb-end-secret { display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap; margin-bottom: 4px; }
+
+#endgame .btn { margin-top: var(--space-2); }
