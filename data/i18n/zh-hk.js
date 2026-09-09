@@ -130,6 +130,7 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-hk", {
     earworm: { name: "估旋律", hook: "一段合成嘅旋律片段，估吓係邊首歌——6 次機會，估錯就解鎖多啲。" },
     riddler: { name: "估嘢", hook: "一件神秘物品用謎語形容自己，6 次機會估出佢係咩。" },
     firstline: { name: "估開頭", hook: "一句真人真事嘅（英文）開頭句子，啲人名都遮咗，6 次機會估出係邊本書定邊篇演講。" },
+    roastcard: { name: "毒舌卡", hook: "上載一張相，等佢毒舌吐槽吓張相嘅打燈、色彩同氣氛——吐槽緊嘅係張相，唔係你。" },
   },
   ph: {
     name: "搏一鋪",
@@ -1187,5 +1188,34 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-hk", {
     tip2: "被遮咗嘅人名唔會顯示長度——先靠年代同類型判斷，唔好靠數格仔估字數。",
     tip3: "頂唔順？咪住手，大膽估吓——估錯唔會扣分，淨係會多解鎖一條提示。",
     statsTitle: "你嘅成績", played: "玩過次數", winRate: "勝率", streak: "連勝紀錄", best: "最佳連勝"
+  },
+  rc: {
+    tagline: "上載一張相，等佢毒舌吐槽吓張相嘅氣氛——純粹搞笑，唔使太認真。",
+    privacyTitle: "🔒 你張相唔會離開呢部機。",
+    privacyBody: "所有像素分析都喺你個瀏覽器度做晒，絕對唔會上載、儲存或者外流。",
+    uploadBtn: "🖼️ 上載相",
+    uploadAria: "上載一張相",
+    disclaimer1: "純粹搞笑，唔係認真評語，永遠都唔會係。😅",
+    disclaimer2: "全部喺部機度搞掂，唔使上網都得。",
+    analyzing1: "掃緊啲像素，搵緊個性…",
+    analyzing2: "計緊混亂指數…",
+    analyzing3: "開緊氣氛評審大會…",
+    analyzing4: "宣判緊結果…",
+    scoreKicker: "毒舌指數",
+    areaLighting: "打燈",
+    areaColor: "色彩",
+    areaTone: "色調",
+    areaDrama: "戲劇感",
+    titleHigh: "認證版誇張主角感 🔥",
+    titleMidHigh: "成日都咁大反應，我哋服咗 🎭",
+    titleMidLow: "正常到有啲得意 😐",
+    titleLow: "相機設定仲停喺出廠版 🍦",
+    shareBtn: "儲存我張毒舌卡 📤",
+    againBtn: "再吐槽多張",
+    resultFooter: "純粹搞笑先至吐槽——唔係認真評語。每張相都有屬於自己嘅主角時刻。😅",
+    errorBadImageTitle: "呢個好似唔係一張相喎",
+    errorBadImageMsg: "轉張 JPG、PNG 或者其他常見圖片格式試吓。",
+    errorTitleDefault: "毒舌機好似卡咗",
+    retryBtn: "再試多次"
   }
 });

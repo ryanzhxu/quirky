@@ -129,6 +129,7 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("en", {
     earworm: { name: "Earworm", hook: "A synthesized snippet of a real melody. Name the piece in 6 tries — wrong guesses unlock more." },
     riddler: { name: "Riddler", hook: "A mystery object describes itself in riddles. Guess what it is in 6 tries." },
     firstline: { name: "Firstline", hook: "A real opening line, names redacted. Guess the book or speech in 6 tries." },
+    roastcard: { name: "Roast Card", hook: "Upload a photo. Get an on-device, satirical roast of its lighting, colour and vibe — never about you." },
   },
   ph: {
     name: "Push",
@@ -1186,5 +1187,34 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("en", {
     tip2: "A redacted name's length is not shown — guess by era and genre first, not by counting blanks.",
     tip3: "Stuck? Guess anyway — a wrong guess costs nothing but reveals the next hint.",
     statsTitle: "Your stats", played: "Played", winRate: "Win rate", streak: "Streak", best: "Best"
+  },
+  rc: {
+    tagline: "A satirical, on-device roast of your photo's vibe. All in good fun.",
+    privacyTitle: "🔒 Your photo never leaves this device.",
+    privacyBody: "Every pixel is read right here in your browser. Nothing is uploaded, stored, or shared — ever.",
+    uploadBtn: "🖼️ Upload a photo",
+    uploadAria: "Upload a photo",
+    disclaimer1: "For laughs only — not a real judgment, and it never will be. 😅",
+    disclaimer2: "100% on-device. Works offline, no internet needed.",
+    analyzing1: "Scanning pixels for personality…",
+    analyzing2: "Calculating chaos levels…",
+    analyzing3: "Consulting the council of vibes…",
+    analyzing4: "Finalizing the verdict…",
+    scoreKicker: "ROAST SCORE",
+    areaLighting: "Lighting",
+    areaColor: "Colour",
+    areaTone: "Tone",
+    areaDrama: "Drama",
+    titleHigh: "Certified Unhinged Main Character 🔥",
+    titleMidHigh: "Chronically Extra, We Respect It 🎭",
+    titleMidLow: "Aggressively Fine. Suspicious. 😐",
+    titleLow: "Camera Roll Running on Factory Settings 🍦",
+    shareBtn: "Save my Roast Card 📤",
+    againBtn: "Roast another photo",
+    resultFooter: "Roasted with love. It's a comedy toy, not a real judgment — every photo has main character energy somewhere. 😅",
+    errorBadImageTitle: "That didn't look like a photo",
+    errorBadImageMsg: "Try a JPG, PNG, or another common image format.",
+    errorTitleDefault: "Hmm, the roast machine hiccuped",
+    retryBtn: "Try again"
   }
 });

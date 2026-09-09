@@ -130,6 +130,7 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-cn", {
     earworm: { name: "猜旋律", hook: "一段合成的旋律片段，猜猜是哪首曲子——6 次机会，猜错就解锁更多。" },
     riddler: { name: "猜谜", hook: "一件神秘物品用谜语形容自己，6 次机会猜出它是什么。" },
     firstline: { name: "猜首句", hook: "一句真实的（英文）开头句子，人名都被遮住了，6 次机会猜出书名或演讲。" },
+    roastcard: { name: "毒舌卡", hook: "上传一张照片，让系统毒舌吐槽它的打光、色彩和氛围——吐槽的是照片，不是你。" },
   },
   ph: {
     name: "贪一把",
@@ -1187,5 +1188,34 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-cn", {
     tip2: "被遮住的人名不会显示长度——先靠年代和类型判断，不要靠数格子猜字数。",
     tip3: "卡住了？不妨大胆猜猜看，猜错不扣分，只会多解锁一条提示。",
     statsTitle: "你的成绩", played: "已玩次数", winRate: "胜率", streak: "连续纪录", best: "最佳连续纪录"
+  },
+  rc: {
+    tagline: "上传一张照片，让系统毒舌吐槽一下它的氛围——纯属娱乐，别太当真。",
+    privacyTitle: "🔒 你的照片不会离开这台设备。",
+    privacyBody: "所有像素分析都在你的浏览器里完成，绝不上传、不存储、不外泄。",
+    uploadBtn: "🖼️ 上传照片",
+    uploadAria: "上传一张照片",
+    disclaimer1: "纯属娱乐，不是认真的评价，也永远不会是。😅",
+    disclaimer2: "完全本地运行，不需要联网。",
+    analyzing1: "扫描像素，寻找个性中…",
+    analyzing2: "计算混乱指数中…",
+    analyzing3: "召开氛围评审大会中…",
+    analyzing4: "宣布结果中…",
+    scoreKicker: "毒舌指数",
+    areaLighting: "打光",
+    areaColor: "色彩",
+    areaTone: "色调",
+    areaDrama: "戏剧感",
+    titleHigh: "认证版夸张主角感 🔥",
+    titleMidHigh: "用力过猛，但我们尊重 🎭",
+    titleMidLow: "普通到有点可疑 😐",
+    titleLow: "相机设置还停留在出厂模式 🍦",
+    shareBtn: "保存我的毒舌卡 📤",
+    againBtn: "再吐槽一张",
+    resultFooter: "纯属娱乐才吐槽——不是认真评价。每张照片都有属于自己的主角时刻。😅",
+    errorBadImageTitle: "这好像不是一张照片",
+    errorBadImageMsg: "换一张 JPG、PNG 或其他常见图片格式试试。",
+    errorTitleDefault: "毒舌机好像卡住了",
+    retryBtn: "再试一次"
   }
 });
