@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Capsule — write to your future self | Quirky</title>
+  <meta name="description" content="Capsule: write a short note to your future self, sealed until a date you pick — a week, a month, three months, or the next New Year's Day. Only stored on this device.">
+  <link rel="canonical" href="https://quirky.gg/apps/capsule/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Capsule — write to your future self">
+  <meta property="og:description" content="Write a short note, seal it until a date you pick, and come back later to read it.">
+  <meta property="og:image" content="og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Capsule — write to your future self">
+  <meta name="twitter:image" content="og.png">
+  <meta name="theme-color" content="#0b0d14">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../common/theme.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Capsule",
+    "url": "https://quirky.gg/apps/capsule/",
+    "applicationCategory": "LifestyleApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Write a short note to your future self, sealed until a date you pick, and come back later to read it. Nothing is ever uploaded."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "How does Capsule work?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Write a short note to your future self and choose when it unseals — a week, a month, three months, or the next New Year's Day. It stays locked until then." } },
+      { "@type": "Question", "name": "Where is my capsule stored?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Only on this device, in your browser's local storage. Nothing is ever uploaded, and there is no account." } },
+      { "@type": "Question", "name": "Can I write more than one capsule?",
+        "acceptedAnswer": { "@type": "Answer", "text": "One capsule seals at a time. Open the current one (once it is ready) or come back after it unseals before writing another." } }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <div class="game-head">
+      <div>
+        <h1 style="margin-bottom:2px">💌 <span data-i18n="apps.capsule.name">Capsule</span></h1>
+        <p class="faint" style="margin:0" data-i18n="cs.sub">Write a note to your future self. Sealed until the date you pick.</p>
+      </div>
+      <div class="head-btns">
+        <button class="btn btn-ghost icon-btn" id="btn-stats" aria-label="Statistics">📊</button>
+        <button class="btn btn-ghost icon-btn" id="btn-help" aria-label="How to play">❓</button>
+      </div>
+    </div>
+
+    <p class="dim" data-i18n="cs.instr">Write something short, choose when it unseals, and come back later to read it. Only one capsule seals at a time.</p>
+
+    <div id="stage" class="card cs-card">
+      <div id="view-write">
+        <label class="lbl" for="cs-text" data-i18n="cs.writeLabel">Your message</label>
+        <textarea class="field cs-textarea" id="cs-text" maxlength="280" rows="5" data-i18n-attr="placeholder:cs.placeholder"></textarea>
+        <p class="faint cs-charcount" id="cs-charcount">0/280</p>
+
+        <p class="lbl" style="margin-top:var(--space-2)" data-i18n="cs.presetsTitle">Seal until</p>
+        <div class="cs-presets" id="cs-presets">
+          <button type="button" class="btn btn-sm cs-preset" id="preset-week" data-preset="week" aria-pressed="false" data-i18n="cs.presetWeek">1 week</button>
+          <button type="button" class="btn btn-sm cs-preset" id="preset-month" data-preset="month" aria-pressed="false" data-i18n="cs.presetMonth">1 month</button>
+          <button type="button" class="btn btn-sm cs-preset" id="preset-quarter" data-preset="quarter" aria-pressed="false" data-i18n="cs.presetQuarter">3 months</button>
+          <button type="button" class="btn btn-sm cs-preset" id="preset-newyear" data-preset="newyear" aria-pressed="false" data-i18n="cs.presetNewYear">Next New Year's Day</button>
+        </div>
+
+        <button class="btn btn-primary btn-block" id="btn-seal" style="margin-top:var(--space-3)" data-i18n="cs.btnSeal">Seal it 🔒</button>
+        <p class="faint center" style="margin-top:var(--space-2)" data-i18n="cs.privacyNote">Only stored on this device. Nothing is uploaded, ever.</p>
+      </div>
+
+      <div id="view-waiting" class="hidden">
+        <div class="cs-seal-emoji" aria-hidden="true">🔒</div>
+        <p class="center" id="cs-sealed-on"></p>
+        <p class="center dim" id="cs-opens-on"></p>
+        <p class="center cs-countdown" id="cs-countdown"></p>
+        <button class="btn btn-primary btn-block" id="btn-open" disabled data-i18n="cs.btnOpen" style="margin-top:var(--space-3)">Open it</button>
+      </div>
+
+      <div id="view-open" class="hidden">
+        <p class="faint center" data-i18n="cs.openedKicker">From past you</p>
+        <blockquote class="cs-quote" id="cs-quote"></blockquote>
+        <p class="faint center" id="cs-opened-meta"></p>
+        <button class="btn btn-primary btn-block" id="btn-write-new" style="margin-top:var(--space-3)" data-i18n="cs.btnWriteNew">Write a new capsule ✏️</button>
+        <div class="cs-share-row">
+          <button class="btn btn-ghost btn-block" id="btn-share" data-i18n="cs.share">Share result 📤</button>
+          <button class="btn btn-ghost btn-block" id="btn-card" data-i18n="cs.card">Make a share card 🖼️</button>
+        </div>
+        <p class="faint center" style="margin-top:var(--space-2)" data-i18n="cs.privacyNote">Only stored on this device. Nothing is uploaded, ever.</p>
+      </div>
+    </div>
+
+    <div class="ad-slot" aria-label="Advertisement"></div>
+  </main>
+  <footer id="site-footer"></footer>
+
+  <script defer src="../../common/config.js"></script>
+  <script defer src="../../common/log.js"></script>
+  <script defer src="../../common/i18n.js"></script>
+  <script defer src="../../data/i18n/en.js"></script>
+  <script defer src="../../data/i18n/zh-tw.js"></script>
+  <script defer src="../../data/i18n/zh-hk.js"></script>
+  <script defer src="../../data/i18n/zh-cn.js"></script>
+  <script defer src="../../common/daily.js"></script>
+  <script defer src="../../common/storage.js"></script>
+  <script defer src="../../common/ui.js"></script>
+  <script defer src="../../common/share.js"></script>
+  <script defer src="../../common/ads.js"></script>
+  <script defer src="../../common/analytics.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>

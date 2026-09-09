@@ -1,0 +1,32 @@
+/* Capsule — write a note, seal it until a future date, come back to read it. */
+
+.game-head { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-3); }
+.head-btns { display: flex; gap: 6px; }
+
+.cs-card { text-align: left; }
+
+.cs-textarea { resize: vertical; min-height: 110px; }
+.cs-charcount { text-align: right; margin: 4px 0 0; font-size: 0.8rem; }
+
+.cs-presets { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.cs-preset {
+  min-height: 36px;
+  background: var(--surface); border: 1px solid var(--border); color: var(--text-dim);
+}
+.cs-preset[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--accent) 18%, var(--surface));
+  border-color: var(--accent); color: var(--text); font-weight: 700;
+}
+
+.cs-seal-emoji { font-size: 2.6rem; line-height: 1; text-align: center; margin-bottom: var(--space-2); }
+.cs-countdown { font-weight: 800; font-size: 1.15rem; margin: var(--space-2) 0 0; }
+.cs-countdown.ready { color: var(--good); }
+
+.cs-quote {
+  margin: var(--space-3) 0; padding: 16px 18px;
+  border-left: 3px solid var(--accent); border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: var(--bg-elev); font-size: 1.05rem; line-height: 1.5;
+  white-space: pre-wrap; word-break: break-word;
+}
+
+.cs-share-row { display: grid; gap: 8px; margin-top: var(--space-2); }
