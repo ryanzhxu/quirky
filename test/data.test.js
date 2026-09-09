@@ -302,7 +302,7 @@ const CJK_FILES = [
   "data/telepathy.js", "data/takes.js", "data/connections.js", "data/rankle.js",
   "data/movies.js", "data/rewind.js", "data/languages.js", "data/countries.js",
   "data/constellations.js", "data/freehand.js", "data/bluff.js", "data/wyr.js",
-  "data/i18n/zh-hk.js", "data/i18n/zh-cn.js"
+  "data/pricecheck.js", "data/i18n/zh-hk.js", "data/i18n/zh-cn.js"
 ];
 const HALF = { ",": "，", "?": "？", "!": "！", ";": "；" };
 CJK_FILES.forEach((rel) => {
@@ -367,7 +367,8 @@ function purityDescend(node, where, hits) {
 }
 ["data/takes.js", "data/telepathy.js", "data/connections.js", "data/rankle.js",
  "data/movies.js", "data/rewind.js", "data/languages.js", "data/constellations.js",
- "data/freehand.js", "data/countries.js", "data/bluff.js", "data/wyr.js"].forEach((rel) => {
+ "data/freehand.js", "data/countries.js", "data/bluff.js", "data/wyr.js",
+ "data/pricecheck.js"].forEach((rel) => {
   if (!fs.existsSync(path.join(ROOT, rel))) return;
   Quirky.data = {};
   load(rel);
@@ -432,7 +433,8 @@ function twDescend(node, where, hits) {
 }
 ["data/takes.js", "data/telepathy.js", "data/connections.js", "data/rankle.js",
  "data/movies.js", "data/rewind.js", "data/languages.js", "data/constellations.js",
- "data/freehand.js", "data/countries.js", "data/horoscope.js", "data/bluff.js", "data/wyr.js"].forEach((rel) => {
+ "data/freehand.js", "data/countries.js", "data/horoscope.js", "data/bluff.js", "data/wyr.js",
+ "data/pricecheck.js"].forEach((rel) => {
   if (!fs.existsSync(path.join(ROOT, rel))) return;
   Quirky.data = {};
   load(rel);
@@ -590,6 +592,54 @@ console.log("\n[wyr] dilemma integrity");
     }
   });
   if (failures === beforeWyr) ok(`${entries.length} wyr dilemmas x ${WYR_LOCALES.length} locales: ids unique, lean valid, est/source paired and bounded, sides distinct, no duplicate stems or pairs, no unattributed statistics`);
+}
+
+// ---- pricecheck: item integrity ----
+// pricecheck ships all four locales from day one (no i18nGaps), like wyr.
+console.log("\n[pricecheck] price item integrity");
+{
+  const beforePc = failures;
+  Quirky.data = {};
+  load("data/pricecheck.js");
+  const items = Quirky.data.pricecheck || [];
+  const PC_LOCALES = ["en", "zh-tw", "zh-hk", "zh-cn"];
+
+  if (items.length < 12) fail(`pricecheck has only ${items.length} items — pilot floor is 12 (matches wyr's pool-size class)`);
+
+  const seenId = new Set(), seenPrice = new Map();
+  items.forEach((it, i) => {
+    const tag = `pricecheck[${i}] (${it.id || "no id"})`;
+    if (!it.id || !/^[a-z0-9-]+$/.test(it.id)) fail(`${tag}: id missing or not /^[a-z0-9-]+$/`);
+    else if (seenId.has(it.id)) fail(`${tag}: duplicate id`);
+    else seenId.add(it.id);
+
+    if (!it.emoji) fail(`${tag}: missing emoji`);
+
+    // Every price is a real, sourced, dated number — never a bare guess. This
+    // is the same attribution discipline as wyr's est+source pair: a number
+    // with no source is a fabricated statistic (see CLAUDE.md and this
+    // file's header).
+    if (typeof it.price !== "number" || !(it.price > 0) || !isFinite(it.price)) {
+      fail(`${tag}: price must be a finite positive number, got ${JSON.stringify(it.price)}`);
+    }
+    if (!it.source || typeof it.source !== "string") fail(`${tag}: missing source (attribution is mandatory, not optional here)`);
+    if (!it.asOf || typeof it.asOf !== "string") fail(`${tag}: missing asOf (a price with no date reads as a live quote, which this app must never claim)`);
+
+    if (typeof it.price === "number" && it.price > 0) {
+      const pk = it.price.toFixed(2);
+      if (seenPrice.has(pk)) fail(`${tag}: same price ($${pk}) as entry "${seenPrice.get(pk)}" — every round should be guessable independently`);
+      else seenPrice.set(pk, it.id);
+    }
+
+    PC_LOCALES.forEach((loc) => {
+      const name = it.name && it.name[loc];
+      const detail = it.detail && it.detail[loc];
+      if (!name || !detail) { fail(`${tag}: missing name/detail for locale "${loc}"`); return; }
+      if (name.length > 60) fail(`${tag}: locale "${loc}" name over 60 chars`);
+      if (detail.length > 90) fail(`${tag}: locale "${loc}" detail over 90 chars`);
+    });
+  });
+  if (failures === beforePc) ok(`${items.length} pricecheck items x ${PC_LOCALES.length} locales: ids unique, prices unique/positive/sourced/dated, name+detail present`);
 }
 
 // ---- summary ----
