@@ -128,6 +128,7 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("en", {
     trivia: { name: "Trivia Sprint", hook: "One rotating category, real questions, 60 seconds on the clock. How many can you get?" },
     earworm: { name: "Earworm", hook: "A synthesized snippet of a real melody. Name the piece in 6 tries — wrong guesses unlock more." },
     riddler: { name: "Riddler", hook: "A mystery object describes itself in riddles. Guess what it is in 6 tries." },
+    firstline: { name: "Firstline", hook: "A real opening line, names redacted. Guess the book or speech in 6 tries." },
   },
   ph: {
     name: "Push",
@@ -1158,6 +1159,32 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("en", {
     tip1: "The first clue is deliberately vague — read it as a category, not a literal description.",
     tip2: "Later clues get concrete fast — by clue 4 or 5, a specific detail usually locks in the answer.",
     tip3: "Stuck? Guess anyway — a wrong guess costs nothing but reveals the next clue.",
+    statsTitle: "Your stats", played: "Played", winRate: "Win rate", streak: "Streak", best: "Best"
+  },
+  fl: {
+    instr: "A real opening line, names redacted. Which work is it?",
+    guesses: "guesses.",
+    inputLabel: "Type a title",
+    ph: "Title… (English or Chinese name)",
+    puzzleNo: "Line #{n}",
+    guess: "Guess",
+    decade: "{d}s",
+    hintsSoon: "More hints after your first guess",
+    won: "Named it in {n}! 📖",
+    wasIt: "So close — what was it?",
+    share: "Share result 📤",
+    card: "Make a share card 🖼️",
+    nextIn: "A new opening line at midnight (your time) 📖",
+    helpTitle: "How to play",
+    help1: "A real opening line from a famous book or speech, with its identifying names blanked out. Guess the work in 6 tries.",
+    help2: "Every wrong guess reveals another hint: the decade, then the genre, then the redacted names, then the author.",
+    help3: "Search accepts English or Chinese titles — type whichever you know.",
+    help4: "Every line is quoted exactly as written — nothing paraphrased.",
+    helpFoot: "Same opening line for everyone each day. 6 tries.",
+    tipsTitle: "How to play Firstline — tips",
+    tip1: "The decade often narrows it to a handful of famous candidates before you see a single word of the title.",
+    tip2: "A redacted name's length is not shown — guess by era and genre first, not by counting blanks.",
+    tip3: "Stuck? Guess anyway — a wrong guess costs nothing but reveals the next hint.",
     statsTitle: "Your stats", played: "Played", winRate: "Win rate", streak: "Streak", best: "Best"
   }
 });

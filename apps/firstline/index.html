@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Firstline — guess the book or speech daily | Quirky</title>
+  <meta name="description" content="Firstline: a free daily opening-line guessing game. A real first line from a famous book or speech, names redacted — identify the work in 6 tries. More hints with every miss.">
+  <link rel="canonical" href="https://quirky.gg/apps/firstline/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Firstline — guess the book or speech">
+  <meta property="og:description" content="One real opening line, names redacted, 6 guesses. New line every day.">
+  <meta property="og:image" content="og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Firstline — the daily opening-line game">
+  <meta name="twitter:image" content="og.png">
+  <meta name="theme-color" content="#0b0d14">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../common/theme.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Firstline",
+    "url": "https://quirky.gg/apps/firstline/",
+    "applicationCategory": "GameApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "A free daily opening-line game: a real first line from a famous book or speech, with its identifying names redacted. Guess the work in 6 tries, with a new hint revealed after every miss."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "How do you play Firstline?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Read the real opening line, with its names redacted, and guess the book or speech in 6 tries. Every wrong guess reveals another hint — the decade, then the genre, then the redacted names, then the author." } },
+      { "@type": "Question", "name": "Are the opening lines real quotes?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes — every line is quoted exactly as written, from a famous public-domain book or a historic speech. Nothing is paraphrased." } },
+      { "@type": "Question", "name": "When does a new Firstline puzzle come out?",
+        "acceptedAnswer": { "@type": "Answer", "text": "At midnight in your local time zone, every day. Free, no account needed." } }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <div class="game-head">
+      <div>
+        <h1 style="margin-bottom:2px">📖 <span data-i18n="apps.firstline.name">Firstline</span></h1>
+        <p class="faint" id="puzzle-no" style="margin:0"></p>
+      </div>
+      <div class="head-btns">
+        <button class="btn btn-ghost icon-btn" id="btn-help" aria-label="How to play">❓</button>
+        <button class="btn btn-ghost icon-btn" id="btn-stats" aria-label="Statistics">📊</button>
+      </div>
+    </div>
+
+    <p class="dim"><span data-i18n="fl.instr">A real opening line, names redacted. Which work is it?</span> <strong id="guesses-left">6</strong> <span data-i18n="fl.guesses">guesses.</span></p>
+
+    <div class="card fl-line-card">
+      <span class="fl-cat" id="cat-badge"></span>
+      <div class="fl-line" id="fl-line" lang="en"></div>
+    </div>
+
+    <div id="hints" aria-live="polite"></div>
+
+    <div class="ac-wrap">
+      <label class="visually-hidden" for="guess-input" data-i18n="fl.inputLabel">Type a title</label>
+      <input class="field" id="guess-input" placeholder="Title… (English or Chinese name)" data-i18n-attr="placeholder:fl.ph" autocomplete="off" autocapitalize="off" spellcheck="false">
+    </div>
+
+    <div id="guess-list" class="guess-list" aria-live="polite"></div>
+
+    <div id="endgame" class="card endgame hidden">
+      <div class="center">
+        <div class="end-emoji" id="end-emoji">📖</div>
+        <h2 id="end-title"></h2>
+        <p class="dim" id="end-answer"></p>
+      </div>
+      <button class="btn btn-primary btn-block" id="btn-share" data-i18n="fl.share">Share result 📤</button>
+      <button class="btn btn-ghost btn-block" id="btn-card" data-i18n="fl.card">Make a share card 🖼️</button>
+      <p class="faint center" id="next-in" style="margin-top:10px"></p>
+    </div>
+
+    <section class="card" style="margin-top:var(--space-4)">
+      <h2 data-i18n="fl.tipsTitle" style="font-size:1.05rem">How to play Firstline — tips</h2>
+      <ul class="dim" style="margin:8px 0 0; padding-left:1.2em">
+        <li data-i18n="fl.tip1">The decade often narrows it to a handful of famous candidates before you see a single word of the title.</li>
+        <li data-i18n="fl.tip2">A redacted name's length is not shown — guess by era and genre first, not by counting blanks.</li>
+        <li data-i18n="fl.tip3">Stuck? Guess anyway — a wrong guess costs nothing but reveals the next hint.</li>
+      </ul>
+    </section>
+
+    <div class="ad-slot" aria-label="Advertisement"></div>
+  </main>
+  <footer id="site-footer"></footer>
+
+  <script defer src="../../common/config.js"></script>
+  <script defer src="../../common/log.js"></script>
+  <script defer src="../../common/i18n.js"></script>
+  <script defer src="../../data/i18n/en.js"></script>
+  <script defer src="../../data/i18n/zh-tw.js"></script>
+  <script defer src="../../data/i18n/zh-hk.js"></script>
+  <script defer src="../../data/i18n/zh-cn.js"></script>
+  <script defer src="../../common/daily.js"></script>
+  <script defer src="../../common/storage.js"></script>
+  <script defer src="../../common/ui.js"></script>
+  <script defer src="../../common/share.js"></script>
+  <script defer src="../../common/ads.js"></script>
+  <script defer src="../../common/analytics.js"></script>
+  <script defer src="../../data/firstline.js"></script>
+  <script defer src="../../common/link.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>

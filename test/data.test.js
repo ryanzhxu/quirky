@@ -302,7 +302,7 @@ const CJK_FILES = [
   "data/telepathy.js", "data/takes.js", "data/connections.js", "data/rankle.js",
   "data/movies.js", "data/rewind.js", "data/languages.js", "data/countries.js",
   "data/constellations.js", "data/freehand.js", "data/bluff.js", "data/wyr.js",
-  "data/pricecheck.js", "data/compatibility.js", "data/trivia.js", "data/earworm.js", "data/riddler.js", "data/i18n/zh-hk.js", "data/i18n/zh-cn.js"
+  "data/pricecheck.js", "data/compatibility.js", "data/trivia.js", "data/earworm.js", "data/riddler.js", "data/firstline.js", "data/i18n/zh-hk.js", "data/i18n/zh-cn.js"
 ];
 const HALF = { ",": "，", "?": "？", "!": "！", ";": "；" };
 CJK_FILES.forEach((rel) => {
@@ -368,7 +368,7 @@ function purityDescend(node, where, hits) {
 ["data/takes.js", "data/telepathy.js", "data/connections.js", "data/rankle.js",
  "data/movies.js", "data/rewind.js", "data/languages.js", "data/constellations.js",
  "data/freehand.js", "data/countries.js", "data/bluff.js", "data/wyr.js",
- "data/pricecheck.js", "data/compatibility.js", "data/trivia.js", "data/earworm.js", "data/riddler.js"].forEach((rel) => {
+ "data/pricecheck.js", "data/compatibility.js", "data/trivia.js", "data/earworm.js", "data/riddler.js", "data/firstline.js"].forEach((rel) => {
   if (!fs.existsSync(path.join(ROOT, rel))) return;
   Quirky.data = {};
   load(rel);
@@ -434,7 +434,7 @@ function twDescend(node, where, hits) {
 ["data/takes.js", "data/telepathy.js", "data/connections.js", "data/rankle.js",
  "data/movies.js", "data/rewind.js", "data/languages.js", "data/constellations.js",
  "data/freehand.js", "data/countries.js", "data/horoscope.js", "data/bluff.js", "data/wyr.js",
- "data/pricecheck.js", "data/compatibility.js", "data/trivia.js", "data/earworm.js", "data/riddler.js"].forEach((rel) => {
+ "data/pricecheck.js", "data/compatibility.js", "data/trivia.js", "data/earworm.js", "data/riddler.js", "data/firstline.js"].forEach((rel) => {
   if (!fs.existsSync(path.join(ROOT, rel))) return;
   Quirky.data = {};
   load(rel);
@@ -834,6 +834,66 @@ console.log("\n[riddler] mystery-object pool integrity");
   });
   if (failures === beforeRd) {
     ok(`${objs.length} riddler objects x ${RD_LOCALES.length} locales: ids unique, 6 clues each, no clue names its own answer`);
+  }
+}
+
+// ---- firstline: opening-line pool integrity ----
+// Ships all four locales from day one, like riddler/trivia/compatibility —
+// no i18nGaps entry. Unlike those, `line` is deliberately NOT locale-keyed
+// (see data/firstline.js's header): it is one real, fixed source quote shown
+// to every viewer regardless of UI language, only title/author/category/
+// genre are transcreated. So the checks here validate `line`+`blanks`
+// against the dataset's own shared fields, and title/author per locale.
+console.log("\n[firstline] opening-line pool integrity");
+{
+  const beforeFl = failures;
+  Quirky.data = {};
+  load("data/firstline.js");
+  const fl = Quirky.data.firstline || { categories: {}, genres: {}, list: [] };
+  const FL_LOCALES = ["en", "zh-tw", "zh-hk", "zh-cn"];
+
+  if (fl.list.length < 8) fail(`firstline has only ${fl.list.length} works — pilot floor is 8 (matches riddler/earworm/trivia's per-pool floor)`);
+
+  const seenId = new Set(), seenTitleEn = new Set();
+  fl.list.forEach((w, i) => {
+    const tag = `firstline[${i}] (${w.id || "no id"})`;
+    if (!w.id || !/^[a-z0-9-]+$/.test(w.id)) fail(`${tag}: id missing or not /^[a-z0-9-]+$/`);
+    else if (seenId.has(w.id)) fail(`${tag}: duplicate id`);
+    else seenId.add(w.id);
+
+    if (!fl.categories[w.category]) fail(`${tag}: unknown category "${w.category}"`);
+    if (!fl.genres[w.genre]) fail(`${tag}: unknown genre "${w.genre}"`);
+    if (!Number.isInteger(w.year) || w.year < 1000 || w.year > 2026) fail(`${tag}: year must be a plausible integer, got ${JSON.stringify(w.year)}`);
+
+    if (!w.line || typeof w.line !== "string" || !w.line.trim()) { fail(`${tag}: missing line`); return; }
+    if (!Array.isArray(w.blanks)) { fail(`${tag}: blanks must be an array`); return; }
+    w.blanks.forEach((b) => {
+      if (!w.line.includes(b)) fail(`${tag}: blank "${b}" is not a literal substring of line — redaction would silently no-op`);
+    });
+
+    FL_LOCALES.forEach((loc) => {
+      const title = w.title && w.title[loc];
+      const author = w.author && w.author[loc];
+      if (!title) fail(`${tag}: missing title for locale "${loc}"`);
+      if (!author) fail(`${tag}: missing author for locale "${loc}"`);
+    });
+
+    // The line is the puzzle's own clue — same "no hint contains its own
+    // answer" rule the riddler/constellation datasets enforce. Checked
+    // against the English title only, since `line` never localizes.
+    const titleEn = w.title && w.title.en;
+    if (titleEn && titleEn.length >= 4 && w.line.toLowerCase().includes(titleEn.toLowerCase())) {
+      fail(`${tag}: line names its own title ("${titleEn}")`);
+    }
+
+    if (titleEn) {
+      const tk = titleEn.toLowerCase().trim();
+      if (seenTitleEn.has(tk)) fail(`${tag}: duplicate English title "${titleEn}"`);
+      else seenTitleEn.add(tk);
+    }
+  });
+  if (failures === beforeFl) {
+    ok(`${fl.list.length} firstline works x ${FL_LOCALES.length} locales: ids unique, category/genre valid, blanks are literal substrings, no line names its own title`);
   }
 }
 

@@ -1,0 +1,44 @@
+/* Firstline — opening-line guessing styles. */
+
+.game-head { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-3); }
+.head-btns { display: flex; gap: 6px; }
+
+.fl-line-card { text-align: center; padding: 22px 18px; margin-bottom: var(--space-2); }
+.fl-cat {
+  display: inline-block; font-size: 0.78rem; font-weight: 700;
+  padding: 3px 10px; border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  color: var(--accent); margin-bottom: 12px;
+}
+.fl-line {
+  font-size: clamp(1.05rem, 4vw, 1.35rem);
+  font-weight: 700; line-height: 1.6; font-style: italic;
+}
+
+#hints { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; min-height: 34px; margin-bottom: var(--space-2); }
+.fl-hint {
+  font-size: 0.85rem; font-weight: 700;
+  padding: 5px 12px; border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+}
+.fl-hint.faint { background: none; border-color: var(--border); color: var(--text-faint); font-weight: 500; }
+
+.guess-list { display: grid; gap: 8px; margin-top: var(--space-3); }
+.guess-row {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  background: var(--bg-elev); border: 1px solid var(--border);
+  border-radius: var(--radius-sm); padding: 11px 14px;
+  animation: floatUp 300ms var(--ease) both;
+}
+.guess-row.win { border-color: var(--good); background: color-mix(in srgb, var(--good) 12%, var(--bg-elev)); }
+.guess-row .who { min-width: 0; font-weight: 700; }
+.guess-row .dir { font-weight: 700; white-space: nowrap; }
+
+.gc-empty {
+  border: 1px dashed var(--border); border-radius: var(--radius-sm);
+  padding: 10px 14px; color: var(--text-faint); font-size: 0.85rem; text-align: center;
+}
+
+.endgame { margin-top: var(--space-4); }
+.end-emoji { font-size: 3rem; }
