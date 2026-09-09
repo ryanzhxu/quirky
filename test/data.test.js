@@ -302,7 +302,7 @@ const CJK_FILES = [
   "data/telepathy.js", "data/takes.js", "data/connections.js", "data/rankle.js",
   "data/movies.js", "data/rewind.js", "data/languages.js", "data/countries.js",
   "data/constellations.js", "data/freehand.js", "data/bluff.js", "data/wyr.js",
-  "data/pricecheck.js", "data/compatibility.js", "data/i18n/zh-hk.js", "data/i18n/zh-cn.js"
+  "data/pricecheck.js", "data/compatibility.js", "data/trivia.js", "data/i18n/zh-hk.js", "data/i18n/zh-cn.js"
 ];
 const HALF = { ",": "，", "?": "？", "!": "！", ";": "；" };
 CJK_FILES.forEach((rel) => {
@@ -368,7 +368,7 @@ function purityDescend(node, where, hits) {
 ["data/takes.js", "data/telepathy.js", "data/connections.js", "data/rankle.js",
  "data/movies.js", "data/rewind.js", "data/languages.js", "data/constellations.js",
  "data/freehand.js", "data/countries.js", "data/bluff.js", "data/wyr.js",
- "data/pricecheck.js", "data/compatibility.js"].forEach((rel) => {
+ "data/pricecheck.js", "data/compatibility.js", "data/trivia.js"].forEach((rel) => {
   if (!fs.existsSync(path.join(ROOT, rel))) return;
   Quirky.data = {};
   load(rel);
@@ -434,7 +434,7 @@ function twDescend(node, where, hits) {
 ["data/takes.js", "data/telepathy.js", "data/connections.js", "data/rankle.js",
  "data/movies.js", "data/rewind.js", "data/languages.js", "data/constellations.js",
  "data/freehand.js", "data/countries.js", "data/horoscope.js", "data/bluff.js", "data/wyr.js",
- "data/pricecheck.js", "data/compatibility.js"].forEach((rel) => {
+ "data/pricecheck.js", "data/compatibility.js", "data/trivia.js"].forEach((rel) => {
   if (!fs.existsSync(path.join(ROOT, rel))) return;
   Quirky.data = {};
   load(rel);
@@ -676,6 +676,64 @@ console.log("\n[compatibility] question-set integrity");
     });
   });
   if (failures === beforeCp) ok(`${cpSets.length} sets x ${CP_LOCALES.length} locales: 10 questions x 2 distinct options each`);
+}
+
+// ---- trivia: category pool integrity ----
+// Ships all four locales from day one, like wyr/pricecheck/compatibility — no
+// i18nGaps entry. `order` is the fixed daily.pickDaily rotation list; `bank`
+// holds one full question pool per category, every question of which is
+// shown each time that category comes up (Sorter's "show them all, just
+// reorder" shape) — so there is no partial-selection count to validate, only
+// that `order` and `bank`'s keys agree, and that every question is well formed.
+console.log("\n[trivia] category pool integrity");
+{
+  const beforeTr = failures;
+  Quirky.data = {};
+  load("data/trivia.js");
+  const trivia = Quirky.data.trivia || { order: [], bank: {} };
+  const TR_LOCALES = ["en", "zh-tw", "zh-hk", "zh-cn"];
+
+  const orderKeys = [...trivia.order].sort();
+  const bankKeys = Object.keys(trivia.bank).sort();
+  if (JSON.stringify(orderKeys) !== JSON.stringify(bankKeys)) {
+    fail(`trivia: order [${orderKeys.join(",")}] does not match bank keys [${bankKeys.join(",")}]`);
+  }
+
+  const seenId = new Set();
+  Object.keys(trivia.bank).forEach((cat) => {
+    const pool = trivia.bank[cat];
+    if (pool.length < 8) fail(`trivia[${cat}] has only ${pool.length} questions — pilot floor is 8 (matches compatibility's per-category pool size)`);
+
+    const seenQ = new Map();
+    pool.forEach((q, i) => {
+      const tag = `trivia[${cat}][${i}] (${q.id || "no id"})`;
+      if (!q.id || !/^[a-z0-9-]+$/.test(q.id)) fail(`${tag}: id missing or not /^[a-z0-9-]+$/`);
+      else if (seenId.has(q.id)) fail(`${tag}: duplicate id across the whole dataset`);
+      else seenId.add(q.id);
+
+      if (!Array.isArray(q.opts) || q.opts.length !== 4) { fail(`${tag}: needs exactly 4 options`); return; }
+      if (!Number.isInteger(q.correct) || q.correct < 0 || q.correct > 3) fail(`${tag}: correct must be an integer in [0,3], got ${JSON.stringify(q.correct)}`);
+
+      TR_LOCALES.forEach((loc) => {
+        const qText = q.q && q.q[loc];
+        if (!qText) { fail(`${tag}: missing question text for locale "${loc}"`); return; }
+        const optTexts = q.opts.map((o) => o && o[loc]);
+        if (optTexts.some((o) => !o)) { fail(`${tag}: missing an option for locale "${loc}"`); return; }
+        const distinct = new Set(optTexts);
+        if (distinct.size !== 4) fail(`${tag}: locale "${loc}" has duplicate options among ${JSON.stringify(optTexts)}`);
+      });
+
+      const qKey = (q.q && q.q.en || "").toLowerCase().trim();
+      if (qKey) {
+        if (seenQ.has(qKey)) fail(`${tag}: question text duplicates "${seenQ.get(qKey)}" in the same category`);
+        else seenQ.set(qKey, q.id);
+      }
+    });
+  });
+  if (failures === beforeTr) {
+    const total = Object.values(trivia.bank).reduce((n, pool) => n + pool.length, 0);
+    ok(`${Object.keys(trivia.bank).length} categories x ${total} questions x ${TR_LOCALES.length} locales: ids unique, 4 distinct options each, correct index in range, order matches bank`);
+  }
 }
 
 // ---- summary ----
