@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Runway — the daily budget-split toy | Quirky</title>
+  <meta name="description" content="Runway: a free daily budget-split toy. Split a fresh income amount across Needs, Wants and Savings, then see how it compares to the real, cited 50/30/20 budgeting rule — never a fabricated crowd number.">
+  <link rel="canonical" href="https://quirky.gg/apps/runway/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Runway — split your budget, meet the 50/30/20 rule">
+  <meta property="og:description" content="One income amount a day. Split it across Needs, Wants and Savings, then compare it to a real budgeting guideline.">
+  <meta property="og:image" content="og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Runway — the daily budget-split toy">
+  <meta name="twitter:image" content="og.png">
+  <meta name="theme-color" content="#0b0d14">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../common/theme.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Runway",
+    "url": "https://quirky.gg/apps/runway/",
+    "applicationCategory": "GameApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "A free daily budget-split toy: split a fresh income amount across Needs, Wants and Savings, then compare it to the real 50/30/20 budgeting rule."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "How do you play Runway?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Every day gives you one income amount and three sliders: Needs, Wants and Savings. Drag any slider — the other two shift automatically to keep the total at exactly 100%. Lock in your split to see the result." } },
+      { "@type": "Question", "name": "Does Runway show a live crowd split?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. Runway compares your split to the 50/30/20 rule, a real, well-known budgeting guideline from Elizabeth Warren and Amelia Warren Tyagi's 2005 book \"All Your Worth.\" It is a cited real reference point, never a fabricated live vote." } },
+      { "@type": "Question", "name": "Is there a right answer in Runway?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No single split is correct for everyone. The 50/30/20 rule is one widely cited starting point, not a claim about what is right for your own situation." } }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <div class="game-head">
+      <div>
+        <h1 style="margin-bottom:2px">💰 <span data-i18n="apps.runway.name">Runway</span></h1>
+        <p class="faint" id="puzzle-no" style="margin:0"></p>
+      </div>
+      <div class="head-btns">
+        <button class="btn btn-ghost icon-btn" id="btn-stats" aria-label="Statistics">📊</button>
+        <button class="btn btn-ghost icon-btn" id="btn-help" aria-label="How to play">❓</button>
+      </div>
+    </div>
+
+    <p class="dim" data-i18n="rn.instr">Every day, a fresh income amount and three buckets: Needs, Wants and Savings. Split it your way, then see how it compares to a well-known budgeting rule.</p>
+
+    <div id="stage" class="card rn-card">
+      <p class="faint center" id="income-line"></p>
+
+      <div id="edit-panel">
+        <p class="dim center" data-i18n="rn.splitInstr">Drag any slider — the other two shift to keep the total at exactly 100%.</p>
+
+        <div class="rn-slider-row">
+          <div class="rn-slider-head">
+            <label for="sl-needs"><span data-i18n="rn.needsLabel">Needs</span> <span class="faint" data-i18n="rn.needsHint">Rent, groceries, bills</span></label>
+            <span class="rn-pct" id="pct-needs"></span>
+          </div>
+          <input type="range" id="sl-needs" min="0" max="100" step="1">
+        </div>
+
+        <div class="rn-slider-row">
+          <div class="rn-slider-head">
+            <label for="sl-wants"><span data-i18n="rn.wantsLabel">Wants</span> <span class="faint" data-i18n="rn.wantsHint">Fun, dining out, hobbies</span></label>
+            <span class="rn-pct" id="pct-wants"></span>
+          </div>
+          <input type="range" id="sl-wants" min="0" max="100" step="1">
+        </div>
+
+        <div class="rn-slider-row">
+          <div class="rn-slider-head">
+            <label for="sl-savings"><span data-i18n="rn.savingsLabel">Savings</span> <span class="faint" data-i18n="rn.savingsHint">Future you</span></label>
+            <span class="rn-pct" id="pct-savings"></span>
+          </div>
+          <input type="range" id="sl-savings" min="0" max="100" step="1">
+        </div>
+
+        <button class="btn btn-primary btn-block" id="btn-lock" data-i18n="rn.lockIn" style="margin-top:var(--space-3)">Lock in my split</button>
+      </div>
+
+      <div id="endgame" class="rn-end" hidden>
+        <div id="end-emoji" class="rn-end-emoji" aria-hidden="true"></div>
+        <p id="end-title" class="rn-end-title"></p>
+
+        <p class="faint" style="margin-bottom:2px" data-i18n="rn.yourSplit">Your split</p>
+        <div class="rn-bar" id="bar-you"></div>
+        <div class="rn-legend" id="legend-you"></div>
+
+        <p class="faint" style="margin:var(--space-3) 0 2px" data-i18n="rn.guidelineTitle">The 50/30/20 rule</p>
+        <div class="rn-bar" id="bar-guide"></div>
+        <div class="rn-legend" id="legend-guide"></div>
+
+        <p class="dim center" id="tier-line" style="margin-top:var(--space-3)"></p>
+        <p class="dim center" id="delta-line"></p>
+        <p class="faint center" data-i18n="rn.guidelineSource">A well-known budgeting guideline from Elizabeth Warren and Amelia Warren Tyagi's 2005 book "All Your Worth" — not a live vote, and not a claim about what is right for you.</p>
+        <p class="faint center" id="next-in" style="margin-top:10px" data-i18n="rn.nextIn">A new income amount at midnight (your time) 💰</p>
+        <button class="btn btn-primary btn-block" id="btn-share" data-i18n="rn.share">Share result 📤</button>
+        <button class="btn btn-ghost btn-block" id="btn-card" data-i18n="rn.card">Make a share card 🖼️</button>
+      </div>
+    </div>
+
+    <section class="card" style="margin-top:var(--space-4)">
+      <h2 data-i18n="rn.tipsTitle" style="font-size:1.05rem">About the 50/30/20 rule</h2>
+      <ul class="dim" style="margin:8px 0 0; padding-left:1.2em">
+        <li data-i18n="rn.tip1">It suggests 50% of take-home pay on needs, 30% on wants, and 20% on savings or debt payoff.</li>
+        <li data-i18n="rn.tip2">It comes from Elizabeth Warren and Amelia Warren Tyagi's 2005 book "All Your Worth" — a real, cited guideline, never a Quirky-invented number.</li>
+        <li data-i18n="rn.tip3">It is one starting point, not a rule for every income or situation.</li>
+      </ul>
+    </section>
+
+    <div class="ad-slot" aria-label="Advertisement"></div>
+  </main>
+  <footer id="site-footer"></footer>
+
+  <script defer src="../../common/config.js"></script>
+  <script defer src="../../common/log.js"></script>
+  <script defer src="../../common/i18n.js"></script>
+  <script defer src="../../data/i18n/en.js"></script>
+  <script defer src="../../data/i18n/zh-tw.js"></script>
+  <script defer src="../../data/i18n/zh-hk.js"></script>
+  <script defer src="../../data/i18n/zh-cn.js"></script>
+  <script defer src="../../common/daily.js"></script>
+  <script defer src="../../common/storage.js"></script>
+  <script defer src="../../common/ui.js"></script>
+  <script defer src="../../common/share.js"></script>
+  <script defer src="../../common/ads.js"></script>
+  <script defer src="../../common/analytics.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>
