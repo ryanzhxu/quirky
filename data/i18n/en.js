@@ -122,6 +122,7 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("en", {
     numberline: { name: "Numberline", hook: "Four numbers. Three moves. Make 24." },
     pricecheck: { name: "Price Check", hook: "One real price a day. How close can you get?" },
     codebreak: { name: "Codebreak", hook: "Crack the secret 4-peg code before you run out of tries." },
+    latinsquare: { name: "Latin Square", hook: "Every row and column needs each symbol, exactly once." },
   },
   ph: {
     name: "Push",
@@ -939,5 +940,32 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("en", {
     winRate: "Win rate",
     streak: "Streak",
     best: "Best"
+  },
+  ls: {
+    instr: "Fill the grid. Every row and column needs each symbol, exactly once.",
+    puzzleNo: "Puzzle #{n}",
+    symbolAria: "Symbol {n}",
+    cellGiven: "Row {r} column {c}, locked symbol {n}",
+    cellEmpty: "Row {r} column {c}, empty",
+    cellFilled: "Row {r} column {c}, symbol {n}",
+    blocked: "That symbol is already in this row or column.",
+    btnErase: "Erase",
+    btnClear: "Clear board",
+    solved: "Solved! 🎉",
+    movesStat: "Solved in {moves} moves ({min} was the minimum)",
+    nextIn: "A new grid at midnight (your time) 🧮",
+    share: "Share result 📤",
+    card: "Make a share card 🖼️",
+    shareText: "🧮 {brand} Latin Square #{n}\n{grid}\n{result}\n\nYour turn?",
+    helpTitle: "How to play",
+    help1: "Every day hides one 5×5 grid. Each of the 5 symbols must appear exactly once in every row and every column.",
+    help2: "Tap an empty cell to select it, then tap a symbol below to place it. A symbol already in that row or column cannot be placed there.",
+    help3: "Locked cells are today's starting clues — everyone gets the same ones. Fill every empty cell to solve the grid.",
+    help4: "Stuck? Erase a cell and try a different path — every grid is guaranteed solvable from its clues.",
+    helpFoot: "Same grid for everyone, every day.",
+    tipsTitle: "Tips for solving",
+    tip1: "Start with the row or column that already has the most locked symbols — it has the fewest options left.",
+    tip2: "Track which of the 5 symbols is getting scarce across the whole grid, not just one row.",
+    tip3: "If a cell has no valid symbol left, the mistake is upstream — erase a recent placement and try a different branch."
   }
 });

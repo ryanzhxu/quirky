@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Latin Square — the daily 5×5 logic grid | Quirky</title>
+  <meta name="description" content="Latin Square: a free daily 5×5 logic puzzle. Fill the grid so every row and column has each of 5 symbols exactly once. Pure logic, no language needed.">
+  <link rel="canonical" href="https://quirky.gg/apps/latinsquare/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Latin Square — the daily 5×5 logic grid">
+  <meta property="og:description" content="Every row and column needs each of 5 symbols, exactly once. A fresh grid every day.">
+  <meta property="og:image" content="og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Latin Square — the daily 5×5 logic grid">
+  <meta name="twitter:image" content="og.png">
+  <meta name="theme-color" content="#0b0d14">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../common/theme.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Latin Square",
+    "url": "https://quirky.gg/apps/latinsquare/",
+    "applicationCategory": "GameApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "A free daily 5x5 logic grid: fill every row and column with each of 5 symbols exactly once, sudoku-shaped but without the box constraint."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "How do you play Latin Square?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Every day hides one 5x5 grid with a few starting symbols already locked in. Tap an empty cell, then tap a symbol to place it. Fill every cell so each of the 5 symbols appears exactly once in every row and every column." } },
+      { "@type": "Question", "name": "Is Latin Square the same as Sudoku?",
+        "acceptedAnswer": { "@type": "Answer", "text": "It uses the same row-and-column uniqueness rule as Sudoku, without Sudoku's 3x3 box constraint — a lighter, faster daily logic puzzle with symbols instead of numbers." } },
+      { "@type": "Question", "name": "What if I get stuck?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Erase a recent cell and try a different symbol there. Every grid is guaranteed solvable from its starting clues, so a dead end always means an earlier placement needs to change." } }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <div class="game-head">
+      <div>
+        <h1 style="margin-bottom:2px">🧮 <span data-i18n="apps.latinsquare.name">Latin Square</span></h1>
+        <p class="faint" id="puzzle-no" style="margin:0"></p>
+      </div>
+      <div class="head-btns">
+        <button class="btn btn-ghost icon-btn" id="btn-help" aria-label="How to play">❓</button>
+      </div>
+    </div>
+
+    <p class="dim"><span data-i18n="ls.instr">Fill the grid. Every row and column needs each symbol, exactly once.</span></p>
+
+    <div id="stage" class="card">
+      <div id="board" role="group" aria-label="Latin square board"></div>
+
+      <div id="build-row">
+        <div id="palette" class="ls-palette" role="group" aria-label="Symbol palette"></div>
+        <div class="ls-actions">
+          <button class="btn btn-ghost" id="btn-erase" data-i18n="ls.btnErase">Erase</button>
+          <button class="btn btn-ghost" id="btn-clear" data-i18n="ls.btnClear">Clear board</button>
+        </div>
+      </div>
+
+      <div id="endgame" hidden>
+        <div class="ls-end-emoji" aria-hidden="true">🎉</div>
+        <p id="end-title"></p>
+        <p class="faint" id="end-stats"></p>
+        <p class="faint" id="next-in" style="margin-top:10px"></p>
+        <button class="btn btn-primary btn-block" id="btn-share" data-i18n="ls.share">Share result 📤</button>
+        <button class="btn btn-ghost btn-block" id="btn-card" data-i18n="ls.card">Make a share card 🖼️</button>
+      </div>
+    </div>
+
+    <section class="card" style="margin-top:var(--space-4)">
+      <h2 data-i18n="ls.tipsTitle" style="font-size:1.05rem">Tips for solving</h2>
+      <ul class="dim" style="margin:8px 0 0; padding-left:1.2em">
+        <li data-i18n="ls.tip1">Start with the row or column that already has the most locked symbols — it has the fewest options left.</li>
+        <li data-i18n="ls.tip2">Track which of the 5 symbols is getting scarce across the whole grid, not just one row.</li>
+        <li data-i18n="ls.tip3">If a cell has no valid symbol left, the mistake is upstream — erase a recent placement and try a different branch.</li>
+      </ul>
+    </section>
+
+    <div class="ad-slot" aria-label="Advertisement"></div>
+  </main>
+  <footer id="site-footer"></footer>
+
+  <script defer src="../../common/config.js"></script>
+  <script defer src="../../common/log.js"></script>
+  <script defer src="../../common/i18n.js"></script>
+  <script defer src="../../data/i18n/en.js"></script>
+  <script defer src="../../data/i18n/zh-tw.js"></script>
+  <script defer src="../../data/i18n/zh-hk.js"></script>
+  <script defer src="../../data/i18n/zh-cn.js"></script>
+  <script defer src="../../common/daily.js"></script>
+  <script defer src="../../common/storage.js"></script>
+  <script defer src="../../common/ui.js"></script>
+  <script defer src="../../common/share.js"></script>
+  <script defer src="../../common/ads.js"></script>
+  <script defer src="../../common/analytics.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>

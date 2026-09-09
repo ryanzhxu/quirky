@@ -123,6 +123,7 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-hk", {
     numberline: { name: "Numberline", hook: "四個數，三步夾出 24。" },
     pricecheck: { name: "猜價格", hook: "每日一個真實價錢，你估到幾準？" },
     codebreak: { name: "破解密碼", hook: "喺機會用晒之前，估出 4 格神祕顏色密碼。" },
+    latinsquare: { name: "拉丁方陣", hook: "每一行、每一列，每個符號都要啱啱出現一次。" },
   },
   ph: {
     name: "搏一鋪",
@@ -940,5 +941,32 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-hk", {
     winRate: "勝率",
     streak: "連勝",
     best: "最佳"
+  },
+  ls: {
+    instr: "填滿成個方格。每一行、每一列，每個符號都要啱啱出現一次。",
+    puzzleNo: "第 {n} 題",
+    symbolAria: "符號 {n}",
+    cellGiven: "第 {r} 行第 {c} 列，鎖定符號 {n}",
+    cellEmpty: "第 {r} 行第 {c} 列，空白",
+    cellFilled: "第 {r} 行第 {c} 列，符號 {n}",
+    blocked: "呢個符號喺呢一行或者呢一列已經用咗喇。",
+    btnErase: "清除",
+    btnClear: "清晒佢",
+    solved: "解開咗！🎉",
+    movesStat: "用咗 {moves} 步解開（最少淨係要 {min} 步）",
+    nextIn: "半夜（你嗰邊時間）會有新方陣等你挑戰 🧮",
+    share: "分享結果 📤",
+    card: "整張分享卡 🖼️",
+    shareText: "🧮 {brand} 拉丁方陣 第 {n} 題\n{grid}\n{result}\n\n到你喇？",
+    helpTitle: "點樣玩",
+    help1: "每日一組 5×5 方陣，5 種符號要喺每一行、每一列都啱啱出現一次。",
+    help2: "撳一格空白格揀佢，再撳下面嘅符號放入去。如果嗰個符號喺同一行或者同一列已經有咗，就唔可以放喺嗰格。",
+    help3: "鎖定嘅格仔係今日嘅開局線索，人人攞到嘅都一樣。填晒所有空格就解開成個方陣喇。",
+    help4: "頂唔順？清除一格再試過——每個方陣一定可以憑線索解開，淨係要換個方向試吓。",
+    helpFoot: "全世界每日都係同一個方陣。",
+    tipsTitle: "解題貼士",
+    tip1: "由鎖定符號最多嘅一行或者一列開始，因為佢剩返嘅選擇最少。",
+    tip2: "留意成個方陣邊個符號就嚟用晒，唔好淨係睇一行。",
+    tip3: "如果一格已經冇符號可以放，問題通常出喺前面——清除最近嗰格，換個方向再試。"
   }
 });
