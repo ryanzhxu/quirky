@@ -242,7 +242,10 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("en", {
     everything: "Everything",
     done: "✓ Done",
     lineupDone: "Lineup complete. The rest of the catalog is below 👇",
-    firstVisit: "New here? Today's lineup is 3 games, about 5 minutes."
+    firstVisit: "New here? Today's lineup is 3 games, about 5 minutes.",
+    genre: { geo: "Geo & Visual", stats: "Data & Stats", word: "Word & Deduction", skill: "Skill & Reflex", you: "About You" },
+    showMore: "Show {n} more",
+    showLess: "Show less"
   },
   nextup: { try: "Up next today:" },
   wr: {

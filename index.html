@@ -69,6 +69,11 @@
     .app-card .hook { color: var(--text-dim); font-size: 0.88rem; margin: 2px 0 0; }
     .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3); margin: var(--space-4) 0 var(--space-2); }
     .sec-head h2 { font-size: 1.05rem; margin: 0; }
+    /* --- Genre-grouped catalog (hub.js buildGenreSections) -----------------
+       The flat "Everything" grid stops reading as a list once the catalogue
+       grows; each genre gets its own heading + grid, capped with a toggle. */
+    .genre-section { margin-bottom: var(--space-4); }
+    .genre-more { display: block; margin: var(--space-2) auto 0; }
     #today-zone .app-grid { grid-template-columns: 1fr; }
     .tag-done { background: color-mix(in srgb, var(--good) 22%, transparent) !important; color: var(--good) !important; }
     .tag-new {
@@ -199,7 +204,7 @@
     <section id="today-zone" aria-label="Today at Quirky"></section>
     <section id="jump-zone" class="hidden" aria-label="Jump back in"></section>
 
-    <section class="card streak-strip" aria-label="Daily streak">
+    <section class="card streak-strip hidden" aria-label="Daily streak">
       <div class="row">
         <span class="badge-streak">🔥 <span id="streak-current">0</span><span data-i18n="streak.unit">-day streak</span></span>
         <span class="faint"><span data-i18n="streak.best">Best:</span> <strong id="streak-best">0</strong></span>
@@ -210,112 +215,112 @@
     <section aria-label="All games and tools">
       <div class="sec-head"><h2 data-i18n="hb.everything">Everything</h2></div>
       <div class="app-grid">
-        <a class="card app-card" href="apps/quiz/index.html" style="--card-accent:#e879f9">
+        <a class="card app-card" data-genre="you" href="apps/quiz/index.html" style="--card-accent:#e879f9">
           <span class="icon" aria-hidden="true">✨</span>
           <span class="meta"><span class="name"><span data-i18n="apps.quiz.name">Vibe Check</span></span>
           <p class="hook" data-i18n="apps.quiz.hook">Which aesthetic, era or archetype are you?</p></span>
         </a>
-        <a class="card app-card" href="apps/glowup/index.html" style="--card-accent:#fb7185">
+        <a class="card app-card" data-genre="you" href="apps/glowup/index.html" style="--card-accent:#fb7185">
           <span class="icon" aria-hidden="true">🪞</span>
           <span class="meta"><span class="name"><span data-i18n="apps.glowup.name">Glow-Up Studio</span></span>
           <p class="hook" data-i18n="apps.glowup.hook">A kind, on-device glow-up read of your selfie.</p></span>
         </a>
-        <a class="card app-card" href="apps/cosmic/index.html" style="--card-accent:#a78bfa">
+        <a class="card app-card" data-genre="you" href="apps/cosmic/index.html" style="--card-accent:#a78bfa">
           <span class="icon" aria-hidden="true">🌙</span>
           <span class="meta"><span class="name"><span data-i18n="apps.cosmic.name">Cosmic</span> <span class="tag-daily" data-i18n="tag.daily">DAILY</span></span>
           <p class="hook" data-i18n="apps.cosmic.hook">Your chart, your daily stars, your matches.</p></span>
         </a>
-        <a class="card app-card" href="apps/pulse/index.html" style="--card-accent:#facc15">
+        <a class="card app-card" data-genre="skill" href="apps/pulse/index.html" style="--card-accent:#facc15">
           <span class="icon" aria-hidden="true">⚡</span>
           <span class="meta"><span class="name"><span data-i18n="apps.pulse.name">Pulse</span></span>
           <p class="hook" data-i18n="apps.pulse.hook">One tap. Perfect timing. Infinite combo.</p></span>
         </a>
-        <a class="card app-card" href="apps/greatcircle/index.html" style="--card-accent:#38bdf8">
+        <a class="card app-card" data-genre="geo" href="apps/greatcircle/index.html" style="--card-accent:#38bdf8">
           <span class="icon" aria-hidden="true">✈️</span>
           <span class="meta"><span class="name"><span data-i18n="apps.greatcircle.name">Great Circle</span> <span class="tag-daily" data-i18n="tag.daily">DAILY</span></span>
           <p class="hook" data-i18n="apps.greatcircle.hook">Guess the mystery airport in 6 tries.</p></span>
         </a>
-        <a class="card app-card" href="apps/tickertape/index.html" style="--card-accent:#34d399">
+        <a class="card app-card" data-genre="stats" href="apps/tickertape/index.html" style="--card-accent:#34d399">
           <span class="icon" aria-hidden="true">📈</span>
           <span class="meta"><span class="name"><span data-i18n="apps.tickertape.name">Ticker Tape</span> <span class="tag-daily" data-i18n="tag.daily">DAILY</span></span>
           <p class="hook" data-i18n="apps.tickertape.hook">Guess the company from its chart.</p></span>
         </a>
-        <a class="card app-card" href="apps/skyline/index.html" style="--card-accent:#fb923c">
+        <a class="card app-card" data-genre="geo" href="apps/skyline/index.html" style="--card-accent:#fb923c">
           <span class="icon" aria-hidden="true">🌆</span>
           <span class="meta"><span class="name"><span data-i18n="apps.skyline.name">Skyline</span> <span class="tag-daily" data-i18n="tag.daily">DAILY</span></span>
           <p class="hook" data-i18n="apps.skyline.hook">Guess the city from its silhouette.</p></span>
         </a>
-        <a class="card app-card" href="apps/connections/index.html" style="--card-accent:#818cf8">
+        <a class="card app-card" data-genre="word" href="apps/connections/index.html" style="--card-accent:#818cf8">
           <span class="icon" aria-hidden="true">🧩</span>
           <span class="meta"><span class="name"><span data-i18n="apps.connections.name">Connections</span> <span class="tag-daily" data-i18n="tag.daily">DAILY</span></span>
           <p class="hook" data-i18n="apps.connections.hook">16 words hide 4 secret groups. Find them.</p></span>
         </a>
-        <a class="card app-card" href="apps/rankle/index.html" style="--card-accent:#f472b6">
+        <a class="card app-card" data-genre="stats" href="apps/rankle/index.html" style="--card-accent:#f472b6">
           <span class="icon" aria-hidden="true">⚖️</span>
           <span class="meta"><span class="name"><span data-i18n="apps.rankle.name">Rankle</span> <span class="tag-daily" data-i18n="tag.daily">DAILY</span></span>
           <p class="hook" data-i18n="apps.rankle.hook">Higher or lower? 10 rounds of real stats.</p></span>
         </a>
-        <a class="card app-card" href="apps/plottwist/index.html" style="--card-accent:#f87171">
+        <a class="card app-card" data-genre="word" href="apps/plottwist/index.html" style="--card-accent:#f87171">
           <span class="icon" aria-hidden="true">🎬</span>
           <span class="meta"><span class="name"><span data-i18n="apps.plottwist.name">Plot Twist</span> <span class="tag-daily" data-i18n="tag.daily">DAILY</span></span>
           <p class="hook" data-i18n="apps.plottwist.hook">A famous movie, told in emoji. Guess it in 6.</p></span>
         </a>
-        <a class="card app-card" href="apps/babel/index.html" style="--card-accent:#4ade80">
+        <a class="card app-card" data-genre="word" href="apps/babel/index.html" style="--card-accent:#4ade80">
           <span class="icon" aria-hidden="true">🗣️</span>
           <span class="meta"><span class="name"><span data-i18n="apps.babel.name">Babel</span> <span class="tag-daily" data-i18n="tag.daily">DAILY</span></span>
           <p class="hook" data-i18n="apps.babel.hook">One phrase, one mystery language. Name it in 6.</p></span>
         </a>
-        <a class="card app-card" href="apps/rewind/index.html" style="--card-accent:#22d3ee">
+        <a class="card app-card" data-genre="stats" href="apps/rewind/index.html" style="--card-accent:#22d3ee">
           <span class="icon" aria-hidden="true">🕰️</span>
           <span class="meta"><span class="name"><span data-i18n="apps.rewind.name">Rewind</span> <span class="tag-daily" data-i18n="tag.daily">DAILY</span></span>
           <p class="hook" data-i18n="apps.rewind.hook">3 real events, 1 mystery year. Pin it in 6.</p></span>
         </a>
-        <a class="card app-card" href="apps/atlas/index.html" style="--card-accent:#f59e0b">
+        <a class="card app-card" data-genre="geo" href="apps/atlas/index.html" style="--card-accent:#f59e0b">
           <span class="icon" aria-hidden="true">🗺️</span>
           <span class="meta"><span class="name"><span data-i18n="apps.atlas.name">Atlas</span> <span class="tag-daily" data-i18n="tag.daily">DAILY</span></span>
           <p class="hook" data-i18n="apps.atlas.hook">Guess the country from its outline.</p></span>
         </a>
-        <a class="card app-card" href="apps/nonogram/index.html" style="--card-accent:#0ea5e9">
+        <a class="card app-card" data-genre="skill" href="apps/nonogram/index.html" style="--card-accent:#0ea5e9">
           <span class="icon" aria-hidden="true">🔲</span>
           <span class="meta"><span class="name"><span data-i18n="apps.nonogram.name">Nonogram</span></span>
           <p class="hook" data-i18n="apps.nonogram.hook">The numbers give the runs. Deduce the picture.</p></span>
         </a>
-        <a class="card app-card" href="apps/chroma/index.html" style="--card-accent:#f43f5e">
+        <a class="card app-card" data-genre="skill" href="apps/chroma/index.html" style="--card-accent:#f43f5e">
           <span class="icon" aria-hidden="true">🎨</span>
           <span class="meta"><span class="name"><span data-i18n="apps.chroma.name">Chroma</span></span>
           <p class="hook" data-i18n="apps.chroma.hook">One swatch is a different colour. Find it.</p></span>
         </a>
-        <a class="card app-card" href="apps/reflex/index.html" style="--card-accent:#84cc16">
+        <a class="card app-card" data-genre="skill" href="apps/reflex/index.html" style="--card-accent:#84cc16">
           <span class="icon" aria-hidden="true">🚦</span>
           <span class="meta"><span class="name"><span data-i18n="apps.reflex.name">Reflex</span></span>
           <p class="hook" data-i18n="apps.reflex.hook">Wait for green. Tap fast. Rank up.</p></span>
         </a>
-        <a class="card app-card" href="apps/stargaze/index.html" style="--card-accent:#f0abfc">
+        <a class="card app-card" data-genre="geo" href="apps/stargaze/index.html" style="--card-accent:#f0abfc">
           <span class="icon" aria-hidden="true">🔭</span>
           <span class="meta"><span class="name"><span data-i18n="apps.stargaze.name">Stargaze</span> <span class="tag-daily" data-i18n="tag.daily">DAILY</span></span>
           <p class="hook" data-i18n="apps.stargaze.hook">One star map, one constellation. Name it in 6.</p></span>
         </a>
-        <a class="card app-card" href="apps/push/index.html" style="--card-accent:#dc2626">
+        <a class="card app-card" data-genre="skill" href="apps/push/index.html" style="--card-accent:#dc2626">
           <span class="icon" aria-hidden="true">🃏</span>
           <span class="meta"><span class="name"><span data-i18n="apps.push.name">Push</span> <span class="tag-daily" data-i18n="tag.daily">DAILY</span></span>
           <p class="hook" data-i18n="apps.push.hook">Flip for more, or bank it. Same deck for everyone.</p></span>
         </a>
-        <a class="card app-card" href="apps/freehand/index.html" style="--card-accent:#14b8a6">
+        <a class="card app-card" data-genre="skill" href="apps/freehand/index.html" style="--card-accent:#14b8a6">
           <span class="icon" aria-hidden="true">✏️</span>
           <span class="meta"><span class="name"><span data-i18n="apps.freehand.name">Freehand</span> <span class="tag-daily" data-i18n="tag.daily">DAILY</span></span>
           <p class="hook" data-i18n="apps.freehand.hook">Draw two countries and a mystery shape from memory.</p></span>
         </a>
-        <a class="card app-card" href="apps/wrapped/index.html" style="--card-accent:#fbbf24">
+        <a class="card app-card" data-genre="you" href="apps/wrapped/index.html" style="--card-accent:#fbbf24">
           <span class="icon" aria-hidden="true">🎁</span>
           <span class="meta"><span class="name"><span data-i18n="apps.wrapped.name">Wrapped</span></span>
           <p class="hook" data-i18n="apps.wrapped.hook">Your month at Quirky, wrapped into one card.</p></span>
         </a>
-        <a class="card app-card" href="apps/telepathy/index.html" style="--card-accent:#c084fc">
+        <a class="card app-card" data-genre="you" href="apps/telepathy/index.html" style="--card-accent:#c084fc">
           <span class="icon" aria-hidden="true">🧠</span>
           <span class="meta"><span class="name"><span data-i18n="apps.telepathy.name">Telepathy</span> <span class="tag-daily" data-i18n="tag.daily">DAILY</span></span>
           <p class="hook" data-i18n="apps.telepathy.hook">8 questions about you. Can your friend read your mind?</p></span>
         </a>
-        <a class="card app-card" href="apps/bluff/index.html" style="--card-accent:#8b5cf6">
+        <a class="card app-card" data-genre="word" href="apps/bluff/index.html" style="--card-accent:#8b5cf6">
           <span class="icon" aria-hidden="true">🤥</span>
           <span class="meta"><span class="name"><span data-i18n="apps.bluff.name">Bluff</span> <span class="tag-daily" data-i18n="tag.daily">DAILY</span></span>
           <p class="hook" data-i18n="apps.bluff.hook">Two truths and a lie, five times over. Spot the fake.</p></span>

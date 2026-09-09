@@ -45,7 +45,11 @@
       var app = null;
       ALL_APPS.forEach(function (a) { if (a.id === id) app = a; });
       if (!app) return;
-      card.hidden = !availableIn(app, loc);
+      // NOT the native `hidden` property: .app-card sets its own `display`,
+      // which (author CSS) beats the UA [hidden] default, so `card.hidden =
+      // true` was a no-op — zh-tw visitors were seeing Vibe Check, Plot
+      // Twist and Telepathy despite i18nGaps. `.hidden` carries !important.
+      card.classList.toggle("hidden", !availableIn(app, loc));
     });
   }
 
@@ -185,6 +189,92 @@
       }, [a.emoji + " " + nameOf(a) + " " + (done ? "✓" : "·")]));
     });
     zone.appendChild(row);
+  }
+
+  // ---- Genre-grouped catalog -------------------------------------------------
+  // The flat "Everything" grid stopped scaling once the catalogue grew past
+  // one screen of undifferentiated cards. The existing hardcoded cards (each
+  // already tagged data-genre="..." in index.html) are moved, once, into
+  // labeled sections; each section caps visible cards with a "Show more"
+  // toggle. This is DOM restructuring only — the card elements themselves,
+  // and everything else that queries them (applyCatalogueVisibility,
+  // markNewCards), are untouched.
+  var GENRE_ORDER = ["geo", "stats", "word", "skill", "you"];
+  var GENRE_LABEL = {
+    geo:   ["hb.genre.geo",   "Geo & Visual"],
+    stats: ["hb.genre.stats", "Data & Stats"],
+    word:  ["hb.genre.word",  "Word & Deduction"],
+    skill: ["hb.genre.skill", "Skill & Reflex"],
+    you:   ["hb.genre.you",   "About You"]
+  };
+  var GENRE_CAP = 6;
+  var genreExpanded = {};
+
+  // Runs exactly once: after this, the flat grid is gone and re-running it
+  // would only see the first genre's own (now much smaller) grid.
+  function buildGenreSections() {
+    var host = document.querySelector('section[aria-label="All games and tools"]');
+    var oldGrid = host && host.querySelector(".app-grid");
+    if (!oldGrid) return;
+    var cards = Array.prototype.slice.call(oldGrid.querySelectorAll("a.app-card"));
+    var byGenre = {};
+    cards.forEach(function (card) {
+      var g = card.getAttribute("data-genre") || "you";
+      (byGenre[g] = byGenre[g] || []).push(card);
+    });
+    var frag = document.createDocumentFragment();
+    GENRE_ORDER.forEach(function (g) {
+      var list = byGenre[g];
+      if (!list || !list.length) return;
+      var label = GENRE_LABEL[g];
+      var section = el("div", { class: "genre-section", "data-genre-section": g });
+      section.appendChild(el("div", { class: "sec-head" }, [
+        el("h2", { text: t(label[0], label[1]) })
+      ]));
+      var grid = el("div", { class: "app-grid" });
+      list.forEach(function (card) { grid.appendChild(card); });
+      section.appendChild(grid);
+      section.appendChild(el("button", { class: "btn btn-ghost btn-sm genre-more", type: "button" }));
+      frag.appendChild(section);
+    });
+    oldGrid.remove();
+    host.appendChild(frag);
+  }
+
+  // Layers the "cap at N, show the rest on request" trim on top of whatever
+  // applyCatalogueVisibility already hid for locale — call order matters:
+  // this must run AFTER applyCatalogueVisibility so `card.hidden` reflects
+  // locale availability first, and only overflow gets added on top of that.
+  function applyGenreOverflow() {
+    document.querySelectorAll(".genre-section").forEach(function (section) {
+      var g = section.getAttribute("data-genre-section");
+      var cards = Array.prototype.slice.call(section.querySelectorAll("a.app-card"));
+      // Same .hidden-class-not-property caveat as applyCatalogueVisibility:
+      // .app-card and .btn both set their own `display`, which overrides the
+      // native [hidden] default.
+      var visible = cards.filter(function (c) { return !c.classList.contains("hidden"); });
+      var expanded = !!genreExpanded[g];
+      visible.forEach(function (c, i) { c.classList.toggle("hidden", !expanded && i >= GENRE_CAP); });
+      var more = section.querySelector(".genre-more");
+      if (!more) return;
+      var overCount = visible.length - GENRE_CAP;
+      if (overCount > 0 && !expanded) {
+        more.classList.remove("hidden");
+        more.textContent = t("hb.showMore", "Show {n} more").replace("{n}", overCount);
+        more.onclick = function () {
+          genreExpanded[g] = true;
+          applyGenreOverflow();
+          Quirky.analytics.track("hub_genre_expand", { genre: g });
+        };
+      } else if (expanded && overCount > 0) {
+        more.classList.remove("hidden");
+        more.textContent = t("hb.showLess", "Show less");
+        more.onclick = function () { genreExpanded[g] = false; applyGenreOverflow(); };
+      } else {
+        more.classList.add("hidden");
+      }
+      section.hidden = visible.length === 0;
+    });
   }
 
   // ---- NEW chips on the static catalog --------------------------------------
@@ -342,6 +432,7 @@
     // Locale can change under us, and it decides which apps exist at all.
     recomputeCatalogue();
     applyCatalogueVisibility();
+    applyGenreOverflow();
     document.getElementById("streak-current").textContent = s.current;
     document.getElementById("streak-best").textContent = s.best;
     renderFirstRun();
@@ -353,6 +444,7 @@
     renderBadges();
     markNewCards();
   }
+  buildGenreSections();
   renderAll();
 
   // ---- PWA install prompt ---------------------------------------------------
@@ -411,21 +503,28 @@
   // Nothing here runs until /api/popular says its sample is big enough — with a
   // handful of visits a "most played" ordering is just noise wearing a badge.
   function reorderCatalog(ids) {
-    var grid = document.querySelector('section[aria-label="All games and tools"] .app-grid');
-    if (!grid) return;
+    var host = document.querySelector('section[aria-label="All games and tools"]');
+    if (!host) return;
     var rank = {};
     ids.forEach(function (id, i) { rank[id] = i; });
-    var cards = Array.prototype.slice.call(grid.querySelectorAll("a.app-card"));
-    cards
-      .map(function (card) {
-        var m = /apps\/([a-z]+)\//.exec(card.getAttribute("href") || "");
-        var id = m ? m[1] : "";
-        // Unranked apps (brand new, no traffic yet) keep their editorial slot
-        // at the end rather than being flung to the top by a missing score.
-        return { card: card, r: id in rank ? rank[id] : Number.MAX_SAFE_INTEGER };
-      })
-      .sort(function (a, b) { return a.r - b.r; })
-      .forEach(function (x) { grid.appendChild(x.card); });
+    // Each genre section owns its own grid now, so popularity re-sorts WITHIN
+    // a genre rather than across the whole catalogue — grouping stays intact.
+    var grids = Array.prototype.slice.call(host.querySelectorAll(".app-grid"));
+    grids.forEach(function (grid) {
+      var cards = Array.prototype.slice.call(grid.querySelectorAll("a.app-card"));
+      cards
+        .map(function (card) {
+          var m = /apps\/([a-z]+)\//.exec(card.getAttribute("href") || "");
+          var id = m ? m[1] : "";
+          // Unranked apps (brand new, no traffic yet) keep their editorial slot
+          // at the end rather than being flung to the top by a missing score.
+          return { card: card, r: id in rank ? rank[id] : Number.MAX_SAFE_INTEGER };
+        })
+        .sort(function (a, b) { return a.r - b.r; })
+        .forEach(function (x) { grid.appendChild(x.card); });
+    });
+    // Reordering can change which cards fall within each section's cap.
+    applyGenreOverflow();
   }
 
   function applyPopularity() {
