@@ -302,7 +302,7 @@ const CJK_FILES = [
   "data/telepathy.js", "data/takes.js", "data/connections.js", "data/rankle.js",
   "data/movies.js", "data/rewind.js", "data/languages.js", "data/countries.js",
   "data/constellations.js", "data/freehand.js", "data/bluff.js", "data/wyr.js",
-  "data/pricecheck.js", "data/compatibility.js", "data/trivia.js", "data/i18n/zh-hk.js", "data/i18n/zh-cn.js"
+  "data/pricecheck.js", "data/compatibility.js", "data/trivia.js", "data/earworm.js", "data/i18n/zh-hk.js", "data/i18n/zh-cn.js"
 ];
 const HALF = { ",": "，", "?": "？", "!": "！", ";": "；" };
 CJK_FILES.forEach((rel) => {
@@ -368,7 +368,7 @@ function purityDescend(node, where, hits) {
 ["data/takes.js", "data/telepathy.js", "data/connections.js", "data/rankle.js",
  "data/movies.js", "data/rewind.js", "data/languages.js", "data/constellations.js",
  "data/freehand.js", "data/countries.js", "data/bluff.js", "data/wyr.js",
- "data/pricecheck.js", "data/compatibility.js", "data/trivia.js"].forEach((rel) => {
+ "data/pricecheck.js", "data/compatibility.js", "data/trivia.js", "data/earworm.js"].forEach((rel) => {
   if (!fs.existsSync(path.join(ROOT, rel))) return;
   Quirky.data = {};
   load(rel);
@@ -434,7 +434,7 @@ function twDescend(node, where, hits) {
 ["data/takes.js", "data/telepathy.js", "data/connections.js", "data/rankle.js",
  "data/movies.js", "data/rewind.js", "data/languages.js", "data/constellations.js",
  "data/freehand.js", "data/countries.js", "data/horoscope.js", "data/bluff.js", "data/wyr.js",
- "data/pricecheck.js", "data/compatibility.js", "data/trivia.js"].forEach((rel) => {
+ "data/pricecheck.js", "data/compatibility.js", "data/trivia.js", "data/earworm.js"].forEach((rel) => {
   if (!fs.existsSync(path.join(ROOT, rel))) return;
   Quirky.data = {};
   load(rel);
@@ -734,6 +734,58 @@ console.log("\n[trivia] category pool integrity");
     const total = Object.values(trivia.bank).reduce((n, pool) => n + pool.length, 0);
     ok(`${Object.keys(trivia.bank).length} categories x ${total} questions x ${TR_LOCALES.length} locales: ids unique, 4 distinct options each, correct index in range, order matches bank`);
   }
+}
+
+// ---- earworm (melody pool) ----
+// Ships all four locales from day one, like compatibility/trivia — no
+// i18nGaps entry. `notes` is the one field with no locale (note names are
+// universal), so this only validates it against a note-name regex plus a
+// sane length range; the real per-piece fact risk is the melody
+// transcription itself, which is a code-review concern documented in the
+// file's own header, not something this shape check can verify.
+console.log("\n[earworm] melody pool integrity");
+{
+  const beforeEw = failures;
+  Quirky.data = {};
+  load("data/earworm.js");
+  const pieces = Quirky.data.earworm || [];
+  const EW_LOCALES = ["en", "zh-tw", "zh-hk", "zh-cn"];
+  const EW_GENRES = ["classical", "folk", "holiday"];
+  const NOTE_RE = /^[A-G]#?[0-8]$/;
+
+  if (pieces.length < 8) fail(`earworm has only ${pieces.length} pieces — pilot floor is 8 (matches compatibility/trivia's per-pool floor)`);
+
+  const seenId = new Set(), seenTitleEn = new Set();
+  pieces.forEach((p, i) => {
+    const tag = `earworm[${i}] (${p.id || "no id"})`;
+    if (!p.id || !/^[a-z0-9-]+$/.test(p.id)) fail(`${tag}: id missing or not /^[a-z0-9-]+$/`);
+    else if (seenId.has(p.id)) fail(`${tag}: duplicate id`);
+    else seenId.add(p.id);
+
+    if (!EW_GENRES.includes(p.genre)) fail(`${tag}: genre must be one of ${EW_GENRES.join("/")}, got ${JSON.stringify(p.genre)}`);
+
+    EW_LOCALES.forEach((loc) => {
+      const title = p.title && p.title[loc];
+      const composer = p.composer && p.composer[loc];
+      if (!title) fail(`${tag}: missing title for locale "${loc}"`);
+      if (!composer) fail(`${tag}: missing composer for locale "${loc}"`);
+    });
+    if (p.title && p.title.en) {
+      const key = p.title.en.toLowerCase().trim();
+      if (seenTitleEn.has(key)) fail(`${tag}: duplicate title "${p.title.en}" — every piece must be independently guessable`);
+      else seenTitleEn.add(key);
+    }
+
+    if (!Array.isArray(p.notes) || p.notes.length < 4 || p.notes.length > 40) {
+      fail(`${tag}: notes must be an array of 4–40 entries, got ${p.notes ? p.notes.length : "none"}`);
+    } else {
+      p.notes.forEach((note, ni) => {
+        if (!note || !NOTE_RE.test(note.n)) fail(`${tag} note[${ni}]: "${note && note.n}" is not a valid note name (e.g. "F#4")`);
+        if (typeof note.d !== "number" || !(note.d > 0) || !isFinite(note.d)) fail(`${tag} note[${ni}]: duration must be a finite positive number, got ${JSON.stringify(note && note.d)}`);
+      });
+    }
+  });
+  if (failures === beforeEw) ok(`${pieces.length} earworm pieces x ${EW_LOCALES.length} locales: ids/titles unique, genre valid, title+composer present, notes well formed`);
 }
 
 // ---- summary ----

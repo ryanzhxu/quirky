@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Earworm — daily melody guessing game | Quirky</title>
+  <meta name="description" content="Earworm: a free daily melody guessing game. A short synthesized snippet of a real classical or folk tune plays — name the piece in 6 tries as each wrong guess unlocks more of it.">
+  <link rel="canonical" href="https://quirky.gg/apps/earworm/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Earworm — guess the melody">
+  <meta property="og:description" content="A short synthesized snippet of a real tune. Name it in 6 tries — each wrong guess unlocks more.">
+  <meta property="og:image" content="og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Earworm — the daily melody game">
+  <meta name="twitter:image" content="og.png">
+  <meta name="theme-color" content="#0b0d14">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../common/theme.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Earworm",
+    "url": "https://quirky.gg/apps/earworm/",
+    "applicationCategory": "GameApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "A free daily melody game: a short synthesized snippet of a real public-domain tune plays, name the piece in 6 tries as wrong guesses unlock more of it."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "How do you play Earworm?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Press play to hear a short snippet of a real melody, then guess the piece. Each wrong guess unlocks a longer snippet, up to the full opening phrase by the sixth try." } },
+      { "@type": "Question", "name": "Is the audio in Earworm a licensed recording?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No — every note is a plain synthesized tone generated in the browser. The melodies are famous public-domain classical and folk tunes, never a licensed clip." } },
+      { "@type": "Question", "name": "When does a new Earworm puzzle come out?",
+        "acceptedAnswer": { "@type": "Answer", "text": "At midnight in your local time zone, every day. Free, no account needed." } }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <div class="game-head">
+      <div>
+        <h1 style="margin-bottom:2px">🎵 <span data-i18n="apps.earworm.name">Earworm</span></h1>
+        <p class="faint" id="puzzle-no" style="margin:0"></p>
+      </div>
+      <div class="head-btns">
+        <button class="btn btn-ghost icon-btn" id="btn-sound" aria-label="Toggle sound">🔊</button>
+        <button class="btn btn-ghost icon-btn" id="btn-help" aria-label="How to play">❓</button>
+        <button class="btn btn-ghost icon-btn" id="btn-stats" aria-label="Statistics">📊</button>
+      </div>
+    </div>
+
+    <p class="dim"><span data-i18n="ew.instr">A short synthesized snippet of a real melody. Name the piece.</span> <strong id="guesses-left">6</strong> <span data-i18n="ew.guesses">guesses.</span></p>
+
+    <div class="card ew-stage">
+      <button class="btn btn-primary" id="btn-play">▶ Play snippet</button>
+      <div id="note-pips" aria-hidden="true"></div>
+    </div>
+
+    <div id="hints" aria-live="polite"></div>
+
+    <div class="ac-wrap">
+      <label class="visually-hidden" for="guess-input" data-i18n="ew.inputLabel">Type a piece name</label>
+      <input class="field" id="guess-input" placeholder="Piece… (e.g. Twinkle Twinkle, Ode to Joy)" data-i18n-attr="placeholder:ew.ph" autocomplete="off" autocapitalize="off" spellcheck="false">
+    </div>
+
+    <div id="guess-list" class="guess-list" aria-live="polite"></div>
+
+    <div id="endgame" class="card endgame hidden">
+      <div class="center">
+        <div class="end-emoji" id="end-emoji">🎵</div>
+        <h2 id="end-title"></h2>
+        <p class="dim" id="end-answer"></p>
+      </div>
+      <button class="btn btn-primary btn-block" id="btn-share" data-i18n="ew.share">Share result 📤</button>
+      <button class="btn btn-ghost btn-block" id="btn-card" data-i18n="ew.card">Make a share card 🖼️</button>
+      <p class="faint center" id="next-in" style="margin-top:10px"></p>
+    </div>
+
+    <section class="card" style="margin-top:var(--space-4)">
+      <h2 data-i18n="ew.tipsTitle" style="font-size:1.05rem">How to play Earworm — tips</h2>
+      <ul class="dim" style="margin:8px 0 0; padding-left:1.2em">
+        <li data-i18n="ew.tip1">Listen for the rhythm as much as the pitch — a galloping beat or a slow waltz narrows it down fast.</li>
+        <li data-i18n="ew.tip2">The genre hint (classical, folk, holiday) unlocks after 2 misses — the composer or origin after 4.</li>
+        <li data-i18n="ew.tip3">Every melody is a famous public-domain tune, played as plain synthesized tones — never a licensed clip.</li>
+      </ul>
+    </section>
+
+    <div class="ad-slot" aria-label="Advertisement"></div>
+  </main>
+  <footer id="site-footer"></footer>
+
+  <script defer src="../../common/config.js"></script>
+  <script defer src="../../common/log.js"></script>
+  <script defer src="../../common/i18n.js"></script>
+  <script defer src="../../data/i18n/en.js"></script>
+  <script defer src="../../data/i18n/zh-tw.js"></script>
+  <script defer src="../../data/i18n/zh-hk.js"></script>
+  <script defer src="../../data/i18n/zh-cn.js"></script>
+  <script defer src="../../common/daily.js"></script>
+  <script defer src="../../common/storage.js"></script>
+  <script defer src="../../common/ui.js"></script>
+  <script defer src="../../common/share.js"></script>
+  <script defer src="../../common/ads.js"></script>
+  <script defer src="../../common/analytics.js"></script>
+  <script defer src="../../data/earworm.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>
