@@ -1243,6 +1243,151 @@ console.log("\n[drift] every daily course is flyable");
   }
 }
 
+// ---- merge: the board rules and the seeded tile stream ----
+// Same reasoning as the drift block above: no dataset, but generated content
+// that every player shares on a given day, plus a relay link that has to resume
+// somebody else's board on exactly the right tile stream. The slide rule is the
+// classic source of off-by-one bugs in this genre (a tile merging twice in one
+// move), so it is pinned by example as well as by invariant.
+console.log("\n[merge] board rules, seeded stream and relay packing");
+{
+  const beforeMg = failures;
+  load("apps/merge/engine.js");
+  const E = global.window.MergeEngine;
+  const daily = global.window.Quirky.daily;
+  const eq = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+
+  // ---- slideRow, by example -------------------------------------------------
+  const cases = [
+    { in: [1, 1, 0, 0], out: [2, 0, 0, 0], gained: 4, moved: true, why: "a simple pair merges" },
+    { in: [1, 0, 0, 1], out: [2, 0, 0, 0], gained: 4, moved: true, why: "a pair merges across gaps" },
+    { in: [1, 1, 1, 0], out: [2, 1, 0, 0], gained: 4, moved: true, why: "three of a kind merges the leading pair only" },
+    { in: [1, 1, 1, 1], out: [2, 2, 0, 0], gained: 8, moved: true, why: "four of a kind makes two pairs, not one" },
+    { in: [1, 1, 2, 0], out: [2, 2, 0, 0], gained: 4, moved: true, why: "a tile just formed by a merge cannot merge again this move" },
+    { in: [2, 1, 1, 0], out: [2, 2, 0, 0], gained: 4, moved: true, why: "the trailing pair merges behind a bigger tile" },
+    { in: [1, 2, 1, 2], out: [1, 2, 1, 2], gained: 0, moved: false, why: "an alternating row cannot move" },
+    { in: [0, 0, 0, 1], out: [1, 0, 0, 0], gained: 0, moved: true, why: "sliding with no merge still counts as a move" },
+    { in: [1, 0, 0, 0], out: [1, 0, 0, 0], gained: 0, moved: false, why: "an already-packed row is inert" },
+    { in: [0, 0, 0, 0], out: [0, 0, 0, 0], gained: 0, moved: false, why: "an empty row is inert" }
+  ];
+  let slideBad = 0;
+  for (const c of cases) {
+    const r = E.slideRow(c.in);
+    if (!eq(r.row, c.out) || r.gained !== c.gained || r.moved !== c.moved) {
+      slideBad++;
+      fail(`slideRow ${JSON.stringify(c.in)} -> ${JSON.stringify(r.row)} g=${r.gained} m=${r.moved}, expected ${JSON.stringify(c.out)} g=${c.gained} m=${c.moved} (${c.why})`);
+    }
+  }
+  if (!slideBad) ok(`slideRow: ${cases.length} rules hold, including "a merged tile cannot merge twice"`);
+
+  // ---- move() orientation ----------------------------------------------------
+  // Row-major grid with one tile at the top-left corner: each direction must
+  // carry it to the matching corner, which catches a transposed index map.
+  {
+    const corner = E.emptyGrid(); corner[5] = 3;      // r1,c1
+    const want = { left: 4, right: 7, up: 1, down: 13 };
+    let dirBad = 0;
+    for (const dir of Object.keys(want)) {
+      const g = E.move(corner, dir).grid;
+      const at = g.indexOf(3);
+      if (at !== want[dir]) { dirBad++; fail(`move "${dir}" put the tile at index ${at}, expected ${want[dir]}`); }
+    }
+    if (!dirBad) ok("move(): all four directions carry a tile to the correct edge");
+  }
+
+  // ---- Invariant: a move never creates or destroys value ----------------------
+  // Face-value sum is conserved by sliding and merging (two 2s become one 4), so
+  // any drift here means a tile was duplicated or dropped.
+  {
+    const faceSum = (g) => g.reduce((a, e) => a + (e ? Math.pow(2, e) : 0), 0);
+    let consBad = 0, plays = 0, moves = 0;
+    const dirs = ["left", "right", "up", "down"];
+    for (let seed = 0; seed < 60; seed++) {
+      const rng = daily.mulberry32(seed * 7919 + 13);
+      const stream = E.makeStream(daily, new Date(2026, 0, 1 + seed), 0);
+      let g = E.emptyGrid(), score = 0;
+      g = stream.spawn(g).grid; g = stream.spawn(g).grid;
+      let guard = 0;
+      while (E.canMove(g) && guard++ < 4000) {
+        const dir = dirs[Math.floor(rng() * 4)];
+        const before = faceSum(g);
+        const r = E.move(g, dir);
+        if (!r.moved) continue;
+        if (faceSum(r.grid) !== before) { consBad++; fail(`move "${dir}" changed the face-value sum ${before} -> ${faceSum(r.grid)}`); break; }
+        score += r.gained;
+        const sp = stream.spawn(r.grid);
+        g = sp.grid;
+        moves++;
+      }
+      if (g.length !== E.N) { consBad++; fail(`grid lost its shape: length ${g.length}`); }
+      if (g.some((e) => e < 0 || !Number.isInteger(e))) { consBad++; fail("grid holds a non-integer or negative exponent"); }
+      if (E.canMove(g)) { consBad++; fail("a finished game still reports a legal move"); }
+      if (score < 0) { consBad++; fail("negative score"); }
+      plays++;
+    }
+    if (!consBad) ok(`${plays} random games to completion (${moves} moves): value conserved, board well-formed, terminal state genuinely terminal`);
+  }
+
+  // ---- The seeded stream ------------------------------------------------------
+  {
+    const day = new Date(2026, 3, 9);
+    const seqFor = (draws) => {
+      const s = E.makeStream(daily, day, draws);
+      let g = E.emptyGrid(), out = [];
+      for (let i = 0; i < 8; i++) { const r = s.spawn(g); g = r.grid; out.push(r.placed + ":" + g[r.placed]); }
+      return out;
+    };
+    const a = seqFor(0), b = seqFor(0);
+    if (!eq(a, b)) fail("merge: the same date produced two different tile streams");
+    const other = (() => {
+      const s = E.makeStream(daily, new Date(2026, 3, 10), 0);
+      let g = E.emptyGrid(), out = [];
+      for (let i = 0; i < 8; i++) { const r = s.spawn(g); g = r.grid; out.push(r.placed + ":" + g[r.placed]); }
+      return out;
+    })();
+    if (eq(a, other)) fail("merge: two different dates produced the same tile stream");
+
+    // Fast-forward equivalence — the property every relay link depends on.
+    // Spawning k times from scratch and then continuing must equal starting a
+    // stream already told that k spawns happened. If RANDS_PER_SPAWN ever stops
+    // matching the real number of draws per spawn, this is what catches it.
+    let ffBad = 0;
+    for (const k of [1, 2, 5, 9]) {
+      const s1 = E.makeStream(daily, day, 0);
+      let g1 = E.emptyGrid();
+      for (let i = 0; i < k; i++) g1 = s1.spawn(g1).grid;
+      const s2 = E.makeStream(daily, day, k);
+      let g2 = g1.slice();
+      const tail1 = [], tail2 = [];
+      for (let i = 0; i < 5; i++) {
+        const r1 = s1.spawn(g1); g1 = r1.grid; tail1.push(r1.placed + ":" + g1[r1.placed]);
+        const r2 = s2.spawn(g2); g2 = r2.grid; tail2.push(r2.placed + ":" + g2[r2.placed]);
+      }
+      if (!eq(tail1, tail2)) { ffBad++; fail(`merge: resuming after ${k} spawns diverged from playing straight through (${tail1.join(",")} vs ${tail2.join(",")})`); }
+      if (s1.count() !== s2.count()) { ffBad++; fail(`merge: spawn counters disagree after resume (${s1.count()} vs ${s2.count()})`); }
+    }
+    if (!ffBad) ok("seeded stream: stable per date, differs across dates, and a resumed board continues the identical sequence");
+  }
+
+  // ---- Relay packing ----------------------------------------------------------
+  {
+    let packBad = 0;
+    for (let seed = 0; seed < 40; seed++) {
+      const rng = daily.mulberry32(seed + 991);
+      const g = E.emptyGrid().map(() => (rng() < 0.35 ? 0 : 1 + Math.floor(rng() * 14)));
+      const s = E.packGrid(g);
+      if (s.length !== E.N) { packBad++; fail(`packGrid produced ${s.length} characters, expected ${E.N}`); break; }
+      if (!eq(E.unpackGrid(s), g)) { packBad++; fail(`packGrid/unpackGrid did not round-trip: ${s}`); break; }
+    }
+    for (const bad of ["", "abc", "0".repeat(15), "0".repeat(17), "!".repeat(16)]) {
+      if (E.unpackGrid(bad) !== null) { packBad++; fail(`unpackGrid accepted malformed input ${JSON.stringify(bad)}`); }
+    }
+    if (!packBad) ok("relay packing: 40 boards round-trip in 16 characters, malformed input rejected");
+  }
+
+  if (failures === beforeMg) ok("merge engine green");
+}
+
 // ---- summary ----
 console.log("\n" + (failures ? `FAILED — ${failures} issue(s)` : "PASSED — all dataset checks green"));
 process.exit(failures ? 1 : 0);

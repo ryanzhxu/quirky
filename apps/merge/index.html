@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Merge — same tiles for everyone, every day | Quirky</title>
+  <meta name="description" content="Merge: a free daily sliding-tile game. Swipe, equal numbers combine, numbers go up. Everyone gets the same run of tiles each day — and you can hand your board to a friend to carry on.">
+  <link rel="canonical" href="https://quirky.gg/apps/merge/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Merge — everyone gets the same tiles today.">
+  <meta property="og:description" content="Swipe. Equal numbers combine. Same luck for everyone, so the score actually means something.">
+  <meta property="og:image" content="og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Merge — the daily sliding-tile game">
+  <meta name="twitter:image" content="og.png">
+  <meta name="theme-color" content="#0b0d14">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../common/theme.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Merge",
+  "url": "https://quirky.gg/apps/merge/",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "A daily sliding-tile game. Equal numbers combine when they meet. The run of tiles is generated from the calendar date, so every player faces the same luck, and a board can be handed to a friend by link to carry on."
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do you play Merge?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Swipe, use the arrow keys, or press the arrow buttons. Every tile slides as far as it can, and two tiles with the same number combine into one worth double. A new tile appears after every move that changes the board."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What makes this different from other sliding-tile games?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The run of tiles is generated from the calendar date rather than at random, so every player gets the same luck on the same day. In an ordinary sliding-tile game luck decides a lot and scores are not really comparable; here the only variable is how you play it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is passing a board?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "At any point you can send a link that carries your exact board and score. Whoever opens it carries on from where you stopped, on the same run of tiles, and the score keeps counting. It is co-operative rather than competitive, and it never touches your own solo best."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <div class="game-head">
+      <div>
+        <h1>➕ <span data-i18n="apps.merge.name">Merge</span></h1>
+        <p class="dim" data-i18n="mg.sub">Equal numbers combine. Same tiles for everyone today.</p>
+      </div>
+      <div class="head-btns">
+        <button class="btn btn-ghost icon-btn" id="btn-stats" aria-label="Statistics" data-i18n-attr="aria-label:mg.statsTitle">📊</button>
+        <button class="btn btn-ghost icon-btn" id="btn-help" aria-label="How to play" data-i18n-attr="aria-label:mg.helpTitle">❓</button>
+      </div>
+    </div>
+
+    <p class="mg-relay-banner hidden" id="mg-relay-banner"></p>
+
+    <div class="mg-top">
+      <span class="chip chip-neutral" id="mg-day">Run 1</span>
+      <span class="chip" id="mg-score">0</span>
+      <span class="chip" id="mg-best">Best: 0</span>
+    </div>
+
+    <div class="stage-wrap">
+      <div class="mg-grid" id="mg-grid" role="grid" aria-label="Merge board" data-i18n-attr="aria-label:mg.boardLabel"></div>
+      <div class="overlay hidden" id="overlay-over">
+        <div class="over-kicker" id="over-kicker">NO MOVES LEFT</div>
+        <div class="over-score" id="over-score">0</div>
+        <div class="dim" id="over-detail"></div>
+        <div class="over-actions">
+          <button class="btn btn-primary" id="btn-again" data-i18n="mg.btnAgain">One more ➕</button>
+          <button class="btn" id="btn-share" data-i18n="mg.share">Share 📤</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="mg-pad" id="mg-pad">
+      <button class="btn mg-dir" id="dir-up" data-dir="up" aria-label="Slide up" data-i18n-attr="aria-label:mg.dirUp">↑</button>
+      <button class="btn mg-dir" id="dir-left" data-dir="left" aria-label="Slide left" data-i18n-attr="aria-label:mg.dirLeft">←</button>
+      <button class="btn mg-dir" id="dir-down" data-dir="down" aria-label="Slide down" data-i18n-attr="aria-label:mg.dirDown">↓</button>
+      <button class="btn mg-dir" id="dir-right" data-dir="right" aria-label="Slide right" data-i18n-attr="aria-label:mg.dirRight">→</button>
+    </div>
+
+    <div class="mg-actions">
+      <button class="btn btn-ghost btn-block" id="btn-pass" data-i18n="mg.pass">Pass this board to a friend 🤝</button>
+      <button class="btn btn-ghost btn-block" id="btn-restart" data-i18n="mg.restart">Start today's run over ↻</button>
+    </div>
+
+    <p class="faint center" data-i18n="mg.footer">The run of tiles comes from today's date, so everyone faces the same luck. Nothing is uploaded.</p>
+    <div class="ad-slot" aria-label="Advertisement"></div>
+  </main>
+  <footer id="site-footer"></footer>
+
+  <script defer src="../../common/config.js"></script>
+  <script defer src="../../common/log.js"></script>
+  <script defer src="../../common/i18n.js"></script>
+  <script defer src="../../data/i18n/en.js"></script>
+  <script defer src="../../data/i18n/zh-tw.js"></script>
+  <script defer src="../../data/i18n/zh-hk.js"></script>
+  <script defer src="../../data/i18n/zh-cn.js"></script>
+  <script defer src="../../common/daily.js"></script>
+  <script defer src="../../common/storage.js"></script>
+  <script defer src="../../common/ui.js"></script>
+  <script defer src="../../common/share.js"></script>
+  <script defer src="../../common/ads.js"></script>
+  <script defer src="../../common/analytics.js"></script>
+  <script defer src="engine.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>
