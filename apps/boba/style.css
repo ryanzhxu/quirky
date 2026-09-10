@@ -1,0 +1,79 @@
+/* Boba — idle bubble tea shop. Tap the cup, buy things that tap for you. */
+
+.game-head { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-3); }
+.head-btns { display: flex; gap: 6px; }
+
+/* ---- Today's special (same for everyone) ---------------------------------- */
+.bo-world { padding: var(--space-3); margin-top: var(--space-3); }
+.bo-world-day {
+  font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--text-faint);
+}
+.bo-world-main { display: flex; align-items: center; gap: 10px; margin-top: 4px; }
+.bo-world-emoji { font-size: 1.7rem; line-height: 1; }
+.bo-world-main b { display: block; color: var(--accent-text); }
+.bo-world-note { margin: 8px 0 0; }
+
+/* ---- The counter ----------------------------------------------------------- */
+.bo-counter { text-align: center; margin: var(--space-4) 0 var(--space-2); }
+.bo-coins {
+  font-family: var(--font-mono); font-weight: 700;
+  font-size: clamp(2.4rem, 12vw, 3.4rem); line-height: 1;
+  color: var(--text); font-variant-numeric: tabular-nums;
+}
+.bo-rate { margin-top: 4px; font-family: var(--font-mono); }
+
+/* ---- The cup ----------------------------------------------------------------- */
+.bo-cup {
+  display: block; width: min(220px, 62vw); aspect-ratio: 1; margin: 0 auto;
+  border-radius: 50%; cursor: pointer;
+  border: 2px solid var(--border);
+  background: radial-gradient(circle at 50% 38%, color-mix(in srgb, var(--accent) 26%, var(--bg-elev)), var(--bg-elev) 72%);
+  box-shadow: var(--glow);
+  transition: transform 90ms var(--ease), border-color var(--dur) var(--ease);
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation; user-select: none;
+}
+.bo-cup:hover { border-color: var(--accent); }
+.bo-cup:active { transform: scale(0.95); }
+.bo-cup.gold { border-color: var(--warn); box-shadow: 0 0 40px var(--warn); }
+.bo-cup-emoji { display: block; font-size: clamp(3.4rem, 18vw, 5rem); line-height: 1; }
+.bo-cup-hint { display: block; margin-top: 6px; font-family: var(--font-mono); }
+
+@keyframes bo-pop { 0% { transform: scale(1); } 45% { transform: scale(1.06); } 100% { transform: scale(1); } }
+.bo-cup.pop { animation: bo-pop 180ms var(--ease); }
+
+/* ---- Floating "+N" ------------------------------------------------------------- */
+.bo-float-layer { position: relative; height: 0; pointer-events: none; }
+@keyframes bo-rise { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(-70px); } }
+.bo-float {
+  position: absolute; bottom: 40px; font-family: var(--font-mono); font-weight: 700;
+  color: var(--accent-text); animation: bo-rise 900ms var(--ease) forwards; white-space: nowrap;
+}
+.bo-float.gold { color: var(--warn); font-size: 1.3rem; }
+
+/* ---- Shop ------------------------------------------------------------------------ */
+.bo-shop { display: grid; gap: 8px; margin-top: var(--space-4); }
+.bo-row {
+  display: flex; align-items: center; gap: 12px; width: 100%;
+  padding: 10px 14px; min-height: 56px; text-align: left; cursor: pointer;
+  border-radius: var(--radius-sm); border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); font: inherit;
+  transition: border-color var(--dur) var(--ease), background var(--dur) var(--ease);
+}
+.bo-row:disabled { opacity: 0.45; cursor: not-allowed; }
+.bo-row.afford { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--surface)); }
+.bo-row.afford:hover { background: color-mix(in srgb, var(--accent) 18%, var(--surface)); }
+.bo-row-emoji { font-size: 1.5rem; line-height: 1; flex: none; }
+.bo-row-main { flex: 1 1 auto; min-width: 0; }
+.bo-row-name { display: block; }
+.bo-row-desc { display: block; }
+.bo-row-right { flex: none; text-align: right; }
+.bo-row-cost { display: block; font-family: var(--font-mono); font-weight: 700; }
+.bo-row-owned { display: block; font-size: 0.8rem; color: var(--text-faint); font-family: var(--font-mono); }
+
+/* ---- Rebrand -------------------------------------------------------------------------- */
+.bo-prestige { margin-top: var(--space-4); border-color: var(--warn); }
+.bo-prestige-head { display: flex; align-items: center; gap: 8px; font-size: 1.05rem; }
+.bo-prestige p { margin: 6px 0 var(--space-3); }
+
+.bo-share-row { display: grid; gap: 8px; margin-top: var(--space-4); }

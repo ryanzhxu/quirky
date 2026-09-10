@@ -139,6 +139,7 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("en", {
     tierlist: { name: "Tier List", hook: "Rank 7 real items your way, then see how many landed in the exact real position." },
     capsule: { name: "Capsule", hook: "Write a note to your future self, sealed until the date you pick." },
     bracket: { name: "Bracket", hook: "Pick a themed bracket. Vote your way to a champion, one round a day." },
+    boba: { name: "Boba", hook: "Tap, sell, automate — and it keeps earning while you're gone." },
   },
   ph: {
     name: "Push",
@@ -1510,5 +1511,73 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("en", {
     cardKicker: "Bracket",
     cardTitle: "{champion} wins!",
     cardSubtitle: "{theme}, decided in {days} days"
+  },
+
+  bo: {
+    sub: "Tap. Sell. Automate. It keeps earning while you're gone.",
+    cupLabel: "Sell a cup of boba",
+    dayN: "Shop day {n}",
+    worldNote: "Everyone gets the same special today. It comes from the date, not from other players.",
+
+    wRush: "Rush Hour",
+    wRushDesc: "Every tap pays triple today.",
+    wSweet: "Sweet Tooth",
+    wSweetDesc: "Your shop earns 50% more today.",
+    wBulk: "Bulk Delivery",
+    wBulkDesc: "Everything costs 25% less today.",
+    wParty: "Street Party",
+    wPartyDesc: "Taps and shop earnings are both up 25% today.",
+
+    uCup: "Bigger cup",
+    uCupDesc: "Next level: {n} a tap",
+    uScoop: "Pearl scoop",
+    uShaker: "Cocktail shaker",
+    uPot: "Tapioca pot",
+    uBarista: "Barista",
+    uStall: "Second stall",
+    uFranchise: "Franchise",
+
+    perSec: "{n} / sec",
+    perSecEach: "{n} / sec each",
+    lvl: "Lv {n}",
+    tooPoor: "Not enough coins yet.",
+
+    prestigeTitle: "Rebrand your shop",
+    prestigeBtn: "Rebrand 🫧",
+    prestigeDesc: "Start over and keep {n} pearls — a permanent +{pct}% to everything.",
+    prestigeWarn: "Rebranding clears your coins and everything you have bought, and hands you {n} pearls in return.",
+    prestigeKeep: "Pearls are permanent. Every pearl makes all future earnings faster, on every shop you ever run.",
+    prestigeConfirm: "Yes, rebrand for {n} pearls",
+    prestigeDone: "Rebranded. You now hold {n} pearls 🫧",
+
+    awayTitle: "Your shop kept going",
+    awayBody: "You were away for {gap}. Your shop sold {n} coins' worth without you.",
+    awayCap: "A shop keeps earning for up to {h} hours after you close the tab.",
+    gapDh: "{d}d {h}h",
+    gapHm: "{h}h {m}m",
+    gapM: "{m} minutes",
+    gapMoment: "a moment",
+
+    statsTitle: "Statistics",
+    statLifetime: "Coins, all time",
+    statLevel: "Shop level",
+    statPearls: "Pearls",
+    statTaps: "Taps",
+    statRate: "Coins / sec",
+    statRebrands: "Rebrands",
+
+    helpTitle: "How to play",
+    help1: "Tap the cup. Every tap sells a drink and earns coins. That is the entire game.",
+    help2: "Spend coins on the list below. Everything except the cup sells drinks for you, forever, without tapping.",
+    help3: "Your shop keeps earning after you close the tab — for up to 8 hours — and hands you the total when you come back.",
+    help4: "Once your shop has earned a million coins all told, you can rebrand: you lose the shop, you keep pearls, and pearls make every future shop permanently faster.",
+    helpFoot: "Today's special is worked out from the calendar date, so every player has the same one. Nothing here is a live figure from other players.",
+
+    share: "Share your shop 📤",
+    card: "Make a share card 🖼️",
+    shareText: "🧋 Shop day {day} on {brand}: level {lvl}, {coins} coins sold, {pearls} pearls. Open your own stand?",
+    cardTitle: "{coins} coins sold",
+    cardSubtitle: "Shop level {lvl} · {pearls} pearls",
+    footer: "Everything is stored on this device only. No account, nothing uploaded."
   }
 });

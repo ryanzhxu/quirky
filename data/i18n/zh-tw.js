@@ -140,6 +140,7 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-tw", {
     tierlist: { name: "排名擂台", hook: "把 7 個真實項目排出你的順序，看看有幾個排在真正的正確位置。" },
     capsule: { name: "時空膠囊", hook: "寫一段話給未來的自己，密封到你選的日期才能打開。" },
     bracket: { name: "淘汰賽", hook: "選一個主題賽制，一天解鎖一輪投票，選出你心中的冠軍。" },
+    boba: { name: "珍奶大亨", hook: "點一下賣一杯，買設備幫你賣，你不在的時候照樣進帳。" },
   },
   ph: {
     name: "賭一把",
@@ -1511,5 +1512,73 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-tw", {
     cardKicker: "淘汰賽",
     cardTitle: "{champion} 奪冠！",
     cardSubtitle: "{theme}，花了 {days} 天決出冠軍"
+  },
+
+  bo: {
+    sub: "點一下、賣一杯、讓設備幫你賣。你不在的時候，它照樣進帳。",
+    cupLabel: "賣一杯珍奶",
+    dayN: "開店第 {n} 天",
+    worldNote: "今天的優惠每位玩家都一樣，是由日期算出來的，不是別人的數據。",
+
+    wRush: "尖峰時段",
+    wRushDesc: "今天每點一下都是三倍。",
+    wSweet: "嗜甜日",
+    wSweetDesc: "今天店裡收入多五成。",
+    wBulk: "大批進貨",
+    wBulkDesc: "今天所有東西便宜兩成半。",
+    wParty: "街頭市集",
+    wPartyDesc: "今天點擊和店裡收入都多兩成半。",
+
+    uCup: "加大杯",
+    uCupDesc: "下一級：每下 {n}",
+    uScoop: "珍珠杓",
+    uShaker: "雪克杯",
+    uPot: "煮珍珠鍋",
+    uBarista: "店員",
+    uStall: "第二家分店",
+    uFranchise: "加盟連鎖",
+
+    perSec: "每秒 {n}",
+    perSecEach: "每台每秒 {n}",
+    lvl: "Lv {n}",
+    tooPoor: "金幣還不夠。",
+
+    prestigeTitle: "重新開幕",
+    prestigeBtn: "重新開幕 🫧",
+    prestigeDesc: "全部歸零，換 {n} 顆珍珠——永久加成 +{pct}%。",
+    prestigeWarn: "重新開幕會清掉你的金幣和買過的所有東西，換來 {n} 顆珍珠。",
+    prestigeKeep: "珍珠是永久的。每一顆都會讓你以後每一家店賺得更快。",
+    prestigeConfirm: "好，換 {n} 顆珍珠",
+    prestigeDone: "重新開幕完成，你現在有 {n} 顆珍珠 🫧",
+
+    awayTitle: "你的店沒有停",
+    awayBody: "你離開了 {gap}。這段時間店裡自己賣了 {n} 金幣。",
+    awayCap: "關掉分頁後，店最多還會繼續營業 {h} 小時。",
+    gapDh: "{d} 天 {h} 小時",
+    gapHm: "{h} 小時 {m} 分",
+    gapM: "{m} 分鐘",
+    gapMoment: "一下下",
+
+    statsTitle: "統計",
+    statLifetime: "累計金幣",
+    statLevel: "店舖等級",
+    statPearls: "珍珠",
+    statTaps: "點擊次數",
+    statRate: "每秒金幣",
+    statRebrands: "重新開幕次數",
+
+    helpTitle: "怎麼玩",
+    help1: "點那杯飲料。每點一下就賣出一杯、賺到金幣。整個遊戲就是這樣。",
+    help2: "用金幣買下面那排東西。除了杯子以外，每一樣都會自己幫你賣，不用你動手。",
+    help3: "關掉分頁之後，店還是會繼續賺——最多八小時——等你回來一次結給你。",
+    help4: "當你的店累計賺到一百萬金幣，就可以重新開幕：店歸零，但珍珠留著，而珍珠會讓你以後每一家店都永久賺得更快。",
+    helpFoot: "今天的優惠是由日期算出來的，所以每個人都一樣。這裡沒有任何一個數字是別的玩家的即時資料。",
+
+    share: "分享你的店 📤",
+    card: "製作分享卡 🖼️",
+    shareText: "🧋 {brand} 開店第 {day} 天：等級 {lvl}，累計賣了 {coins} 金幣，{pearls} 顆珍珠。要不要也開一家？",
+    cardTitle: "賣出 {coins} 金幣",
+    cardSubtitle: "店舖等級 {lvl} · {pearls} 顆珍珠",
+    footer: "所有資料只存在這台裝置上。不用帳號，不會上傳。"
   }
 });

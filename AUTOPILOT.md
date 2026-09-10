@@ -22,7 +22,37 @@ unregistered app's files ARE live and fetchable at their direct URL — nobody
 will find them (not linked from the hub, not in `sitemap.xml`, not indexed),
 but do not treat that as a security boundary, only as "not shown."
 
-## Goal
+## Goal — CAMPAIGN 3, opened 2026-09-10 by Ryan, SUPERSEDES the goal below
+
+> "keep brainstorming, doing thorough research, and think on extremely
+> addictive and interesting games that people would want to play. For example,
+> wordle, flappy birds. **do not over complicate the game, be very simple and
+> stupid.** if some **mmo traits** can be added, that'd be excellent."
+> — Ryan, 2026-09-10, run until 18:00 local.
+
+**Read `.autobuild/ADDICTIVE_IDEAS.md`, not `GAME_IDEAS.md`.** Campaign 2's
+list is exhausted (only Escape #22 was ever left, and Streakline is parked
+under "## Needs human"). ADDICTIVE_IDEAS.md carries the research pass behind
+this brief and a ranked build order. Its §3 is load-bearing: **an MMO trait
+ships only if it is TRUE.** "Same world day for everyone" is true and derives
+from `common/daily.js`. A live player count, a global leaderboard or a crowd
+percentage would be fabricated and is forbidden by the same standing rule that
+governs dataset facts.
+
+The two genres this campaign exists to fill, because the catalog has zero of
+each: **idle/incremental** (numbers go up, offline accrual) and **persistent
+character/world**. Everything shipped so far is a once-a-day-then-done ritual;
+the target behaviour here is "again."
+
+Everything else about the process is unchanged from Campaign 2: one app per
+pass, build it completely (files, dataset only if genuinely needed, all 4
+locales, tests), verify, commit, push — but do **NOT** register it anywhere
+that makes it visible or reachable from the live site. Ryan reviews and
+releases in a batch later, by hand. The 20 apps Campaign 2 built are still
+sitting unregistered awaiting that review; this campaign adds to that queue
+rather than changing the release policy.
+
+## Goal — CAMPAIGN 2 (CLOSED, kept as history only)
 
 Implement game ideas from `.autobuild/GAME_IDEAS.md` (31 brainstormed
 concepts; 3 already shipped: Would You Rather `wyr`, Sequence `sequence`,

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Boba — the idle bubble tea shop | Quirky</title>
+  <meta name="description" content="Boba: a free idle game. Tap to sell a drink, buy things that sell drinks for you, and come back later to collect what your shop earned while you were away.">
+  <link rel="canonical" href="https://quirky.gg/apps/boba/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Boba — tap. sell. automate. it earns while you're gone.">
+  <meta property="og:description" content="The idle bubble tea shop. Numbers go up, even when you close the tab.">
+  <meta property="og:image" content="og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Boba — the idle bubble tea shop">
+  <meta name="twitter:image" content="og.png">
+  <meta name="theme-color" content="#0b0d14">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../common/theme.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Boba",
+  "url": "https://quirky.gg/apps/boba/",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "An idle bubble tea shop. Tap to sell a cup, buy upgrades that sell for you, and collect offline earnings when you return."
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do you play Boba?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tap the cup to sell a drink and earn coins. Spend coins on staff and equipment, which then sell drinks for you automatically. That is the whole game."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the shop really earn while the tab is closed?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Your shop keeps earning for up to 8 hours while you are away, and hands you the total the moment you come back. Everything is stored on your own device."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a rebrand?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Once your shop has earned a million coins in total, you can rebrand: the shop resets to nothing, but you keep pearls forever, and every pearl makes all future earnings permanently faster."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the daily special the same for everyone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The special is worked out from the calendar date, so every player is on the same shop day with the same special. It is a shared condition, not a live score from other players."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <div class="game-head">
+      <div>
+        <h1>🧋 <span data-i18n="apps.boba.name">Boba</span></h1>
+        <p class="dim" data-i18n="bo.sub">Tap. Sell. Automate. It keeps earning while you're gone.</p>
+      </div>
+      <div class="head-btns">
+        <button class="btn btn-ghost icon-btn" id="btn-stats" aria-label="Statistics" data-i18n-attr="aria-label:bo.statsTitle">📊</button>
+        <button class="btn btn-ghost icon-btn" id="btn-help" aria-label="How to play" data-i18n-attr="aria-label:bo.helpTitle">❓</button>
+      </div>
+    </div>
+
+    <div class="bo-world card" id="bo-world">
+      <div class="bo-world-day" id="bo-day">Shop day 1</div>
+      <div class="bo-world-main">
+        <span class="bo-world-emoji" id="bo-world-emoji" aria-hidden="true">🏃</span>
+        <span>
+          <b id="bo-world-name">Rush Hour</b>
+          <span class="faint" id="bo-world-desc">Every tap pays triple today.</span>
+        </span>
+      </div>
+      <p class="faint bo-world-note" data-i18n="bo.worldNote">Everyone gets the same special today. It comes from the date, not from other players.</p>
+    </div>
+
+    <div class="bo-counter">
+      <div class="bo-coins" id="bo-coins">0</div>
+      <div class="bo-rate faint" id="bo-rate">0 / sec</div>
+    </div>
+
+    <button class="bo-cup" id="bo-cup" aria-label="Sell a cup of boba" data-i18n-attr="aria-label:bo.cupLabel">
+      <span class="bo-cup-emoji" aria-hidden="true">🧋</span>
+      <span class="bo-cup-hint faint" id="bo-tap-value">+1</span>
+    </button>
+    <div class="bo-float-layer" id="bo-floats" aria-hidden="true"></div>
+
+    <div class="bo-shop" id="bo-shop"></div>
+
+    <div class="card bo-prestige hidden" id="bo-prestige">
+      <div class="bo-prestige-head">
+        <span aria-hidden="true">🫧</span>
+        <b data-i18n="bo.prestigeTitle">Rebrand your shop</b>
+      </div>
+      <p class="faint" id="bo-prestige-desc"></p>
+      <button class="btn btn-primary btn-block" id="btn-prestige" data-i18n="bo.prestigeBtn">Rebrand 🫧</button>
+    </div>
+
+    <div class="bo-share-row">
+      <button class="btn btn-ghost btn-block" id="btn-share" data-i18n="bo.share">Share your shop 📤</button>
+      <button class="btn btn-ghost btn-block" id="btn-card" data-i18n="bo.card">Make a share card 🖼️</button>
+    </div>
+
+    <p class="faint center" data-i18n="bo.footer">Everything is stored on this device only. No account, nothing uploaded.</p>
+    <div class="ad-slot" aria-label="Advertisement"></div>
+  </main>
+  <footer id="site-footer"></footer>
+
+  <script defer src="../../common/config.js"></script>
+  <script defer src="../../common/log.js"></script>
+  <script defer src="../../common/i18n.js"></script>
+  <script defer src="../../data/i18n/en.js"></script>
+  <script defer src="../../data/i18n/zh-tw.js"></script>
+  <script defer src="../../data/i18n/zh-hk.js"></script>
+  <script defer src="../../data/i18n/zh-cn.js"></script>
+  <script defer src="../../common/daily.js"></script>
+  <script defer src="../../common/storage.js"></script>
+  <script defer src="../../common/ui.js"></script>
+  <script defer src="../../common/share.js"></script>
+  <script defer src="../../common/ads.js"></script>
+  <script defer src="../../common/analytics.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>
