@@ -1388,6 +1388,89 @@ console.log("\n[merge] board rules, seeded stream and relay packing");
   if (failures === beforeMg) ok("merge engine green");
 }
 
+// ---- sweep: every daily board must be finishable without guessing ----
+// The app makes an explicit promise in its help text — "you will never have to
+// guess" — so that promise needs enforcing rather than hoping. A guessy board
+// is far worse for a DAILY than for a private game: everyone gets the same
+// board, so one 50/50 is a 50/50 for every player at once.
+console.log("\n[sweep] every daily board is solvable by deduction alone");
+{
+  const beforeSw = failures;
+  load("apps/sweep/engine.js");
+  const S = global.window.SweepEngine;
+  const daily = global.window.Quirky.daily;
+
+  const DAYS = 400;
+  let bad = 0, maxAttempts = 0, totalAttempts = 0, minOpening = Infinity;
+  const shapes = new Set();
+  for (let d = 0; d < DAYS; d++) {
+    const date = new Date(2026, 0, 1 + d);
+    const b = S.build(daily, "sweep", date);
+    if (!b) { bad++; fail(`day ${d}: no solvable layout found in ${S.MAX_ATTEMPTS} attempts`); continue; }
+
+    const mines = b.mine.filter(Boolean).length;
+    if (mines !== S.MINES) { bad++; fail(`day ${d}: ${mines} mines, expected ${S.MINES}`); }
+
+    // Counts must actually describe the board, or the whole puzzle is a lie.
+    const fresh = S.countsFor(b.mine);
+    for (let i = 0; i < S.N; i++) {
+      if (fresh[i] !== b.count[i]) { bad++; fail(`day ${d} cell ${i}: count ${b.count[i]} disagrees with the mine layout`); break; }
+    }
+
+    if (b.count[b.start] !== 0) { bad++; fail(`day ${d}: opening cell is a ${b.count[b.start]}, not a cascade`); }
+    if (b.mine[b.start]) { bad++; fail(`day ${d}: opening cell is a mine`); }
+
+    const opened = b.revealed.filter(Boolean).length;
+    if (opened < 2) { bad++; fail(`day ${d}: opening revealed only ${opened} cell(s) — nothing to reason from`); }
+    minOpening = Math.min(minOpening, opened);
+    for (let i = 0; i < S.N; i++) if (b.revealed[i] && b.mine[i]) { bad++; fail(`day ${d}: the opening revealed a mine`); break; }
+
+    // Re-run the solver independently of build()'s own acceptance check.
+    if (!S.solve(b.mine, b.count, b.revealed)) { bad++; fail(`day ${d}: board is NOT solvable by deduction — a guess would be forced`); }
+
+    maxAttempts = Math.max(maxAttempts, b.attempts);
+    totalAttempts += b.attempts;
+    shapes.add(b.mine.map((m) => (m ? 1 : 0)).join(""));
+  }
+
+  // Determinism, both ways.
+  const a1 = S.build(daily, "sweep", new Date(2026, 6, 4));
+  const a2 = S.build(daily, "sweep", new Date(2026, 6, 4));
+  if (JSON.stringify(a1.mine) !== JSON.stringify(a2.mine)) fail("sweep: the same date built two different boards");
+  if (shapes.size < DAYS) fail(`sweep: only ${shapes.size} distinct layouts across ${DAYS} days`);
+
+  // The guarantee is only worth anything if the solver actually rejects things.
+  // Without this, a solver that returned true unconditionally would sail through
+  // every check above and the "no guessing" promise would be vacuous.
+  {
+    let tried = 0, rejected = 0;
+    const rng = daily.mulberry32(20260910);
+    while (tried < 200) {
+      const mine = new Array(S.N).fill(false);
+      let placed = 0;
+      while (placed < S.MINES) {
+        const p = Math.min(S.N - 1, Math.floor(rng() * S.N));
+        if (!mine[p]) { mine[p] = true; placed++; }
+      }
+      const count = S.countsFor(mine);
+      const zeros = [];
+      for (let z = 0; z < S.N; z++) if (count[z] === 0) zeros.push(z);
+      if (!zeros.length) continue;
+      const revealed = new Array(S.N).fill(false);
+      S.floodReveal(count, revealed, zeros[Math.min(zeros.length - 1, Math.floor(rng() * zeros.length))]);
+      tried++;
+      if (!S.solve(mine, count, revealed)) rejected++;
+    }
+    const pct = Math.round((rejected / tried) * 100);
+    if (rejected === 0) fail("sweep: the solver accepted every unfiltered layout — it is not actually filtering, so the no-guess promise is vacuous");
+    else ok(`solver genuinely rejects: ${pct}% of ${tried} unfiltered layouts need a guess and would never be shipped`);
+  }
+
+  if (failures === beforeSw) {
+    ok(`${DAYS} daily boards: ${S.MINES} mines each, counts consistent, safe cascade opening (>= ${minOpening} cells), all solvable without guessing (mean ${(totalAttempts / DAYS).toFixed(1)} layouts tried, worst ${maxAttempts})`);
+  }
+}
+
 // ---- summary ----
 console.log("\n" + (failures ? `FAILED — ${failures} issue(s)` : "PASSED — all dataset checks green"));
 process.exit(failures ? 1 : 0);

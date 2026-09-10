@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Sweep — the daily minesweeper you can always solve | Quirky</title>
+  <meta name="description" content="Sweep: a free daily minesweeper. The same board for everyone, every day — and every board is guaranteed solvable by logic alone, so you are never made to guess.">
+  <link rel="canonical" href="https://quirky.gg/apps/sweep/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Sweep — the daily minesweeper that never makes you guess.">
+  <meta property="og:description" content="Same board for everyone. Every board provably solvable by logic alone.">
+  <meta property="og:image" content="og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sweep — the daily no-guess minesweeper">
+  <meta name="twitter:image" content="og.png">
+  <meta name="theme-color" content="#0b0d14">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../common/theme.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Sweep",
+  "url": "https://quirky.gg/apps/sweep/",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "A daily 9 by 9 minesweeper. The board comes from the calendar date so every player gets the same one, and generation rejects any layout that cannot be finished by deduction alone."
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do you play Sweep?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Each number says how many mines touch that square, counting diagonals. Open every square that is not a mine. Switch to flag mode, or right-click, to mark a square you are sure about."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Will I ever have to guess?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Every board is run through a solver before it is used, and any layout that cannot be finished by logic alone is thrown away. If you are stuck, there is always a deduction available somewhere on the board."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does the board start partly open?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "So that everyone starts from the identical position. A normal minesweeper opens wherever you happen to click first, which would make each player's board different. Here the opening is part of the puzzle, and it is always a safe cascade."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <div class="game-head">
+      <div>
+        <h1>🚩 <span data-i18n="apps.sweep.name">Sweep</span></h1>
+        <p class="dim" data-i18n="mw.sub">Same board for everyone. Never a guess.</p>
+      </div>
+      <div class="head-btns">
+        <button class="btn btn-ghost icon-btn" id="btn-stats" aria-label="Statistics" data-i18n-attr="aria-label:mw.statsTitle">📊</button>
+        <button class="btn btn-ghost icon-btn" id="btn-help" aria-label="How to play" data-i18n-attr="aria-label:mw.helpTitle">❓</button>
+      </div>
+    </div>
+
+    <div class="sw-top">
+      <span class="chip chip-neutral" id="sw-board">Board 1</span>
+      <span class="chip" id="sw-mines">🚩 10</span>
+      <span class="chip" id="sw-timer">0:00</span>
+    </div>
+
+    <div class="stage-wrap">
+      <div class="sw-grid" id="sw-grid" role="grid" aria-label="Minesweeper board" data-i18n-attr="aria-label:mw.boardLabel"></div>
+      <div class="overlay hidden" id="overlay-over">
+        <div class="over-kicker" id="over-kicker">CLEARED</div>
+        <div class="over-score" id="over-score">0:00</div>
+        <div class="dim" id="over-detail"></div>
+        <div class="over-actions">
+          <button class="btn btn-primary" id="btn-again" data-i18n="mw.btnAgain">Another board 🚩</button>
+          <button class="btn" id="btn-share" data-i18n="mw.share">Share 📤</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="sw-controls">
+      <button class="btn btn-block" id="btn-mode" aria-pressed="false" data-i18n="mw.modeDig">Digging ⛏️ — tap to switch to flags</button>
+      <div class="sw-row">
+        <button class="btn btn-ghost" id="btn-daily" aria-pressed="true" data-i18n="mw.tabDaily">Today's board</button>
+        <button class="btn btn-ghost" id="btn-practice" aria-pressed="false" data-i18n="mw.tabPractice">Practice</button>
+      </div>
+    </div>
+
+    <p class="faint center" data-i18n="mw.footer">Every board is checked by a solver before you see it. If you are stuck, a deduction exists somewhere.</p>
+    <div class="ad-slot" aria-label="Advertisement"></div>
+  </main>
+  <footer id="site-footer"></footer>
+
+  <script defer src="../../common/config.js"></script>
+  <script defer src="../../common/log.js"></script>
+  <script defer src="../../common/i18n.js"></script>
+  <script defer src="../../data/i18n/en.js"></script>
+  <script defer src="../../data/i18n/zh-tw.js"></script>
+  <script defer src="../../data/i18n/zh-hk.js"></script>
+  <script defer src="../../data/i18n/zh-cn.js"></script>
+  <script defer src="../../common/daily.js"></script>
+  <script defer src="../../common/storage.js"></script>
+  <script defer src="../../common/ui.js"></script>
+  <script defer src="../../common/share.js"></script>
+  <script defer src="../../common/ads.js"></script>
+  <script defer src="../../common/analytics.js"></script>
+  <script defer src="engine.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>
