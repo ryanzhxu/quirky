@@ -1160,6 +1160,89 @@ console.log("\n[bracket] themed item-set integrity");
   }
 }
 
+// ---- drift: every daily course must be physically flyable ----
+// Drift has no dataset, but it has the same hazard a dataset has: its content is
+// generated from the calendar date, so a bad course is not one unlucky player's
+// problem — it is everybody's, on the same day, with no way to reroll.
+//
+// This is not hypothetical. The first version of apps/drift/course.js drew each
+// gap centre independently at random, and an autopilot could not get past gate
+// ~14 on ANY of 400 days: at SPEED_MAX there is only ~0.65s between walls, worth
+// about 190px of climb, while independent draws routinely put consecutive
+// centres ~290px apart. MAX_DELTA now clamps that. This block re-derives 400
+// consecutive days from the real generator and flies each one, so the day that
+// re-breaks it fails here rather than in front of players.
+console.log("\n[drift] every daily course is flyable");
+{
+  const beforeDr = failures;
+  load("common/daily.js");
+  load("apps/drift/course.js");
+  const daily = global.window.Quirky.daily;
+  const C = global.window.DriftCourse;
+
+  // A PD autopilot standing in for a competent player: hold to climb when the
+  // predicted position is still below the next gap's centre. It is a SUFFICIENT
+  // proof — if this simple controller clears the course, a human can. The
+  // lookahead sits mid-band (0.17-0.20s both clear all 400 days), so the test
+  // measures the course rather than a knife-edge controller tuning.
+  const LOOKAHEAD = 0.185;
+  const GOAL = 60;              // ~2 minutes of flight, well past the gap floor
+  function fly(course) {
+    let y = C.H / 2, vy = 0, scrolled = 0, passed = 0, guard = 0;
+    const dt = 1 / 120;
+    while (passed < GOAL && guard++ < 400000) {
+      const target = course[passed].center;
+      vy += (((y + vy * LOOKAHEAD) > target) ? C.GRAVITY - C.LIFT : C.GRAVITY) * dt;
+      vy = Math.max(C.VY_MIN, Math.min(C.VY_MAX, vy));
+      y += vy * dt;
+      scrolled += C.speedAt(passed) * dt;
+      if (y - C.R < 0 || y + C.R > C.H) return { ok: false, at: passed, why: "floor/ceiling" };
+      for (let i = passed; i < course.length; i++) {
+        const gx = course[i].x - scrolled;
+        if (gx + C.WALL_W < C.PX - C.R) continue;
+        if (gx > C.PX + C.R) break;
+        const top = course[i].center - course[i].gap / 2;
+        const bot = course[i].center + course[i].gap / 2;
+        if (y - C.R < top || y + C.R > bot) return { ok: false, at: passed, why: "wall" };
+      }
+      while (passed < course.length && course[passed].x - scrolled + C.WALL_W < C.PX - C.R) passed++;
+    }
+    return { ok: passed >= GOAL, at: passed, why: "ran out of simulation" };
+  }
+
+  const DAYS = 400;
+  let unflyable = 0, shapeBad = 0, maxDelta = 0;
+  const seen = new Set();
+  for (let d = 0; d < DAYS; d++) {
+    const date = new Date(2026, 0, 1 + d);
+    const course = C.build(daily, date);
+    if (course.length !== C.GATES) { shapeBad++; fail(`day ${d}: built ${course.length} gates, expected ${C.GATES}`); }
+    for (let i = 0; i < course.length; i++) {
+      const g = course[i];
+      const lo = g.gap / 2 + C.EDGE_MARGIN, hi = C.H - lo;
+      if (g.gap < C.GAP_MIN - 1e-9 || g.gap > C.GAP_START + 1e-9) { shapeBad++; fail(`day ${d} gate ${i}: gap ${g.gap} outside [${C.GAP_MIN}, ${C.GAP_START}]`); break; }
+      if (g.center < lo - 1e-9 || g.center > hi + 1e-9) { shapeBad++; fail(`day ${d} gate ${i}: centre ${g.center.toFixed(1)} outside the field`); break; }
+      if (i > 0) {
+        const delta = Math.abs(g.center - course[i - 1].center);
+        if (delta > maxDelta) maxDelta = delta;
+        if (delta > C.MAX_DELTA + 1e-9) { shapeBad++; fail(`day ${d} gate ${i}: centre jumps ${delta.toFixed(1)}px, over MAX_DELTA ${C.MAX_DELTA}`); break; }
+      }
+    }
+    const r = fly(course);
+    if (!r.ok) { unflyable++; if (unflyable <= 3) fail(`day ${d}: autopilot only reached gate ${r.at} of ${GOAL} (${r.why})`); }
+    seen.add(course.slice(0, 8).map((g) => Math.round(g.center)).join(","));
+  }
+  // Determinism, both directions: a date must reproduce, and dates must differ.
+  const a = C.build(daily, new Date(2026, 5, 1));
+  const b = C.build(daily, new Date(2026, 5, 1));
+  if (JSON.stringify(a) !== JSON.stringify(b)) fail("drift: the same date built two different courses");
+  if (seen.size < DAYS * 0.9) fail(`drift: only ${seen.size} distinct openings across ${DAYS} days — courses are repeating`);
+
+  if (failures === beforeDr) {
+    ok(`${DAYS} daily courses: shape valid, max centre jump ${maxDelta.toFixed(0)}px (cap ${C.MAX_DELTA}), ${seen.size} distinct, all flyable to gate ${GOAL}`);
+  }
+}
+
 // ---- summary ----
 console.log("\n" + (failures ? `FAILED — ${failures} issue(s)` : "PASSED — all dataset checks green"));
 process.exit(failures ? 1 : 0);

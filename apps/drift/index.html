@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Drift — hold to rise, race a friend's ghost | Quirky</title>
+  <meta name="description" content="Drift: a free one-input flying game. Hold to rise, let go to fall, thread the gaps. Everyone flies the same course each day, and a friend's run can fly beside you as a ghost.">
+  <link rel="canonical" href="https://quirky.gg/apps/drift/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Drift — hold to rise. let go to fall. race their ghost.">
+  <meta property="og:description" content="One input, one course a day, and your friend's actual run flying beside you.">
+  <meta property="og:image" content="og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Drift — the daily one-input flight">
+  <meta name="twitter:image" content="og.png">
+  <meta name="theme-color" content="#0b0d14">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../common/theme.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Drift",
+  "url": "https://quirky.gg/apps/drift/",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "A one-input flying game. Hold to rise, release to fall, and thread the gaps on a course generated from the calendar date. A friend's run can be shared as a link and replayed beside you as a ghost."
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do you play Drift?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Hold anywhere on the field, or hold the space bar, to rise. Let go to fall. Fly through the gap in each wall. Touching a wall, the ceiling or the floor ends the run."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the ghost?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "After a run you can share a link that contains the flight path you actually flew. Whoever opens it flies the same course with your run replayed beside them, including the exact point where you crashed. It is a real recording of a real run, never a simulated opponent."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the course the same for everyone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Every wall position and gap size comes from the calendar date, so all players fly an identical course each day. That is also what makes a shared ghost meaningful — a ghost from a different day is refused rather than shown against the wrong course."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <div class="game-head">
+      <div>
+        <h1>🪁 <span data-i18n="apps.drift.name">Drift</span></h1>
+        <p class="dim" data-i18n="dr.sub">Hold to rise. Let go to fall. Same course for everyone today.</p>
+      </div>
+      <div class="head-btns">
+        <button class="btn btn-ghost icon-btn" id="btn-stats" aria-label="Statistics" data-i18n-attr="aria-label:dr.statsTitle">📊</button>
+        <button class="btn btn-ghost icon-btn" id="btn-help" aria-label="How to play" data-i18n-attr="aria-label:dr.helpTitle">❓</button>
+      </div>
+    </div>
+
+    <div class="dr-top">
+      <span class="chip chip-neutral" id="dr-day">Course 1</span>
+      <span class="chip" id="dr-best">Best today: 0</span>
+    </div>
+
+    <p class="dr-ghost-banner hidden" id="dr-ghost-banner"></p>
+
+    <div class="stage-wrap">
+      <canvas id="stage" aria-label="Drift game. Hold space to rise, release to fall." data-i18n-attr="aria-label:dr.canvasLabel"></canvas>
+
+      <div class="overlay" id="overlay-start">
+        <div class="dr-big" aria-hidden="true">🪁</div>
+        <p class="dim" data-i18n="dr.instr">Hold anywhere to rise. Let go to fall. Thread the gaps.</p>
+        <button class="btn btn-primary" id="btn-start" data-i18n="dr.btnStart">Take off</button>
+      </div>
+
+      <div class="overlay hidden" id="overlay-over">
+        <div class="over-kicker" id="over-kicker">DOWN</div>
+        <div class="over-score" id="over-score">0</div>
+        <div class="dim" id="over-detail"></div>
+        <div class="over-actions">
+          <button class="btn btn-primary" id="btn-again" data-i18n="dr.btnAgain">One more 🪁</button>
+          <button class="btn" id="btn-ghost" data-i18n="dr.btnGhost">Send your ghost 👻</button>
+        </div>
+        <p class="faint" data-i18n="dr.restartHint">tap or press space to fly again</p>
+      </div>
+    </div>
+
+    <p class="faint center" data-i18n="dr.footer">A ghost is a real recording of a real run. Nothing is uploaded — the flight path travels inside the link itself.</p>
+    <div class="ad-slot" aria-label="Advertisement"></div>
+  </main>
+  <footer id="site-footer"></footer>
+
+  <script defer src="../../common/config.js"></script>
+  <script defer src="../../common/log.js"></script>
+  <script defer src="../../common/i18n.js"></script>
+  <script defer src="../../data/i18n/en.js"></script>
+  <script defer src="../../data/i18n/zh-tw.js"></script>
+  <script defer src="../../data/i18n/zh-hk.js"></script>
+  <script defer src="../../data/i18n/zh-cn.js"></script>
+  <script defer src="../../common/daily.js"></script>
+  <script defer src="../../common/storage.js"></script>
+  <script defer src="../../common/ui.js"></script>
+  <script defer src="../../common/share.js"></script>
+  <script defer src="../../common/ads.js"></script>
+  <script defer src="../../common/analytics.js"></script>
+  <script defer src="course.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>
