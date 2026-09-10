@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Drop Four — four in a row, against a real person | Quirky</title>
+  <meta name="description" content="Drop Four: a free four-in-a-row game. Play the computer, play someone next to you, or send the board to a friend by link and take turns whenever you each have a minute.">
+  <link rel="canonical" href="https://quirky.gg/apps/dropfour/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Drop Four — four in a row, by link, with a real person.">
+  <meta property="og:description" content="Drop a disc, send the board, get on with your day. No account, no server, no waiting around.">
+  <meta property="og:image" content="og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Drop Four — four in a row by link">
+  <meta name="twitter:image" content="og.png">
+  <meta name="theme-color" content="#0b0d14">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../common/theme.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Drop Four",
+  "url": "https://quirky.gg/apps/dropfour/",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "A four-in-a-row game for two. Play the computer, share a device, or send the board to a friend as a link and take turns at your own pace. The whole position travels inside the link, so there is no account and no server."
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do you play Drop Four?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tap a column and your disc falls to the lowest free space. Get four of your colour in a row — across, up, or diagonally — before your opponent does."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does playing a friend work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Make your move, then send the link. The whole position is inside the link itself, so your friend opens it, sees the board exactly as you left it, plays their move and sends it back. Nothing is stored on a server and neither of you needs an account."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the opponent a real person?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only when you choose Friend. In Computer mode you are playing a search algorithm, and it is always labelled as the computer. There are no invented opponents anywhere in this game."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <div class="game-head">
+      <div>
+        <h1>🔴 <span data-i18n="apps.dropfour.name">Drop Four</span></h1>
+        <p class="dim" data-i18n="df.sub">Four in a row. Against the computer, or a real person by link.</p>
+      </div>
+      <div class="head-btns">
+        <button class="btn btn-ghost icon-btn" id="btn-stats" aria-label="Statistics" data-i18n-attr="aria-label:df.statsTitle">📊</button>
+        <button class="btn btn-ghost icon-btn" id="btn-help" aria-label="How to play" data-i18n-attr="aria-label:df.helpTitle">❓</button>
+      </div>
+    </div>
+
+    <div class="df-modes">
+      <button class="btn btn-ghost" id="btn-mode-cpu" aria-pressed="true" data-i18n="df.modeCpu">Computer</button>
+      <button class="btn btn-ghost" id="btn-mode-friend" aria-pressed="false" data-i18n="df.modeFriend">Friend</button>
+    </div>
+
+    <p class="df-status" id="df-status">Your turn</p>
+
+    <div class="stage-wrap">
+      <div class="df-board" id="df-board" role="grid" aria-label="Drop Four board" data-i18n-attr="aria-label:df.boardLabel"></div>
+      <div class="overlay hidden" id="overlay-over">
+        <div class="over-kicker" id="over-kicker">RESULT</div>
+        <div class="over-score" id="over-score">🔴</div>
+        <div class="dim" id="over-detail"></div>
+        <div class="over-actions">
+          <button class="btn btn-primary" id="btn-again" data-i18n="df.btnAgain">Play again 🔴</button>
+          <button class="btn" id="btn-share" data-i18n="df.share">Share 📤</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="df-actions">
+      <button class="btn btn-primary btn-block hidden" id="btn-send" data-i18n="df.send">Send this board to your friend 🔗</button>
+      <button class="btn btn-ghost btn-block" id="btn-restart" data-i18n="df.restart">New game ↻</button>
+    </div>
+
+    <p class="faint center" data-i18n="df.footer">The whole position travels inside the link. No account, no server, nothing stored anywhere but your own device.</p>
+    <div class="ad-slot" aria-label="Advertisement"></div>
+  </main>
+  <footer id="site-footer"></footer>
+
+  <script defer src="../../common/config.js"></script>
+  <script defer src="../../common/log.js"></script>
+  <script defer src="../../common/i18n.js"></script>
+  <script defer src="../../data/i18n/en.js"></script>
+  <script defer src="../../data/i18n/zh-tw.js"></script>
+  <script defer src="../../data/i18n/zh-hk.js"></script>
+  <script defer src="../../data/i18n/zh-cn.js"></script>
+  <script defer src="../../common/daily.js"></script>
+  <script defer src="../../common/storage.js"></script>
+  <script defer src="../../common/ui.js"></script>
+  <script defer src="../../common/share.js"></script>
+  <script defer src="../../common/ads.js"></script>
+  <script defer src="../../common/analytics.js"></script>
+  <script defer src="engine.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>

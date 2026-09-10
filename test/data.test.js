@@ -1471,6 +1471,139 @@ console.log("\n[sweep] every daily board is solvable by deduction alone");
   }
 }
 
+// ---- dropfour: rules, opponent competence, and link forgery ----
+// The link carries the entire position, and a URL is user-editable, so the
+// unpack guard is a correctness feature rather than a nicety: without it a
+// hand-typed board is indistinguishable from a real one.
+console.log("\n[dropfour] rules, opponent and link integrity");
+{
+  const beforeDf = failures;
+  load("apps/dropfour/engine.js");
+  const D = global.window.DropFourEngine;
+  const daily = global.window.Quirky.daily;
+  const at = (b, r, c) => b[r * D.COLS + c];
+
+  // ---- gravity ----------------------------------------------------------
+  {
+    let g = D.emptyBoard();
+    g = D.drop(g, 3, 1);
+    if (at(g, D.ROWS - 1, 3) !== 1) fail("a disc did not fall to the bottom of an empty column");
+    g = D.drop(g, 3, 2);
+    if (at(g, D.ROWS - 2, 3) !== 2) fail("the second disc did not stack on the first");
+    for (let k = 0; k < D.ROWS - 2; k++) g = D.drop(g, 3, 1);
+    if (D.drop(g, 3, 1) !== null) fail("a full column accepted another disc");
+    if (D.validMoves(g).includes(3)) fail("validMoves offered a full column");
+    if (D.validMoves(g).length !== D.COLS - 1) fail("validMoves miscounted the open columns");
+    ok("gravity: discs stack from the bottom and a full column is refused");
+  }
+
+  // ---- win detection, all four orientations -----------------------------
+  {
+    const lines = [
+      { name: "horizontal", cells: [[5, 0], [5, 1], [5, 2], [5, 3]] },
+      { name: "vertical", cells: [[5, 0], [4, 0], [3, 0], [2, 0]] },
+      { name: "diagonal up", cells: [[5, 0], [4, 1], [3, 2], [2, 3]] },
+      { name: "diagonal down", cells: [[2, 0], [3, 1], [4, 2], [5, 3]] }
+    ];
+    let winBad = 0;
+    for (const line of lines) {
+      const b = D.emptyBoard();
+      for (const [r, c] of line.cells) b[r * D.COLS + c] = 1;
+      const st = D.status(b);
+      if (st.state !== "win" || st.player !== 1) { winBad++; fail(`${line.name} four was not detected as a win`); }
+      else if (st.cells.length !== 4) { winBad++; fail(`${line.name} win reported ${st.cells.length} cells`); }
+    }
+    // Three in a row must NOT be a win, and neither must a line broken by a gap.
+    const near = D.emptyBoard();
+    [[5, 0], [5, 1], [5, 2]].forEach(([r, c]) => { near[r * D.COLS + c] = 1; });
+    if (D.status(near).state !== "playing") { winBad++; fail("three in a row was reported as a win"); }
+    const split = D.emptyBoard();
+    [[5, 0], [5, 1], [5, 3], [5, 4]].forEach(([r, c]) => { split[r * D.COLS + c] = 1; });
+    if (D.status(split).state !== "playing") { winBad++; fail("a line broken by a gap was reported as a win"); }
+    if (!winBad) ok("win detection: all four orientations found, three-in-a-row and broken lines correctly ignored");
+  }
+
+  // ---- the opponent is not embarrassing ---------------------------------
+  // Two properties, checked over many random reachable positions rather than a
+  // couple of hand-built ones: take a win when it exists, block one when it
+  // does not. Everything past that is taste.
+  {
+    const rng = daily.mulberry32(4041);
+    let winChances = 0, winTaken = 0, blockChances = 0, blockMade = 0;
+    for (let trial = 0; trial < 300; trial++) {
+      // Random legal position from alternating play, stopped before it ends.
+      let b = D.emptyBoard(), p = 1;
+      const plies = 2 + Math.floor(rng() * 12);
+      let alive = true;
+      for (let m = 0; m < plies && alive; m++) {
+        const moves = D.validMoves(b);
+        if (!moves.length) break;
+        b = D.drop(b, moves[Math.floor(rng() * moves.length)], p);
+        if (D.status(b).state !== "playing") alive = false;
+        p = p === 1 ? 2 : 1;
+      }
+      if (!alive) continue;
+      const me = p, opp = p === 1 ? 2 : 1;
+      const winning = D.validMoves(b).filter((c) => D.status(D.drop(b, c, me)).state === "win");
+      const losing = D.validMoves(b).filter((c) => D.status(D.drop(b, c, opp)).state === "win");
+      const choice = D.bestMove(b, me, 4);
+      if (winning.length) {
+        winChances++;
+        if (winning.includes(choice)) winTaken++;
+      } else if (losing.length === 1) {
+        blockChances++;
+        if (choice === losing[0]) blockMade++;
+      }
+      if (!D.validMoves(b).includes(choice)) fail(`bestMove returned illegal column ${choice}`);
+    }
+    if (winChances && winTaken !== winChances) fail(`opponent missed ${winChances - winTaken} of ${winChances} immediate wins`);
+    if (blockChances && blockMade !== blockChances) fail(`opponent missed ${blockChances - blockMade} of ${blockChances} forced blocks`);
+    ok(`opponent: took ${winTaken}/${winChances} immediate wins and made ${blockMade}/${blockChances} forced blocks, always legally`);
+  }
+
+  // ---- a full game always terminates legally ----------------------------
+  {
+    let b = D.emptyBoard(), p = 1, plies = 0;
+    while (D.status(b).state === "playing" && plies < D.N) {
+      const c = D.bestMove(b, p, 4);
+      const nb = D.drop(b, c, p);
+      if (!nb) { fail("self-play produced an illegal move"); break; }
+      b = nb; p = p === 1 ? 2 : 1; plies++;
+    }
+    const st = D.status(b);
+    if (st.state === "playing") fail("self-play did not reach a terminal position");
+    else ok(`self-play reaches a clean ${st.state} in ${plies} plies`);
+  }
+
+  // ---- link codec, including forgery -------------------------------------
+  {
+    let b = D.emptyBoard(), p = 1;
+    for (let i = 0; i < 9; i++) { b = D.drop(b, D.validMoves(b)[0], p); p = p === 1 ? 2 : 1; }
+    const packed = D.pack(b, p);
+    const back = D.unpack(packed);
+    if (!back || JSON.stringify(back.board) !== JSON.stringify(b) || back.turn !== p) fail("dropfour: a real position did not round-trip through the link codec");
+    if (packed.length !== D.N + 2) fail(`dropfour: packed length ${packed.length}, expected ${D.N + 2}`);
+
+    const forged = [
+      ["", "empty"],
+      ["nonsense", "gibberish"],
+      ["0".repeat(41) + ".1", "too short"],
+      ["0".repeat(43) + ".1", "too long"],
+      ["3".repeat(42) + ".1", "an impossible cell value"],
+      ["0".repeat(42) + ".3", "an impossible side to move"],
+      ["1" + "0".repeat(41) + ".2", "a disc floating above empty space"],
+      ["1".repeat(21) + "0".repeat(21) + ".1", "one side having moved far more than the other"]
+    ];
+    let forgeBad = 0;
+    for (const [s, why] of forged) {
+      if (D.unpack(s) !== null) { forgeBad++; fail(`dropfour: unpack accepted ${why} (${JSON.stringify(s.slice(0, 12))}…)`); }
+    }
+    if (!forgeBad) ok(`link codec: round-trips a real position and rejects all ${forged.length} forged ones, including floating discs and impossible move counts`);
+  }
+
+  if (failures === beforeDf) ok("dropfour engine green");
+}
+
 // ---- summary ----
 console.log("\n" + (failures ? `FAILED — ${failures} issue(s)` : "PASSED — all dataset checks green"));
 process.exit(failures ? 1 : 0);
