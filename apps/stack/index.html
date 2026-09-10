@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Stack — one tap, one tower, same for everyone | Quirky</title>
+  <meta name="description" content="Stack: a free one-tap arcade game. Drop the sliding block, keep only the overlap, and see how high you get. The same tower for every player, every day.">
+  <link rel="canonical" href="https://quirky.gg/apps/stack/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Stack — one tap. one tower. everyone gets the same one today.">
+  <meta property="og:description" content="Miss and you lose the overhang. Miss enough and there is nothing left to stand on.">
+  <meta property="og:image" content="og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Stack — the daily one-tap tower">
+  <meta name="twitter:image" content="og.png">
+  <meta name="theme-color" content="#0b0d14">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../common/theme.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Stack",
+  "url": "https://quirky.gg/apps/stack/",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "A one-tap stacking arcade game. Drop the sliding block on the one below; only the overlap survives. The tower's width and speed come from the calendar date, so every player gets the same tower each day."
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do you play Stack?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A block slides back and forth above the tower. Tap, click or press space to drop it. Whatever hangs over the edge is sliced off, so the next block is narrower. Miss completely and the run ends."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is a perfect drop?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Land the block within a few pixels of the one below and nothing is sliced off. Five perfect drops in a row and the tower gets a little of its width back."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is everyone playing the same tower?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The starting width, the sliding speed and how fast it accelerates all come from the calendar date, so today's tower is identical for every player. You get unlimited attempts and your best of the day is the one that counts."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <div class="game-head">
+      <div>
+        <h1>🧱 <span data-i18n="apps.stack.name">Stack</span></h1>
+        <p class="dim" data-i18n="st.sub">One tap. Keep only the overlap. Same tower for everyone today.</p>
+      </div>
+      <div class="head-btns">
+        <button class="btn btn-ghost icon-btn" id="btn-stats" aria-label="Statistics" data-i18n-attr="aria-label:st.statsTitle">📊</button>
+        <button class="btn btn-ghost icon-btn" id="btn-help" aria-label="How to play" data-i18n-attr="aria-label:st.helpTitle">❓</button>
+      </div>
+    </div>
+
+    <div class="st-top">
+      <span class="chip chip-neutral" id="st-day">Tower 1</span>
+      <span class="chip" id="st-best">Best today: 0</span>
+    </div>
+
+    <div class="stage-wrap">
+      <canvas id="stage" aria-label="Stack game. Press space or tap to drop the block." data-i18n-attr="aria-label:st.canvasLabel"></canvas>
+
+      <div class="overlay" id="overlay-start">
+        <div class="st-big" aria-hidden="true">🧱</div>
+        <p class="dim" data-i18n="st.instr">A block slides across. Drop it on the one below. Only the overlap survives.</p>
+        <button class="btn btn-primary" id="btn-start" data-i18n="st.btnStart">Start stacking</button>
+      </div>
+
+      <div class="overlay hidden" id="overlay-over">
+        <div class="over-kicker" id="over-kicker">TOPPLED</div>
+        <div class="over-score" id="over-score">0</div>
+        <div class="dim" id="over-detail"></div>
+        <div class="over-actions">
+          <button class="btn btn-primary" id="btn-again" data-i18n="st.btnAgain">One more 🧱</button>
+          <button class="btn" id="btn-share" data-i18n="st.share">Share 📤</button>
+        </div>
+        <p class="faint" data-i18n="st.restartHint">tap or press space to go again</p>
+      </div>
+    </div>
+
+    <button class="btn btn-primary btn-block" id="btn-drop" data-i18n="st.btnDrop">Drop 🧱</button>
+
+    <p class="faint center" data-i18n="st.footer">Unlimited attempts. Your best of the day is the one that counts.</p>
+    <div class="ad-slot" aria-label="Advertisement"></div>
+  </main>
+  <footer id="site-footer"></footer>
+
+  <script defer src="../../common/config.js"></script>
+  <script defer src="../../common/log.js"></script>
+  <script defer src="../../common/i18n.js"></script>
+  <script defer src="../../data/i18n/en.js"></script>
+  <script defer src="../../data/i18n/zh-tw.js"></script>
+  <script defer src="../../data/i18n/zh-hk.js"></script>
+  <script defer src="../../data/i18n/zh-cn.js"></script>
+  <script defer src="../../common/daily.js"></script>
+  <script defer src="../../common/storage.js"></script>
+  <script defer src="../../common/ui.js"></script>
+  <script defer src="../../common/share.js"></script>
+  <script defer src="../../common/ads.js"></script>
+  <script defer src="../../common/analytics.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>

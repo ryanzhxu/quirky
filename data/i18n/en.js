@@ -140,6 +140,7 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("en", {
     capsule: { name: "Capsule", hook: "Write a note to your future self, sealed until the date you pick." },
     bracket: { name: "Bracket", hook: "Pick a themed bracket. Vote your way to a champion, one round a day." },
     boba: { name: "Boba", hook: "Tap, sell, automate — and it keeps earning while you're gone." },
+    stack: { name: "Stack", hook: "One tap, one tower. Everyone gets the same one today." },
   },
   ph: {
     name: "Push",
@@ -1579,5 +1580,33 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("en", {
     cardTitle: "{coins} coins sold",
     cardSubtitle: "Shop level {lvl} · {pearls} pearls",
     footer: "Everything is stored on this device only. No account, nothing uploaded."
+  },
+  st: {
+    sub: "One tap. Keep only the overlap. Same tower for everyone today.",
+    instr: "A block slides across. Drop it on the one below. Only the overlap survives.",
+    canvasLabel: "Stack game. Press space or tap to drop the block.",
+    towerN: "Tower {n}",
+    bestToday: "Best today: {n}",
+    btnStart: "Start stacking",
+    btnAgain: "One more 🧱",
+    btnDrop: "Drop 🧱",
+    restartHint: "tap or press space to go again",
+    toppled: "TOPPLED",
+    newBest: "Best today!",
+    perfectCount: "{n} perfect drops",
+    statsTitle: "Statistics",
+    statToday: "Best today",
+    statAllTime: "Best ever",
+    statDays: "Days played",
+    statPerfects: "Perfects today",
+    statAvg: "Average height",
+    helpTitle: "How to play",
+    help1: "A block slides back and forth above the tower. Tap, click or press space to drop it.",
+    help2: "Whatever hangs over the edge is sliced off, so every miss makes the next block narrower. Miss completely and the run is over.",
+    help3: "Land within a few pixels and nothing is lost — that is a perfect. Five perfects in a row and the tower gets a little width back.",
+    helpFoot: "The starting width, the speed and the acceleration all come from today's date, so every player gets the same tower. Attempts are unlimited; your best of the day counts.",
+    share: "Share 📤",
+    shareText: "🧱 Tower {day} on {brand}: {n} high, {p} perfect. Same tower for you — beat it?",
+    footer: "Unlimited attempts. Your best of the day is the one that counts."
   }
 });

@@ -141,6 +141,7 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-hk", {
     capsule: { name: "時間錦囊", hook: "寫封信畀未來嘅自己，密封到你揀嘅日子先可以打開。" },
     bracket: { name: "淘汰賽", hook: "揀個主題賽制，一日解鎖一輪投票，揀出你心目中嘅冠軍。" },
     boba: { name: "珍珠奶茶舖", hook: "㩒一下賣一杯，買嘢幫你賣，你唔喺度都繼續賺。" },
+    stack: { name: "疊磚仔", hook: "㩒一下疊一層。今日個個嘅塔都一樣。" },
   },
   ph: {
     name: "搏一鋪",
@@ -1580,5 +1581,33 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-hk", {
     cardTitle: "賣咗 {coins} 金幣",
     cardSubtitle: "舖頭等級 {lvl} · {pearls} 粒珍珠",
     footer: "所有嘢淨係擺喺呢部機度。唔使帳號，唔會上傳。"
+  },
+  st: {
+    sub: "㩒一下。淨係留低重疊嗰部分。今日個個嘅塔都一樣。",
+    instr: "方塊會左右滑。放落下面嗰嚿上面，淨係重疊嗰部分先留得低。",
+    canvasLabel: "疊磚仔遊戲。㩒空白鍵或者點一下放低方塊。",
+    towerN: "第 {n} 座塔",
+    bestToday: "今日最好：{n}",
+    btnStart: "開始疊",
+    btnAgain: "再嚟一次 🧱",
+    btnDrop: "放低 🧱",
+    restartHint: "點一下或者㩒空白鍵再嚟過",
+    toppled: "冧咗",
+    newBest: "今日新高！",
+    perfectCount: "完美 {n} 次",
+    statsTitle: "統計",
+    statToday: "今日最好",
+    statAllTime: "歷來最好",
+    statDays: "玩咗幾多日",
+    statPerfects: "今日完美次數",
+    statAvg: "平均高度",
+    helpTitle: "點玩",
+    help1: "有嚿方塊喺個塔上面左右嚟回滑。點一下、撳一下或者㩒空白鍵，就會放低。",
+    help2: "凸咗出去嗰部分會俾人切走，所以每失手一次，下一嚿就窄啲。完全疊唔到就玩完。",
+    help3: "差幾個像素以內就唔會俾切，叫做完美。連續五次完美，個塔會攞返啲闊度。",
+    helpFoot: "起始闊度、速度同加速度全部係按今日日期計出嚟，所以個個嘅塔都一樣。次數冇限制，計你今日最好嗰次。",
+    share: "分享 📤",
+    shareText: "🧱 {brand} 第 {day} 座塔：疊到 {n} 層，完美 {p} 次。你個塔同我一樣——夠膽比併？",
+    footer: "次數冇限制。計你今日最好嗰次。"
   }
 });

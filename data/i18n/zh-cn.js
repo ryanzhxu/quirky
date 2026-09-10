@@ -141,6 +141,7 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-cn", {
     capsule: { name: "时间胶囊", hook: "给未来的自己写一段话，封存到你选的日期才能打开。" },
     bracket: { name: "淘汰赛", hook: "选一个主题赛制，每天解锁一轮投票，选出你心中的冠军。" },
     boba: { name: "奶茶店大亨", hook: "点一下卖一杯，买设备帮你卖，你不在的时候照样进账。" },
+    stack: { name: "叠方块", hook: "点一下叠一层。今天大家的塔都一样。" },
   },
   ph: {
     name: "贪一把",
@@ -1580,5 +1581,33 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-cn", {
     cardTitle: "卖出 {coins} 金币",
     cardSubtitle: "店铺等级 {lvl} · {pearls} 颗珍珠",
     footer: "所有数据只存在这台设备上。不用账号，不会上传。"
+  },
+  st: {
+    sub: "点一下。只留下重叠的部分。今天大家的塔都一样。",
+    instr: "方块会左右滑动。把它叠到下面那块上，只有重叠的部分会留下。",
+    canvasLabel: "叠方块游戏。按空格键或点一下放下方块。",
+    towerN: "第 {n} 座塔",
+    bestToday: "今日最佳：{n}",
+    btnStart: "开始叠",
+    btnAgain: "再来一次 🧱",
+    btnDrop: "放下 🧱",
+    restartHint: "点一下或按空格键再来一次",
+    toppled: "塌了",
+    newBest: "今日新高！",
+    perfectCount: "完美 {n} 次",
+    statsTitle: "统计",
+    statToday: "今日最佳",
+    statAllTime: "历史最佳",
+    statDays: "玩过几天",
+    statPerfects: "今日完美数",
+    statAvg: "平均高度",
+    helpTitle: "怎么玩",
+    help1: "一块方块在塔上面来回滑动。点一下、按一下或按空格键，把它放下来。",
+    help2: "凸出去的部分会被切掉，所以每失手一次，下一块就更窄。完全没叠上就结束。",
+    help3: "误差几个像素以内就不会被切，这叫完美。连续五次完美，塔会拿回一点宽度。",
+    helpFoot: "起始宽度、速度和加速度都是按今天的日期算出来的，所以每个人的塔都一样。次数不限，算你今天最好的一次。",
+    share: "分享 📤",
+    shareText: "🧱 {brand} 第 {day} 座塔：叠到 {n} 层，完美 {p} 次。你的塔跟我一样——来比比看？",
+    footer: "次数不限。算你今天最好的一次。"
   }
 });
