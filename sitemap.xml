@@ -31,4 +31,29 @@
   <url><loc>https://quirky.gg/apps/sequence/</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://quirky.gg/apps/wyr/</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://quirky.gg/apps/numberline/</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://quirky.gg/apps/pricecheck/</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://quirky.gg/apps/codebreak/</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://quirky.gg/apps/latinsquare/</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://quirky.gg/apps/compatibility/</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://quirky.gg/apps/sorter/</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://quirky.gg/apps/trivia/</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://quirky.gg/apps/earworm/</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://quirky.gg/apps/riddler/</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://quirky.gg/apps/firstline/</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://quirky.gg/apps/roastcard/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://quirky.gg/apps/pathfinder/</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://quirky.gg/apps/griddetective/</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://quirky.gg/apps/snapcaption/</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://quirky.gg/apps/almanac/</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://quirky.gg/apps/tactics/</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://quirky.gg/apps/runway/</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://quirky.gg/apps/tierlist/</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://quirky.gg/apps/capsule/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://quirky.gg/apps/bracket/</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
+  <url><loc>https://quirky.gg/apps/boba/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://quirky.gg/apps/stack/</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://quirky.gg/apps/drift/</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://quirky.gg/apps/merge/</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://quirky.gg/apps/sweep/</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://quirky.gg/apps/dropfour/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
 </urlset>

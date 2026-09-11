@@ -272,7 +272,7 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-cn", {
     done: "✓ 完成",
     lineupDone: "今天这三个都玩完了。下面还有整个目录 👇",
     firstVisit: "第一次来？今天精选三个，大概五分钟搞定。",
-    genre: { geo: "看图猜谜", stats: "数据挑战", word: "文字推理", skill: "手速反应", you: "关于你" },
+    genre: { new: "最新上线", geo: "看图猜谜", stats: "数据挑战", word: "文字推理", skill: "手速反应", you: "关于你" },
     showMore: "展开更多（{n}）",
     showLess: "收起"
   },

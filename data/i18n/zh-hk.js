@@ -272,7 +272,7 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-hk", {
     done: "✓ 完成",
     lineupDone: "今日三隻玩晒喇。下面仲有成個目錄 👇",
     firstVisit: "第一次嚟？今日精選三隻，大概五分鐘搞掂。",
-    genre: { geo: "睇圖估嘢", stats: "數字挑機", word: "睇字估嘢", skill: "快手挑機", you: "關於你" },
+    genre: { new: "啱啱上架", geo: "睇圖估嘢", stats: "數字挑機", word: "睇字估嘢", skill: "快手挑機", you: "關於你" },
     showMore: "睇多啲（{n}）",
     showLess: "收返"
   },

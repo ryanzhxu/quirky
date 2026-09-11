@@ -272,7 +272,7 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-tw", {
     done: "✓ 完成",
     lineupDone: "今天的三個都玩完了，下面還有完整目錄 👇",
     firstVisit: "第一次來？今天精選三個，大概 5 分鐘就能玩完。",
-    genre: { geo: "地圖與視覺", stats: "數據挑戰", word: "文字推理", skill: "手速反應", you: "關於你" },
+    genre: { new: "最新上架", geo: "地圖與視覺", stats: "數據挑戰", word: "文字推理", skill: "手速反應", you: "關於你" },
     showMore: "顯示更多（{n}）",
     showLess: "收起"
   },

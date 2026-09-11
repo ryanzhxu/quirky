@@ -199,8 +199,9 @@
   // toggle. This is DOM restructuring only — the card elements themselves,
   // and everything else that queries them (applyCatalogueVisibility,
   // markNewCards), are untouched.
-  var GENRE_ORDER = ["geo", "stats", "word", "skill", "you"];
+  var GENRE_ORDER = ["new", "geo", "stats", "word", "skill", "you"];
   var GENRE_LABEL = {
+    new:   ["hb.genre.new",   "New"],
     geo:   ["hb.genre.geo",   "Geo & Visual"],
     stats: ["hb.genre.stats", "Data & Stats"],
     word:  ["hb.genre.word",  "Word & Deduction"],
@@ -241,18 +242,23 @@
     host.appendChild(frag);
   }
 
-  // Layers the "cap at N, show the rest on request" trim on top of whatever
-  // applyCatalogueVisibility already hid for locale — call order matters:
-  // this must run AFTER applyCatalogueVisibility so `card.hidden` reflects
-  // locale availability first, and only overflow gets added on top of that.
+  // Layers the "cap at N, show the rest on request" trim on top of locale
+  // availability. Locale-visibility is recomputed from `byId` each call
+  // (rather than read off the current `.hidden` class) because this function
+  // re-runs on its own from the "show more"/"show less" click handlers below,
+  // by which point `.hidden` already reflects the PREVIOUS cap pass too —
+  // reading it back in would make expansion a no-op past the first click,
+  // since the very cards a click needs to reveal are the ones already
+  // hidden by the last cap pass.
   function applyGenreOverflow() {
     document.querySelectorAll(".genre-section").forEach(function (section) {
       var g = section.getAttribute("data-genre-section");
       var cards = Array.prototype.slice.call(section.querySelectorAll("a.app-card"));
-      // Same .hidden-class-not-property caveat as applyCatalogueVisibility:
-      // .app-card and .btn both set their own `display`, which overrides the
-      // native [hidden] default.
-      var visible = cards.filter(function (c) { return !c.classList.contains("hidden"); });
+      var visible = cards.filter(function (c) {
+        var keyed = c.querySelector('[data-i18n^="apps."]');
+        var id = keyed ? (keyed.getAttribute("data-i18n") || "").split(".")[1] : null;
+        return !id || !!byId[id];
+      });
       var expanded = !!genreExpanded[g];
       visible.forEach(function (c, i) { c.classList.toggle("hidden", !expanded && i >= GENRE_CAP); });
       var more = section.querySelector(".genre-more");
