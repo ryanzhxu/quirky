@@ -1,0 +1,36 @@
+name: Flag direct push to main
+
+# This repo has no branch protection (private, GitHub Free plan pays it off),
+# so nothing blocks a direct push to main. This workflow is a tripwire, not a
+# gate: it does not stop anything, it just tells Ryan within minutes when a
+# commit reached main without going through a merged, CI-checked pull
+# request, so a bypass is noticed instead of discovered later.
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check this commit landed via a merged pull request
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          SHA="${{ github.sha }}"
+          REPO="${{ github.repository }}"
+          COUNT=$(gh api "repos/$REPO/commits/$SHA/pulls" --jq '[.[] | select(.merged_at != null)] | length')
+          if [ "$COUNT" -eq 0 ]; then
+            gh issue create \
+              --repo "$REPO" \
+              --title "Direct push to main: ${SHA:0:7}" \
+              --body "Commit $SHA reached main without a merged pull request. This repo has no branch protection (private, GitHub Free), so nothing blocked it — this is a tripwire, not a preventer. https://github.com/$REPO/commit/$SHA"
+          else
+            echo "Commit $SHA is part of a merged PR — normal flow, nothing to flag."
+          fi

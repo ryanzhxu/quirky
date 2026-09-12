@@ -231,20 +231,25 @@ OTHER app's directory under `apps/`.
 
 ```autobuild
 verify = npm test
-gate = direct
+gate = pr
 notify = gh issue create --title "{title}" --body "{body}"
 branch_prefix = autobuild
 email_to = ryan.xu282@gmail.com
 email_cmd = curl -s -X POST https://api.resend.com/emails -H "Authorization: Bearer $RESEND_API_KEY" -H "Content-Type: application/json" -d "$(jq -n --arg to "$AB_TO" --arg s "$AB_SUBJECT" --arg b "$(cat)" '{from:"onboarding@resend.dev",to:$to,subject:$s,text:$b}')"
 ```
 
-`gate = direct` is deliberate and (unlike the last campaign's note) DOES reach
-the live site — see the deploy-reality-check section above. It is still the
-right choice here, for a different reason than last time: this repo has no
-branch protection (GitHub Free plan) so a `pr` gate would find no required
-checks and discard every change as if CI had failed. Safety here comes from
-confinement + non-registration (an unregistered app changes nothing a visitor
-can reach), not from the push being inert.
+`gate = pr` (changed from `direct` 2026-09-12): this repo still has no branch
+protection (GitHub Free, private), so nothing stops a rogue direct push — but
+`autobuild.sh`'s own `wait_for_checks`/`gh pr checks --watch` mechanism does
+not depend on branch protection at all. It waits for whatever checks actually
+ran on the PR, and `ci.yml` runs a real `test` check on every pull request
+here. So `gate = pr` waits for that check, merges on green, and discards
+(fail-closed) on red — the earlier note above about "no required checks"
+described a real gap in an older `autobuild.sh` that has since been fixed;
+do not revert this based on that stale reasoning. `allow_auto_merge` is
+separately unavailable (also paywalled for a private repo on GitHub Free),
+but the merge path here never uses GitHub's native auto-merge — it merges
+directly once its own check-poll goes green, so that gap does not matter.
 
 `email_cmd` uses the Resend API key already present in
 `~/.config/autobuild/env` from a prior setup — no new credential needed.
