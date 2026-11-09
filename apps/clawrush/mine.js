@@ -1,0 +1,84 @@
+/* Claw Rush — deterministic mine generation. Pure logic, no DOM, no canvas,
+   so it is loadable headlessly by test/clawrush.test.js the same way
+   data.test.js loads dataset files. Same rng (from Quirky.daily.rngFor) ->
+   same mine for everyone, every day. */
+(function () {
+  "use strict";
+  window.ClawRush = window.ClawRush || {};
+
+  var ITEM_TYPES = {
+    rock:    { value: 10,  weight: 1, radius: 0.035, spawnWeight: 35 },
+    silver:  { value: 40,  weight: 1, radius: 0.040, spawnWeight: 25 },
+    gold:    { value: 90,  weight: 2, radius: 0.050, spawnWeight: 20 },
+    gem:     { value: 150, weight: 2, radius: 0.035, spawnWeight: 15 },
+    diamond: { value: 300, weight: 3, radius: 0.030, spawnWeight: 5 }
+  };
+  var TYPE_ORDER = ["rock", "silver", "gold", "gem", "diamond"];
+  var TOTAL_SPAWN_WEIGHT = TYPE_ORDER.reduce(function (sum, k) { return sum + ITEM_TYPES[k].spawnWeight; }, 0);
+
+  var ITEM_COUNT = 10;
+  var SWINGS_TOTAL = 6;
+
+  var X_MIN = 0.08, X_MAX = 0.92;
+  var Y_MIN = 0.22, Y_MAX = 0.95;
+  var OVERLAP_MARGIN = 0.02;
+  var MAX_ATTEMPTS = 200;
+
+  function pickType(rng) {
+    var r = rng() * TOTAL_SPAWN_WEIGHT;
+    for (var i = 0; i < TYPE_ORDER.length; i++) {
+      var t = TYPE_ORDER[i];
+      r -= ITEM_TYPES[t].spawnWeight;
+      if (r <= 0) return t;
+    }
+    return TYPE_ORDER[TYPE_ORDER.length - 1];
+  }
+
+  function overlaps(a, b) {
+    var d = Math.hypot(a.x - b.x, a.y - b.y);
+    return d < a.radius + b.radius + OVERLAP_MARGIN;
+  }
+
+  // Deterministic fallback grid: 5 columns x 4 rows across the spawn area,
+  // used when rejection sampling can't place an item in MAX_ATTEMPTS tries.
+  // Never throws, always has a free cell for up to 20 items (ITEM_COUNT=10).
+  function fallbackPosition(index) {
+    var cols = 5, rows = 4;
+    var col = index % cols, row = Math.floor(index / cols) % rows;
+    return {
+      x: X_MIN + (col + 0.5) * (X_MAX - X_MIN) / cols,
+      y: Y_MIN + (row + 0.5) * (Y_MAX - Y_MIN) / rows
+    };
+  }
+
+  function buildMine(rng) {
+    var placed = [];
+    for (var idx = 0; idx < ITEM_COUNT; idx++) {
+      var type = pickType(rng);
+      var spec = ITEM_TYPES[type];
+      var pos = null;
+      for (var attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {
+        var cand = { x: X_MIN + rng() * (X_MAX - X_MIN), y: Y_MIN + rng() * (Y_MAX - Y_MIN), radius: spec.radius };
+        var hit = false;
+        for (var i = 0; i < placed.length; i++) {
+          if (overlaps(cand, placed[i])) { hit = true; break; }
+        }
+        if (!hit) { pos = cand; break; }
+      }
+      if (!pos) {
+        var fb = fallbackPosition(idx);
+        pos = { x: fb.x, y: fb.y, radius: spec.radius };
+      }
+      placed.push({
+        type: type, value: spec.value, weight: spec.weight, radius: spec.radius,
+        x: pos.x, y: pos.y
+      });
+    }
+    return placed;
+  }
+
+  window.ClawRush.ITEM_TYPES = ITEM_TYPES;
+  window.ClawRush.ITEM_COUNT = ITEM_COUNT;
+  window.ClawRush.SWINGS_TOTAL = SWINGS_TOTAL;
+  window.ClawRush.buildMine = buildMine;
+})();
