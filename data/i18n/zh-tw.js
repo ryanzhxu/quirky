@@ -96,6 +96,7 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-tw", {
   dir: { N:"北", NE:"東北", E:"東", SE:"東南", S:"南", SW:"西南", W:"西", NW:"西北", toward:"朝{d}方向", correct:"正確" },
   apps: {
     clawrush: { name: "夾礦大作戰", hook: "六次機會，一個礦洞。夾到的價值比金子還重要。" },
+    blockexit: { name: "滾出迷宮", hook: "每天一個新關卡。走的步數越少越好——挑戰標準步數。" },
     quiz: { name: "氣質測驗", hook: "你到底是哪種美學、哪個年代，還是哪種人設？" },
     glowup: { name: "變美工作室", hook: "在你的裝置上，溫柔分析你的自拍照，給你真正實用的變美撇步。" },
     cosmic: { name: "星盤運勢", hook: "你的星盤、每天的星座運勢，還有緣分配對。" },
@@ -212,6 +213,27 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-tw", {
     help3: "比較重的寶物（金塊、寶石、鑽石）收回的速度比較慢，貪心一夾會多花不少時間。",
     help4: "一天有 6 次機會，不管有沒有夾到都算一次。",
     helpFoot: "一天只能玩一次。按空白鍵或點擊畫面放下夾子。"
+  },
+  be: {
+    name: "滾出迷宮",
+    instr: "用方向鍵讓方塊滾動。要站著，剛好落在洞口上才算贏。",
+    moves: "步數",
+    solved: "你做到了！",
+    movesStat: "走了 {moves} 步（標準 {par} 步）",
+    perfectStat: "走了 {moves} 步——剛好符合標準！",
+    nextIn: "明天會有新的關卡，記得回來玩。",
+    helpTitle: "滾出迷宮怎麼玩",
+    help1: "方塊一開始站在一格上。用方向鍵讓它滾動——有時會橫躺在兩格上，有時會站在一格上。",
+    help2: "方塊只能滾到地板格上。朝空格或邊界外滾動不會有任何反應。",
+    help3: "要站著剛好落在洞口上才算贏——橫躺在洞口上不算。",
+    helpFoot: "一天只能玩一次。方向鍵或畫面上的按鈕都可以操作。",
+    puzzleNo: "滾出迷宮 #{n}",
+    shareText: "{brand} 滾出迷宮 #{n} — {stats}",
+    share: "分享戰績 📤",
+    card: "做一張分享卡 🖼️",
+    cellStanding: "方塊，站立",
+    cellLying: "方塊，橫躺",
+    cellHole: "洞口"
   },
   tk: {
     kicker: "今日排行",

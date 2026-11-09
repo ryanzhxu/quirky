@@ -96,6 +96,7 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-cn", {
   dir: { N:"北", NE:"东北", E:"东", SE:"东南", S:"南", SW:"西南", W:"西", NW:"西北", toward:"朝{d}方向", correct:"正确" },
   apps: {
     clawrush: { name: "挖矿夹夹乐", hook: "六次机会，一个矿洞。夹到的价值比金子更重要。" },
+    blockexit: { name: "滚出迷宫", hook: "每天一个新关卡。走的步数越少越好——挑战标准步数。" },
     quiz: { name: "气质测验", hook: "你是哪种美学、哪个年代、哪种人设？" },
     glowup: { name: "变美工作室", hook: "在你的设备上温和分析自拍，附上变美小建议。" },
     cosmic: { name: "星盘运势", hook: "你的星盘、每日运势和缘分配对。" },
@@ -212,6 +213,27 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-cn", {
     help3: "比较重的宝物（金块、宝石、钻石）收回速度比较慢，贪心一夹可能会多花不少时间。",
     help4: "一天有 6 次机会，不管有没有夹到都算一次。",
     helpFoot: "一天只能玩一次。按空格或者点击画面放下夹子。"
+  },
+  be: {
+    name: "滚出迷宫",
+    instr: "用方向键让方块滚动。要站直，刚好落在洞口上才算赢。",
+    moves: "步数",
+    solved: "你做到了！",
+    movesStat: "走了 {moves} 步（标准 {par} 步）",
+    perfectStat: "走了 {moves} 步——刚好符合标准！",
+    nextIn: "明天还有新关卡，记得回来玩。",
+    helpTitle: "滚出迷宫怎么玩",
+    help1: "方块一开始站在一格上。用方向键让它滚动——有时会横躺在两格上，有时会站在一格上。",
+    help2: "方块只能滚到地板格上。朝空格或边界外滚动不会有任何反应。",
+    help3: "要站直刚好落在洞口上才算赢——横躺在洞口上不算。",
+    helpFoot: "一天只能玩一次。方向键或者画面上的按钮都可以操作。",
+    puzzleNo: "滚出迷宫 #{n}",
+    shareText: "{brand} 滚出迷宫 #{n} — {stats}",
+    share: "分享战绩 📤",
+    card: "做一张分享卡 🖼️",
+    cellStanding: "方块，站立",
+    cellLying: "方块，横躺",
+    cellHole: "洞口"
   },
   tk: {
     kicker: "今天的Take",
