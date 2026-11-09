@@ -110,21 +110,28 @@ if (!BE) {
   if (failures === beforeLevel) ok(`buildLevel() returns a ${FLOOR_COUNT}-cell level with an independently-verified par >= ${MIN_PAR}`);
 
   // ---- 5. buildLevel() fallback path with a degenerate rng ----
+  // rng()===0.5 was tried first and does NOT reach the hardcoded fallback —
+  // the constant-0.5 carve still yields a valid hole on its very first
+  // attempt, so buildLevel returns a normally-generated level. 0.9 was
+  // checked (by brute-forcing a handful of constants against this exact
+  // engine) to genuinely exhaust all MAX_ATTEMPTS carve/hole-search tries
+  // and fall through to the hand-authored fallbackLevel() — confirmed below
+  // by asserting the exact fallback shape (par 9, start 0, hole 23), not
+  // just "some solvable level came back."
   const beforeFallback = failures;
-  const degenerate = () => 0.5;
+  const degenerate = () => 0.9;
   let threw = false, forcedLevel;
   try { forcedLevel = BE.buildLevel(degenerate); } catch (e) { threw = true; }
   if (threw) fail("buildLevel: threw on a degenerate rng instead of using the deterministic fallback");
-  else {
-    if (!forcedLevel || forcedLevel.par < MIN_PAR) fail(`buildLevel fallback: expected par >= ${MIN_PAR}, got ${forcedLevel && forcedLevel.par}`);
-    else {
-      const fbVerify = BE.solve(new Set(forcedLevel.floor), forcedLevel.start, forcedLevel.hole);
-      if (!fbVerify.solvable || fbVerify.par !== forcedLevel.par) {
-        fail(`buildLevel fallback: claimed par (${forcedLevel.par}) does not match an independent solve() (${JSON.stringify(fbVerify)})`);
-      }
+  else if (!forcedLevel || forcedLevel.par !== 9 || forcedLevel.start !== 0 || forcedLevel.hole !== 23) {
+    fail(`buildLevel fallback: expected the exact hardcoded fallback shape {par:9,start:0,hole:23}, got ${JSON.stringify(forcedLevel)}`);
+  } else {
+    const fbVerify = BE.solve(new Set(forcedLevel.floor), forcedLevel.start, forcedLevel.hole);
+    if (!fbVerify.solvable || fbVerify.par !== forcedLevel.par) {
+      fail(`buildLevel fallback: claimed par (${forcedLevel.par}) does not match an independent solve() (${JSON.stringify(fbVerify)})`);
     }
   }
-  if (failures === beforeFallback) ok("degenerate rng still returns an independently-verified-solvable level via the deterministic fallback");
+  if (failures === beforeFallback) ok("a genuinely exhausting rng reaches the exact hardcoded fallback, independently re-verified as solvable");
 }
 
 console.log("");
