@@ -101,6 +101,7 @@
     { id: "drift",         name: "Drift",          dir: "apps/drift/",         emoji: "🪁", accent: "#0284c7", daily: false, added: "2026-09-10", hook: "Hold to rise, let go to fall — and race a friend's real run." },
     { id: "merge",         name: "Merge",          dir: "apps/merge/",         emoji: "➕", accent: "#059669", daily: false, added: "2026-09-10", hook: "Equal numbers combine. Everyone gets the same tiles today." },
     { id: "sweep",         name: "Sweep",          dir: "apps/sweep/",         emoji: "🚩", accent: "#be123c", daily: false, added: "2026-09-10", hook: "The daily minesweeper that never makes you guess." },
-    { id: "dropfour",      name: "Drop Four",      dir: "apps/dropfour/",      emoji: "🔴", accent: "#ca8a04", daily: false, added: "2026-09-10", hook: "Four in a row — against the computer, or a friend by link." }
+    { id: "dropfour",      name: "Drop Four",      dir: "apps/dropfour/",      emoji: "🔴", accent: "#ca8a04", daily: false, added: "2026-09-10", hook: "Four in a row — against the computer, or a friend by link." },
+    { id: "clawrush",      name: "Claw Rush",      dir: "apps/clawrush/",      emoji: "⛏️", accent: "#a16207", daily: true,  added: "2026-11-08", hook: "Six swings, one mine. Grab the value, not just the gold." }
   ];
 })();

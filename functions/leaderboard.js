@@ -51,7 +51,10 @@ const GAMES = {
   pulse:  { lowerIsBetter: false, valid: (s) => Number.isInteger(s) && s >= 0 && s <= 100 },
   reflex: { lowerIsBetter: true,  valid: (s) => Number.isInteger(s) && s >= 80 && s <= 5000 },
   push:   { lowerIsBetter: false, valid: (s) => Number.isInteger(s) && s >= 0 && s <= 1500 && s % 10 === 0 },
-  rankle: { lowerIsBetter: false, valid: (s) => Number.isInteger(s) && s >= 0 && s <= 10 }
+  rankle: { lowerIsBetter: false, valid: (s) => Number.isInteger(s) && s >= 0 && s <= 10 },
+  // clawrush - apps/clawrush/mine.js: SWINGS_TOTAL=6, highest single item value=300
+  //            (diamond), so no legitimate run can exceed 1800.
+  clawrush: { lowerIsBetter: false, valid: (s) => Number.isInteger(s) && s >= 0 && s <= 1800 }
 };
 
 // ---- Region ----------------------------------------------------------------
