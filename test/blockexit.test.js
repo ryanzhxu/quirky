@@ -1,0 +1,136 @@
+/* Quirky — Block Exit engine invariant test. Zero dependencies.
+   Run: node test/blockexit.test.js  (also part of `npm test`)
+   Validates apps/blockexit/engine.js: tilt physics (the six golden cases),
+   isWin, the BFS solver, and that buildLevel() only ever ships a level an
+   independent solve() call can itself verify as solvable. */
+"use strict";
+const fs = require("fs");
+const path = require("path");
+const ROOT = path.resolve(__dirname, "..");
+const rd = (p) => fs.readFileSync(path.join(ROOT, p), "utf8");
+
+let failures = 0;
+function fail(msg) { failures++; console.error("  ✗ " + msg); }
+function ok(msg) { console.log("  ✓ " + msg); }
+function sameCells(a, b) {
+  if (!a || !b || a.length !== b.length) return false;
+  const sa = a.slice().sort((x, y) => x - y);
+  const sb = b.slice().sort((x, y) => x - y);
+  return sa.every((v, i) => v === sb[i]);
+}
+
+const Quirky = {};
+global.window = { Quirky }; global.Quirky = Quirky;
+function load(p) { /* eslint-disable-line no-eval */ eval(rd(p)); }
+load("common/daily.js");
+load("apps/blockexit/engine.js");
+
+console.log("\n[blockexit] engine");
+const BE = global.window.BlockExit;
+
+if (!BE) {
+  fail("window.BlockExit was not attached by apps/blockexit/engine.js");
+} else {
+  const COLS = BE.COLS, ROWS = BE.ROWS;
+  function idx(r, c) { return r * COLS + c; }
+  const FULL_FLOOR = new Set(Array.from({ length: COLS * ROWS }, (_, i) => i));
+
+  // ---- 1. golden tilt cases ----
+  const beforeTilt = failures;
+  const r = 3, c = 3; // interior cell, clear of every edge these cases touch
+
+  // 1. standing, tilt right -> lying [(r,c+1),(r,c+2)]
+  let res = BE.tilt([idx(r, c)], "right", FULL_FLOOR);
+  if (!sameCells(res, [idx(r, c + 1), idx(r, c + 2)])) fail(`case 1: expected lying right of (${r},${c}), got ${JSON.stringify(res)}`);
+
+  // 2. standing, tilt down -> lying [(r+1,c),(r+2,c)]
+  res = BE.tilt([idx(r, c)], "down", FULL_FLOOR);
+  if (!sameCells(res, [idx(r + 1, c), idx(r + 2, c)])) fail(`case 2: expected lying below (${r},${c}), got ${JSON.stringify(res)}`);
+
+  // 3. lying horizontal [(r,c),(r,c+1)], tilt down (perpendicular) -> lying [(r+1,c),(r+1,c+1)]
+  res = BE.tilt([idx(r, c), idx(r, c + 1)], "down", FULL_FLOOR);
+  if (!sameCells(res, [idx(r + 1, c), idx(r + 1, c + 1)])) fail(`case 3: expected lying shifted down, got ${JSON.stringify(res)}`);
+
+  // 4. lying horizontal [(r,c),(r,c+1)], tilt right (along-axis, toward far cell) -> standing (r,c+2)
+  res = BE.tilt([idx(r, c), idx(r, c + 1)], "right", FULL_FLOOR);
+  if (!sameCells(res, [idx(r, c + 2)])) fail(`case 4: expected standing at (${r},${c + 2}), got ${JSON.stringify(res)}`);
+
+  // 5. lying horizontal [(r,c),(r,c+1)], tilt left (along-axis, away from far cell) -> standing (r,c-1)
+  res = BE.tilt([idx(r, c), idx(r, c + 1)], "left", FULL_FLOOR);
+  if (!sameCells(res, [idx(r, c - 1)])) fail(`case 5: expected standing at (${r},${c - 1}), got ${JSON.stringify(res)}`);
+
+  // 6. tilt toward a cell outside floorSet -> null
+  const tinyFloor = new Set([idx(r, c)]);
+  res = BE.tilt([idx(r, c)], "right", tinyFloor);
+  if (res !== null) fail(`case 6 (not in floorSet): expected null, got ${JSON.stringify(res)}`);
+  res = BE.tilt([idx(0, 0)], "up", FULL_FLOOR); // off-grid
+  if (res !== null) fail(`case 6 (off-grid): expected null, got ${JSON.stringify(res)}`);
+
+  if (failures === beforeTilt) ok("all six golden tilt cases match");
+
+  // ---- 2. isWin ----
+  const beforeWin = failures;
+  const holeIdx = idx(5, 5);
+  if (BE.isWin([holeIdx], holeIdx) !== true) fail("isWin: standing exactly on the hole must be true");
+  if (BE.isWin([holeIdx, holeIdx + 1], holeIdx) !== false) fail("isWin: lying over the hole must NOT be a win");
+  if (BE.isWin([idx(0, 0)], holeIdx) !== false) fail("isWin: standing elsewhere must be false");
+  if (failures === beforeWin) ok("isWin requires standing exactly on the hole");
+
+  // ---- 3. solve() on a small hand-built floor ----
+  const beforeSolve = failures;
+  // A 4-cell straight corridor: (2,2)-(2,3)-(2,4)-(2,5). Standing at (2,2),
+  // tilt right -> lying (2,3)/(2,4), tilt right again (along axis, far
+  // cell (2,4)) -> standing (2,5). Hand-verified par = 2.
+  const corridor = new Set([idx(2, 2), idx(2, 3), idx(2, 4), idx(2, 5)]);
+  const corridorResult = BE.solve(corridor, idx(2, 2), idx(2, 5));
+  if (!corridorResult || corridorResult.solvable !== true || corridorResult.par !== 2) {
+    fail(`solve: corridor expected {solvable:true, par:2}, got ${JSON.stringify(corridorResult)}`);
+  }
+  // Two floor cells far enough apart that no tilt sequence can ever bridge
+  // them (every intermediate cell is NOT in the floor set) -> unreachable.
+  const disconnected = new Set([idx(2, 2), idx(5, 5)]);
+  const disconnectedResult = BE.solve(disconnected, idx(2, 2), idx(5, 5));
+  if (!disconnectedResult || disconnectedResult.solvable !== false) {
+    fail(`solve: disconnected floor expected {solvable:false}, got ${JSON.stringify(disconnectedResult)}`);
+  }
+  if (failures === beforeSolve) ok("solve() finds the known corridor par and correctly reports an unreachable hole");
+
+  // ---- 4. buildLevel() with a real seeded rng ----
+  const FLOOR_COUNT = 24, MIN_PAR = 6;
+  const beforeLevel = failures;
+  const level = BE.buildLevel(Quirky.daily.mulberry32(12345));
+  if (!level || level.floor.length !== FLOOR_COUNT) fail(`buildLevel: expected floor.length ${FLOOR_COUNT}, got ${level && level.floor.length}`);
+  if (!level || level.par < MIN_PAR) fail(`buildLevel: expected par >= ${MIN_PAR}, got ${level && level.par}`);
+  if (level) {
+    const verify = BE.solve(new Set(level.floor), level.start, level.hole);
+    if (!verify.solvable || verify.par !== level.par) {
+      fail(`buildLevel: level's own claimed par (${level.par}) does not match an independent solve() (${JSON.stringify(verify)})`);
+    }
+  }
+  if (failures === beforeLevel) ok(`buildLevel() returns a ${FLOOR_COUNT}-cell level with an independently-verified par >= ${MIN_PAR}`);
+
+  // ---- 5. buildLevel() fallback path with a degenerate rng ----
+  const beforeFallback = failures;
+  const degenerate = () => 0.5;
+  let threw = false, forcedLevel;
+  try { forcedLevel = BE.buildLevel(degenerate); } catch (e) { threw = true; }
+  if (threw) fail("buildLevel: threw on a degenerate rng instead of using the deterministic fallback");
+  else {
+    if (!forcedLevel || forcedLevel.par < MIN_PAR) fail(`buildLevel fallback: expected par >= ${MIN_PAR}, got ${forcedLevel && forcedLevel.par}`);
+    else {
+      const fbVerify = BE.solve(new Set(forcedLevel.floor), forcedLevel.start, forcedLevel.hole);
+      if (!fbVerify.solvable || fbVerify.par !== forcedLevel.par) {
+        fail(`buildLevel fallback: claimed par (${forcedLevel.par}) does not match an independent solve() (${JSON.stringify(fbVerify)})`);
+      }
+    }
+  }
+  if (failures === beforeFallback) ok("degenerate rng still returns an independently-verified-solvable level via the deterministic fallback");
+}
+
+console.log("");
+if (failures) {
+  console.error(`FAILED — Block Exit engine (${failures} failure(s))`);
+  process.exitCode = 1;
+} else {
+  console.log("PASSED — Block Exit engine (0 failures)");
+}
