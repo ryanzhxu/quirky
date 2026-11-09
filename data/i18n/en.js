@@ -95,6 +95,7 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("en", {
   dir: { N:"north", NE:"northeast", E:"east", SE:"southeast", S:"south", SW:"southwest", W:"west", NW:"northwest", toward:"toward the {d}", correct:"correct" },
   apps: {
     clawrush: { name: "Claw Rush", hook: "Six swings, one mine. Grab the value, not just the gold." },
+    blockexit: { name: "Block Exit", hook: "A fresh daily block-rolling puzzle. Fewest moves wins — beat the par." },
     quiz: { name: "Vibe Check", hook: "Which aesthetic, era or archetype are you?" },
     glowup: { name: "Glow-Up Studio", hook: "A kind, on-device glow-up read of your selfie." },
     cosmic: { name: "Cosmic", hook: "Your chart, your daily stars, your matches." },
@@ -211,6 +212,27 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("en", {
     help3: "Heavier items (gold, gems, diamonds) come back slower, so a greedy grab costs you time, not just the swing.",
     help4: "You get 6 swings a day, whether you grab something or not — a miss still counts.",
     helpFoot: "One run a day. Space or tap to drop the claw."
+  },
+  be: {
+    name: "Block Exit",
+    instr: "Tilt the block with the arrows. Land standing, exactly on the hole.",
+    moves: "Moves",
+    solved: "You made it!",
+    movesStat: "{moves} moves (par {par})",
+    perfectStat: "{moves} moves — exactly par!",
+    nextIn: "Come back tomorrow for a new level.",
+    helpTitle: "How to play Block Exit",
+    help1: "The block starts standing on one tile. Tilt it with the arrows — it rolls, sometimes lying flat across two tiles, sometimes standing on one.",
+    help2: "You can only roll onto a floor tile. Tilting toward empty space or the edge does nothing.",
+    help3: "You win by landing STANDING exactly on the hole — lying across it doesn't count.",
+    helpFoot: "One level a day. Arrow keys or the on-screen buttons.",
+    puzzleNo: "Block Exit #{n}",
+    shareText: "{brand} Block Exit #{n} — {stats}",
+    share: "Share result 📤",
+    card: "Make a share card 🖼️",
+    cellStanding: "Block, standing",
+    cellLying: "Block, lying",
+    cellHole: "The hole"
   },
   tk: {
     kicker: "Today's take",

@@ -96,6 +96,7 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-hk", {
   dir: { N:"北", NE:"東北", E:"東", SE:"東南", S:"南", SW:"西南", W:"西", NW:"西北", toward:"朝{d}方向", correct:"啱" },
   apps: {
     clawrush: { name: "開礦夾夾夾", hook: "得六次機會，一個礦洞。夾到乜嘢至係重點，唔係夾到金咁簡單。" },
+    blockexit: { name: "滾出個洞", hook: "日日一個新關卡。行嘅步數越少越好——挑戰標準步數。" },
     quiz: { name: "型格測驗", hook: "你係邊種美學、年代定原型？" },
     glowup: { name: "變靚工作室", hook: "喺你部機度溫柔咁分析你張自拍，仲送埋變靚貼士俾你。" },
     cosmic: { name: "星盤運程", hook: "你嘅星盤、每日運程，仲有配對緣份。" },
@@ -212,6 +213,27 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-hk", {
     help3: "重嘅寶物（金、寶石、鑽石）收返嚟會慢好多，貪心夾一吓可能會蝕好多時間。",
     help4: "一日得 6 次機會，夾唔到都照計一次。",
     helpFoot: "一日淨係玩一次。撳 Space 或者撳畫面放低個夾。"
+  },
+  be: {
+    name: "滾出個洞",
+    instr: "用方向鍵令個方塊滾動。要站直咁啱啱好跌落個洞先算贏。",
+    moves: "步數",
+    solved: "搞掂喇！",
+    movesStat: "行咗 {moves} 步（標準 {par} 步）",
+    perfectStat: "行咗 {moves} 步——啱啱好夠標準！",
+    nextIn: "聽日有新關卡，記得返嚟玩。",
+    helpTitle: "滾出個洞點玩",
+    help1: "方塊一開始站喺一格。用方向鍵令佢滾動——有時橫躺喺兩格，有時站喺一格。",
+    help2: "方塊淨係可以滾去地板格。向冇地板或者邊界外滾動係冇反應嘅。",
+    help3: "要站直咁啱啱好落喺洞口先算贏——橫躺喺洞口上面唔算。",
+    helpFoot: "一日淨係玩一次。用方向鍵或者畫面上嘅按鈕都得。",
+    puzzleNo: "滾出個洞 #{n}",
+    shareText: "{brand} 滾出個洞 #{n} — {stats}",
+    share: "分享戰績 📤",
+    card: "整張分享卡 🖼️",
+    cellStanding: "方塊，站立",
+    cellLying: "方塊，橫躺",
+    cellHole: "個洞"
   },
   tk: {
     kicker: "今日嘅Take",
