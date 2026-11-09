@@ -95,6 +95,7 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-hk", {
   tag: { daily: "每日", new: "新" },
   dir: { N:"北", NE:"東北", E:"東", SE:"東南", S:"南", SW:"西南", W:"西", NW:"西北", toward:"朝{d}方向", correct:"啱" },
   apps: {
+    clawrush: { name: "開礦夾夾夾", hook: "得六次機會，一個礦洞。夾到乜嘢至係重點，唔係夾到金咁簡單。" },
     quiz: { name: "型格測驗", hook: "你係邊種美學、年代定原型？" },
     glowup: { name: "變靚工作室", hook: "喺你部機度溫柔咁分析你張自拍，仲送埋變靚貼士俾你。" },
     cosmic: { name: "星盤運程", hook: "你嘅星盤、每日運程，仲有配對緣份。" },
@@ -191,6 +192,25 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-hk", {
     verdictTable2: "😬 {n} 本嚟穩袋，你唔袋，散檔就凍過水。",
     verdictClean1: "🎯 打得幾靚仔，唔貪唔縮，啱啱好。",
     verdictClean2: "🃏 呢鋪搏得幾有分寸，收放自如。"
+  },
+  cw: {
+    name: "開礦夾夾夾",
+    btnStart: "開始 ⛏️",
+    instr: "撳一下或者撳 Space 放落個夾。得六次機會，夾到乜嘢先係重點，唔係夾到金咁簡單。",
+    canvasLabel: "開礦夾夾夾遊戲。撳 Space 或者撳畫面放落個夾。",
+    swingsLeft: "剩餘次數",
+    score: "分數",
+    runOver: "礦洞收工",
+    finalScore: "你挖到咗 {n}",
+    shareKicker: "開礦夾夾夾",
+    card: "整張分享卡 🖼️",
+    nextIn: "聽日仲有新礦洞，記得返嚟玩。",
+    helpTitle: "開礦夾夾夾點玩",
+    help1: "今日嘅礦洞有 10 件寶物——石頭、銀、金、寶石同鑽石，全部玩家見到嘅位置都一樣。",
+    help2: "夾會自己嚟嚟去去擺動。撳畫面或者撳 Space 都可以放低夾，沿住而家嗰個角度落去。",
+    help3: "重嘅寶物（金、寶石、鑽石）收返嚟會慢好多，貪心夾一吓可能會蝕好多時間。",
+    help4: "一日得 6 次機會，夾唔到都照計一次。",
+    helpFoot: "一日淨係玩一次。撳 Space 或者撳畫面放低個夾。"
   },
   tk: {
     kicker: "今日嘅Take",

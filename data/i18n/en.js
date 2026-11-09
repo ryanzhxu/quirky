@@ -94,6 +94,7 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("en", {
   tag: { daily: "DAILY", new: "NEW" },
   dir: { N:"north", NE:"northeast", E:"east", SE:"southeast", S:"south", SW:"southwest", W:"west", NW:"northwest", toward:"toward the {d}", correct:"correct" },
   apps: {
+    clawrush: { name: "Claw Rush", hook: "Six swings, one mine. Grab the value, not just the gold." },
     quiz: { name: "Vibe Check", hook: "Which aesthetic, era or archetype are you?" },
     glowup: { name: "Glow-Up Studio", hook: "A kind, on-device glow-up read of your selfie." },
     cosmic: { name: "Cosmic", hook: "Your chart, your daily stars, your matches." },
@@ -190,6 +191,25 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("en", {
     verdictTable2: "😬 {n} was just sitting there, unbanked, when the table closed.",
     verdictClean1: "🎯 Clean run. You played it just right.",
     verdictClean2: "🃏 A solid push — not too greedy, not too shy."
+  },
+  cw: {
+    name: "Claw Rush",
+    btnStart: "Start ⛏️",
+    instr: "Tap or press space to drop the claw. Six swings. Grab the value, not just the gold.",
+    canvasLabel: "Claw Rush game. Press space or tap to drop the claw.",
+    swingsLeft: "Swings left",
+    score: "Score",
+    runOver: "MINE CLOSED",
+    finalScore: "You mined {n}",
+    shareKicker: "Claw Rush",
+    card: "Make a share card 🖼️",
+    nextIn: "Come back tomorrow for a new mine.",
+    helpTitle: "How to play Claw Rush",
+    help1: "Today's mine has 10 items — rocks, silver, gold, gems and diamonds — in the same spots for every player.",
+    help2: "The claw swings on its own. Tap, click, or press space to drop it along the current angle.",
+    help3: "Heavier items (gold, gems, diamonds) come back slower, so a greedy grab costs you time, not just the swing.",
+    help4: "You get 6 swings a day, whether you grab something or not — a miss still counts.",
+    helpFoot: "One run a day. Space or tap to drop the claw."
   },
   tk: {
     kicker: "Today's take",
