@@ -203,6 +203,7 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-hk", {
     runOver: "礦洞收工",
     finalScore: "你挖到咗 {n}",
     shareKicker: "開礦夾夾夾",
+    shareSubtitle: "今日嘅礦洞",
     card: "整張分享卡 🖼️",
     nextIn: "聽日仲有新礦洞，記得返嚟玩。",
     helpTitle: "開礦夾夾夾點玩",

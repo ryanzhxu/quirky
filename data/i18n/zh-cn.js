@@ -203,6 +203,7 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-cn", {
     runOver: "矿洞已关闭",
     finalScore: "你挖到了 {n}",
     shareKicker: "挖矿夹夹乐",
+    shareSubtitle: "今天的矿洞",
     card: "做一张分享卡 🖼️",
     nextIn: "明天还有新矿洞，记得回来挖。",
     helpTitle: "挖矿夹夹乐怎么玩",

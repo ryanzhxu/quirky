@@ -12,6 +12,12 @@ const rd = (p) => fs.readFileSync(path.join(ROOT, p), "utf8");
 let failures = 0;
 function fail(msg) { failures++; console.error("  ✗ " + msg); }
 function ok(msg) { console.log("  ✓ " + msg); }
+function overlap(a, b) { const d = Math.hypot(a.x - b.x, a.y - b.y); return d < a.radius + b.radius + 0.0199; }
+function countOverlaps(items) {
+  let bad = 0;
+  for (let i = 0; i < items.length; i++) for (let j = i + 1; j < items.length; j++) if (overlap(items[i], items[j])) bad++;
+  return bad;
+}
 
 // Load common/daily.js and apps/clawrush/mine.js through the same
 // window-shim the app itself runs under (classic <script> globals, not modules).
@@ -36,9 +42,7 @@ if (!CR) {
 
   // ---- 2. no overlap + determinism ----
   const beforeOverlap = failures;
-  function overlap(a, b) { const d = Math.hypot(a.x - b.x, a.y - b.y); return d < a.radius + b.radius + 0.0199; }
-  let bad = 0;
-  for (let i = 0; i < mine.length; i++) for (let j = i + 1; j < mine.length; j++) if (overlap(mine[i], mine[j])) bad++;
+  const bad = countOverlaps(mine);
   if (bad) fail(`buildMine: ${bad} overlapping item pair(s)`);
 
   const mineAgain = CR.buildMine(Quirky.daily.mulberry32(12345));
@@ -52,7 +56,11 @@ if (!CR) {
   try { forced = CR.buildMine(degenerate); } catch (e) { threw = true; }
   if (threw) fail("buildMine: threw on a degenerate rng instead of using the deterministic fallback");
   else if (!forced || forced.length !== CR.ITEM_COUNT) fail("buildMine: fallback path did not return a full mine");
-  if (failures === beforeDegenerate) ok("degenerate rng still returns a full mine via the deterministic fallback");
+  else {
+    const fallbackBad = countOverlaps(forced);
+    if (fallbackBad) fail(`buildMine: fallback path produced ${fallbackBad} overlapping item pair(s)`);
+  }
+  if (failures === beforeDegenerate) ok("degenerate rng still returns a full, non-overlapping mine via the deterministic fallback");
 }
 
 console.log("");

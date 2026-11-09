@@ -39,15 +39,35 @@
     return d < a.radius + b.radius + OVERLAP_MARGIN;
   }
 
-  // Deterministic fallback grid: 5 columns x 4 rows across the spawn area,
-  // used when rejection sampling can't place an item in MAX_ATTEMPTS tries.
-  // Never throws, always has a free cell for up to 20 items (ITEM_COUNT=10).
-  function fallbackPosition(index) {
-    var cols = 5, rows = 4;
-    var col = index % cols, row = Math.floor(index / cols) % rows;
+  // Deterministic fallback grid: 5 columns x 4 rows across the spawn area
+  // (20 cells, twice ITEM_COUNT), used when rejection sampling can't place an
+  // item in MAX_ATTEMPTS tries. Scans cells in a fixed order starting at
+  // `startIndex` and returns the first one that doesn't overlap anything
+  // already placed, so the fallback can never ship an overlap itself.
+  function fallbackPosition(startIndex, radius, placed) {
+    var cols = 5, rows = 4, cells = cols * rows;
+    for (var offset = 0; offset < cells; offset++) {
+      var cell = (startIndex + offset) % cells;
+      var col = cell % cols, row = Math.floor(cell / cols);
+      var candidate = {
+        x: X_MIN + (col + 0.5) * (X_MAX - X_MIN) / cols,
+        y: Y_MIN + (row + 0.5) * (Y_MAX - Y_MIN) / rows,
+        radius: radius
+      };
+      var hit = false;
+      for (var i = 0; i < placed.length; i++) {
+        if (overlaps(candidate, placed[i])) { hit = true; break; }
+      }
+      if (!hit) return candidate;
+    }
+    // Exhausted every cell (cannot happen with ITEM_COUNT=10 <= 20 cells,
+    // each sized to comfortably fit every item's radius) — last resort,
+    // still deterministic, just no longer overlap-free.
+    var fallbackCell = startIndex % cells;
     return {
-      x: X_MIN + (col + 0.5) * (X_MAX - X_MIN) / cols,
-      y: Y_MIN + (row + 0.5) * (Y_MAX - Y_MIN) / rows
+      x: X_MIN + ((fallbackCell % cols) + 0.5) * (X_MAX - X_MIN) / cols,
+      y: Y_MIN + (Math.floor(fallbackCell / cols) + 0.5) * (Y_MAX - Y_MIN) / rows,
+      radius: radius
     };
   }
 
@@ -66,8 +86,7 @@
         if (!hit) { pos = cand; break; }
       }
       if (!pos) {
-        var fb = fallbackPosition(idx);
-        pos = { x: fb.x, y: fb.y, radius: spec.radius };
+        pos = fallbackPosition(idx, spec.radius, placed);
       }
       placed.push({
         type: type, value: spec.value, weight: spec.weight, radius: spec.radius,

@@ -25,11 +25,23 @@
   var EXTEND_SPEED = 2.0; // normalized units/sec
   var GRAB_TOLERANCE = 0.02;
   var CLAW_HEAD_RADIUS = 0.018;
+  var IDLE_ARM_R = 0.15; // rendering only: how far the arm is drawn while swinging, so the player can see the aim angle
 
   var TYPE_COLOR = { rock: "#8a8a93", silver: "#d9d9e0", gold: "#eab308", gem: "#38bdf8", diamond: "#ffffff" };
   var TYPE_GLYPH = { rock: "🪨", silver: "⚪", gold: "🟡", gem: "💎", diamond: "💠" };
 
-  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // The stage is a square normalized [0,1]x[0,1] field. MAX_R=0.95 from the
+  // pivot would carry the head outside that square at most angles in
+  // [20°,160°] (e.g. at 20°, cos(20°)=0.94 alone already pushes x past 1).
+  // boundaryMaxR clamps the reach for a given angle to wherever the straight
+  // line from the pivot actually leaves the field, so the claw never
+  // visually leaves the stage.
+  function boundaryMaxR(ang) {
+    var cosA = Math.cos(ang), sinA = Math.sin(ang);
+    var rx = cosA > 1e-6 ? (1 - PIVOT.x) / cosA : (cosA < -1e-6 ? (0 - PIVOT.x) / cosA : Infinity);
+    var ry = sinA > 1e-6 ? (1 - PIVOT.y) / sinA : (sinA < -1e-6 ? (0 - PIVOT.y) / sinA : Infinity);
+    return Math.max(0, Math.min(rx, ry) - CLAW_HEAD_RADIUS);
+  }
 
   // ---- State ------------------------------------------------------------
   var todayKey = daily.todayKey();
@@ -72,24 +84,50 @@
     return { x: PIVOT.x + claw.r * Math.cos(angle), y: PIVOT.y + claw.r * Math.sin(angle) };
   }
 
+  // The RENDERED head position, as opposed to clawHeadPos()'s physics
+  // position. While swinging, claw.r is genuinely 0 (that's where extension
+  // starts from), so clawHeadPos() sits exactly on the pivot with nothing to
+  // draw — the player had no way to see which way they were about to drop
+  // the claw. This draws the arm at a fixed visible length during the swing
+  // without touching claw.r itself, so extend/retract/grab math is untouched.
+  function renderHeadPos() {
+    if (claw.phase !== "swinging") return clawHeadPos();
+    var r = Math.min(IDLE_ARM_R, boundaryMaxR(angle));
+    return { x: PIVOT.x + r * Math.cos(angle), y: PIVOT.y + r * Math.sin(angle) };
+  }
+
+  // Shortest distance from point p to the segment a-b. Used so a grab can't
+  // tunnel through an item between two animation frames at a low frame rate
+  // (checking only the post-step point missed items the segment clearly
+  // crossed — verified to differ from frame rate to frame rate in review).
+  function distToSegment(p, a, b) {
+    var abx = b.x - a.x, aby = b.y - a.y;
+    var lenSq = abx * abx + aby * aby;
+    var tt = lenSq > 1e-12 ? ((p.x - a.x) * abx + (p.y - a.y) * aby) / lenSq : 0;
+    tt = Math.max(0, Math.min(1, tt));
+    var cx = a.x + tt * abx, cy = a.y + tt * aby;
+    return Math.hypot(p.x - cx, p.y - cy);
+  }
+
   function tickClaw(dtSec) {
     if (state.done) return;
     if (claw.phase === "extending") {
-      claw.r += EXTEND_SPEED * dtSec;
-      var head = clawHeadPos();
+      var effectiveMaxR = Math.min(MAX_R, boundaryMaxR(angle));
+      var headBefore = clawHeadPos();
+      claw.r = Math.min(claw.r + EXTEND_SPEED * dtSec, effectiveMaxR);
+      var headAfter = clawHeadPos();
       var hit = null, hitIdx = null;
       var live = liveItems();
       for (var i = 0; i < live.length; i++) {
         var it = live[i].item;
-        var d = Math.hypot(head.x - it.x, head.y - it.y);
+        var d = distToSegment(it, headBefore, headAfter);
         if (d <= it.radius + GRAB_TOLERANCE) { hit = it; hitIdx = live[i].idx; break; }
       }
       if (hit) {
         claw.carrying = hit;
         claw.carryingIdx = hitIdx;
         claw.phase = "retracting";
-      } else if (claw.r >= MAX_R) {
-        claw.r = MAX_R;
+      } else if (claw.r >= effectiveMaxR) {
         claw.carrying = null;
         claw.phase = "retracting";
       }
@@ -103,16 +141,21 @@
     }
   }
 
+  // The swing is committed (swingsUsed incremented, a placeholder "miss"
+  // logged, saved to storage) the moment it STARTS in handleInput(), not
+  // when it resolves. If resolveSwing were the only place that persisted
+  // progress, reloading mid-extend/retract would silently discard an
+  // in-flight swing — state.swingsUsed never saved, the attempt free to
+  // retry forever. Committing at start closes that: a reload mid-swing
+  // just finds its placeholder already recorded as a miss, exactly as if
+  // the player had let it play out and whiffed.
   function resolveSwing() {
     var grabbed = claw.carrying;
     if (grabbed) {
       state.score += grabbed.value;
       grabbedIndices[claw.carryingIdx] = true;
-      state.grabbedLog.push({ idx: claw.carryingIdx, type: grabbed.type, value: grabbed.value });
-    } else {
-      state.grabbedLog.push({ idx: null, type: null, value: 0 });
+      state.grabbedLog[state.grabbedLog.length - 1] = { idx: claw.carryingIdx, type: grabbed.type, value: grabbed.value };
     }
-    state.swingsUsed++;
     claw.carrying = null;
     claw.carryingIdx = null;
     claw.phase = "swinging";
@@ -123,8 +166,13 @@
 
   function handleInput() {
     if (state.done) return;
+    if (state.swingsUsed >= CR.SWINGS_TOTAL) return; // a reload between the last swing's commit and its resolution must not allow a 7th
     if (claw.phase !== "swinging") return;
     claw.phase = "extending";
+    state.swingsUsed++;
+    state.grabbedLog.push({ idx: null, type: null, value: 0 }); // placeholder; resolveSwing overwrites it on a grab
+    save();
+    renderHud();
   }
 
   // ---- Rendering ----------------------------------------------------------
@@ -158,7 +206,7 @@
     });
 
     var pivotPx = toPx(PIVOT.x, PIVOT.y);
-    var headPos = clawHeadPos();
+    var headPos = renderHeadPos();
     var headPx = toPx(headPos.x, headPos.y);
     ctx.strokeStyle = "#cbd5e1";
     ctx.lineWidth = 2;
@@ -252,7 +300,7 @@
       emoji: "⛏️",
       kicker: t("cw.shareKicker") + " #" + daily.dayNumber(),
       title: String(state.score),
-      subtitle: "today's mine",
+      subtitle: t("cw.shareSubtitle"),
       grid: shareGrid(),
       chips: [],
       file: "quirky-clawrush"
@@ -346,6 +394,11 @@
   }
 
   // ---- Init ---------------------------------------------------------------
+  // A reload right after the last swing's commit (handleInput) but before it
+  // resolved never reaches finishRun() on its own again — the claw state
+  // that would have driven resolveSwing is gone, only the committed count
+  // survives in storage. Catch that here instead of leaving the run stuck.
+  if (!state.done && state.swingsUsed >= CR.SWINGS_TOTAL) finishRun();
   resize();
   renderHud();
   if (state.done) { overlayStart.classList.add("hidden"); showEnd(); }

@@ -202,6 +202,7 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("en", {
     runOver: "MINE CLOSED",
     finalScore: "You mined {n}",
     shareKicker: "Claw Rush",
+    shareSubtitle: "today's mine",
     card: "Make a share card 🖼️",
     nextIn: "Come back tomorrow for a new mine.",
     helpTitle: "How to play Claw Rush",

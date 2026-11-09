@@ -1,12 +1,15 @@
-/* Claw Rush — arcade chrome around the canvas. Adapted from apps/pulse/style.css,
-   with a 4/3 "mine" aspect ratio instead of a square stage. */
+/* Claw Rush — arcade chrome around the canvas. Adapted from apps/pulse/style.css.
+   Square stage (not 4/3): the game logic works in normalized [0,1]x[0,1]
+   coordinates and scales both axes by the same factor, so a non-square
+   stage would stretch item radii and the claw's grab hitbox differently
+   per axis. */
 
 .cw-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: var(--space-3); flex-wrap: wrap; }
 
 .stage-wrap {
   position: relative;
-  width: min(92vw, 560px);
-  aspect-ratio: 4 / 3;
+  width: min(92vw, 480px);
+  aspect-ratio: 1;
   margin: 0 auto var(--space-3);
   border-radius: var(--radius);
   overflow: hidden;
