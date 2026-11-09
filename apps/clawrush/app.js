@@ -16,13 +16,17 @@
   if (!canvas.getContext || !canvas.getContext("2d")) return;
   var ctx = canvas.getContext("2d");
 
-  // ---- Game constants (plan spec values) ------------------------------------
-  var PIVOT = { x: 0.5, y: 0.06 };
+  // ---- Game constants ------------------------------------
+  // PIVOT and MAX_R come from mine.js (CR), not a local copy: MAX_R has to
+  // stay consistent with the reachability guarantee test/clawrush.test.js
+  // checks against mine.js's own FIELD bounds, so there is exactly one
+  // place that number can drift.
+  var PIVOT = CR.PIVOT;
   var ANGLE_MIN = 20 * Math.PI / 180;
   var ANGLE_MAX = 160 * Math.PI / 180;
-  var ANGLE_SPEED = 90 * Math.PI / 180; // rad/sec
-  var MAX_R = 0.95;
-  var EXTEND_SPEED = 2.0; // normalized units/sec
+  var ANGLE_SPEED = 60 * Math.PI / 180; // rad/sec — slowed from 90: full sweep in ~2.3s instead of ~1.6s
+  var MAX_R = CR.MAX_R;
+  var EXTEND_SPEED = 1.4; // normalized units/sec — slowed from 2.0 so the travel/retract is easier to follow
   var GRAB_TOLERANCE = 0.02;
   var CLAW_HEAD_RADIUS = 0.018;
   var IDLE_ARM_R = 0.15; // rendering only: how far the arm is drawn while swinging, so the player can see the aim angle
@@ -195,7 +199,12 @@
     ctx.fillStyle = "#0a0a12";
     ctx.fillRect(0, 0, rect.width, rect.height);
 
+    // Skip drawing the carried item at its rest position — it travels with
+    // the claw head below instead. Without this, a grabbed item stayed
+    // drawn in place for the whole retract (nothing visually moved with
+    // the claw), which read as "the claw isn't actually catching anything."
     liveItems().forEach(function (entry) {
+      if (entry.idx === claw.carryingIdx) return;
       var it = entry.item;
       var p = toPx(it.x, it.y);
       var r = it.radius * rect.width;
@@ -215,9 +224,21 @@
     ctx.lineTo(headPx.x, headPx.y);
     ctx.stroke();
 
+    if (claw.carrying) {
+      // The carried item, drawn at its own size riding along with the claw
+      // head, so it visibly travels back during retraction.
+      ctx.beginPath();
+      ctx.arc(headPx.x, headPx.y, claw.carrying.radius * rect.width, 0, Math.PI * 2);
+      ctx.fillStyle = TYPE_COLOR[claw.carrying.type] || "#fff";
+      ctx.fill();
+      ctx.strokeStyle = "#0a0a12";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+
     ctx.beginPath();
     ctx.arc(headPx.x, headPx.y, CLAW_HEAD_RADIUS * rect.width, 0, Math.PI * 2);
-    ctx.fillStyle = claw.carrying ? (TYPE_COLOR[claw.carrying.type] || "#fff") : "#e2e8f0";
+    ctx.fillStyle = "#e2e8f0";
     ctx.fill();
     ctx.strokeStyle = "#0a0a12";
     ctx.stroke();
