@@ -95,6 +95,7 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-cn", {
   tag: { daily: "每日", new: "新" },
   dir: { N:"北", NE:"东北", E:"东", SE:"东南", S:"南", SW:"西南", W:"西", NW:"西北", toward:"朝{d}方向", correct:"正确" },
   apps: {
+    clawrush: { name: "挖矿夹夹乐", hook: "六次机会，一个矿洞。夹到的价值比金子更重要。" },
     quiz: { name: "气质测验", hook: "你是哪种美学、哪个年代、哪种人设？" },
     glowup: { name: "变美工作室", hook: "在你的设备上温和分析自拍，附上变美小建议。" },
     cosmic: { name: "星盘运势", hook: "你的星盘、每日运势和缘分配对。" },
@@ -191,6 +192,26 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-cn", {
     verdictTable2: "😬 明明能安全落袋的 {n}，散场时全没了。",
     verdictClean1: "🎯 这把玩得挺稳，不贪不怂。",
     verdictClean2: "🃏 贪一把贪得刚刚好。"
+  },
+  cw: {
+    name: "挖矿夹夹乐",
+    btnStart: "开始 ⛏️",
+    instr: "点一下或者按空格放下夹子。一共六次机会，夹到的价值比夹到金子更重要。",
+    canvasLabel: "挖矿夹夹乐游戏。按空格或者点击画面放下夹子。",
+    swingsLeft: "剩余次数",
+    score: "分数",
+    runOver: "矿洞已关闭",
+    finalScore: "你挖到了 {n}",
+    shareKicker: "挖矿夹夹乐",
+    shareSubtitle: "今天的矿洞",
+    card: "做一张分享卡 🖼️",
+    nextIn: "明天还有新矿洞，记得回来挖。",
+    helpTitle: "挖矿夹夹乐怎么玩",
+    help1: "今天的矿洞里有 10 件宝物——石头、银块、金块、宝石和钻石，每位玩家看到的位置都一样。",
+    help2: "夹子会自动来回摆动。点击画面或者按空格，都能让夹子沿着当前角度放下去。",
+    help3: "比较重的宝物（金块、宝石、钻石）收回速度比较慢，贪心一夹可能会多花不少时间。",
+    help4: "一天有 6 次机会，不管有没有夹到都算一次。",
+    helpFoot: "一天只能玩一次。按空格或者点击画面放下夹子。"
   },
   tk: {
     kicker: "今天的Take",

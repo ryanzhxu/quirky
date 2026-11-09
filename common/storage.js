@@ -28,7 +28,7 @@
   // A day counts toward the streak when the player completes at least one
   // daily game that day. Log shape: { "2026-08-20": ["greatcircle", "cosmic"] }
 
-  var DAILY_APPS = ["cosmic", "greatcircle", "tickertape", "skyline", "connections", "rankle", "plottwist", "babel", "rewind", "atlas", "chroma", "nonogram", "stargaze", "push", "freehand", "telepathy", "bluff", "sequence", "wyr", "numberline", "pricecheck", "codebreak", "latinsquare", "compatibility", "sorter", "trivia", "earworm", "riddler", "firstline", "pathfinder", "griddetective", "snapcaption", "almanac", "tactics", "runway", "tierlist"];
+  var DAILY_APPS = ["cosmic", "greatcircle", "tickertape", "skyline", "connections", "rankle", "plottwist", "babel", "rewind", "atlas", "chroma", "nonogram", "stargaze", "push", "freehand", "telepathy", "bluff", "sequence", "wyr", "numberline", "pricecheck", "codebreak", "latinsquare", "compatibility", "sorter", "trivia", "earworm", "riddler", "firstline", "pathfinder", "griddetective", "snapcaption", "almanac", "tactics", "runway", "tierlist", "clawrush"];
 
   function getDailyLog() { return get("dailyLog", {}); }
 

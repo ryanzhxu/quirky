@@ -95,6 +95,7 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-tw", {
   tag: { daily: "每日", new: "新" },
   dir: { N:"北", NE:"東北", E:"東", SE:"東南", S:"南", SW:"西南", W:"西", NW:"西北", toward:"朝{d}方向", correct:"正確" },
   apps: {
+    clawrush: { name: "夾礦大作戰", hook: "六次機會，一個礦洞。夾到的價值比金子還重要。" },
     quiz: { name: "氣質測驗", hook: "你到底是哪種美學、哪個年代，還是哪種人設？" },
     glowup: { name: "變美工作室", hook: "在你的裝置上，溫柔分析你的自拍照，給你真正實用的變美撇步。" },
     cosmic: { name: "星盤運勢", hook: "你的星盤、每天的星座運勢，還有緣分配對。" },
@@ -191,6 +192,26 @@ window.Quirky && Quirky.i18n && Quirky.i18n.register("zh-tw", {
     verdictTable2: "😬 明明可以安全入袋的 {n}，收攤時全沒了。",
     verdictClean1: "🎯 這局玩得剛剛好，不貪心也不縮手。",
     verdictClean2: "🃏 拿捏得很準，該拚就拚，該收就收。"
+  },
+  cw: {
+    name: "夾礦大作戰",
+    btnStart: "開始 ⛏️",
+    instr: "點一下或按空白鍵放下夾子。六次機會，夾到的價值比夾到金子還重要。",
+    canvasLabel: "夾礦大作戰遊戲。按空白鍵或點擊畫面放下夾子。",
+    swingsLeft: "剩餘次數",
+    score: "分數",
+    runOver: "礦洞關閉",
+    finalScore: "你挖到了 {n}",
+    shareKicker: "夾礦大作戰",
+    shareSubtitle: "今天的礦洞",
+    card: "做一張分享卡 🖼️",
+    nextIn: "明天會有新的礦洞，記得回來挖。",
+    helpTitle: "夾礦大作戰怎麼玩",
+    help1: "今天的礦洞裡有 10 個寶物——石頭、銀塊、金塊、寶石和鑽石，每位玩家看到的位置都一樣。",
+    help2: "夾子會自動來回擺動。點擊畫面、按空白鍵都能讓夾子沿著當前角度放下去。",
+    help3: "比較重的寶物（金塊、寶石、鑽石）收回的速度比較慢，貪心一夾會多花不少時間。",
+    help4: "一天有 6 次機會，不管有沒有夾到都算一次。",
+    helpFoot: "一天只能玩一次。按空白鍵或點擊畫面放下夾子。"
   },
   tk: {
     kicker: "今日排行",

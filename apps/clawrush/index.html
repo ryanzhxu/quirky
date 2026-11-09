@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Claw Rush — daily claw-grab arcade | Quirky</title>
+  <meta name="description" content="Claw Rush: a free daily claw-grab game. Six swings, the same mine for everyone. Grab the value, not just the gold. Playable offline.">
+  <link rel="canonical" href="https://quirky.gg/apps/clawrush/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Claw Rush — six swings, one mine, same for everyone.">
+  <meta property="og:description" content="Drop the claw, grab the value, not just the gold. One mine a day, shared by every player.">
+  <meta property="og:image" content="og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Claw Rush — daily claw-grab arcade">
+  <meta name="twitter:image" content="og.png">
+  <meta name="theme-color" content="#0b0d14">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../common/theme.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Claw Rush",
+  "url": "https://quirky.gg/apps/clawrush/",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Any",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "description": "A free daily claw-grab arcade game: six swings into a mine seeded from the date, the same mine for every player, scored by total value grabbed."
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do you play Claw Rush?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The claw swings on its own. Tap, click, or press space to drop it along the current angle — it grabs whatever it touches first and brings it back."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does the claw come back slower sometimes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Heavier items — gold, gems, diamonds — retract slower than rock or silver. A greedy grab costs you time, not just the swing."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is today's mine the same for everyone?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Ten items, same positions and types, for every player on the same calendar date. You get six swings — a miss still counts as one."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <div class="cw-top">
+      <span class="chip chip-neutral">⛏️ <span data-i18n="cw.name">Claw Rush</span></span>
+      <span class="chip" id="swings-chip">Swings: 6</span>
+      <span class="chip" id="score-chip">Score: 0</span>
+    </div>
+
+    <div class="stage-wrap">
+      <canvas id="game" aria-label="Claw Rush game. Press space or tap to drop the claw." data-i18n-attr="aria-label:cw.canvasLabel"></canvas>
+
+      <div class="overlay" id="overlay-start">
+        <h1>⛏️ <span data-i18n="cw.name">Claw Rush</span></h1>
+        <p class="dim" data-i18n="cw.instr">Tap or press space to drop the claw. Six swings. Grab the value, not just the gold.</p>
+        <button class="btn btn-primary" id="btn-start" data-i18n="cw.btnStart">Start ⛏️</button>
+      </div>
+
+      <div class="overlay hidden" id="overlay-over">
+        <div class="over-kicker" id="over-kicker">MINE CLOSED</div>
+        <div class="over-score" id="over-score">0</div>
+        <div class="dim" id="over-detail"></div>
+        <div class="over-actions">
+          <button class="btn btn-primary" id="btn-share-score" data-i18n="cw.card">Make a share card 🖼️</button>
+        </div>
+        <p class="faint" id="next-in" data-i18n="cw.nextIn">Come back tomorrow for a new mine.</p>
+      </div>
+    </div>
+
+    <p class="faint center" data-i18n="cw.helpFoot">One run a day. Space or tap to drop the claw.</p>
+
+    <section class="card" style="margin-top:var(--space-4)">
+      <h2 data-i18n="cw.helpTitle" style="font-size:1.05rem">How to play Claw Rush</h2>
+      <ul class="dim" style="margin:8px 0 0; padding-left:1.2em">
+        <li data-i18n="cw.help1">Today's mine has 10 items — rocks, silver, gold, gems and diamonds — in the same spots for every player.</li>
+        <li data-i18n="cw.help2">The claw swings on its own. Tap, click, or press space to drop it along the current angle.</li>
+        <li data-i18n="cw.help3">Heavier items (gold, gems, diamonds) come back slower, so a greedy grab costs you time, not just the swing.</li>
+        <li data-i18n="cw.help4">You get 6 swings a day, whether you grab something or not — a miss still counts.</li>
+      </ul>
+    </section>
+
+    <div class="ad-slot" aria-label="Advertisement"></div>
+  </main>
+  <footer id="site-footer"></footer>
+
+  <script defer src="../../common/config.js"></script>
+  <script defer src="../../common/log.js"></script>
+  <script defer src="../../common/i18n.js"></script>
+  <script defer src="../../data/i18n/en.js"></script>
+  <script defer src="../../data/i18n/zh-tw.js"></script>
+  <script defer src="../../data/i18n/zh-hk.js"></script>
+  <script defer src="../../data/i18n/zh-cn.js"></script>
+  <script defer src="../../common/daily.js"></script>
+  <script defer src="../../common/storage.js"></script>
+  <script defer src="../../common/ui.js"></script>
+  <script defer src="../../common/share.js"></script>
+  <script defer src="../../common/ads.js"></script>
+  <script defer src="../../common/analytics.js"></script>
+  <script defer src="mine.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>
