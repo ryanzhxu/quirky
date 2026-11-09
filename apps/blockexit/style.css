@@ -29,8 +29,14 @@
 .be-cell.void { background: transparent; border-color: transparent; }
 .be-cell.hole { background: var(--bg); border-color: var(--text-dim); }
 
-.be-block.standing { background: var(--accent); border-radius: 6px; box-shadow: 0 0 0 3px var(--accent) inset; }
-.be-block.lying { background: var(--accent-soft); }
+/* Standing uses the full accent with a contrasting (not self-colored) ring;
+   lying uses --accent-text (accent mixed 70% with white) rather than
+   --accent-soft's 18%-alpha tint — lying is the state the player is in half
+   the time, and 18% alpha measured under 2:1 contrast against the floor,
+   well under WCAG's 3:1 non-text minimum. A solid border also ties the
+   lying block's two cells together visually as one object. */
+.be-block.standing { background: var(--accent); border-radius: 6px; box-shadow: 0 0 0 3px var(--bg-elev-2) inset; }
+.be-block.lying { background: var(--accent-text); border-color: var(--accent); }
 
 .be-controls { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 0 auto var(--space-3); max-width: 200px; }
 .be-mid-row { display: flex; gap: 6px; }

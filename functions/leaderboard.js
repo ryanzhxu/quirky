@@ -55,12 +55,14 @@ const GAMES = {
   // clawrush - apps/clawrush/mine.js: SWINGS_TOTAL=6, highest single item value=300
   //            (diamond), so no legitimate run can exceed 1800.
   clawrush: { lowerIsBetter: false, valid: (s) => Number.isInteger(s) && s >= 0 && s <= 1800 },
-  // blockexit - apps/blockexit/engine.js: par varies per daily level, so there is
-  //             no single exact bound the way clawrush has one. A real solve on
-  //             this 8x8=64-cell grid cannot plausibly need more than ~120 moves
-  //             (a generous real range, not a theoretical exact one — same style
-  //             as push's/reflex's bounds above).
-  blockexit: { lowerIsBetter: true, valid: (s) => Number.isInteger(s) && s >= 1 && s <= 120 }
+  // blockexit - apps/blockexit/engine.js: MIN_PAR=6 is an engine-enforced floor
+  //             on every generated level (and the hardcoded fallback), so a
+  //             real score below 6 is a forged attempt at the #1 slot, not a
+  //             skilled run. The upper bound is NOT a theoretical cap — illegal
+  //             tilts cost nothing and par is hidden mid-run, so a genuinely
+  //             bad player wandering a 24-cell floor can rack up hundreds of
+  //             moves before finding the hole. 2000 rejects only nonsense.
+  blockexit: { lowerIsBetter: true, valid: (s) => Number.isInteger(s) && s >= 6 && s <= 2000 }
 };
 
 // ---- Region ----------------------------------------------------------------

@@ -66,7 +66,29 @@ if (!BE) {
   res = BE.tilt([idx(0, 0)], "up", FULL_FLOOR); // off-grid
   if (res !== null) fail(`case 6 (off-grid): expected null, got ${JSON.stringify(res)}`);
 
-  if (failures === beforeTilt) ok("all six golden tilt cases match");
+  // 7-11. the vertical-lying mirror of cases 1-5 — the axisVertical===true
+  // arm of tilt()'s along-axis/perpendicular branch, previously untested.
+  // 7. lying vertical [(r,c),(r+1,c)], tilt right (perpendicular) -> lying [(r,c+1),(r+1,c+1)]
+  res = BE.tilt([idx(r, c), idx(r + 1, c)], "right", FULL_FLOOR);
+  if (!sameCells(res, [idx(r, c + 1), idx(r + 1, c + 1)])) fail(`case 7: expected lying shifted right, got ${JSON.stringify(res)}`);
+
+  // 8. lying vertical [(r,c),(r+1,c)], tilt left (perpendicular) -> lying [(r,c-1),(r+1,c-1)]
+  res = BE.tilt([idx(r, c), idx(r + 1, c)], "left", FULL_FLOOR);
+  if (!sameCells(res, [idx(r, c - 1), idx(r + 1, c - 1)])) fail(`case 8: expected lying shifted left, got ${JSON.stringify(res)}`);
+
+  // 9. lying vertical [(r,c),(r+1,c)], tilt down (along-axis, toward far cell) -> standing (r+2,c)
+  res = BE.tilt([idx(r, c), idx(r + 1, c)], "down", FULL_FLOOR);
+  if (!sameCells(res, [idx(r + 2, c)])) fail(`case 9: expected standing at (${r + 2},${c}), got ${JSON.stringify(res)}`);
+
+  // 10. lying vertical [(r,c),(r+1,c)], tilt up (along-axis, away from far cell) -> standing (r-1,c)
+  res = BE.tilt([idx(r, c), idx(r + 1, c)], "up", FULL_FLOOR);
+  if (!sameCells(res, [idx(r - 1, c)])) fail(`case 10: expected standing at (${r - 1},${c}), got ${JSON.stringify(res)}`);
+
+  // 11. a lying block tilted off the grid edge -> null (not just a standing one, case 6's coverage)
+  res = BE.tilt([idx(0, c), idx(0, c + 1)], "up", FULL_FLOOR); // perpendicular, off the top edge
+  if (res !== null) fail(`case 11 (lying off top edge): expected null, got ${JSON.stringify(res)}`);
+
+  if (failures === beforeTilt) ok("all eleven golden tilt cases match (horizontal- and vertical-lying, both axis arms, edge nulls)");
 
   // ---- 2. isWin ----
   const beforeWin = failures;

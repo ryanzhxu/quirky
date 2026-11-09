@@ -9,6 +9,7 @@
     var node = document.createElement(tag);
     if (attrs) {
       Object.keys(attrs).forEach(function (k) {
+        if (attrs[k] === null || attrs[k] === undefined) return; // omit, don't coerce to the string "null"/"undefined"
         if (k === "class") node.className = attrs[k];
         else if (k === "text") node.textContent = attrs[k];
         else if (k === "html") node.innerHTML = attrs[k];

@@ -21,9 +21,28 @@
   var level = BE.buildLevel(daily.rngFor("blockexit"));
   var floorSet = new Set(level.floor);
 
+  function cellsAreValid(cells) {
+    if (!Array.isArray(cells) || (cells.length !== 1 && cells.length !== 2)) return false;
+    if (!cells.every(function (i) { return floorSet.has(i); })) return false;
+    if (cells.length === 2) {
+      var a = Math.floor(cells[0] / BE.COLS), ac = cells[0] % BE.COLS;
+      var b = Math.floor(cells[1] / BE.COLS), bc = cells[1] % BE.COLS;
+      var orthogonallyAdjacent = (a === b && Math.abs(ac - bc) === 1) || (ac === bc && Math.abs(a - b) === 1);
+      if (!orthogonallyAdjacent) return false;
+    }
+    return true;
+  }
+
   var todayKey = daily.todayKey();
   var state = storage.get("be:state", null);
-  if (!state || state.date !== todayKey) {
+  // A restored state is only trusted if it's still consistent with TODAY's
+  // floor — not just the date. If engine.js's generation ever changes mid-day
+  // (a service-worker update shipping between a player's visits, say), a
+  // stale cells array could reference cells that are no longer floor at all,
+  // silently bricking the rest of that day for them (no error, every tilt a
+  // no-op forever). Falling through to a fresh start is always safe: moves
+  // lost this way are moves that were never submitted anywhere yet.
+  if (!state || state.date !== todayKey || !cellsAreValid(state.cells)) {
     state = { date: todayKey, cells: [level.start], moves: 0, done: false };
   }
   function save() { storage.set("be:state", state); }
