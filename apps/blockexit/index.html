@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Block Exit — daily block-rolling puzzle | Quirky</title>
+  <meta name="description" content="Block Exit: a free daily puzzle. Tilt a rolling block across the same level everyone gets today — land standing exactly on the hole in the fewest moves.">
+  <link rel="canonical" href="https://quirky.gg/apps/blockexit/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Block Exit — tilt, roll, land exactly on the hole.">
+  <meta property="og:description" content="One level a day, the same for everyone. Fewest moves wins — beat the par.">
+  <meta property="og:image" content="og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Block Exit — daily block-rolling puzzle">
+  <meta name="twitter:image" content="og.png">
+  <meta name="theme-color" content="#0b0d14">
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="icon" href="../../icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../common/theme.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@400;700&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Block Exit",
+    "url": "https://quirky.gg/apps/blockexit/",
+    "applicationCategory": "GameApplication",
+    "operatingSystem": "Any",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "A free daily block-rolling puzzle: the same level for everyone, every day. Tilt the block and land standing exactly on the hole, in the fewest moves."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "How do you play Block Exit?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Tilt the block with the arrow keys or the on-screen buttons. It rolls — sometimes landing lying flat across two tiles, sometimes standing on one. Reach the hole standing on exactly one tile to win." } },
+      { "@type": "Question", "name": "Why didn't I win when the block touched the hole?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Lying across the hole doesn't count — you have to be standing, occupying only the hole's tile, to fall through and win." } },
+      { "@type": "Question", "name": "Is every daily level actually solvable?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Every level is checked by a solver before it's shipped — if a generated level turned out to have no solution, it would never go out." } }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header id="site-header"></header>
+  <main>
+    <div class="game-head">
+      <div>
+        <h1 style="margin-bottom:2px">🧊 <span data-i18n="be.name">Block Exit</span></h1>
+        <p class="faint" id="puzzle-no" style="margin:0"></p>
+      </div>
+      <div class="head-btns">
+        <button class="btn btn-ghost icon-btn" id="btn-help" aria-label="How to play">❓</button>
+      </div>
+    </div>
+
+    <p class="dim"><span data-i18n="be.instr">Tilt the block with the arrows. Land standing, exactly on the hole.</span></p>
+
+    <div id="stage" class="card">
+      <div class="stat-row be-stats">
+        <div class="stat">
+          <div class="num" id="be-moves">0</div>
+          <div class="lab" data-i18n="be.moves">Moves</div>
+        </div>
+      </div>
+
+      <div id="board" role="group" aria-label="Block Exit board"></div>
+
+      <div class="be-controls" role="group" aria-label="Tilt controls">
+        <button class="btn be-dir be-up" id="btn-up" aria-label="Tilt up">⬆️</button>
+        <div class="be-mid-row">
+          <button class="btn be-dir be-left" id="btn-left" aria-label="Tilt left">⬅️</button>
+          <button class="btn be-dir be-right" id="btn-right" aria-label="Tilt right">➡️</button>
+        </div>
+        <button class="btn be-dir be-down" id="btn-down" aria-label="Tilt down">⬇️</button>
+      </div>
+
+      <div id="endgame" hidden>
+        <div class="be-end-emoji" aria-hidden="true">🕳️</div>
+        <p id="end-title"></p>
+        <p class="faint" id="end-stats"></p>
+        <p class="faint" id="next-in" style="margin-top:10px"></p>
+        <button class="btn btn-primary btn-block" id="btn-share" data-i18n="be.share">Share result 📤</button>
+        <button class="btn btn-ghost btn-block" id="btn-card" data-i18n="be.card">Make a share card 🖼️</button>
+      </div>
+    </div>
+
+    <section class="card" style="margin-top:var(--space-4)">
+      <h2 data-i18n="be.helpTitle" style="font-size:1.05rem">How to play Block Exit</h2>
+      <ul class="dim" style="margin:8px 0 0; padding-left:1.2em">
+        <li data-i18n="be.help1">The block starts standing on one tile. Tilt it with the arrows — it rolls, sometimes lying flat across two tiles, sometimes standing on one.</li>
+        <li data-i18n="be.help2">You can only roll onto a floor tile. Tilting toward empty space or the edge does nothing.</li>
+        <li data-i18n="be.help3">You win by landing STANDING exactly on the hole — lying across it doesn't count.</li>
+      </ul>
+    </section>
+
+    <div class="ad-slot" aria-label="Advertisement"></div>
+  </main>
+  <footer id="site-footer"></footer>
+
+  <script defer src="../../common/config.js"></script>
+  <script defer src="../../common/log.js"></script>
+  <script defer src="../../common/i18n.js"></script>
+  <script defer src="../../data/i18n/en.js"></script>
+  <script defer src="../../data/i18n/zh-tw.js"></script>
+  <script defer src="../../data/i18n/zh-hk.js"></script>
+  <script defer src="../../data/i18n/zh-cn.js"></script>
+  <script defer src="../../common/daily.js"></script>
+  <script defer src="../../common/storage.js"></script>
+  <script defer src="../../common/ui.js"></script>
+  <script defer src="../../common/share.js"></script>
+  <script defer src="../../common/ads.js"></script>
+  <script defer src="../../common/analytics.js"></script>
+  <script defer src="engine.js"></script>
+  <script defer src="app.js"></script>
+</body>
+</html>
