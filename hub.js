@@ -223,6 +223,19 @@
       var g = card.getAttribute("data-genre") || "you";
       (byGenre[g] = byGenre[g] || []).push(card);
     });
+    // Newest-added first within each section, so a just-shipped game is one
+    // of the first 6 visible (GENRE_CAP) instead of sitting behind a "Show
+    // more" click at the back of a 26-card "new" bucket purely because it
+    // was appended last in index.html's source order.
+    function cardAddedTime(card) {
+      var keyed = card.querySelector('[data-i18n^="apps."]');
+      var id = keyed ? (keyed.getAttribute("data-i18n") || "").split(".")[1] : null;
+      var a = id && byId[id];
+      return a && a.added ? new Date(a.added).getTime() : 0;
+    }
+    Object.keys(byGenre).forEach(function (g) {
+      byGenre[g].sort(function (c1, c2) { return cardAddedTime(c2) - cardAddedTime(c1); });
+    });
     var frag = document.createDocumentFragment();
     GENRE_ORDER.forEach(function (g) {
       var list = byGenre[g];
