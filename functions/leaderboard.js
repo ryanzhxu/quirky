@@ -54,7 +54,13 @@ const GAMES = {
   rankle: { lowerIsBetter: false, valid: (s) => Number.isInteger(s) && s >= 0 && s <= 10 },
   // clawrush - apps/clawrush/mine.js: SWINGS_TOTAL=6, highest single item value=300
   //            (diamond), so no legitimate run can exceed 1800.
-  clawrush: { lowerIsBetter: false, valid: (s) => Number.isInteger(s) && s >= 0 && s <= 1800 }
+  clawrush: { lowerIsBetter: false, valid: (s) => Number.isInteger(s) && s >= 0 && s <= 1800 },
+  // blockexit - apps/blockexit/engine.js: par varies per daily level, so there is
+  //             no single exact bound the way clawrush has one. A real solve on
+  //             this 8x8=64-cell grid cannot plausibly need more than ~120 moves
+  //             (a generous real range, not a theoretical exact one — same style
+  //             as push's/reflex's bounds above).
+  blockexit: { lowerIsBetter: true, valid: (s) => Number.isInteger(s) && s >= 1 && s <= 120 }
 };
 
 // ---- Region ----------------------------------------------------------------

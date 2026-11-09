@@ -57,4 +57,5 @@
   <url><loc>https://quirky.gg/apps/sweep/</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://quirky.gg/apps/dropfour/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://quirky.gg/apps/clawrush/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://quirky.gg/apps/blockexit/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
 </urlset>
