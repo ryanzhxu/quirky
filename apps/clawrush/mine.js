@@ -24,6 +24,18 @@
   var OVERLAP_MARGIN = 0.02;
   var MAX_ATTEMPTS = 200;
 
+  // Shared geometry, also consumed by apps/clawrush/app.js and this file's
+  // own test (test/clawrush.test.js). PIVOT/MAX_R live here rather than in
+  // app.js so the reachability invariant below — every legal item position
+  // must be within MAX_R of PIVOT — can be checked headlessly. MAX_R=1.05
+  // comfortably covers the field's worst case (corner at ~0.975 from pivot);
+  // app.js separately clamps the claw's actual reach per swing angle to the
+  // canvas edge, so raising MAX_R here does not let the claw visually leave
+  // the stage — it only stops it from running out of reach before touching
+  // an item that is legitimately on the field.
+  var PIVOT = { x: 0.5, y: 0.06 };
+  var MAX_R = 1.05;
+
   function pickType(rng) {
     var r = rng() * TOTAL_SPAWN_WEIGHT;
     for (var i = 0; i < TYPE_ORDER.length; i++) {
@@ -99,5 +111,8 @@
   window.ClawRush.ITEM_TYPES = ITEM_TYPES;
   window.ClawRush.ITEM_COUNT = ITEM_COUNT;
   window.ClawRush.SWINGS_TOTAL = SWINGS_TOTAL;
+  window.ClawRush.PIVOT = PIVOT;
+  window.ClawRush.MAX_R = MAX_R;
+  window.ClawRush.FIELD = { xMin: X_MIN, xMax: X_MAX, yMin: Y_MIN, yMax: Y_MAX };
   window.ClawRush.buildMine = buildMine;
 })();

@@ -61,6 +61,30 @@ if (!CR) {
     if (fallbackBad) fail(`buildMine: fallback path produced ${fallbackBad} overlapping item pair(s)`);
   }
   if (failures === beforeDegenerate) ok("degenerate rng still returns a full, non-overlapping mine via the deterministic fallback");
+
+  // ---- 4. every legal item position is within claw reach from the pivot ----
+  // The claw can only ever grab something along a straight line from PIVOT
+  // out to MAX_R. If any point inside the mine's own placement rectangle
+  // (FIELD) is farther from PIVOT than MAX_R, an item generated there is
+  // permanently unreachable no matter the swing angle.
+  const beforeReach = failures;
+  const F = CR.FIELD;
+  if (!F || !CR.PIVOT || typeof CR.MAX_R !== "number") {
+    fail("FIELD/PIVOT/MAX_R not exposed on window.ClawRush — cannot verify reachability");
+  } else {
+    let worst = 0, worstPt = null;
+    const STEP = 0.01;
+    for (let x = F.xMin; x <= F.xMax + 1e-9; x += STEP) {
+      for (let y = F.yMin; y <= F.yMax + 1e-9; y += STEP) {
+        const d = Math.hypot(x - CR.PIVOT.x, y - CR.PIVOT.y);
+        if (d > worst) { worst = d; worstPt = { x, y }; }
+      }
+    }
+    if (worst > CR.MAX_R) {
+      fail(`a legal item position at (${worstPt.x.toFixed(2)}, ${worstPt.y.toFixed(2)}) is ${worst.toFixed(4)} from the pivot, beyond MAX_R=${CR.MAX_R} — unreachable`);
+    }
+  }
+  if (failures === beforeReach) ok("every legal item position is within MAX_R of the pivot");
 }
 
 console.log("");
