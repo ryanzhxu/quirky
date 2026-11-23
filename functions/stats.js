@@ -347,7 +347,7 @@ function statusBadge(status) {
 }
 async function scheduleRows(key) {
   try {
-    const r = await fetch(`https://ad.ryanxu.dev/api/schedule-feed?key=${encodeURIComponent(key)}`);
+    const r = await fetch(`https://flywheel.ryanxu.dev/api/schedule-feed?key=${encodeURIComponent(key)}`);
     const data = await r.json();
     return data.ok ? data.items : null;
   } catch (e) { return null; }
